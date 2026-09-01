@@ -1,0 +1,154 @@
+%==============================================================================
+%  Reconstructed LaTeX source of
+%     "Effective Field Theory of Odd-parity Magnetism"
+%     Kasper Rettedal Eikeland, Project Thesis, NTNU, December 2025
+%
+%  This is a best-effort reconstruction typeset from the PDF
+%  (Project_Thesis-Kasper.pdf). It is meant as a source of ready-made
+%  boilerplate and standard derivations (HP transformation, LSWT,
+%  functional-integral method, front matter, bibliography). Figures are
+%  placeholders. Verify every equation against the PDF before reuse.
+%==============================================================================
+\documentclass[a4paper, 11pt, openright]{book}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+
+\usepackage[Bjarne]{fncychap}
+\usepackage{fancyhdr}
+\usepackage[lmargin=1.4in, rmargin=1in, tmargin=1in, bmargin=1in]{geometry}
+
+\usepackage{amsmath, amssymb, mathtools}
+\usepackage{braket}
+\usepackage{bm}
+\usepackage{siunitx}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subfig}
+\usepackage{caption}
+\captionsetup{labelfont=bf}
+\usepackage{booktabs, array}
+\usepackage{csquotes}
+\usepackage{tikz}
+\usepackage{xcolor}
+
+\usepackage{chngcntr}
+\counterwithin{figure}{chapter}
+\counterwithin{table}{chapter}
+\numberwithin{equation}{chapter}
+
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{3}
+
+\usepackage[backend=biber,
+            style=numeric-comp,
+            sorting=none,
+            maxcitenames=3,
+            giveninits=true,
+            ]{biblatex}
+\addbibresource{bibliography.bib}
+
+\usepackage[hidelinks, colorlinks=true, allcolors=blue]{hyperref}
+
+%------------------------------------------------------------------ shorthands
+\newcommand{\myemptypage}{\null\thispagestyle{empty}\addtocounter{page}{-1}\newpage}
+
+\newcommand{\bn}{\mathbf{n}}
+\newcommand{\bl}{\mathbf{l}}
+\newcommand{\bN}{\mathbf{N}}
+\newcommand{\bS}{\mathbf{S}}
+\newcommand{\bM}{\mathbf{M}}
+\newcommand{\bD}{\mathbf{D}}
+\newcommand{\bpi}{\bm{\pi}}
+\newcommand{\bphi}{\bm{\phi}}
+\newcommand{\bsig}{\bm{\sigma}}
+\newcommand{\dg}{^{\dagger}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\Tr}{\operatorname{Tr}}
+\DeclareMathOperator{\sgn}{sgn}
+
+\begin{document}
+
+%============================================================ title page
+\begin{titlepage}
+\newgeometry{left=1.6in, right=2in}
+\vspace*{1.5cm}
+\noindent \textcolor{gray}{\large Kasper Rettedal Eikeland}\\[1cm]
+\noindent \textbf{\LARGE Effective Field Theory of Odd-parity Magnetism}\\[0.5cm]
+\noindent {\large Comparing the spin-wave spectrum from Linear Spin-Wave Theory
+and Effective Field Theory}\\[7cm]
+\noindent Project Thesis in Physics and Mathematics\\
+Supervisor: Asle Sudb\o\\
+Co-supervisor: Sondre Duna Lundemo\\
+December 2025\\[0.2cm]
+\noindent Norwegian University of Science and Technology\\
+Faculty of Natural Sciences\\
+Department of Physics\\
+\end{titlepage}
+\restoregeometry
+\myemptypage
+
+%============================================================ front matter
+\frontmatter
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+\input{Chapters/00Abstract}
+
+\chapter*{Sammendrag}
+\addcontentsline{toc}{chapter}{Sammendrag}
+\input{Chapters/01Sammendrag}
+
+\chapter*{Preface}
+\addcontentsline{toc}{chapter}{Preface}
+\input{Chapters/02Preface}
+
+\chapter*{Conventions and notation}
+\addcontentsline{toc}{chapter}{Conventions and notation}
+\input{Chapters/03Conventions}
+
+\tableofcontents
+\addcontentsline{toc}{chapter}{Contents}
+\listoffigures
+\addcontentsline{toc}{chapter}{List of Figures}
+
+%============================================================ main matter
+\mainmatter
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[LE, RO]{\thepage}
+\fancyhead[RE]{\nouppercase{\leftmark}}
+\fancyhead[LO]{\nouppercase{\rightmark}}
+\setlength{\headheight}{14.5pt}
+
+\input{Chapters/04Introduction}
+\input{Chapters/05Preliminaries}
+\input{Chapters/06MagnonLSWT}
+\input{Chapters/07NLSM}
+\input{Chapters/08SummaryOutlook}
+
+\cleardoublepage
+\addcontentsline{toc}{chapter}{References}
+% Lock the reference numbering to the order of the printed list in the PDF.
+\nocite{weiss1907,heisenberg1928,neel1948,neel1952,anderson1987,lee2006,%
+smejkal2020,smejkal2022,krempasky2024,lee2024,reimers2024,jiang2025,zhang2025,%
+jungwirth2025,brekke2023,hellenes2024,brekke2024,dsouza2025,yamada2025,song2025,%
+haldane1983a,haldane1983b,auerbach2012,fradkin2013,cabra2004,lundemo2025,leekim2025,%
+holstein1940,xiao2009,tsvelik2003,abanov2017,altland2010,coleman2015,nolting2009,%
+dzyaloshinsky1958,moriya1960,fazekas1999,camley2023,mermin1966,torres2014,%
+nambu1960,goldstone1961,coleman1973,smejkal2023,sachdev2011,goldstein2002,%
+dombre1989,allen1995,hill2021,schroers2019,hongo2021,pradenas2024,white1996,allen1997}
+\printbibliography[title={References}]
+
+%============================================================ appendix
+\appendix
+\input{Chapters/09AppendixA}
+
+\end{document}

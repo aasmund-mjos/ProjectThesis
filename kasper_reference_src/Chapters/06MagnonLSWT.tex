@@ -1,0 +1,289 @@
+\chapter{Magnon Spectrum from Linear Spin-Wave Theory}
+\label{ch:lswt}
+
+In this chapter we study the magnon spectrum of an odd-parity magnet by linear
+spin-wave theory using the Holstein-Primakoff transformation. We start by
+introducing the model under consideration, and then proceed to the
+Holstein-Primakoff transformation.
+
+\section{The model}
+\label{sec:model}
+
+Brekke et.\ al.~\cite{brekke2024} derived an effective model for itinerant
+fermions in a coplanar odd-parity magnet in 1 dimension. Here we adopt the same
+minimal lattice model, excluding the fermions, and only consider the fluctuations
+of the localized spins. The spin configuration shown in figure~\ref{fig:unit-cell}
+is that of the assumed classical ground state, on top of which we will consider
+the fluctuations. The figure shows the magnetic unit cell with the four different
+sublattices $\mu = 1, 2, 3, 4$. The full system is an infinite strip of such unit
+cells. This configuration is the classical ground state of the following
+Hamiltonian
+\begin{equation}
+    \label{eq:model-H}
+    H = \sum_j J \bS_j \cdot \bS_{j+2} - \bD \cdot (\bS_j \times \bS_{j+1}),
+\end{equation}
+where next-nearest neighboring sites are coupled by antiferromagnetic Heisenberg
+exchange $J > 0$, and nearest-neighbor sites are coupled by the
+Dzyaloshinsky-Moriya Interaction. We orient our coordinate system such that the
+spins lie in the $xz$-plane in the classical ground state, and take
+$\bD = D\hat{\bm{y}}$ with $D > 0$. The DMI breaks the inversion symmetry, and the
+ground state has the desired $\mathcal{T}\bm{\tau}$-symmetry where $\bm{\tau}$ is
+translation by half a unit cell, and therefore represents an odd-parity
+magnet~\cite{brekke2024}.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[>=stealth, line width=6pt, blue!70!black]
+        \draw[->] (0,-0.6) -- (0,0.6);
+        \draw[->] (1.1,0) -- (2.3,0);
+        \draw[->] (3.4,0.6) -- (3.4,-0.6);
+        \draw[->] (5.7,0) -- (4.5,0);
+    \end{tikzpicture}
+    \caption[Magnetic unit cell]{The magnetic unit cell of the ground state of
+    the one-dimensional odd-parity magnet under consideration.}
+    \label{fig:unit-cell}
+\end{figure}
+
+The model enjoys an $O(2)$ spin rotation symmetry about the axis of $\bD$. The
+ground state therefore spontaneously breaks this $O(2)$ symmetry, and we expect
+one gapless Nambu-Goldstone mode~\cite{nambu1960,goldstone1961,altland2010}. It is
+important to note that we assume an ordered ground state in one spatial dimension,
+seemingly contradicting the Mermin-Wagner theorem. However, as mentioned
+previously the conditions of the theorem no longer hold due to the presence of the
+DMI. An extension of the theorem states that no continuous symmetry may be
+spontaneously broken at finite temperature in dimensions $d \le
+2$~\cite{coleman1973}. To avoid this issue we consider the chain to be part of a
+larger array of chains in 3 spatial dimensions.
+
+\section{Holstein-Primakoff transformation of the odd-parity magnet}
+\label{sec:hp-odd-parity}
+
+To apply the linearized Holstein-Primakoff transformation we assume $S \gg 1$ such
+that the expansion is valid. In this limit the spontaneous magnetization
+$\bM_\mu$ on each sublattice coincides with the direction of the spins in the
+classical ground state. Following the general program outlined in
+section~\ref{sec:multi-sublattice} we rotate the local coordinate systems to align
+with the classical ground state and apply the linearized Holstein-Primakoff
+transformation~\eqref{eq:hp-linear}.
+
+The spin operator in unit cell $r$ on sublattice $\mu = 1, 2, 3, 4$ is then given
+in its local frame by
+\begin{equation}
+    \label{eq:local-spin-4}
+    \tilde{\bS}_{r,\mu} = \left( \frac{1}{2}\sqrt{2S}\left( a_{r,\mu}^\dagger + a_{r,\mu} \right),\;
+        \frac{1}{2\ii}\sqrt{2S}\left( a_{r,\mu} - a_{r,\mu}^\dagger \right),\;
+        S - a_{r,\mu}^\dagger a_{r,\mu} \right)^T.
+\end{equation}
+We now insert these transformations into the Hamiltonian~\eqref{eq:model-H}.
+
+Sublattices $1 \leftrightarrow 3$ and $2 \leftrightarrow 4$ are related by a
+$\pi$-rotation and are coupled via antiferromagnetic Heisenberg exchange. Hence we
+obtain for the coupling $(r,1) \leftrightarrow (r,3)$
+\begin{equation}
+    \label{eq:heis-13}
+    J \bS_{r,1} \cdot \bS_{r,3} = J S a_{r,1}^\dagger a_{r,1} + a_{r,3}^\dagger a_{r,3} - a_{r,1} a_{r,3} - a_{r,1}^\dagger a_{r,3}^\dagger.
+\end{equation}
+The terms coupling the other sublattices $(r,2) \leftrightarrow (r,4)$,
+$(r,3) \leftrightarrow (r+1,1)$, and $(r,4) \leftrightarrow (r+1,2)$ have the same
+form, as only the relative rotation from one sublattice to the next matters:
+\begin{equation}
+    \label{eq:rel-rotation}
+    \bS_i \cdot \bS_{i+2} = \tilde{\bS}_i^T U_i U_{i+2}^T \bS_{i+2}
+        = \tilde{\bS}_i^T U_i U_i^T R_y(\pi)^T \tilde{\bS}_{i+2}
+        = \tilde{\bS}_i^T R_y(-\pi) \tilde{\bS}_{i+2}.
+\end{equation}
+Likewise, only the relative rotation between nearest neighbor sites matters for the
+DMI term. For the coupling $(r,1) \leftrightarrow (r,2)$ then, we have
+\begin{equation}
+    \label{eq:dmi-12}
+    \begin{aligned}
+        D\hat{\bm{y}} \cdot (\bS_i \times \bS_j) &= -D(S_i^x S_j^z - S_i^z S_j^x)\\
+        &= -D(-S_i^x \tilde{S}_j^x - S_i^z \tilde{S}_j^z)\\
+        &= \frac{D}{4}(S_i^+ + S_i^-)(\tilde{S}_j^+ + \tilde{S}_j^-) + D S_i^z \tilde{S}_j^z\\
+        &= \frac{DS}{2}(a_{r,1} a_{r,2} + a_{r,1}^\dagger a_{r,2}^\dagger + a_{r,1} a_{r,2}^\dagger + a_{r,1}^\dagger a_{r,2})
+            - D S a_{r,1}^\dagger a_{r,1} - D S a_{r,2}^\dagger a_{r,2},
+    \end{aligned}
+\end{equation}
+and analogously for $(r,2) \leftrightarrow (r,3)$, $(r,3) \leftrightarrow (r,4)$
+and $(r,4) \leftrightarrow (r+1,1)$. We may now Fourier transform the Hamiltonian
+using
+\begin{equation}
+    \label{eq:fourier-4}
+    a_{q,\mu} = \sum_r a_{r,\mu} e^{-\ii q r}.
+\end{equation}
+
+The full form of the Hamiltonian in terms of the HP-bosons in both real and
+reciprocal space is given in appendix~\ref{app:hamiltonian}.
+
+\section{Magnon spectrum}
+\label{sec:magnon-spectrum}
+
+Symmetrizing the Hamiltonian by writing it as a sum over $q > 0$ and including the
+terms $q \to -q$ we write the Hamiltonian as
+\begin{equation}
+    \label{eq:H-symmetrized}
+    \begin{aligned}
+        H &= \sum_{q>0} \sum_{\mu,\nu} A_{\mu\nu}(q) a_{q,\mu}^\dagger a_{q,\nu}
+            + B_{\mu\nu}(q) a_{q,\mu}^\dagger a_{-q,\nu}^\dagger
+            + B_{\mu\nu}^*(-q) a_{-q,\mu} a_{q,\nu}
+            + A_{\mu,\nu}^T(-q) a_{-q,\mu} a_{-q,\nu}^\dagger\\
+          &= \sum_{q>0} H(q)
+    \end{aligned}
+\end{equation}
+with
+\begin{equation}
+    \label{eq:Hq-lswt}
+    H(q) = \bm{\alpha}^\dagger \Lambda \bm{\alpha}
+\end{equation}
+where
+\begin{equation}
+    \label{eq:Lambda-lswt}
+    \Lambda = \begin{pmatrix} A(q) & B(q) \\ B^*(-q) & A^T(-q) \end{pmatrix}
+\end{equation}
+and
+\begin{align}
+    A(q) &= S \begin{pmatrix}
+        2(D+J) & -\tfrac{D}{2} & 0 & -\tfrac{1}{2}D e^{\ii q 4a}\\
+        -\tfrac{D}{2} & 2(D+J) & -\tfrac{D}{2} & 0\\
+        0 & -\tfrac{D}{2} & 2(D+J) & -\tfrac{D}{2}\\
+        -\tfrac{1}{2}D e^{-\ii q 4a} & 0 & -\tfrac{D}{2} & 2(D+J)
+    \end{pmatrix},\\[1ex]
+    B(q) &= S \begin{pmatrix}
+        0 & -\tfrac{D}{2} & -J(1 + e^{\ii q 4a}) & -\tfrac{1}{2}D e^{\ii q 4a}\\
+        -\tfrac{D}{2} & 0 & -\tfrac{D}{2} & -J(1 + e^{\ii q 4a})\\
+        -J(1 + e^{-\ii q 4a}) & -\tfrac{D}{2} & 0 & -\tfrac{D}{2}\\
+        -\tfrac{1}{2}D e^{-\ii q 4a} & -J(1 + e^{-\ii q 4a}) & -\tfrac{D}{2} & 0
+    \end{pmatrix}.
+\end{align}
+
+To obtain the magnon spectrum we diagonalize the product $I_- \Lambda$ as outlined
+in section~\ref{sec:diagonalization} with $\Lambda$ given
+by~\eqref{eq:Lambda-lswt}. The resulting Hamiltonian is
+\begin{align}
+    H &= \sum_{q>0} \sum_{\mu=1}^4 \omega_\mu(q) b_{q,\mu}^\dagger b_{q,\mu}
+        + \omega_{\mu+4}(q) b_{-q,\mu} b_{-q,\mu}^\dagger \label{eq:H-diag-lswt}\\
+      &= \sum_q \sum_{\mu=1}^4 \omega_\mu(q) \left[ b_{q,\mu}^\dagger b_{q,\mu} + \frac{1}{2} \right].
+\end{align}
+The four magnon bands are obtained explicitly by diagonalizing the product
+$I_- \Lambda$ using Mathematica. The exact spectrum is
+\begin{equation}
+    \label{eq:exact-spectrum}
+    \begin{aligned}
+        \omega_1 &= 2\sqrt{2}\, S \left| \sin\left( \frac{aq}{2} \right) \right| \sqrt{\Gamma_1(q) + \Gamma_2(q)}\\
+        \omega_2 &= S \sqrt{\Omega_1(q) - |\sin(aq)| \Omega_2(q)}\\
+        \omega_3 &= S \sqrt{\Omega_1(q) + |\sin(aq)| \Omega_2(q)}\\
+        \omega_4 &= 2\sqrt{2}\, S \left| \cos\left( \frac{aq}{2} \right) \right| \sqrt{\Gamma_1(q) - \Gamma_2(q)}
+    \end{aligned}
+\end{equation}
+where
+\begin{equation}
+    \label{eq:GammaOmega}
+    \begin{aligned}
+        \Gamma_1(q) &= (D + 2J)(J \cos(2aq) + D + J)\\
+        \Gamma_2(q) &= J(2D + 3J) \cos(aq) + J^2 \cos(3aq)\\
+        \Omega_1(q) &= 2 \left( -J^2 \cos(4aq) + 2D^2 + 4DJ + J^2 \right)\\
+        \Omega_2(q) &= 4D(-J \cos(2aq) + D + J).
+    \end{aligned}
+\end{equation}
+Here we present the small $q$ expansion for later comparison:
+\begin{equation}
+    \label{eq:smallq-lswt}
+    \begin{aligned}
+        \omega_1 &= c|q|\\
+        \omega_2 &= \Delta + \beta|q| + \gamma q^2\\
+        \omega_3 &= \Delta - \beta|q| + \gamma q^2\\
+        \omega_4 &= \sqrt{2}\Delta + \delta q^2
+    \end{aligned}
+\end{equation}
+where
+\begin{equation}
+    \label{eq:smallq-coeffs}
+    \begin{aligned}
+        c &= \sqrt{2}\, S a \sqrt{(D + 2J)(D + 4J)}, & \Delta &= 2S\sqrt{D(D + 2J)},\\[1ex]
+        \beta &= S a \frac{D^{3/2}}{4\sqrt{D + 2J}}, &
+        \gamma &= S a^2 \frac{32J^3 + 16DJ^2 - D^3}{4\sqrt{D(D + 2J)}(D + 2J)},\\[1ex]
+        \delta &= S a^2 \frac{8J^2 - 6DJ - D^2}{2\sqrt{2}\sqrt{D(D + 2J)}}. &&
+    \end{aligned}
+\end{equation}
+
+The full spectrum is shown plotted in the left panel of figure~\ref{fig:spectrum-lswt}.
+The spectrum contains one gapless mode $\omega_1$. This is the Goldstone mode of
+the system, which corresponds to in-plane rotations about the DMI axis. The two
+middle modes $\omega_2, \omega_3$ are gapped, and are split by a cusp $\pm|q|$.
+Lastly, we observe a fourth gapped mode.
+
+To further investigate the spectrum we consider the \textbf{scalar spin chirality}
+\begin{equation}
+    \label{eq:scalar-chirality}
+    \chi_j = \bS_j \cdot (\bS_{j+1} \times \bS_{j+2})
+\end{equation}
+and compute the single magnon expectation value of the total spin chirality
+$\chi = \sum_j \chi_j$
+\begin{equation}
+    \label{eq:chirality-exp}
+    \langle \chi \rangle_{q,\mu} = \braket{\mu, q | \chi(q) | \mu, q}.
+\end{equation}
+Here $\ket{q, \mu} = b_{q,\mu}^\dagger \ket{0}$ is the single band-magnon state.
+We obtain $\chi(q)$ in a completely analogous way to the Hamiltonian $H(q)$ by
+throwing away higher-order and odd-order terms. Terms of odd order will not
+contribute to the single magnon expectation value~\eqref{eq:chirality-exp}. The
+full derivation is presented in appendix~\ref{app:hamiltonian}.
+
+The right panel of figure~\ref{fig:spectrum-lswt} shows the magnon bands colored by
+the expectation value~\eqref{eq:chirality-exp}.
+
+\begin{figure}[H]
+    \centering
+    \fbox{\parbox[c][5cm][c]{0.8\textwidth}{\centering
+        \textit{Placeholder} --- exact magnon spectrum from the Holstein-Primakoff
+        transformation, plotted for $D/J = 0.3$, $S = 1$ and $a = 1$. Left panel:
+        each band in a different color. Right panel: bands colored by the scalar
+        spin chirality~\eqref{eq:chirality-exp}.}}
+    \caption[Magnon spectrum from Linear Spin-Wave Theory]{Exact magnon spectrum
+    calculated from the Holstein-Primakoff transformation, plotted for $D/J = 0.3$,
+    $S = 1$ and $a = 1$. The left panel shows each band in a different color, and
+    the right panel shows the bands colored by the scalar spin
+    chirality~\eqref{eq:chirality-exp}.}
+    \label{fig:spectrum-lswt}
+\end{figure}
+
+\section{Discussion}
+\label{sec:discussion-lswt}
+
+The scalar spin chirality of the magnon bands may aid in interpreting the nature
+of the spin-wave excitations. In particular, the scalar spin chirality encodes a
+handedness, in the sense that a vector triple product such as $\chi_i$ is positive
+or negative if the three vectors form a right- or left-handed system.
+Additionally, the vector triple product vanishes if the three vectors are
+coplanar. With this in mind, we may interpret the computed scalar spin chiralities
+in figure~\ref{fig:spectrum-lswt}.
+
+First, observe that $\langle \chi \rangle_{q,1}$ and $\langle \chi \rangle_{q,4}$
+varies smoothly from positive to negative as we cross the zone center $q = 0$.
+Moreover, the scalar spin chirality vanishes at the zone center for both these
+modes. We interpret this as meaning these two modes have no definite handedness,
+and therefore are \textbf{in-plane} fluctuations.
+
+This is not the case for the two middle bands, where the scalar spin chirality
+switches discontinuously at the zone center. We interpret this as meaning these
+modes have a definite handedness, and are therefore considered
+\textbf{out-of-plane} fluctuations. Such definite handedness may stem from
+precessional motion, in which the spins precess about their classical ground state
+configuration. In a semi-classical analogy, this can be seen from noting that the
+sign of $\chi_j$ depends on whether the spins precess clockwise or
+counter-clockwise:
+\begin{equation}
+    \label{eq:precession}
+    \bS_j \sim (r \cos\theta, r \sin\theta, \sqrt{1 - r^2})^T \Rightarrow \chi_j \propto \sin\theta.
+\end{equation}
+We therefore hypothesize that these out-of-plane modes are precessional modes.
+
+Furthermore, the difference of scalar spin chirality of the two middle bands is
+odd in momentum
+\begin{equation}
+    \label{eq:chi-odd}
+    \langle \chi \rangle_{q,3} - \langle \chi \rangle_{q,2} \propto \sgn(q).
+\end{equation}
+This result is in line with the chiral splitting of spin-waves in
+altermagnets~\cite{smejkal2023}, where the chirality is also taken to mean the
+handedness of the precessional motion of the spins.
