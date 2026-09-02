@@ -1,0 +1,480 @@
+\chapter{Preliminaries}
+\label{ch:preliminaries}
+
+In this chapter we will introduce some of the main methods used throughout this
+text. First we introduce lattice spin Hamiltonians as models for magnetic
+insulators and the concept of magnetic order. Then we develop Linear Spin-Wave
+Theory (LSWT) via the Holstein-Primakoff (HP) transformation~\cite{holstein1940},
+and diagonalization of quadratic bosonic Hamiltonians following~\cite{xiao2009}.
+Afterwards we develop the functional integral formulation for spin systems using
+the Schwinger-Wigner construction following Tsvelik~\cite{tsvelik2003} and
+Abanov~\cite{abanov2017}. In the following we assume familiarity with second
+quantization, as well as path integral quantization for bosonic systems. For
+those unfamiliar we refer to~\cite{altland2010,coleman2015}.
+
+\section{Modeling magnetic insulators}
+\label{sec:modeling}
+
+Magnetic insulators are usually described by a lattice of atoms, where each atom
+hosts orbital electrons whose spin provide the total spin $S$ of the
+atom~\cite{nolting2009}. The spin operators $\bS_i$ of each magnetic atom
+constitute the low-energy degrees of freedom for magnetic insulators. Such
+systems are described by the generalized Heisenberg model
+\begin{equation}
+    \label{eq:heisenberg}
+    H = \frac{1}{2}\sum_{i,j} J_{ij}^{ab} S_i^a S_j^b
+\end{equation}
+where $i,j$ denote the lattice position, $a,b \in \{x,y,z\}$ the spin components
+and the factor $\tfrac{1}{2}$ accounts for double counting. The exchange tensor
+$J_{ij}^{ab}$ represents the interactions between the spins stemming from
+interactions of the orbital electrons of the underlying atoms. It is convenient to
+decompose the exchange tensor as
+\begin{equation}
+    \label{eq:exchange-decomp}
+    J_{ij}^{ab} = J_{ij}\delta^{ab} + \eps^{abc} D^c + \Gamma_{ij}^{ab},
+\end{equation}
+where $J_{ij}$ represents the \textbf{isotropic Heisenberg exchange},
+$\eps^{abc} D^c$ the antisymmetric \textbf{Dzyaloshinsky-Moriya interaction}
+(DMI)~\cite{dzyaloshinsky1958,moriya1960} and $\Gamma_{ij}^{ab}$ is a symmetric
+anisotropy tensor. The isotropic exchange interactions originate from the
+interplay of Coulomb repulsion and the Pauli Principle in what is known as direct
+exchange, or through superexchange as in the Mott insulating phase of the Hubbard
+model~\cite{nolting2009,auerbach2012,fazekas1999}. When inversion symmetry at the
+bond center of two magnetic atoms is absent, the DMI may be
+present~\cite{moriya1960}. This antisymmetric interaction is a relativistic effect
+stemming from spin-orbit coupling~\cite{moriya1960}. The anisotropic interactions
+$\Gamma_{ij}^{ab}$ stem from dipole interactions and crystal field
+effects~\cite{nolting2009,fazekas1999}.
+
+\subsection{Magnetic orders}
+\label{sec:magnetic-orders}
+
+The relative strength of the interactions and the geometry of the lattice
+together determine the favored alignment of the spins. In particular it
+determines the spontaneous magnetization on each magnetic atom
+$\bM_i = \langle \bS_i \rangle$, the thermal expectation value of the spin
+operators. The alignment pattern of the magnetization vector throughout the
+lattice classifies the \textbf{magnetic order}. To do so, one considers a set of
+atoms whose magnetization vectors align as belonging to the same sublattice.
+\textbf{Collinear} order, where the magnetization vectors on different sublattices
+either align or anti-align, is usually favored by the isotropic exchange
+interactions. Through geometric or exchange frustration, systems with otherwise
+isotropic interactions may favor \textbf{non-collinear} order, where the
+magnetization vectors neither align nor anti-align. The DMI generally favors
+non-collinear alignment, though its strength is typically small compared to the
+isotropic exchange~\cite{camley2023}.
+
+An important result for magnetic orders is the Mermin-Wagner
+theorem~\cite{mermin1966,auerbach2012} which forbids the formation of magnetic
+order in the \textit{isotropic} Heisenberg model with short-range interactions at
+finite temperatures in dimensions $d \le 2$. However, in the presence of the
+anisotropic and antisymmetric DMI, the conditions of the theorem no longer hold
+and magnetic order may yet form in lower dimensional systems~\cite{torres2014}.
+
+\section{Linear spin-wave theory}
+\label{sec:lswt}
+
+\textbf{Spin-waves} are quantized waves of the magnetization density in ordered
+magnets~\cite{fazekas1999}. These excitations are described by bosonic
+quasiparticles called \textbf{magnons}.\footnote{Throughout the text we will use
+the terms spin-wave and magnon interchangeably.} To describe the spin-waves the
+lattice spin Hamiltonian is transformed into a second quantized form containing
+magnon creation and annihilation operators through the Holstein-Primakoff
+transformation~\cite{holstein1940}.
+
+\subsection{Holstein-Primakoff transformation}
+\label{sec:hp}
+
+The state of a single quantum spin is described in first quantization by the
+commuting operators $\bS^2, S^z$
+\begin{equation}
+    \label{eq:spin-eigen}
+    \begin{aligned}
+        \bS^2 \ket{S, m_s} &= S(S+1)\ket{S, m_s},\\
+        S^z \ket{S, m_s} &= m_s \ket{S, m_s},
+    \end{aligned}
+\end{equation}
+where $m_s$ may take any value in $\{-S, -S+1, \dots, S-1, S\}$. Fluctuations
+about this state is naturally described by the raising and lowering operators
+\begin{equation}
+    \label{eq:raising-lowering}
+    S^+ = S^x + \ii S^y, \quad S^- = S^x - \ii S^y, \quad [S^+, S^-] = 2S^z,
+\end{equation}
+whose action on the state is given by
+\begin{equation}
+    \label{eq:ladder-action}
+    \begin{aligned}
+        S^+ \ket{S, m_s} &= \sqrt{S(S+1) - m_s(m_s + 1)}\,\ket{S, m_s + 1}\\
+        S^- \ket{S, m_s} &= \sqrt{S(S+1) - m_s(m_s - 1)}\,\ket{S, m_s - 1}.
+    \end{aligned}
+\end{equation}
+The action of $S^{+(-)}$ is thus to raise (lower) the eigenvalue of the $S^z$
+operator. The Holstein-Primakoff bosons are then introduced starting from the
+state $\ket{S, S}$ of maximal spin projection along the $z$-axis, from which one
+may define bosonic creation and annihilation operators $a^\dagger, a$ who lower
+and raise the spin projection along $z$, respectively. The state
+$\ket{S, S-n}$ is therefore given by
+\begin{equation}
+    \label{eq:number-state}
+    \ket{S, S-n} = \frac{1}{\sqrt{n!}}(a^\dagger)^n \ket{0}
+\end{equation}
+where $\ket{0}$ is the Fock space vacuum of the bosons $a$.
+
+The magnon operators satisfy the bosonic commutation relations
+\begin{equation}
+    \label{eq:boson-comm}
+    [a, a^\dagger] = 1, \quad [a^\dagger, a^\dagger] = [a, a] = 0
+\end{equation}
+so we may not represent the spin lowering and raising operators directly as the
+boson creation and annihilation operators. Furthermore, since the boson vacuum
+state $\ket{0}$ corresponds to the maximally polarized state $\ket{S, S}$, the
+physical states are only those with at most $2S$ bosons, corresponding to the
+state $\ket{S, -S}$.
+
+The \textbf{Holstein-Primakoff transformation}~\cite{holstein1940} solves these
+issues by defining
+\begin{equation}
+    \label{eq:hp-exact}
+    \begin{aligned}
+        S^+ &= \left( \sqrt{2S - a^\dagger a} \right) a\\
+        S^- &= a^\dagger \sqrt{2S - a^\dagger a}\\
+        S^z &= S - a^\dagger a.
+    \end{aligned}
+\end{equation}
+Using the bosonic commutation relations~\eqref{eq:boson-comm} one may readily
+confirm that these operators satisfy the spin algebra~\eqref{eq:raising-lowering}.
+
+If we assume the system is at low temperature such that the number of excited
+bosons is low, we may perform a series expansion in
+\begin{equation}
+    \label{eq:hp-smallness}
+    \frac{\langle a^\dagger a \rangle}{S} \ll 1
+\end{equation}
+of the square root as
+\begin{equation}
+    \label{eq:hp-expansion}
+    S^+ = \sqrt{2S}\left[ 1 - \frac{a^\dagger a}{2S} \right]^{\frac{1}{2}} a
+        \approx \sqrt{2S}\left( 1 - \frac{a^\dagger a}{4S} \right) a
+\end{equation}
+and similarly for $S^-$. Note also that the above expansion is valid if we only
+assume the semiclassical limit $S \to \infty$. Expanding only to linear order we
+arrive at the \textbf{linearized Holstein-Primakoff transformation}
+\begin{equation}
+    \label{eq:hp-linear}
+    S^+ = \sqrt{2S}\,a, \quad S^- = \sqrt{2S}\,a^\dagger, \quad S^z = S - a^\dagger a.
+\end{equation}
+The construction above generalizes straight-forwardly to lattice systems with spin
+operators on different sites $\bS_i$ where the bosons now satisfy
+\begin{equation}
+    \label{eq:boson-comm-lattice}
+    [a_i, a_j^\dagger] = \delta_{ij}.
+\end{equation}
+This is the starting point of Linear Spin-Wave Theory.
+
+\subsection{Systems with multiple sublattices}
+\label{sec:multi-sublattice}
+
+In the case where the system has non-collinear order with multiple sublattices
+$\mu = 1, 2, \dots, m$ we introduce $m$ species of bosons. The lattice may then be
+divided into unit-cells $r$ with $m$ sites, each from a different sublattice. On
+each sublattice, the magnetization vector $\bM_\mu$ points in a different
+direction, and so we must rotate the local spin axes such that the maximally
+polarized state ($z$-axis) coincides with the magnetization direction.
+Physically then, each boson creation operator reduces the spin projection along
+the direction of the magnetization vector $\bM_\mu$.
+
+The spin operator in unit cell $r$ on sublattice $\mu$ is then given in its local
+frame by the linearized Holstein-Primakoff transformation
+\begin{equation}
+    \label{eq:local-spin}
+    \tilde{\bS}_{r,\mu} = \left( \frac{1}{2}\sqrt{2S}\left( a_{r,\mu}^\dagger + a_{r,\mu} \right),\;
+        \frac{1}{2\ii}\sqrt{2S}\left( a_{r,\mu} - a_{r,\mu}^\dagger \right),\;
+        S - a_{r,\mu}^\dagger a_{r,\mu} \right)^T.
+\end{equation}
+The spin operator in the local frame is related to the spin operator in the global
+frame by a rotation $U_\mu \in SO(3)$ as
+\begin{equation}
+    \label{eq:local-global}
+    \bS_{r,\mu} = U_\mu \tilde{\bS}_{r,\mu},
+\end{equation}
+i.e.\ $U_\mu$ rotates from the local frame to the global frame. We may now insert
+the above transformations into our spin Hamiltonian.
+
+If our system has translational invariance we may Fourier transform the bosonic
+operators as
+\begin{equation}
+    \label{eq:fourier}
+    a_{q,\mu} = \sum_r a_{r,\mu} e^{-\ii q r}.
+\end{equation}
+
+The resulting Hamiltonian of bosonic operators in reciprocal space may in
+principle contain terms of zeroth-, first-, second- and higher-order in the boson
+operators. For linear spin-wave theory we are interested in the quadratic part
+which describes free magnons. Truncating the Hamiltonian at quadratic order means
+we neglect the magnon interactions. The resulting quadratic boson Hamiltonian may
+then be diagonalized to obtain the spin-wave spectrum.
+
+\subsection{Diagonalization of the quadratic boson Hamiltonian}
+\label{sec:diagonalization}
+
+Diagonalization of Hamiltonians in terms of second quantized operators requires
+extra care in the presence of anomalous terms, in particular for multiple bosonic
+modes. Here we present the general procedure loosely based on~\cite{xiao2009}.
+
+The general quadratic boson Hamiltonian may be written in the following form:
+\begin{equation}
+    \label{eq:general-quadratic}
+    \begin{aligned}
+        H &= \sum_{q,\mu,\nu} \lambda_{\mu\nu}^1(q) a_{q,\mu}^\dagger a_{q,\nu}
+            + \lambda_{\mu\nu}^2(q) a_{q,\mu}^\dagger a_{-q,\nu}^\dagger
+            + \lambda_{\mu\nu}^3(q) a_{-q,\mu} a_{q,\nu}
+            + \lambda_{\mu,\nu}^4(q) a_{-q,\mu} a_{q,\nu}^\dagger\\
+          &= \sum_q H(q).
+    \end{aligned}
+\end{equation}
+We write for the Hamiltonian
+\begin{equation}
+    \label{eq:Hq}
+    H(q) = \bm{\alpha}^\dagger \Lambda \bm{\alpha}
+\end{equation}
+where
+\begin{equation}
+    \label{eq:alpha}
+    \bm{\alpha} = \begin{pmatrix} \mathbf{a}_q \\ (\mathbf{a}_{-q}^\dagger)^T \end{pmatrix}, \quad
+    \mathbf{a}_q = (a_{q,1}, \dots, a_{q,m})^T
+\end{equation}
+and
+\begin{equation}
+    \label{eq:Lambda}
+    \Lambda = \begin{pmatrix} \lambda^1(q) & \lambda^2(q) \\ \lambda^3(q) & \lambda^4(q) \end{pmatrix}.
+\end{equation}
+Consider a change of basis transformation $T$ that diagonalizes the Hamiltonian
+\begin{equation}
+    \label{eq:diag-Hq}
+    \begin{aligned}
+        H(q) &= \bm{\alpha}^\dagger \Lambda \bm{\alpha}\\
+             &= \bm{\alpha}^\dagger T^\dagger (T^\dagger)^{-1} \Lambda T^{-1} T \bm{\alpha}\\
+             &= \bm{\beta}^\dagger \Omega \bm{\beta},
+    \end{aligned}
+\end{equation}
+where
+\begin{equation}
+    \label{eq:beta}
+    \bm{\beta} = T\bm{\alpha} = \begin{pmatrix} \mathbf{b}_q \\ \mathbf{b}_{-q}^\dagger \end{pmatrix}
+\end{equation}
+is the transformed basis and
+\begin{equation}
+    \label{eq:Omega}
+    \Omega = (T^\dagger)^{-1} \Lambda T^{-1}
+\end{equation}
+is diagonal. Since the operators in the new basis must also satisfy the bosonic
+commutation relations we have the condition
+\begin{equation}
+    \label{eq:bosonic-condition}
+    \bm{\beta}\bm{\beta}^\dagger - \left( (\bm{\beta}^\dagger)^T \bm{\beta}^T \right)^T = I_-
+\end{equation}
+where
+\begin{equation}
+    \label{eq:Iminus}
+    I_- = \operatorname{diag}(1, \dots, 1, -1, \dots, -1).
+\end{equation}
+The condition~\eqref{eq:bosonic-condition} may be rewritten using~\eqref{eq:beta} as
+\begin{equation}
+    \label{eq:T-condition}
+    T^\dagger I_- = I_- T^{-1}.
+\end{equation}
+Hence~\eqref{eq:Omega} implies
+\begin{equation}
+    \label{eq:para-diag}
+    T(I_- \Lambda) T^{-1} = I_- \Omega.
+\end{equation}
+By diagonalizing $I_- \Lambda$ we obtain the spectrum of the
+Hamiltonian~\eqref{eq:Hq}.
+
+\section{Functional integral method for spin systems}
+\label{sec:functional-integral}
+
+In this section we develop the functional integral formulation for spin systems
+using the Schwinger-Wigner construction. The material presented is based
+on~\cite{tsvelik2003} and~\cite{abanov2017}.
+
+\subsection{The Schwinger-Wigner construction}
+\label{sec:schwinger-wigner}
+
+We start with the representation of spin operators in terms of \textbf{Schwinger
+bosons}
+\begin{equation}
+    \label{eq:schwinger-boson}
+    S^a = \frac{1}{2} b_\alpha^\dagger \sigma_{\alpha\beta}^a b_\beta,
+\end{equation}
+and the associated constraint
+\begin{equation}
+    \label{eq:schwinger-constraint}
+    b_\alpha^\dagger b_\alpha = 2S,
+\end{equation}
+where $\alpha = \uparrow, \downarrow$ and $\sigma^a$ are the Pauli matrices. It
+may be readily confirmed that the representation~\eqref{eq:schwinger-boson}
+with~\eqref{eq:schwinger-constraint} satisfies the spin algebra
+\begin{equation}
+    \label{eq:spin-algebra}
+    [S^a, S^b] = \ii \eps^{abc} S^c, \quad \bS^2 = S(S+1).
+\end{equation}
+In contrast to the Holstein-Primakoff bosons, the Schwinger bosons describe
+excitations about the minimally polarized state $\ket{S, 0}$ as
+\begin{equation}
+    \label{eq:schwinger-sz}
+    S^z = \frac{1}{2}\left( b_\uparrow^\dagger b_\uparrow - b_\downarrow^\dagger b_\downarrow \right),
+\end{equation}
+which also gives the physical origin of the
+constraint~\eqref{eq:schwinger-constraint}.
+
+Generalizing to lattice systems is straight-forward. Upon insertion of the
+Schwinger boson representation~\eqref{eq:schwinger-boson},
+\eqref{eq:schwinger-constraint} the lattice Hamiltonian becomes a function of the
+bosonic operators $H[b^\dagger, b]$. The partition function for the spin system
+can therefore be written as a path integral over the bosonic fields at all
+imaginary times $\tau$ and sites $i$
+\begin{equation}
+    \label{eq:Z-schwinger}
+    Z = \int \prod_{\tau,\alpha,i} \dd b_{\alpha,i}^\dagger(\tau)\, \dd b_{\alpha,i}(\tau)\,
+        \delta(b_{\alpha,i}^\dagger b_{\alpha,i} - 2S)\, e^{-S[b^\dagger, b]}
+\end{equation}
+where the action $S$ is given by
+\begin{equation}
+    \label{eq:S-schwinger}
+    S[b^\dagger, b] = \int \dd\tau \sum_i b_{\alpha,i}^\dagger \partial_\tau b_{\alpha,i} + H[b^\dagger, b].
+\end{equation}
+The $\delta$-function enforces the constraint~\eqref{eq:schwinger-constraint} and
+the first term of~\eqref{eq:S-schwinger} is the \textbf{Berry phase}.
+
+In the path integral the operators become regular functions, and we may
+parametrize the bosonic fields as we please. A convenient choice is
+\begin{equation}
+    \label{eq:euler-param}
+    b_\uparrow = \sqrt{2S}\, e^{\ii(\psi - \phi)/2} \cos\frac{\theta}{2}, \quad
+    b_\downarrow = \sqrt{2S}\, e^{\ii(\psi + \phi)/2} \sin\frac{\theta}{2}
+\end{equation}
+where $\psi, \theta, \phi$ are Euler angles, i.e.\ $\theta$ and $\phi$ are the
+polar and azimuthal angles respectively. The constraint~\eqref{eq:schwinger-constraint}
+is explicitly solved and the spin vector becomes
+\begin{equation}
+    \label{eq:spin-vector}
+    \bS_i = \frac{1}{2} b_{\alpha,i}^\dagger \bsig_{\alpha\beta} b_{\alpha,i}
+        = S(\sin\theta_i \cos\phi_i, \sin\theta_i \sin\phi_i, \cos\theta_i)^T
+        = S \bN_i
+\end{equation}
+where $\bN_i$ is a unit vector. Note that the spin vector is independent of $\psi$
+because it corresponds to rotations about the vector $\bN_i$ and, hence is
+unphysical. We now proceed to rewrite the path integral in terms of the unit
+vector $\bN_i$.
+
+The integral measure becomes
+\begin{equation}
+    \label{eq:measure}
+    \prod_{\tau,\alpha,i} \dd b_{\alpha,i}^\dagger(\tau)\, \dd b_{\alpha,i}(\tau)\,
+        \delta(b_{\alpha,i}^\dagger b_{\alpha,i} - 2S)
+        \to \prod_{\tau,i,a} \dd N_i^a(\tau)\, \delta(\bN_i^2 - 1)
+        \equiv \mathcal{D}\bN\, \delta(\bN^2 - 1).
+\end{equation}
+For the Hamiltonian we simply replace the spin operators on site $i$ by the vector
+$S\bN_i$, that is
+\begin{equation}
+    \label{eq:H-N}
+    H[b^\dagger, b] \to H[\bN].
+\end{equation}
+The Berry phase is
+\begin{equation}
+    \label{eq:berry-1}
+    \int \dd\tau \sum_i b_{\alpha,i}^\dagger \partial_\tau b_{\alpha,i}
+        = -\ii S \sum_i \int \dd\tau\, \cos\theta_i \partial_\tau \phi_i - \partial_\tau \psi_i.
+\end{equation}
+The second term is a total derivative and may be neglected. We cannot rewrite the
+first term directly in terms of the vectors $\bN_i$, so we introduce a new
+auxiliary coordinate $u$ such that
+\begin{equation}
+    \label{eq:aux-u}
+    \bN_i(u = 1, \tau) = \bN_i(\tau), \quad
+    \bN_i(u = 0, \tau) = (1, 0, 0)^T, \quad
+    \bN_i(\tau + \beta, u) = \bN_i(\tau, u).
+\end{equation}
+The two-dimensional domain $\mathcal{B} \ni (u, \tau)$ may be considered a disk
+where $u$ parametrizes the radius with boundary at $u = 1$. Then we can write
+\begin{equation}
+    \label{eq:berry-2}
+    \int \dd\tau\, \cos\theta_i \partial_\tau \phi_i
+        = \int \dd\tau\, \dd u\, \sin\theta_i (\partial_\tau \theta_i \partial_u \phi_i - \partial_u \theta_i \partial_\tau \phi_i)
+\end{equation}
+by writing the integrand on the left hand side as a total derivative over $u$, and
+integrating by parts in $\tau$. Observe that the expression in parentheses is the
+Jacobian determinant of the mapping $(\theta, \phi) \to (\tau, u)$. Hence, the
+integral computes the total solid angle subtended by the spin vector $\bN_i$
+during imaginary time evolution. As such, we may write the integral as
+\begin{equation}
+    \label{eq:berry-3}
+    \int \dd\tau\, \cos\theta_i \partial_\tau \phi_i
+        = \int \dd\tau\, \dd u\, \bN_i \cdot (\partial_\tau \bN_i \times \partial_u \bN_i),
+\end{equation}
+which can also be verified directly by computation. The full Berry phase term can
+therefore be written as
+\begin{equation}
+    \label{eq:berry-4}
+    \int \dd\tau \sum_i b_{\alpha,i}^\dagger \partial_\tau b_{\alpha,i}
+        = -\ii 4\pi S \sum_i W_0[\bN_i]
+\end{equation}
+where
+\begin{equation}
+    \label{eq:wess-zumino}
+    W_0[\bN_i] = \frac{1}{8\pi} \int \dd\tau\, \dd u\, \eps^{\mu\nu} \bN_i \cdot (\partial_\mu \bN_i \times \partial_\nu \bN_i)
+\end{equation}
+is the Wess-Zumino action. The indeces $\mu, \nu$ take the values $\tau, u$.
+
+Although we introduced the auxiliary coordinate $u$, the physical quantities only
+depend on the true physical configurations $\bN_i(u = 1, \tau) = \bN_i(\tau)$.
+Firstly, the variation $\delta W_0$ is
+\begin{equation}
+    \label{eq:deltaW0}
+    \begin{aligned}
+        \delta W_0 &= \frac{1}{4\pi} \int \dd\tau\, \dd u\, \Big\{ \delta\bN_i \cdot (\partial_\tau \bN_i \times \partial_u \bN_i)\\
+                   &\qquad + \bN_i \cdot (\partial_\tau \delta\bN_i \times \partial_u \bN_i) + \bN_i \cdot (\partial_\tau \bN_i \times \partial_u \delta\bN_i) \Big\}\\
+                   &= \frac{1}{4\pi} \int \dd\tau\, \dd u\, \partial_u \left( \delta\bN_i \cdot (\bN_i \times \partial_\tau \bN_i) \right)\\
+                   &= \frac{1}{4\pi} \int \dd\tau\, \delta\bN_i \cdot (\bN_i \times \partial_\tau \bN_i),
+    \end{aligned}
+\end{equation}
+where we've integrated by parts and used that all the vectors
+$\delta\bN_i, \partial_\mu \bN_i$ are orthogonal to $\bN_i$ due to the constraint
+$\bN_i^2 = 1$. Hence, the equations of motion are indeppendent of the unphysical
+configurations with $u \ne 1$.
+
+Furthermore, each spin contributes the weight $e^{\ii 4\pi S W_0}$ to the
+partition function, which is also independent of the choice of extension. To see
+this, consider two extensions $\bN, \bN'$ to two different disks
+$\mathcal{B}_+, \mathcal{B}_-$ with the same boundary and opposite orientation.
+Then the union $\mathcal{B}_+ \cup \mathcal{B}_-$ is homeomorphic to the
+two-sphere $S^2$ as an oriented manifold. Hence the difference
+\begin{equation}
+    \label{eq:W0-diff}
+    \begin{aligned}
+        W_0[\bN] - W_0[\bN'] &= \int_{\mathcal{B}_+} \dd^2 x\, \frac{1}{8\pi} \eps^{\mu\nu} \bN \cdot (\partial_\mu \bN \times \partial_\nu \bN)\\
+        &\qquad - \int_{\mathcal{B}_-} \dd^2 x\, \frac{1}{8\pi} \eps^{\mu\nu} \bN' \cdot (\partial_\mu \bN' \times \partial_\nu \bN')\\
+        &= \int_{S^2} \dd^2 x\, \frac{1}{8\pi} \eps^{\mu\nu} \tilde{\bN} \cdot (\partial_\mu \tilde{\bN} \times \partial_\nu \tilde{\bN}) = k \in \mathbb{Z},
+    \end{aligned}
+\end{equation}
+where $\tilde{\bN} : S^2 \to S^2$ is the map such that
+$\tilde{\bN}|_{\mathcal{B}_+} = \bN$ and $\tilde{\bN}|_{\mathcal{B}_-} = \bN'$.
+The last integral in~\eqref{eq:W0-diff} computes the winding number $k$ of the map
+$\tilde{\bN}$ which is integer-valued. Hence, if $S$ is integer or half-integer,
+the statistical weight of the difference is $e^{2\pi \ii n} = 1$ for some integer
+$n$. Therefore, the partition function is independent of the choice of extension.
+
+In total then, the functional integral for the partition function of a system of
+spins on a lattice is
+\begin{equation}
+    \label{eq:Z-final}
+    Z = \int \mathcal{D}\bN\, \delta(\bN^2 - 1) e^{-S[\bN]}
+\end{equation}
+where the action is given by
+\begin{equation}
+    \label{eq:S-final}
+    S[\bN] = -\ii 4\pi S \sum_i W_0[\bN_i] + \int \dd\tau\, H[\bN]
+\end{equation}
+with $W_0$ defined by~\eqref{eq:wess-zumino}.

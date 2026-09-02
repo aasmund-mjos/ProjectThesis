@@ -1,0 +1,676 @@
+\chapter{Nonlinear Sigma Model for Odd-parity Magnetism}
+\label{ch:nlsm}
+
+In this chapter we derive an effective continuum action for the odd-parity magnet
+starting from the path integral for spin introduced in
+section~\ref{sec:functional-integral}. Having calculated the spin-wave spectrum
+from LSWT, we aim to calculate the spin-wave spectrum of the effective theory and
+compare the results.
+
+\section{Effective action for coupled antiferromagnets}
+\label{sec:effective-action}
+
+The path integral representation of the partition funciton for our system is
+\begin{equation}
+    \label{eq:Z-nlsm}
+    Z = \int \mathcal{D}\bN\, \delta(\bN^2 - 1) e^{-S[\bN]}
+\end{equation}
+with the action~\eqref{eq:S-final}
+\begin{equation}
+    \label{eq:S-nlsm}
+    S[\bN] = -\ii 4\pi S \sum_i W_0[\bN_i] + \int \dd\tau\, H[\bN].
+\end{equation}
+To make explicit the connection to coupled antiferromagnets we write the
+Hamiltonian as
+\begin{equation}
+    \label{eq:H-N-nlsm}
+    H[\bN] = \sum_{\alpha,i} S^2 J \bN_{\alpha,i} \cdot \bN_{\alpha,i+1}
+        - S^2 \sum_i \bD \cdot \bN_{1,i} \times \bN_{2,i} + \bD \cdot \bN_{2,i} \times \bN_{1,i+1},
+\end{equation}
+where $i$ now denotes a pair of neighboring sites and $\alpha = 1, 2$ denotes the
+sublattice (even/odd sites).
+
+\subsection{Gradient expansion of the Hamiltonian}
+\label{sec:gradient-H}
+
+In the classical ground state, each spin is rotated by $\pi/2$ radians with
+respect to its neighbor as in figure~\ref{fig:unit-cell}. Within each sublattice
+$\alpha$ then, each spin is oriented opposite its neighbor. Hence the two
+sublattices form a pair of N\'eel ordered spins. Therefore we parametrize the spin
+vectors $\bN_{\alpha,i}$ on each sublattice $\alpha$ by the standard parametrization
+for N\'eel order~\cite{auerbach2012,fradkin2013,cabra2004,tsvelik2003,sachdev2011}:
+\begin{equation}
+    \label{eq:neel-param}
+    \bN_{\alpha,i} = (-1)^i \sqrt{1 - (2a \bl_{\alpha,i})^2}\, \bn_{\alpha,i} + 2a \bl_{\alpha,i},
+\end{equation}
+together with the four constraints
+\begin{equation}
+    \label{eq:neel-constraints}
+    \bn_{\alpha,i} \cdot \bl_{\alpha,i} = 0, \quad \bn_{\alpha,i}^2 = 1, \quad \alpha = 1, 2.
+\end{equation}
+Here $\bn_{\alpha,i}$ are the unit-norm \textbf{N\'eel fields} and $\bl_\alpha$ are
+the \textbf{canting fields}. The canting fields encompass the ``high-energy''
+fluctuations, which are to be integrated out such that we obtain an effective
+theory of the ``low-energy'' fluctuations $\bn_\alpha$.
+
+Both fields are assumed to be slowly varying on the scale of the lattice spacing
+$2a$. The factor $(-1)^i$ is to be understood as a staggering factor which takes
+the value $\pm 1$ on every other site within the sublattice.
+
+In the following we orient our coordinate system in such that the spins lie in the
+$xz$-plane in the ground state and $\bD = D\hat{\bm{y}}$.
+
+We first consider the Heisenberg terms. We have
+\begin{equation}
+    \label{eq:heis-expansion}
+    \begin{aligned}
+        \bN_{\alpha,i} \cdot \bN_{\alpha,i+1}
+        &= \left[ (-1)^i \sqrt{1 - (2a \bl_{\alpha,i})^2}\, \bn_{\alpha,i} + 2a \bl_{\alpha,i} \right]
+           \cdot \left[ (-1)^{i+1} \sqrt{1 - (2a \bl_{\alpha,i+1})^2}\, \bn_{\alpha,i+1} + 2a \bl_{\alpha,i+1} \right]\\
+        &= -\left( 1 - 2a^2 [\bl_{\alpha,i}^2 + \bl_{\alpha,i+1}^2] \right) \bn_{\alpha,i} \cdot \bn_{\alpha,i+1}
+           + 4a^2 \bl_{\alpha,i} \cdot \bl_{\alpha,i+1}\\
+        &\quad + (-1)^i 2a \left[ \bn_{\alpha,i} \cdot \bl_{\alpha,i+1} - \bn_{\alpha,i+1} \cdot \bl_{\alpha,i} \right] + \mathcal{O}(a^3).
+    \end{aligned}
+\end{equation}
+Since all the fields $\bn_{\alpha,i}, \bl_{\alpha,i}$ are assumed to be slowly
+varying on the scale of the lattice spacing $2a$, they become smooth fields in the
+continuum limit. Hence we may safely drop the highly oscillatory terms
+$\propto (-1)^i$ when passing to the continuum limit. We perform the gradient
+expansion as
+\begin{equation}
+    \label{eq:grad-expand-nn}
+    \begin{aligned}
+        \bn_{\alpha,i} \cdot \bn_{\alpha,i+1}
+        &= \bn_{\alpha,i} \cdot \bn_{\alpha,i} + 2a \bn_{\alpha,i} \cdot \partial_x \bn_{\alpha,i}
+           + \frac{1}{2}(2a)^2 \bn_{\alpha,i} \cdot \partial_x^2 \bn_{\alpha,i} + \mathcal{O}(a^3)\\
+        4a^2 \bl_{\alpha,i} \cdot \bl_{\alpha,i+1} &= 4a^2 \bl_{\alpha,i} \cdot \bl_{\alpha,i} + \mathcal{O}(a^3).
+    \end{aligned}
+\end{equation}
+Due to the constraint $\bn_\alpha^2 = 1$ and the symmetry of the dot product the
+first order derivative term vanishes
+\begin{equation}
+    \label{eq:first-order-vanish}
+    \bn_{\alpha,i} \cdot \partial_x \bn_{\alpha,i} = \frac{1}{2} \partial_x (\bn_{\alpha,i} \cdot \bn_{\alpha,i}) = 0.
+\end{equation}
+Furthermore,
+\begin{equation}
+    \label{eq:sqrt-expand}
+    \left( 1 - 2a^2 [\bl_{\alpha,i}^2 + \bl_{\alpha,i+1}^2] \right) = 1 - 4a^2 \bl_{\alpha,i}^2 + \mathcal{O}(a^3).
+\end{equation}
+Taking the continuum limit $\sum_{i \in \Lambda} \to \int \frac{\dd x}{2a}$ and
+integrating by parts we arrive at the continuum form of the Heisenberg terms
+\begin{equation}
+    \label{eq:heis-continuum}
+    H_H = \sum_{\alpha,i} S^2 J \bN_{\alpha,i} \cdot \bN_{\alpha,i+1}
+        \to \sum_\alpha \frac{S^2 J (2a)^2}{2} \int \frac{\dd x}{2a} \left[ (\partial_x \bn_\alpha)^2 + 4 \bl_\alpha^2 \right].
+\end{equation}
+
+For the DMI terms we treat the inter- and intrapair terms seperately:
+\begin{equation}
+    \label{eq:dmi-inter}
+    \begin{aligned}
+        \bN_{1,i} \times \bN_{2,i}
+        &= \left[ (-1)^i \sqrt{1 - (2a \bl_{1,i})^2}\, \bn_{1,i} + 2a \bl_{1,i} \right]
+           \times \left[ (-1)^i \sqrt{1 - (2a \bl_{2,i})^2}\, \bn_{2,i} + 2a \bl_{2,i} \right]\\
+        &= \bn_{1,i} \times \bn_{2,i} \left( 1 - 2a^2 [\bl_{1,i}^2 + \bl_{2,i}^2] \right) + 4a^2 \bl_{1,i} \times \bl_{2,i}\\
+        &\quad + 2a(-1)^i \left[ \bn_{1,i} \times \bl_{2,i} + \bl_{1,i} \times \bn_{2,i} \right] + \mathcal{O}(a^3),
+    \end{aligned}
+\end{equation}
+\begin{equation}
+    \label{eq:dmi-intra}
+    \begin{aligned}
+        \bN_{2,i} \times \bN_{1,i+1}
+        &= \left[ (-1)^i \sqrt{1 - (2a \bl_{2,i})^2}\, \bn_{2,i} + 2a \bl_{2,i} \right]
+           \times \left[ (-1)^{i+1} \sqrt{1 - (2a \bl_{1,i+1})^2}\, \bn_{1,i+1} + 2a \bl_{1,i+1} \right]\\
+        &= -\bn_{2,i} \times \bn_{1,i+1} \left( 1 - 2a^2 [\bl_{2,i}^2 + \bl_{1,i+1}^2] \right) + 4a^2 \bl_{2,i} \times \bl_{1,i+1}\\
+        &\quad + 2a(-1)^i \left[ \bn_{2,i} \times \bl_{1,i+1} - \bl_{2,i} \times \bn_{1,i+1} \right] + \mathcal{O}(a^3).
+    \end{aligned}
+\end{equation}
+Again, owing to the assumed slow variation of the fields
+$\bn_{\alpha,i}, \bl_{\alpha,i}$ we may discard the oscillating terms
+$\propto (-1)^i$ in passing to the continuum limit. We perform the gradient
+expansion as
+\begin{equation}
+    \label{eq:grad-expand-cross}
+    \begin{aligned}
+        \bn_{2,i} \times \bn_{1,i+1} &= \bn_{2,i} \times \bn_{1,i} + 2a \bn_{2,i} \times \partial_x \bn_{1,i}
+            + \frac{(2a)^2}{2} \bn_{2,i} \times \partial_x^2 \bn_{1,i} + \mathcal{O}(a^3)\\
+        4a^2 \bl_{2,i} \times \bl_{1,i+1} &= 4a^2 \bl_{2,i} \times \bl_{1,i} + \mathcal{O}(a^3).
+    \end{aligned}
+\end{equation}
+Upon insertion we find the continuum form of the DMI terms to be
+\begin{equation}
+    \label{eq:dmi-continuum}
+    \begin{aligned}
+        H_D &= -S^2 \sum_i \bD \cdot \bN_{1,i} \times \bN_{2,i} + \bD \cdot \bN_{2,i} \times \bN_{1,i+1}\\
+        &\to S^2 \int \frac{\dd x}{2a} \bD \cdot \left\{ 2\bn_2 \times \bn_1 \left( 1 - 2a^2 [\bl_2^2 + \bl_1^2] \right)
+            + 2a \bn_2 \times \partial_x \bn_1 + \frac{(2a)^2}{2} \bn_2 \times \partial_x^2 \bn_1 \right\},
+    \end{aligned}
+\end{equation}
+where the $\bl_\alpha \times \bl_\beta$ terms vanish due to the antisymmetry of the
+cross product. Note that the apparent ambigous asymmetry of having only derivatives
+of $\bn_1$ disappears when we take the extra factor of 2 from the lattice spacing
+into account:
+\begin{equation}
+    \label{eq:ibp-cross}
+    \int \dd x\, 2a \bn_2 \times \partial_x \bn_1 = \int \dd x\, a \bn_2 \times \partial_x \bn_1 + a \bn_1 \times \partial_x \bn_2.
+\end{equation}
+The full continuum form of the Hamiltonian is therefore
+\begin{equation}
+    \label{eq:H-continuum-full}
+    \begin{aligned}
+        H &= \int \dd x \sum_\alpha S^2 J a \left[ (\partial_x \bn_\alpha)^2 + 4 \bl_\alpha^2 \right]\\
+        &\quad + \frac{1}{2} S^2 \bD \cdot \Big\{ \frac{1}{a} \bn_2 \times \bn_1 - \frac{1}{a} \bn_1 \times \bn_2
+            + \bn_2 \times \partial_x \bn_1 + \bn_1 \times \partial_x \bn_2\\
+        &\qquad + a \partial_x \bn_1 \times \partial_x \bn_2 - a \partial_x \bn_2 \times \partial_x \bn_1
+            + 4a \left[ \bl_2^2 + \bl_1^2 \right] \bn_1 \times \bn_2 \Big\}.
+    \end{aligned}
+\end{equation}
+
+\subsection{Gradient expansion of the Berry phase}
+\label{sec:gradient-berry}
+
+We now turn to the gradient expansion for the Berry phase. First we
+expand~\eqref{eq:neel-param} as
+\begin{equation}
+    \label{eq:berry-param-expand}
+    \bN_{\alpha,i} \approx (-1)^i \bn_{\alpha,i} + 2a \bl_{\alpha,i} - (-1)^i 2a^2 \bl_{\alpha,i}^2 \bn_{\alpha,i}.
+\end{equation}
+We aim to compute
+\begin{equation}
+    \label{eq:berry-W0-sum}
+    \sum_{\alpha,i} W_0[\bN_{\alpha,i}] \approx \sum_{\alpha,i} W_0[(-1)^i \bn_{\alpha,i} + 2a \bl_{\alpha,i} - (-1)^i 2a^2 \bl_{\alpha,i}^2 \bn_{\alpha,i}].
+\end{equation}
+Since we consider $a \ll 1$, the second and third terms in the argument act as
+small variations to $\bn_{\alpha,i}$. To leading order in the variation we have
+\begin{equation}
+    \label{eq:berry-W0-var}
+    \sum_{\alpha,i} W_0[\bN_{\alpha,i}] \approx \sum_{\alpha,i} (-1)^i W_0[\bn_{\alpha,i}]
+        + \int \dd\tau\, 2a \bl_\alpha \cdot \frac{\delta W_0[\bn_{\alpha,i}]}{\delta \bn_{\alpha,i}}.
+\end{equation}
+Using our formula for the variation~\eqref{eq:deltaW0} and taking the continuum
+limit we write the second term as
+\begin{equation}
+    \label{eq:berry-second-term}
+    \sum_{\alpha,i} \int \dd\tau\, 2a \bl_\alpha \cdot \frac{\delta W_0[\bn_{\alpha,i}]}{\delta \bn_{\alpha,i}}
+        = \frac{1}{4\pi} \int \dd x\, \dd\tau\, \bl_\alpha \cdot (\bn_\alpha \times \partial_\tau \bn_\alpha).
+\end{equation}
+The first term seems to be rapidly oscillating due to the $(-1)^i$ factor, and we
+may be tempted to drop it as we have done previously. However, a more careful
+treatment shows that it actually yields a finite contribution.
+
+We may write the first term as
+\begin{equation}
+    \label{eq:berry-first-term}
+    \begin{aligned}
+        \sum_{\alpha,i} (-1)^i W_0[\bn_{\alpha,i}]
+        &= \sum_{\alpha,i} W_0[\bn_{\alpha,2i}] - W_0[\bn_{\alpha,2i+1}]\\
+        &\approx \sum_{\alpha,i} W_0[\bn_{\alpha,2i}] - W_0[\bn_{\alpha,2i} + 2a \partial_x \bn_{\alpha,2i}]\\
+        &\approx \sum_{\alpha,i} -\frac{1}{4\pi} \int \dd\tau\, 2a \partial_x \bn_{\alpha,2i} \cdot \frac{\delta W_0[\bn_{\alpha,2i}]}{\delta \bn_{\alpha,2i}}.
+    \end{aligned}
+\end{equation}
+We now have to be more careful in passing to the continuum limit. Our expression is
+of the form $\sum_i f(2i)$ which has the continuum limit
+\begin{equation}
+    \label{eq:even-continuum}
+    \sum_i f(2i) \to \frac{1}{2} \int \frac{\dd x}{2a} f(x).
+\end{equation}
+Therefore, passing to the continuum limit and using our expression for the
+variation~\eqref{eq:deltaW0} we arrive at
+\begin{equation}
+    \label{eq:berry-first-continuum}
+    \sum_{\alpha,i} (-1)^i W_0[\bn_{\alpha,i}] \approx \sum_\alpha -\frac{1}{4\pi} \frac{1}{2} \int \dd x\, \dd\tau\, \partial_x \bn_\alpha \cdot (\bn_\alpha \times \partial_\tau \bn_\alpha).
+\end{equation}
+In total, the contribution to the action from the Berry phase is
+\begin{equation}
+    \label{eq:berry-total}
+    -\ii 4\pi S \sum_{\alpha,i} W_0[\bn_{\alpha,i}] \approx \sum_\alpha -\ii S \int \dd\tau\, \dd x\, \bl_\alpha \cdot (\bn_\alpha \times \partial_\tau \bn_\alpha)
+        + \ii \frac{S}{2} \int \dd\tau\, \dd x\, \bn_\alpha \cdot (\partial_\tau \bn_\alpha \times \partial_x \bn_\alpha).
+\end{equation}
+
+The first term gives dynamics to the $\bn_\alpha$ fields. The second term is purely
+topological, and does not contribute to the equations of motion. The topological
+nature of the term is seen as follows~\cite{fradkin2013,cabra2004}:
+
+For the action to remain finite the N\'eel fields $\bn_\alpha$ must tend to a
+constant vector at space-time infinity. We may therefore identify the points at
+space-time infinity as the single point at infinity. Thus, topologically, the 2D
+Euclidean space-time is homeomorphic to the 2-sphere $S^2$. Hence the N\'eel
+fields may be regarded as maps between spheres
+\begin{equation}
+    \label{eq:neel-map}
+    \bn_\alpha : S^2 \to S^2.
+\end{equation}
+Such maps are characterized by the second homotopy group of the sphere
+$\pi_2(S^2) \simeq \mathbb{Z}$. The integral
+\begin{equation}
+    \label{eq:pontryagin}
+    Q_\alpha = \frac{1}{4\pi} \int \dd\tau\, \dd x\, \bn_\alpha \cdot (\partial_\tau \bn_\alpha \times \partial_x \bn_\alpha) \in \mathbb{Z}
+\end{equation}
+calculates the associated Pontryagin index, or winding number, of the map
+$\bn_\alpha$, and is integer-valued. It counts how many times the sphere is
+covered when integrating over space-time~\cite{fradkin2013}.
+
+The contribution to the path integral for the topological term is therefore
+$e^{2\pi \ii S Q}$ where $S$ is the spin and $Q = Q_1 + Q_2 \in \mathbb{Z}$ is the
+total winding number. As for the antiferromagnet, the contribution to the path
+integral plays no role for integer spin, since the phase factor is an integer
+multiple of $2\pi \ii$. The contribution for half-integer spin is left for future
+study.
+
+\subsection{Integrating out the canting fields}
+\label{sec:integrate-canting}
+
+The partition function is
+\begin{equation}
+    \label{eq:Z-canting}
+    Z = \int \prod_{\alpha=1,2} \mathcal{D}\bn_\alpha \mathcal{D}\bl_\alpha\, \delta(\bn_\alpha^2 - 1) \delta(\bn_\alpha \cdot \bl_\alpha) e^{-S_{\mathrm{eff}}[\bn,\bl]}
+\end{equation}
+where the effective action is
+\begin{equation}
+    \label{eq:Seff-canting}
+    \begin{aligned}
+        S_{\mathrm{eff}}[\bn,\bl] &= \int \dd\tau\, \dd x \sum_\alpha -\ii S \bl_\alpha \cdot (\bn_\alpha \times \partial_\tau \bn_\alpha)
+            + S^2 J a \left[ (\partial_x \bn_\alpha)^2 + 4 \bl_\alpha^2 \right] + 2 S^2 a\, \bD \cdot (\bn_1 \times \bn_2) \bl_\alpha^2\\
+        &\quad + \sum_{\alpha,\beta} \frac{S^2}{2} \bD \cdot \left( -\frac{1}{a} \eps_{\alpha\beta} \bn_\alpha \times \bn_\beta
+            + \sigma_{\alpha\beta}^1 \bn_\alpha \times \partial_x \bn_\beta + a \eps_{\alpha\beta} \partial_x \bn_\alpha \times \partial_x \bn_\beta \right)\\
+        &\quad + \sum_\alpha \ii \frac{S}{2} \bn_\alpha \cdot (\partial_\tau \bn_\alpha \times \partial_x \bn_\alpha).
+    \end{aligned}
+\end{equation}
+Since the $\bl_\alpha$ fields only appear up to quadratic order, we may integrate
+them out exactly using Gaussian integration~\cite{altland2010,coleman2015}.
+
+To do so, we include the constraints as Lagrange multipliers and write
+\begin{equation}
+    \label{eq:lagrange-canting}
+    4 S^2 J a \bl_\alpha^2 + 2 S^2 a\, \bD \cdot (\bn_1 \times \bn_2) \bl_\alpha^2
+        - \ii S \bl_\alpha \cdot (\bn_\alpha \times \partial_\tau \bn_\alpha) + \lambda_\alpha \bl_\alpha \cdot \bn_\alpha
+        = A \bl_\alpha^2 - \bm{b}_\alpha \cdot \bl_\alpha
+\end{equation}
+where we've defined
+\begin{align}
+    A &= (4 S^2 J a + 2 S^2 a\, \bD \cdot \bn_1 \times \bn_2) \label{eq:A-def}\\
+    \bm{b}_\alpha &= \ii S \bn_\alpha \times \partial_\tau \bn_\alpha - \lambda_\alpha \bn_\alpha. \label{eq:b-def}
+\end{align}
+Upon completing the square
+\begin{equation}
+    \label{eq:complete-square}
+    A \bl_\alpha^2 - \bm{b}_\alpha \cdot \bl_\alpha = A \left( \bl_\alpha - \frac{1}{2A} \bm{b}_\alpha \right)^2 - \frac{1}{4A} \bm{b}_\alpha^2
+\end{equation}
+we may perform the integral over $\bl_\alpha$ in~\eqref{eq:Z-canting} exactly and
+are left with the term
+\begin{equation}
+    \label{eq:after-integration}
+    -\frac{1}{4A} \bm{b}_\alpha^2 = \frac{S^2 (\partial_\tau \bn_\alpha)^2 - \lambda_\alpha^2}{(16 S^2 J_\alpha a + 8 S^2 a\, \bD \cdot \bn_1 \times \bn_2)}
+\end{equation}
+in the action. Here we've used that
+$(\bn_\alpha \times \partial_\tau \bn_\alpha)^2 = (\partial_\tau \bn_\alpha)^2$,
+$\bn_\alpha^2 = 1$ and
+$\bn_\alpha \cdot (\bn_\alpha \times \partial_\tau \bn_\alpha) = 0$. Enforcing the
+constraint by $\delta S / \delta \lambda_\alpha = 0$ yields $\lambda_\alpha = 0$
+and so the full effective action then reads
+\begin{equation}
+    \label{eq:Seff-imag}
+    \begin{aligned}
+        S_{\mathrm{eff}}[\bn] &= \int \dd x\, \dd\tau \sum_\alpha \frac{1}{16 J a + 8a\, \bD \cdot \bn_1 \times \bn_2} (\partial_\tau \bn_\alpha)^2
+            + S^2 J a (\partial_x \bn_\alpha)^2\\
+        &\quad + \sum_{\alpha,\beta} \frac{S^2}{2} \bD \cdot \left( -\frac{1}{a} \eps_{\alpha\beta} \bn_\alpha \times \bn_\beta
+            + \sigma_{\alpha\beta}^1 \bn_\alpha \times \partial_x \bn_\beta + a \eps_{\alpha\beta} \partial_x \bn_\alpha \times \partial_x \bn_\beta \right)\\
+        &\quad + \sum_\alpha \ii \frac{S}{2} \bn_\alpha \cdot (\partial_\tau \bn_\alpha \times \partial_x \bn_\alpha).
+    \end{aligned}
+\end{equation}
+Wick-rotating to real time by replacing $\tau \mapsto \ii t$~\cite{altland2010} we
+have
+\begin{equation}
+    \label{eq:Seff-real}
+    \begin{aligned}
+        \mathcal{S}_{\mathrm{eff}}[\bn] &= \int \dd x\, \dd t \sum_\alpha \frac{1}{16 J a + 8a\, \bD \cdot \bn_1 \times \bn_2} (\partial_t \bn_\alpha)^2
+            - S^2 J a (\partial_x \bn_\alpha)^2\\
+        &\quad - \sum_{\alpha,\beta} \frac{S^2}{2} \bD \cdot \left( -\frac{1}{a} \eps_{\alpha\beta} \bn_\alpha \times \bn_\beta
+            + \sigma_{\alpha\beta}^1 \bn_\alpha \times \partial_x \bn_\beta + a \eps_{\alpha\beta} \partial_x \bn_\alpha \times \partial_x \bn_\beta \right)\\
+        &\quad + \sum_\alpha \ii \frac{S}{2} \bn_\alpha \cdot (\partial_t \bn_\alpha \times \partial_x \bn_\alpha).
+    \end{aligned}
+\end{equation}
+The action~\eqref{eq:Seff-real} is the \textbf{nonlinear sigma model} for
+odd-parity magnetism. It describes two antiferromagnets coupled via DMI.
+
+Before proceeding to calculate the spin-wave spectrum, we remark on the continuum
+limit in the above derivation.
+
+In passing to the continuum limit, we discard the oscillatory terms
+$\propto (-1)^i$ in~\eqref{eq:dmi-inter} and~\eqref{eq:dmi-intra} on the basis of
+the assumed smoothness of the fields. One may therefore think to postpone the
+continuum limit until after integrating out the $\bl_\alpha$ fields. In that case,
+additional terms $\propto (-1)^i$ appear in the $\bm{b}_\alpha$ vector
+in~\eqref{eq:A-def}. After completing the square and enforcing the constraints, we
+gain an additional term in the action $\propto [(-1)^i]^2 = 1$. However, we such an
+approach cannot yield valid results, as it violates the assumption that
+$\bl_\alpha$ varies slowly. To see this, we recall that integrating out
+$\bl_\alpha$ is equivalent to replacing $\bl_\alpha$ by its saddle point
+value~\cite{altland2010}. Including the oscillating terms would amount to including
+oscillating terms in the saddle point value of $\bl_\alpha$, thus violating the
+assumption of slow variation.
+
+\section{Spin-wave spectrum of the effective theory}
+\label{sec:spectrum-effective}
+
+We now turn to deriving the spin-wave spectrum of the effective theory. The
+Lagrangian we consider for the spin-waves is
+\begin{equation}
+    \label{eq:lagrangian-sw}
+    \begin{aligned}
+        \mathcal{L} &= \frac{1}{16 J a + 8a\, \bD \cdot \bn_1 \times \bn_2} (\partial_t \bn_\alpha)^2 - S^2 J a (\partial_x \bn_\alpha)^2\\
+        &\quad - \frac{S^2}{2} \bD \cdot \left( -\frac{1}{a} \eps_{\alpha\beta} \bn_\alpha \times \bn_\beta
+            + \sigma_{\alpha\beta}^1 \bn_\alpha \times \partial_x \bn_\beta + a \eps_{\alpha\beta} \partial_x \bn_\alpha \times \partial_x \bn_\beta \right),
+    \end{aligned}
+\end{equation}
+where the sublattice indices are now summed over, and we've ignored the topological
+term as it will not contribute to the equations of motion.
+
+\subsection{Transverse fluctuation expansion}
+\label{sec:transverse-fluctuation}
+
+To obtain the equations of motion we first solve the constraints
+$\bn_\alpha^2 = 1$, $\alpha = 1, 2$ exactly by parameterizing the fields as
+\begin{equation}
+    \label{eq:transverse-param}
+    \begin{aligned}
+        \bn_1 &= \left( \pi_1,\; \pi_2,\; \sqrt{1 - \bpi^2} \right)^T\\
+        \bn_2 &= \left( \sqrt{1 - \bphi^2},\; \phi_1,\; \phi_2 \right)^T.
+    \end{aligned}
+\end{equation}
+Here $\bpi = (\pi_1, \pi_2)^T$ represents the small transverse fluctuations of the
+first N\'eel field $\bn_1$, and $\bphi = (\phi_1, \phi_2)^T$ the small transverse
+fluctuations of the second N\'eel field $\bn_2$. We now insert this parametrization
+and calculate each term in the Lagrangian, expanding up to second order in the
+fluctuations.
+
+\paragraph{Zeroth order term}
+For the zeroth order term we have
+\begin{equation}
+    \label{eq:zeroth-order}
+    \begin{aligned}
+        \bD \cdot (\bn_1 \times \bn_2) &= D\hat{\bm{y}} \cdot \left( \pi_1,\; \pi_2,\; \sqrt{1 - \bpi^2} \right)^T \times \left( \sqrt{1 - \bphi^2},\; \phi_1,\; \phi_2 \right)^T\\
+        &= D \left( \sqrt{1 - \bpi^2}\sqrt{1 - \bphi^2} - \pi_1 \phi_2 \right)\\
+        &\approx D \left( 1 - \frac{1}{2}\bpi^2 - \frac{1}{2}\bphi^2 - \pi_1 \phi_2 \right)
+    \end{aligned}
+\end{equation}
+and
+\begin{equation*}
+    \bD \cdot (\bn_2 \times \bn_1) \approx -D \left( 1 - \frac{1}{2}\bpi^2 - \frac{1}{2}\bphi^2 - \pi_1 \phi_2 \right).
+\end{equation*}
+Discaring the constant term we are left with the following term in the Lagrangian
+\begin{equation}
+    \label{eq:zeroth-lagrangian}
+    -\frac{S^2}{2} \bD \cdot \left( -\frac{1}{a} \eps_{\alpha\beta} \bn_\alpha \times \bn_\beta \right)
+        \approx -\frac{S^2 D}{2a} \left( \bpi^2 + \bphi^2 + 2\pi_1 \phi_2 \right).
+\end{equation}
+
+\paragraph{First order term}
+For the first order term we have
+\begin{equation}
+    \label{eq:first-order}
+    \begin{aligned}
+        \bD \cdot (\bn_1 \times \partial_x \bn_2) &= D\hat{\bm{y}} \cdot \left( \pi_1,\; \pi_2,\; \sqrt{1 - \bpi^2} \right)^T \times \left( \frac{\bphi \cdot \partial_x \bphi}{\sqrt{1 - \bphi^2}},\; \partial_x \phi_1,\; \partial_x \phi_2 \right)^T\\
+        &= D \left( \sqrt{1 - \bpi^2} \frac{\bphi \cdot \partial_x \bphi}{\sqrt{1 - \bphi^2}} - \pi_1 \partial_x \phi_2 \right)\\
+        &\approx D \left( \bphi \cdot \partial_x \bphi - \pi_1 \partial_x \phi_2 \right)
+    \end{aligned}
+\end{equation}
+and
+\begin{equation*}
+    \bD \cdot (\bn_2 \times \partial_x \bn_1) = -D \left( \bpi \cdot \partial_x \bpi - \phi_2 \partial_x \pi_1 \right)
+\end{equation*}
+which amounts to the following term in the Lagrangian
+\begin{equation}
+    \label{eq:first-lagrangian}
+    -\frac{S^2}{2} \bD \cdot \left( \sigma_{\alpha\beta}^1 \bn_\alpha \times \bn_\beta \right)
+        \approx -\frac{S^2 D}{2} \left( \bphi \cdot \partial_x \bphi - \bpi \cdot \partial_x \bpi - \pi_1 \partial_x \phi_2 + \phi_2 \partial_x \pi_1 \right).
+\end{equation}
+
+\paragraph{Second order terms}
+The second order term from the DMI becomes
+\begin{equation}
+    \label{eq:second-order}
+    \begin{aligned}
+        \bD \cdot (\partial_x \bn_1 \times \partial_x \bn_2) &= D\hat{\bm{y}} \cdot \left( \partial_x \pi_1,\; \partial_x \pi_2,\; \frac{\bpi \cdot \partial_x \bpi}{\sqrt{1 - \bpi^2}} \right)^T \times \left( \frac{\bphi \cdot \partial_x \bphi}{\sqrt{1 - \bphi^2}},\; \partial_x \phi_1,\; \partial_x \phi_2 \right)^T\\
+        &= D \left( \frac{\bpi \cdot \partial_x \bpi}{\sqrt{1 - \bpi^2}} \frac{\bphi \cdot \partial_x \bphi}{\sqrt{1 - \bphi^2}} - \partial_x \pi_1 \partial_x \phi_2 \right)\\
+        &\approx -D \partial_x \pi_1 \partial_x \phi_2
+    \end{aligned}
+\end{equation}
+and
+\begin{equation*}
+    \bD \cdot (\partial_x \bn_2 \times \partial_x \bn_1) \approx D \partial_x \pi_1 \partial_x \phi_2
+\end{equation*}
+which adds up to the following contribution to the Lagrangian
+\begin{equation}
+    \label{eq:second-lagrangian}
+    -\frac{S^2}{2} \bD \cdot \left( a \eps_{\alpha\beta} \partial_x \bn_\alpha \times \partial_x \bn_\beta \right)
+        \approx S^2 D a \partial_x \pi_1 \partial_x \phi_2.
+\end{equation}
+For the exchange term we have
+\begin{equation*}
+    (\partial_x \bn_1)^2 = (\partial_x \bpi)^2 + \frac{(\bpi \cdot \partial_x \bpi)^2}{1 - \bpi^2} \approx (\partial_x \bpi)^2
+\end{equation*}
+and likewise for $(\partial_x \bn_2)$. Hence its contribution to the Lagrangian is
+\begin{equation}
+    \label{eq:exchange-lagrangian}
+    -S^2 J a (\partial_x \bn_\alpha)^2 \approx -S^2 J a \left( (\partial_x \bpi)^2 + (\partial_x \bphi)^2 \right).
+\end{equation}
+For the time derivatives we have
+\begin{equation}
+    \label{eq:time-lagrangian}
+    \frac{1}{16 J a + 8a\, \bD \cdot \bn_1 \times \bn_2} (\partial_t \bn_\alpha)^2
+        \approx \frac{1}{16 J a + 8 D a} \left( (\partial_t \bpi)^2 + (\partial_t \bphi)^2 \right).
+\end{equation}
+Hence the full Lagrangian becomes
+\begin{equation}
+    \label{eq:full-lagrangian}
+    \begin{aligned}
+        \mathcal{L} &\approx \frac{1}{16 J a + 8 D a} \left( (\partial_t \bpi)^2 + (\partial_t \bphi)^2 \right)
+            - S^2 J a \left( (\partial_x \bpi)^2 + (\partial_x \bphi)^2 \right)\\
+        &\quad - \frac{S^2 D}{2a} \left( \bpi^2 + \bphi^2 + 2\pi_1 \phi_2 \right)
+            - \frac{S^2 D}{2} \left( \bphi \cdot \partial_x \bphi - \bpi \cdot \partial_x \bpi - \pi_1 \partial_x \phi_2 + \phi_2 \partial_x \pi_1 \right)\\
+        &\quad + S^2 D a \partial_x \pi_1 \partial_x \phi_2.
+    \end{aligned}
+\end{equation}
+
+\subsection{Equations of motion}
+\label{sec:eom}
+
+To obtain the equations of motion we employ the principle of stationary
+action~\cite{goldstein2002}
+\begin{equation}
+    \label{eq:stationary-action}
+    \begin{aligned}
+        0 \overset{!}{=} \delta \mathcal{S} &= \int \dd\tau\, \dd x \Bigg\{ \frac{\partial \mathcal{L}}{\partial \bpi} \cdot \delta\bpi
+            + \frac{\partial \mathcal{L}}{\partial \bphi} \cdot \delta\bphi
+            + \frac{\partial \mathcal{L}}{\partial \partial_t \bpi} \cdot \delta \partial_t \bpi
+            + \frac{\partial \mathcal{L}}{\partial \partial_t \bphi} \cdot \delta \partial_t \bphi\\
+        &\qquad + \frac{\partial \mathcal{L}}{\partial \partial_x \bpi} \cdot \delta \partial_x \bpi
+            + \frac{\partial \mathcal{L}}{\partial \partial_x \bphi} \cdot \delta \partial_x \bphi \Bigg\}\\
+        &= \int \dd\tau\, \dd x \Bigg\{ \frac{\partial \mathcal{L}}{\partial \bpi}
+            - \partial_t \frac{\partial \mathcal{L}}{\partial \partial_t \bpi}
+            - \partial_x \frac{\partial \mathcal{L}}{\partial \partial_x \bpi} \Bigg\} \cdot \delta\bpi\\
+        &\quad + \Bigg\{ \frac{\partial \mathcal{L}}{\partial \bphi}
+            - \partial_t \frac{\partial \mathcal{L}}{\partial \partial_t \bphi}
+            - \partial_x \frac{\partial \mathcal{L}}{\partial \partial_x \bphi} \Bigg\} \cdot \delta\bphi
+    \end{aligned}
+\end{equation}
+and find the four Euler-Lagrange equations
+\begin{align}
+    \frac{\partial \mathcal{L}}{\partial \bpi} - \partial_t \frac{\partial \mathcal{L}}{\partial \partial_t \bpi} - \partial_x \frac{\partial \mathcal{L}}{\partial \partial_x \bpi} &= 0 \label{eq:el-pi}\\
+    \frac{\partial \mathcal{L}}{\partial \bphi} - \partial_t \frac{\partial \mathcal{L}}{\partial \partial_t \bphi} - \partial_x \frac{\partial \mathcal{L}}{\partial \partial_x \bphi} &= 0. \label{eq:el-phi}
+\end{align}
+Since $\pi_2$ and $\phi_1$ are decoupled in~\eqref{eq:full-lagrangian} we consider
+their equations of motion first. Note that these fluctuations represent
+fluctuations in the $y$-direction, perpendicular to the $xz$-plane. Hence we shall
+call these \textbf{out-of-plane} modes. We have
+\begin{align}
+    -\frac{1}{8 J a + 4 D a} \partial_t^2 \pi_2 + 2 S^2 J a \partial_x^2 \pi_2 - \frac{S^2 D}{a} \pi_2 &= 0 \label{eq:eom-pi2}\\
+    -\frac{1}{8 J a + 4 D a} \partial_t^2 \phi_1 + 2 S^2 J a \partial_x^2 \phi_1 - \frac{S^2 D}{a} \phi_1 &= 0. \label{eq:eom-phi1}
+\end{align}
+The equations of motion are equal, and hence the two modes have degenerate
+dispersions. Fourier transforming the equation for $\pi_2$ we find
+\begin{equation}
+    \label{eq:eom-pi2-fourier}
+    \left( \frac{\omega^2}{8 J a + 4 D a} - 2 S^2 J a q^2 - \frac{S^2 D}{a} \right) \tilde{\pi}_2 = 0
+\end{equation}
+from which we may readily read off the dispersion of the out-of-plane modes as
+\begin{equation}
+    \label{eq:omega-perp}
+    \omega_\perp = \sqrt{(8 J a + 4 D a)(2 S^2 J a q^2 + S^2 D / a)}.
+\end{equation}
+Note that we recover the dispersion of the standard
+antiferromagnet\footnote{Ours has an extra factor 2 as we are considering a
+lattice with spacing $2a$.}~\cite{fazekas1999} in the $D \to 0$ limit
+\begin{equation}
+    \label{eq:omega-perp-D0}
+    \lim_{D \to 0} \omega_\perp = 4 S J a |q|.
+\end{equation}
+Expanding to second order in $q$ we find
+\begin{equation}
+    \label{eq:omega-perp-smallq}
+    \omega_\perp \approx 2S\sqrt{D(D + 2J)} + \frac{2 S a^2 J \sqrt{D(D + 2J)}}{D} q^2.
+\end{equation}
+The gap matches exactly the gap of the two middle modes $\Delta$ found from
+LSWT~\eqref{eq:smallq-lswt}. From the effective theory however, we find that these
+two modes are degenerate, in contrast to LSWT in which the modes are split by a
+cusp $\pm|q|$. Furthermore, the coefficient of $q^2$ in~\eqref{eq:omega-perp-smallq}
+does not match the corresponding coefficient $\gamma$ in~\eqref{eq:smallq-lswt}
+found from LSWT.
+
+We proceed to the equations of motion for the coupled modes $\pi_1$ and $\phi_2$.
+From~\eqref{eq:transverse-param} we see that these modes are fluctuations within
+the $xz$-plane. Hence we shall call them \textbf{in-plane} modes. Their equations
+of motion are
+\begin{equation}
+    \label{eq:eom-inplane}
+    \begin{aligned}
+        -\frac{1}{8 J a + 4 D a} \partial_t^2 \pi_1 + 2 S^2 J a \partial_x^2 \pi_1 - \frac{S^2 D}{a}(\pi_1 + \phi_2) + S^2 D \partial_x \phi_2 - S^2 D a \partial_x^2 \phi_2 &= 0\\
+        -\frac{1}{8 J a + 4 D a} \partial_t^2 \phi_2 + 2 S^2 J a \partial_x^2 \phi_2 - \frac{S^2 D}{a}(\pi_1 + \phi_2) - S^2 D \partial_x \pi_1 - S^2 D a \partial_x^2 \pi_1 &= 0.
+    \end{aligned}
+\end{equation}
+Fourier transforming the equations we find
+\begin{equation}
+    \label{eq:eom-inplane-fourier}
+    \begin{aligned}
+        \left( \frac{\omega^2}{8 J a + 4 D a} - 2 S^2 J a q^2 - \frac{S^2 D}{a} \right) \tilde{\pi}_1
+            + \left( -\frac{S^2 D}{a} - \ii S^2 D q + S^2 D a q^2 \right) \tilde{\phi}_2 &= 0\\
+        \left( -\frac{S^2 D}{a} + \ii S^2 D q + S^2 D a q^2 \right) \tilde{\pi}_1
+            + \left( \frac{\omega^2}{8 J a + 4 D a} - 2 S^2 J a q^2 - \frac{S^2 D}{a} \right) \tilde{\phi}_2 &= 0.
+    \end{aligned}
+\end{equation}
+To obtain nontrivial solutions $\tilde{\pi}_1 \ne 0$, $\tilde{\phi}_2 \ne 0$ we
+require the determinant of the coefficient matrix to vanish
+\begin{equation}
+    \label{eq:determinant}
+    \left( \frac{\omega^2}{8 J a + 4 D a} - 2 S^2 J a q^2 - \frac{S^2 D}{a} \right)^2
+        = \left| -\frac{S^2 D}{a} + \ii S^2 D q + S^2 D a q^2 \right|^2.
+\end{equation}
+This fourth order polynomial has the following two positive roots
+\begin{equation}
+    \label{eq:omega-pm}
+    \omega_\pm = 2\sqrt{(D + 2J)\left( D + 2a^2 J q^2 \pm \sqrt{1 - a^2 q^2 + a^4 q^4} \right)}.
+\end{equation}
+Observe that we again recover the dispersion of the standard antiferromagnet in the
+$D \to 0$ limit in both cases. Expanding to second order in $q$ we find
+\begin{align}
+    \omega_- &\approx \sqrt{2} S a \sqrt{(D + 2J)(D + 4J)}\, |q| \label{eq:omega-minus}\\
+    \omega_+ &\approx 2\sqrt{2} S \sqrt{D(D + 2J)} + \frac{S a^2 (8J^2 - 6DJ - D^2)}{2\sqrt{2}\sqrt{D(D + 2J)}} q^2. \label{eq:omega-plus}
+\end{align}
+Here we find the gapless mode $\omega_-$, whose propagation speed
+$\partial_q \omega_-$ exactly matches the propagation speed $c$ of the gapless mode
+found from LSWT~\eqref{eq:smallq-lswt}. In addition, we obtain the gapped mode
+$\omega_+$ whose gap exactly matches the gap of the fourth mode $\sqrt{2}\Delta$
+from LSWT~\eqref{eq:smallq-lswt}. Notably, the coefficient of $q^2$ in $\omega_+$
+\eqref{eq:omega-plus} exactly matches the $q^2$ coefficient of the fourth mode
+$\delta$ form LSWT~\eqref{eq:smallq-lswt}.
+
+In total we find four spin-wave modes from the effective theory. The low-$q$
+expansion of both in-plane modes, the gapless $\omega_-$ and the high-lying gapped
+mode $\omega_+$, both exactly match the results from LSWT. Although the gap to the
+out-of-plane modes $\omega_\perp$ matches the results from LSWT, the $q^2$
+coefficient does not and the modes are degenerate.
+
+In figure~\ref{fig:spectrum-effective} we plot the spectrum obtained from the
+effective theory together with the exact solution from the Holstein-Primakoff
+transformation.
+
+\begin{figure}[H]
+    \centering
+    \fbox{\parbox[c][5cm][c]{0.8\textwidth}{\centering
+        \textit{Placeholder} --- spin-wave spectrum from the effective field theory
+        (solid) compared to the LSWT spectrum~\eqref{eq:smallq-lswt} (dashed),
+        for $D/J = 0.3$, $S = 1$, $a = 1$.}}
+    \caption[Spectrum of the effective theory]{Spin-wave spectrum computed from the
+    effective field theory compared to the spectrum from the Holstein-Primakoff
+    transformation. The spectrum is calculated for $D/J = 0.3$, $S = 1$, $a = 1$.
+    The dashed lines represent the LSWT spectrum~\eqref{eq:smallq-lswt}, and the
+    solid lines represent the spectrum of the effective
+    theory~\eqref{eq:omega-perp-smallq},~\eqref{eq:omega-plus},~\eqref{eq:omega-minus}.}
+    \label{fig:spectrum-effective}
+\end{figure}
+
+\section{Discussion}
+\label{sec:discussion-nlsm}
+
+We observe that the effective theory reproduces much of the main characteristics
+of the LSWT spectrum. In particular, we observe a correspondence between the
+in-plane and out-of-plane modes of the effective theory, and the four modes in the
+LSWT spectrum with the interpretation as in-plane and out-of-plane modes as
+discussed in section~\ref{sec:discussion-lswt}. Moreover, the dispersions of the
+in-plane modes coincides exactly in both theories. In the effective theory,
+however, the two out-of-plane modes are degenerate, while in the LSWT spectrum
+they are split by a cusp $\pm|q|$. Even so, the dominant terms in all the
+dispersions coincide, as the gaps in the spectrum are equal in both theories. In
+this sense, we may regard the derived continuum action~\eqref{eq:Seff-real} as a
+valid effective field theory for the model we consider. Still, it is unclear why
+we find the same $q$-dependence of the gapped in-plane mode in both theories, yet
+not for the out-of-plane modes. In the following we discuss the possible origin of
+this discrepancy.
+
+The first step of our derivation is the parametrization~\eqref{eq:neel-param}. In
+discarding terms of $\mathcal{O}(a)^3$ in the gradient expansion we make the
+assumption that the long-wavelength fluctuations are described by the two N\'eel
+fields $\bn_\alpha$ and the two canting fields $\bl_\alpha$. These are evidently
+the correct degrees of freedom for describing the in-plane modes, but it fails to
+reproduce the split spectrum of the out-of-plane modes.
+
+Notably, the parametrization seems to introduce an artificial constraint on the
+N\'eel fields, reducing the number of degrees of freedom from 4 to
+3.\footnote{We need 2 degrees of freedom to describe 1 unit vector, hence 4 to
+describe the two unit-norm N\'eel fields.} In particular, this extra constraint
+decouples the out-of-plane motion of the two N\'eel fields, such that $\bn_1$ may
+oscillate freely along the $\hat{\bm{y}}$-direction with $\bn_2$ kept fixed, and
+vice versa. It is this decoupling that produces the degeneracy in the spectrum.
+Therefore, we may speculate that the separation into the $\bn_\alpha$ and
+$\bl_\alpha$ fields done in the parametrization~\eqref{eq:neel-param} is the root
+of the problem.
+
+Motivated by the interpretation of the out-of-plane modes as precessional modes
+mentioned in~\ref{sec:discussion-lswt}, one may consider using a single canting
+field $\bl$ with the two constraints $\bl \cdot \bn_1 = 0$, $\bl \cdot \bn_2 = 0$,
+instead of two separate canting fields. With this parametrization, we now include
+in the N\'eel fields $\bn_\alpha$ the fluctuations in which the spin vectors
+$\bN_i$ precess around their classical ground state configurations. This is
+because the $\bl$ field now only includes the fluctuations where the spin vectors
+$\bN_i$ move the same direction out-of-plane due to the constraints, but the
+precessional motion requires the spin vectors to move in opposite directions
+out-of-plane. In the parametrization~\eqref{eq:neel-param} these precessional
+fluctuations of the spin vectors are included in the $\bl_\alpha$ fields, which are
+integrated out. Calculating the the spectrum with this single-$\bl$
+parametrization requires a careful rederivation of the continuum action, a task
+which we leave for future study.
+
+As a final note, we remark on the use of $SO(3)$-matrix field theories for
+non-collinear spin systems. $SO(3)$ matrix-field parameterizations have been
+successfully applied to other non-collinear systems, particularly in the seminal
+work by Dombre \& Read for the triangular antiferromagnet~\cite{dombre1989}, and
+the frustrated antiferromagnetic chain in~\cite{allen1995}. However these studies
+consider systems with spontaneous breaking of the full $SO(3)$ rotation symmetry.
+Such descriptions are not suited for our system, as the Hamiltonian~\eqref{eq:H-N-nlsm}
+explicitly breaks the $SO(3)$ rotation symmetry down to $O(2)$ rotations about the
+DMI axis. Furthermore, one could not expect an $SO(3)$-field description to
+reproduce the full spectrum of our system, as $SO(3)$ only has 3 degrees of
+freedom which gives rise to at most 3 magnon bands, one less than our system
+supports.

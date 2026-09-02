@@ -1,3 +1,100 @@
+\section{Diagonalization of the quadratic boson Hamiltonian}
+
+A general quadratic bosonic Hamiltonian $H$ may be written as:
+\begin{equation}
+    H = \sum_{q}H(q),
+\end{equation}
+in momentum space, where $H(q)$ is defined as
+\begin{equation}
+    \label{eq:general-quadratic}
+    H(q) := \sum_{\mu,\nu} \lambda_{\mu\nu}^1(q) a_{q,\mu}^\dagger a_{q,\nu}
+        + \lambda_{\mu\nu}^2(q) a_{q,\mu}^\dagger a_{-q,\nu}^\dagger
+        + \lambda_{\mu\nu}^3(q) a_{-q,\mu} a_{q,\nu}
+        + \lambda_{\mu,\nu}^4(q) a_{-q,\mu} a_{q,\nu}^\dagger.
+\end{equation}
+We may rewrite~\eqref{eq:general-quadratic} in a more compact form as
+\begin{equation}
+    \label{eq:Hq}
+    H(q) = \bm{\alpha}^\dagger \Lambda \bm{\alpha}
+\end{equation}
+where
+\begin{equation}
+    \label{eq:alpha}
+    \bm{\alpha} = \begin{pmatrix} \mathbf{a}_q \\ (\mathbf{a}_{-q}^\dagger)^T \end{pmatrix}, \quad
+    \mathbf{a}_q = (a_{q,1}, \dots, a_{q,m})^T
+\end{equation}
+and
+\begin{equation}
+    \label{eq:Lambda}
+    \Lambda = \begin{pmatrix} \lambda^1(q) & \lambda^2(q) \\ \lambda^3(q) & \lambda^4(q) \end{pmatrix}.
+\end{equation}
+It's worth noting that the bosonic commutation relations for the operators now may be writeen as
+\begin{equation}
+    \label{eq:bosonic-commutation}
+    \bm{\alpha}\bm{\alpha}^\dagger - \left( (\bm{\alpha}^\dagger)^T \bm{\alpha}^T \right)^T = I_-
+\end{equation}
+where
+\begin{equation}
+    \label{eq:Iminus}
+    I_- = \operatorname{diag}(1, \dots, 1, -1, \dots, -1).
+\end{equation}
+Consider a change of basis transformation $T$ that diagonalizes the Hamiltonian
+\begin{equation}
+    \label{eq:diag-Hq}
+    \begin{aligned}
+        H(q) &= \bm{\alpha}^\dagger \Lambda \bm{\alpha}\\
+             &= \bm{\alpha}^\dagger T^\dagger (T^\dagger)^{-1} \Lambda T^{-1} T \bm{\alpha}\\
+             &= \bm{\beta}^\dagger \Omega \bm{\beta},
+    \end{aligned}
+\end{equation}
+where
+\begin{equation}
+    \label{eq:beta}
+    \bm{\beta} = T\bm{\alpha} = \begin{pmatrix} \mathbf{b}_q \\ \mathbf{b}_{-q}^\dagger \end{pmatrix}
+\end{equation}
+is the transformed basis and
+\begin{equation}
+    \label{eq:Omega}
+    \Omega = (T^\dagger)^{-1} \Lambda T^{-1}
+\end{equation}
+is diagonal. Since the operators in the new basis must also satisfy the bosonic
+commutation relations we have the condition
+\begin{equation}
+    \label{eq:bosonic-condition}
+    \bm{\beta}\bm{\beta}^\dagger - \left( (\bm{\beta}^\dagger)^T \bm{\beta}^T \right)^T = I_-
+\end{equation}
+The condition~\eqref{eq:bosonic-condition} may be rewritten using~\eqref{eq:beta} as
+\begin{equation}
+    \label{eq:T-condition}
+    T^\dagger I_- = I_- T^{-1}.
+\end{equation}
+Hence~\eqref{eq:Omega} implies
+\begin{equation}
+    \label{eq:para-diag}
+    T(I_- \Lambda) T^{-1} = I_- \Omega.
+\end{equation}
+By diagonalizing $I_- \Lambda$ we obtain the spectrum of the
+Hamiltonian~\eqref{eq:Hq}.
+
+\section{Schwinger Bosons}
+
+The Scwinger boson representation of the spin operators is a different way of representing the spin operators as bosonic creation and annihilation operators than Holstein-Primakoff. It introduces two bosonic operators $b_1$ and $b_2$ per site, however the expression is quite simple. With the Schwinger boson representation
+
+\begin{equation}
+    \label{eq: Schwinger bosons}
+    S^a = \frac{1}{2}b_\alpha^\dagger \sigma^a_{\alpha\beta} b_\beta
+\end{equation}
+
+satisfies the spin commutation relations, as such...
+
+\begin{align}
+    [S^a, S^b] &= \frac{1}{4}\sigma^a_{\alpha\beta}\sigma^b_{\alpha'\beta'}[b_\alpha^\dagger b_\beta, b_{\alpha'}^\dagger b_{\beta'}]\\
+    &= \frac{1}{4}\sigma^a_{\alpha\beta}\sigma^b_{\alpha'\beta'}\left(b_\alpha^\dagger[b_\beta, b_{\alpha'}^\dagger b_{\beta'}] + [b_\alpha^\dagger, b_{\alpha'}^\dagger b_{\beta'}]b_\beta\right)\\
+    &= \frac{1}{4}\sigma^a_{\alpha\beta}\sigma^b_{\alpha'\beta'}\left(b_\alpha^\dagger \delta_{\beta\alpha'}b_{\beta'} - b_{\alpha'}^\dagger\delta_{\alpha\beta'}b_\beta\right)\\
+    &= \frac{1}{4}\left(\sigma^a\sigma^b-\sigma^b\sigma^a\right)_{\alpha\beta}b_\alpha^\dagger b_\beta\\
+    &= \frac{i}{2}\epsilon_{abc}S^c
+\end{align}
+
 \section{Kondo Coupling}
 We have the Kondo Coupling
 \begin{equation}
