@@ -76,9 +76,53 @@ Hence~\eqref{eq:Omega} implies
 By diagonalizing $I_- \Lambda$ we obtain the spectrum of the
 Hamiltonian~\eqref{eq:Hq}.
 
+\section{Path Integral Formulation}
+
+Since we are now working with bosons, and bosonic creation/annihilation operators, it seems natural to try out the path integral formulation using the boson coherent states. Let's take the partition function $Z$ defined as such
+\begin{equation}
+    Z = \text{Tr}(\text{exp}\{-\beta H\}) = \int \prod_{\mu}\frac{d\phi_{\mu} d\phi^*_{\mu}}{2\pi i}\text{exp}\{-\sum_{\mu}\phi_{\mu}\phi^*_{\mu}\}\langle\phi|\text{exp}\{-\beta H\}|\phi\rangle,
+\end{equation}
+and divide the exp$\{-\beta H\}$ into equal steps $\epsilon = \beta /M$ such that
+\begin{equation}
+     Z = \int \prod_{\mu}\frac{d\phi_{\mu} d\phi^*_{\mu}}{2\pi i}\text{exp}\{-\sum_{\mu}\phi_{\mu}\phi^*_{\mu}\}\langle\phi|\text{exp}\{-H\epsilon\}^M|\phi\rangle.
+\end{equation}
+We now insert completeness relations between each $\text{exp}\{-H\epsilon\}$, such that we get
+\begin{equation}
+     Z = \int \prod_{\mu, k}\frac{d\phi_{\mu}^k d\phi^{k*}_{\mu}}{2\pi i}\text{exp}\{-\sum_{\mu k}\phi_{\mu}^k\phi^{k*}_{\mu}\}\prod_{k=1}^Mf(\phi^k, \phi^{k-1})
+\end{equation}
+with
+\begin{equation}
+    f(\phi, \phi'):=\langle\phi|\text{exp}\{-H\epsilon\}|\phi'\rangle.
+\end{equation}
+When we let $M$ go to $\infty$, $\epsilon$ becomes very small, and we may use an expansion in $\epsilon$ to calculate $f$. If the Hamiltonian $H$ already is normal ordered, we see that
+\begin{equation}
+    \text{exp}\{-\epsilon H\} = :\text{exp}\{-\epsilon H\}: + \mathcal{O}(\epsilon ^2),
+\end{equation}
+which means that in the $M\to \infty$ limit, we may comfortably use $:\text{exp}\{-\epsilon H\}:$ instead of $\text{exp}\{-\epsilon H\}$. This leaves us with
+\begin{equation}
+    f(\phi, \phi') = \text{exp}\{-H[\phi^*,\phi']\epsilon\}\langle\phi|\phi'\rangle
+\end{equation}
+where
+\begin{equation}
+    H[\phi^*,\phi'] = H(\{b^\dagger_\mu\to\phi_\mu^*, b_\mu\to\phi'_\mu\})
+\end{equation}
+which simplifies to
+\begin{equation}
+    f(\phi, \phi') = \text{exp}\{-H[\phi^*,\phi']\epsilon +\sum_{\mu}\phi_{\mu}^*\phi_{\mu}'\},
+\end{equation}
+which when inserted into REFERENCE gives
+\begin{equation}
+    Z = \int \prod_{\mu, k}\frac{d\phi_{\mu}^k d\phi^{k*}_{\mu}}{2\pi i}\text{exp}\left\{-\epsilon\sum_{\mu k}\phi^{k*}_{\mu}\frac{\phi_{\mu}^k-\phi_{\mu}^{k-1}}{\epsilon}-\epsilon\sum_{k}H[\phi^{k*}, \phi^{k-1}]\right\}.
+\end{equation}
+Expressing the sum $\epsilon\sum_{k}$ as $\int d\tau$ and $\partial_\tau\phi = \frac{\phi^k - \phi^{k-1}}{\epsilon}$ we finally get
+\begin{equation}
+\label{eq:partition_function_coherent}
+    Z = \int \prod_{\mu, k}\frac{d\phi_{\mu}^k d\phi^{k*}_{\mu}}{2\pi i}\text{exp}\left\{-\int d\tau\sum_{\mu}\phi^{*}_{\mu}\partial_\tau\phi_{\mu}-H[\phi^*, \phi]\right\}.
+\end{equation}
+
 \section{Schwinger Bosons}
 
-The Scwinger boson representation of the spin operators is a different way of representing the spin operators as bosonic creation and annihilation operators than Holstein-Primakoff. It introduces two bosonic operators $b_1$ and $b_2$ per site, however the expression is quite simple. With the Schwinger boson representation
+The Scwinger boson representation of the spin operators is a different way of representing the spin operators as bosonic creation and annihilation operators than Holstein-Primakoff. It introduces two bosonic operators $b_\uparrow$ and $b_\downarrow$ per site, however the expression is quite simple. With the Schwinger boson representation
 
 \begin{equation}
     \label{eq: Schwinger bosons}
@@ -95,7 +139,31 @@ satisfies the spin commutation relations, as such...
     &= \frac{i}{2}\epsilon_{abc}S^c
 \end{align}
 
+With the constraint $N = b^\dagger_\alpha b_\alpha = 2S$ it can also be proven that $S_\alpha^2 = S(S+1)$, which concludes our requirements for spin operators.
+
+When combining the path integral formulation developed in REFERENCE with the Schwinger Boson representation, one modifies the partition function presented in \autoref{eq:partition_function_coherent} by adding a $\delta$ function as such
+
+\begin{equation}
+\label{eq:partition_function_coherent_schwinger}
+    Z = \int \prod_{i\alpha, k}\frac{d\phi_{i\alpha}^k d\phi^{k*}_{i\alpha}}{2\pi i}\delta(b^\dagger_{i\alpha} b_{i\alpha}-2S)\text{exp}\left\{-\int d\tau\sum_{i\alpha}\phi^{*}_{i\alpha}\partial_\tau\phi_{i\alpha}-H[\phi^*, \phi]\right\}.
+\end{equation}
+
+As one now has turned the bosonic operators $b_{i\alpha}$ to fields $\phi_{i\alpha}$, it is now convenient to parametrise the fields using Euler Angles, as this gives a clear classical physical interpretation of the spins. Defining
+\begin{align}
+    \phi_\uparrow &= \sqrt{2S}\:\text{exp}\{i(\psi-\phi)/2\}\cos(\theta/2),\\
+    \phi_\downarrow &= \sqrt{2S}\:\text{exp}\{i(\psi+\phi)/2\}\sin(\theta/2)
+\end{align}
+enforces the constraint and the spin vector becomes
+\begin{equation}
+    \label{eq:spin-vector}
+    \bm{S_i} = \frac{1}{2} b_{i\alpha}^\dagger \bm{\sigma}_{\alpha\beta} b_{i\alpha}
+        = S(\sin\theta_i \cos\phi_i, \sin\theta_i \sin\phi_i, \cos\theta_i)^T
+\end{equation}
+Notice how $S_i^2 = S^2$ now, not $S(S+1)$, which shows how the coherent state path integral has turned our theory semi-classical.
+
+
 \section{Kondo Coupling}
+
 We have the Kondo Coupling
 \begin{equation}
     \label{eq: Kondo coupling}
