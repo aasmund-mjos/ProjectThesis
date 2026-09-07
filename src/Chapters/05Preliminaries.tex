@@ -38,6 +38,8 @@ where
     \label{eq:Iminus}
     I_- = \operatorname{diag}(1, \dots, 1, -1, \dots, -1).
 \end{equation}
+Notice how this is a perfect example of how $(AB)^T\neq B^T A^T$ when both $A$ and $B$ are matrices containing creation/annihilation operators, since the elements of the matrix doesn't necessarily commute.
+
 Consider a change of basis transformation $T$ that diagonalizes the Hamiltonian
 \begin{equation}
     \label{eq:diag-Hq}
@@ -63,17 +65,27 @@ commutation relations we have the condition
     \label{eq:bosonic-condition}
     \bm{\beta}\bm{\beta}^\dagger - \left( (\bm{\beta}^\dagger)^T \bm{\beta}^T \right)^T = I_-
 \end{equation}
-The condition~\eqref{eq:bosonic-condition} may be rewritten using~\eqref{eq:beta} as
+The condition~\eqref{eq:bosonic-condition} may be rewritten using~\eqref{eq:beta} as such
 \begin{equation}
+\begin{aligned}
     \label{eq:T-condition}
-    T^\dagger I_- = I_- T^{-1}.
+    T\bm{\alpha}\bm{\alpha}^\dagger T^\dagger - 
+    \left(T^*\bm{\alpha}^*\bm{\alpha}^T T^T\right)^T
+    &= I_-\\
+    T\bm{\alpha}\bm{\alpha}^\dagger T^\dagger - T((\bm{\alpha}^\dagger)^T\bm{a}^T)^T T^\dagger &= I_-\\
+    T\left(\bm{\alpha}\bm{\alpha}^\dagger - \left( (\bm{\alpha}^\dagger)^T \bm{\alpha}^T \right)^T\right)T^\dagger &= I_-\\
+\end{aligned}
+\end{equation}
+Using that the original operators satisfy the commutation relations as in \autoref{eq:bosonic-commutation} we finnaly get
+\begin{equation}
+    T I_-T^\dagger = I_-
 \end{equation}
 Hence~\eqref{eq:Omega} implies
 \begin{equation}
     \label{eq:para-diag}
-    T(I_- \Lambda) T^{-1} = I_- \Omega.
+    T(I_- \Lambda) T^{-1} = I_- \Omega,
 \end{equation}
-By diagonalizing $I_- \Lambda$ we obtain the spectrum of the
+which is diagnoal, and shows that by diagonalizing $I_- \Lambda$ we may obtain the energy spectrum of the
 Hamiltonian~\eqref{eq:Hq}.
 
 \section{Path Integral Formulation}
@@ -148,19 +160,43 @@ When combining the path integral formulation developed in REFERENCE with the Sch
     Z = \int \prod_{i\alpha, k}\frac{d\phi_{i\alpha}^k d\phi^{k*}_{i\alpha}}{2\pi i}\delta(b^\dagger_{i\alpha} b_{i\alpha}-2S)\text{exp}\left\{-\int d\tau\sum_{i\alpha}\phi^{*}_{i\alpha}\partial_\tau\phi_{i\alpha}-H[\phi^*, \phi]\right\}.
 \end{equation}
 
-As one now has turned the bosonic operators $b_{i\alpha}$ to fields $\phi_{i\alpha}$, it is now convenient to parametrise the fields using Euler Angles, as this gives a clear classical physical interpretation of the spins. Defining
+As one now has turned the bosonic operators $b_{i\alpha}$ to fields $\phi_{i\alpha}$, it is now convenient to parametrise the fields using Euler Angles $\{\theta,\psi,\phi'\}$, as this gives a clear classical physical interpretation of the spins. Defining
 \begin{align}
-    \phi_\uparrow &= \sqrt{2S}\:\text{exp}\{i(\psi-\phi)/2\}\cos(\theta/2),\\
-    \phi_\downarrow &= \sqrt{2S}\:\text{exp}\{i(\psi+\phi)/2\}\sin(\theta/2)
+    \phi_\uparrow &= \sqrt{2S}\:\text{exp}\{i(\psi-\phi')/2\}\cos(\theta/2),\\
+    \phi_\downarrow &= \sqrt{2S}\:\text{exp}\{i(\psi+\phi')/2\}\sin(\theta/2)
 \end{align}
 enforces the constraint and the spin vector becomes
 \begin{equation}
     \label{eq:spin-vector}
     \bm{S_i} = \frac{1}{2} b_{i\alpha}^\dagger \bm{\sigma}_{\alpha\beta} b_{i\alpha}
-        = S(\sin\theta_i \cos\phi_i, \sin\theta_i \sin\phi_i, \cos\theta_i)^T
+        = S(\sin\theta_i \cos\phi_i', \sin\theta_i \sin\phi_i', \cos\theta_i)^T = S\bm{N_i}
 \end{equation}
 Notice how $S_i^2 = S^2$ now, not $S(S+1)$, which shows how the coherent state path integral has turned our theory semi-classical.
 
+From \autoref{eq:partition_function_coherent_schwinger} we may identify the Berry phase expression
+\begin{equation}
+    \label{eq: Berry Phase Coherent Boson}
+    \sum_{i}\int d\tau\phi_{i\alpha}^*\partial_\tau\phi_{i\alpha},
+\end{equation}
+and we want to express it with the new Euler Angles, and then later with the unit vectors $\bm{N_i}$. We see that
+\begin{equation}
+    \partial_\tau\phi_{\alpha} = \frac{i}{2}(\partial_\tau\psi\:\mp\:\partial_\tau\phi')
+    \phi_{\alpha}+\sqrt{2S}\:\text{exp}\{i(\psi-\phi')/2\}\frac{\partial_\tau\theta}{2}
+    \left\{\begin{array}{c}
+    -\sin(\theta/2)\\
+    \cos(\theta/2)
+    \end{array}\right\},
+\end{equation}
+where the upper part is for $\alpha = \uparrow$, and the lower part is for $\alpha = \downarrow$. From this we see that
+\begin{align}
+    \phi_\alpha^*\partial_\tau\phi_\alpha &= \frac{i}{2}\partial_\tau\psi b^\dagger_\alpha b_\alpha -\frac{i}{2}\partial_\tau\phi'[b^\dagger_\uparrow b_\uparrow - b^\dagger_\downarrow b_\downarrow]\\
+    &=iS\partial_\tau\psi -iS\partial_\tau\phi'\cos(\theta).
+\end{align}
+When inserted into the Berry phase expression in \autoref{eq: Berry Phase Coherent Boson} we get a total derivative, which may be neglected, thus leaving us with
+\begin{equation}
+    \label{eq: Berry phase coherent Boson Euler Angles}
+    -iS\sum_{i}\int d\tau\partial_\tau\phi_i'\cos(\theta_i).
+\end{equation}
 
 \section{Kondo Coupling}
 
@@ -188,3 +224,161 @@ which means that
     H_- = \frac{1}{2}J_K\sum_{j, \lambda, \lambda'} c^\dagger_{i,\lambda}\sigma^+_{\lambda\lambda'}c_{i, \lambda '}S_j^-,
 \end{equation}
 for $H_K = H_z + H_+ + H_-$.
+
+\section{Recreation of Kasper Thesis}
+
+We start with the Hamiltonian
+
+\begin{equation}
+    \label{eq: Kasper Hamiltonian}
+    H = \sum_{j}J \bm{S}_{j}\cdot\bm{S}_{j+2}-\bm{D}\cdot(\bm{S}_j\times\bm{S}_{j+1}),
+\end{equation}
+which describes a simple odd-parity magnet. We have $J>0$, which ensures a next-nearest antiferromagnetic interaction, and for simplicity we orient $\bm{D}$ along the positive $\bm{y}$-direction. We also chose our classical ground state to lie in the $xz$ plane.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[>=stealth, line width=6pt, blue!70!black]
+        \draw[->] (0,-0.6) -- (0,0.6);
+        \draw[->] (1.1,0) -- (2.3,0);
+        \draw[->] (3.4,0.6) -- (3.4,-0.6);
+        \draw[->] (5.7,0) -- (4.5,0);
+    \end{tikzpicture}
+    \caption[Magnetic unit cell]{The magnetic unit cell of the ground state of
+    the one-dimensional odd-parity magnet under consideration.}
+    \label{fig:unit-cell-kasper}
+\end{figure}
+
+\subsection{Linear Spin Wave Theory}
+
+From \autoref{fig:unit-cell-kasper} we see that the classical ground state of the Hamiltonian given in \autoref{eq: Kasper Hamiltonian} consists of 4 spins which align in their own direction. We thus introduce 4 sublattices $\mu$, each with their own local frame where the classical spin ground state lies in the $z$ direction. We express the spins in these local frames as $\tilde{\bm{S}}_{j,\mu}$ for the spin $\bm{S}_j$ in the rotated local frame for the corresponding sublattice $\mu$. To linear order in the Holstein-Primakoff transformation we may then write
+
+\begin{equation}
+\label{eq: Kasper Holstein Primakoff Linear rotated}
+    \tilde{\bm{S}}_{j,\mu} = \left(\frac{\sqrt{2S}}{2}(a^\dagger_{j,\mu}+a_{j,\mu}), \frac{\sqrt{2S}}{2i}(a_{j,\mu}^\dagger-a_{j,\mu}), S-a_{j,\mu}^\dagger a_{j,\mu}\right)
+\end{equation}
+
+As the local frame between $\mu$ and $\mu+2$ is rotated $\pi$ around the $y$ axis we get
+
+\begin{equation}
+    \bm{S}_{j}\cdot \bm{S}_{j+2} = \tilde{S}_{j,\mu}^y\cdot\tilde{S}_{j+2,\mu+2}^y-\tilde{S}_{j,\mu}^x\cdot\tilde{S}_{j+2,\mu+2}^x-\tilde{S}_{j,\mu}^z\cdot\tilde{S}_{j+2,\mu+2}^z
+\end{equation}
+which, using \autoref{eq: Kasper Holstein Primakoff Linear rotated}, we may write as
+\begin{equation}
+    S(a_{j,\mu}^\dagger a_{j,\mu}+a_{j+2,\mu+2}^\dagger a_{j+2,\mu+2} - a_{j,\mu}^\dagger a_{j+2,\mu+2}^\dagger- a_{j,\mu} a_{j+2,\mu+2}) - S^2 + \mathcal{O}(a^4)
+    % -a_{j,\mu}^\dagger a_{j,\mu}a_{j+2,\mu+2}^\dagger a_{j+2,\mu+2}
+\end{equation}
+As the local frame between $\mu$ and $\mu + 2$ is roated $\pi/2$ around the y axis we get
+\begin{equation}
+    [\bm{S}_{j}\times\bm{S}_{j+1}]^y = (S_{j}^zS_{j+1}^x-S_j ^xS_{j+1}^z) = (\tilde{S}_j^z\tilde{S}_{j+1}^z + \tilde{S}_{j}^x\tilde{S}_{j+1}^x)
+\end{equation}
+such that the full Hamiltonian in \autoref{eq: Kasper Hamiltonian} may be written to linear Spin-Wave theory as
+\begin{equation}
+\begin{aligned}
+    H &=
+    JS\sum_{j} (a_{j}^\dagger a_{j}+a_{j+2}^\dagger a_{j+2} - a_{j}^\dagger a_{j+2}^\dagger- a_{j} a_{j+2})\\
+   &+ DS\sum_j\left(a_{j}^\dagger a_j+a_{j+1}^\dagger a_{j+1} -\frac{1}{2}(a_ja_{j+1}+a_j^\dagger a_{j+1}^\dagger+a_j^\dagger a_{j+1}+a_ja_{j+1}^\dagger)\right)
+\end{aligned}
+\end{equation}
+
+up to an additive constant $C$. Here we have dropped the unneccesary $\mu$ in the notation for simplicity. If we rather distinguish between the different creation/annihilation operators using the unit cell $r$ and the sublattice $\mu$, we may write the Hamiltonian as
+\begin{equation}
+    H = \sum_r H_{\text{intra}}(r)+\sum_{r}H_\text{inter}(r,r+1)
+\end{equation}
+Using this notation, we get
+\begin{equation}
+\begin{aligned}
+    H_\text{intra}(r) &= (2JS+2DS)\sum_\mu a_{r,\mu}^\dagger a_{r,\mu}\\
+    &-JS\sum_{\alpha = 1}^2\left(a_{r,\alpha}^\dagger a_{r,\alpha+2}^\dagger+a_{r,\alpha} a_{r,\alpha+2}\right)\\
+    &-\frac{DS}{2}\sum_{\alpha = 1}^3\left(a_{r,\alpha}^\dagger a_{r,\alpha+1}^\dagger + a_{r,\alpha}a_{r,\alpha+1}^\dagger + a_{r,\alpha}^\dagger a_{r,\alpha+1} + a_{r,\alpha}a_{r,\alpha+1}\right).
+\end{aligned}
+\end{equation}
+and
+\begin{equation}
+\begin{aligned}
+    H_\text{inter}(r,r+1) &= -JS\left(
+    a_{r,3}^\dagger a_{r+1,1}^\dagger +
+    a_{r,4}^\dagger a_{r+1,2}^\dagger +
+    a_{r,3}a_{r+1,1} + 
+    a_{r,4}a_{r+1,2}
+    \right)\\
+    &-\frac{DS}{2}\left(
+    a_{r,4}^\dagger a_{r+1,1}^\dagger +
+    a_{r,4} a_{r+1,1}^\dagger +
+    a_{r,4}^\dagger a_{r+1,1} +
+    a_{r,4}a_{r+1,1}
+    \right)
+\end{aligned}
+\end{equation}
+Introducing the fourier transform
+\begin{equation}
+    a_{q,\mu} := \sum_r a_{r,\mu}\text{exp}\{-iqr\},
+\end{equation}
+and it's adjoint 
+\begin{equation}
+    a_{q,\mu}^\dagger = \sum_r  a_{r,\mu}^\dagger\text{exp}\{iqr\},
+\end{equation}
+we may write
+\begin{equation}
+\begin{aligned}
+    \sum_{r}H_\text{intra}(r) &= \frac{2JS+2DS}{N}\sum_{\mu,q} a_{q,\mu}^\dagger a_{q,\mu}\\
+    &-\frac{JS}{N}\sum_q\sum_{\alpha = 1}^2\left(a_{q,\alpha}^\dagger a_{-q,\alpha+2}^\dagger+a_{q,\alpha} a_{-q,\alpha+2}\right)\\
+    &-\frac{DS}{2N}\sum_q\sum_{\alpha = 1}^3\left(a_{q,\alpha}^\dagger a_{-q,\alpha+1}^\dagger +
+    a_{q,\alpha}a_{q,\alpha+1}^\dagger +
+    a_{q,\alpha}^\dagger a_{q,\alpha+1} +
+    a_{q,\alpha}a_{-q,\alpha+1}\right),
+\end{aligned}
+\end{equation}
+and
+\begin{equation}
+\begin{aligned}
+    \sum_rH_\text{inter}(r,r+1) &= -\frac{JS}{N}\sum_q \text{exp}\{iq\Delta\}\left(
+    a_{-q,3}^\dagger a_{q,1}^\dagger +
+    a_{-q,4}^\dagger a_{q,2}^\dagger +
+    a_{q,3}a_{-q,1} + 
+    a_{q,4}a_{-q,2}
+    \right)\\
+    &-\frac{DS}{2N}\sum_q\text{exp}\{iq\Delta\}\left(
+    a_{-q,4}^\dagger a_{q,1}^\dagger +
+    a_{q,4} a_{q,1}^\dagger +
+    a_{-q,4}^\dagger a_{-q,1} +
+    a_{q,4}a_{-q,1}
+    \right)
+\end{aligned}
+\end{equation}
+where $\Delta = 4a$ is the distance between two neighbouring unit cells, such that with
+\begin{equation}
+    H = \sum_{q>0} H(q),
+\end{equation}
+where
+\begin{equation}
+    H(q) = \bm{\alpha}^\dagger \Lambda(q) \bm{\alpha}
+\end{equation}
+with
+\begin{equation}
+    \label{eq:alpha}
+    \bm{\alpha} = \begin{pmatrix} \mathbf{a}_q \\ (\mathbf{a}_{-q}^\dagger)^T \end{pmatrix}, \quad
+    \mathbf{a}_q = (a_{q,1}, \dots, a_{q,m})^T,
+\end{equation}
+we get
+\begin{equation}
+    \Lambda(q) =\frac{1}{N}
+    \begin{pmatrix} A(q) & B(q) \\ B(q) & A(q) \end{pmatrix} = \frac{1}{N}\begin{pmatrix} A(q) & B(q) \\ B^*(-q) & A^T(-q) \end{pmatrix}
+\end{equation}
+where
+\begin{equation}
+    A(q) = S\begin{pmatrix}
+        2(J+D) & -\frac{D}{2} & 0 & -\frac{D}{2}\text{exp}\{iq\Delta\}\\
+        -\frac{D}{2} & 2(J+D) & \frac{-D}{2} & 0\\
+        0 & -\frac{D}{2} & 2(J+D) & -\frac{D}{2}\\
+        -\frac{D}{2}\text{exp}\{-iq\Delta\} & 0 & -\frac{D}{2} & 2(J+D)
+    \end{pmatrix}
+\end{equation}
+\begin{equation}
+    B(q) = S\begin{pmatrix}
+        0 & -\frac{D}{2} & -J(1+e^{iq\Delta}) & -\frac{D}{2}e^{iq\Delta}\\
+        -\frac{D}{2} & 0 & -\frac{D}{2} & -J(1+e^{iq\Delta})\\
+        -J(1+e^{-iq\Delta}) & -\frac{D}{2} & 0 & -\frac{D}{2}\\
+        -\frac{D}{2}e^{-iq\Delta} & -J(1+e^{-iq\Delta}) & -\frac{D}{2} & 0
+    \end{pmatrix}.
+\end{equation}
+Notice how both $A(q)$ and $B(q)$ are hermitian.
