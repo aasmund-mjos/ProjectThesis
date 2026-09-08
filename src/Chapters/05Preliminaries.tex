@@ -381,4 +381,39 @@ where
         -\frac{D}{2}e^{-iq\Delta} & -J(1+e^{-iq\Delta}) & -\frac{D}{2} & 0
     \end{pmatrix}.
 \end{equation}
-Notice how both $A(q)$ and $B(q)$ are hermitian.
+Notice how both $A(q)$ and $B(q)$ are hermitian. We may now find the magnon modes by diagnoalising $\Lambda I_-$.
+
+\subsection{Diagonalisation/Eigenvalue Techniques}
+
+Suppose you have a $2n\times 2n$ matrix $\Lambda$ of the form
+\begin{equation}
+    \Lambda = \begin{pmatrix} A & B \\ -B & -A \end{pmatrix},
+\end{equation}
+where $A$ and $B$ are $n\times n$ matrices. By introducing the unitary transformation
+\begin{equation}
+    T :=\frac{1}{\sqrt{2}}\begin{pmatrix} I & I \\ I & -I \end{pmatrix} = T^\dagger = T^{-1},
+\end{equation}
+we may define the different matrices $N, X$ and $Y$ as such
+\begin{equation}
+    N := T\Lambda T = \begin{pmatrix}
+        0 & A-B \\
+        A+B & 0
+    \end{pmatrix} =
+    \begin{pmatrix}
+        0 & X\\
+        Y & 0
+    \end{pmatrix}.
+\end{equation}
+As N is constructed from a unitary transformation from $\Lambda$, $N$ and $\Lambda$ share the same eigenvalues. By applying the unitary transformation $I_-$ on $N$ we see that the eigenvalues come in $\pm$ pairs since
+\begin{equation}
+    I_-NI_- = -N,
+\end{equation}
+and so $N$ shares eigenvalues with $-N$. We may also write down 2 coupled equations for the general eigenvector $(\bm{u}^T,\bm{v}^T)^T$
+\begin{equation}
+    X\bm{v} = \lambda \bm{u}\quad\text{and}\quad Y\bm{u} = \lambda \bm{v},
+\end{equation}
+which when inserted into one another yields
+\begin{equation}
+    XY\bm{\bm{u}} = \lambda^2\bm{u}\quad\text{and}\quad YX\bm{v} = \lambda^2\bm{v}.
+\end{equation}
+It is then sufficient to find the eigenvalues $\lambda^2$ of the $n\times n$ matrices $(A-B)(A+B)$ or $(A+B)(A-B)$ in order to find the eigenvalues $\pm \lambda$ for the $2n\times 2n$ matrix $\Lambda$
