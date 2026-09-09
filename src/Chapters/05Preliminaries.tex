@@ -92,6 +92,7 @@ Hamiltonian~\eqref{eq:Hq}.
 
 Since we are now working with bosons, and bosonic creation/annihilation operators, it seems natural to try out the path integral formulation using the boson coherent states. Let's take the partition function $Z$ defined as such
 \begin{equation}
+\label{eq:partition_function_coherent_start}
     Z = \text{Tr}(\text{exp}\{-\beta H\}) = \int \prod_{\mu}\frac{d\phi_{\mu} d\phi^*_{\mu}}{2\pi i}\text{exp}\{-\sum_{\mu}\phi_{\mu}\phi^*_{\mu}\}\langle\phi|\text{exp}\{-\beta H\}|\phi\rangle,
 \end{equation}
 and divide the exp$\{-\beta H\}$ into equal steps $\epsilon = \beta /M$ such that
@@ -131,7 +132,7 @@ Expressing the sum $\epsilon\sum_{k}$ as $\int d\tau$ and $\partial_\tau\phi = \
 \label{eq:partition_function_coherent}
     Z = \int \prod_{\mu, k}\frac{d\phi_{\mu}^k d\phi^{k*}_{\mu}}{2\pi i}\text{exp}\left\{-\int d\tau\sum_{\mu}\phi^{*}_{\mu}\partial_\tau\phi_{\mu}-H[\phi^*, \phi]\right\}.
 \end{equation}
-
+It's worth explicitly noting that since we in the starting expression in \autoref{eq:partition_function_coherent_start} for the partition function take the trace, we have the periodicity condition $\phi(\tau = \beta) = \phi(\tau = 0)$
 \section{Schwinger Bosons}
 
 The Scwinger boson representation of the spin operators is a different way of representing the spin operators as bosonic creation and annihilation operators than Holstein-Primakoff. It introduces two bosonic operators $b_\uparrow$ and $b_\downarrow$ per site, however the expression is quite simple. With the Schwinger boson representation
@@ -198,32 +199,95 @@ When inserted into the Berry phase expression in \autoref{eq: Berry Phase Cohere
     -iS\sum_{i}\int d\tau\partial_\tau\phi_i'\cos(\theta_i).
 \end{equation}
 
-\section{Kondo Coupling}
+We now introduce a new coordinate $u$, which can be thought of as "turning" off/on the original parameter. There are many ways we could have done this, but we define
 
-We have the Kondo Coupling
 \begin{equation}
-    \label{eq: Kondo coupling}
-    H_K := \frac{1}{2}J_K\sum_{j, \lambda, \lambda',\alpha} c^\dagger_{i,\lambda}\sigma^\alpha_{\lambda\lambda'}c_{i, \lambda '}S_j^\alpha.
+    \bm{N}_i(u = 1, \tau) = \bm{N}_i(\tau)\quad\text{and}\quad\bm{N}_i(u = 0, \tau) = (1,0,0)^T
 \end{equation}
-By dividing up the $\alpha$ summation, we can get a $S^+, S^-$ and $S^z$ part.
+
+In other words, when $u = 0$, $\bm{N}_i$ does not depend on $\tau$ at all, and when $u = 1$, $\bm{N}_i$ is equal to it's original value one integrates the partition function over. As stated before we have the periodicity condition $\phi(\tau=\beta) = \phi(\tau = 0)$, which implies $\bm{N}(u,\beta) = \bm{N}(u,0)$. This means that we may look on the pre-image of the $\bm{N}$ map as the disk with $u$ representing the radius extending from $0$ to $1$, and $\tau$ represent the polar angle with $\beta \sim 2\pi$. Since $\partial_\tau \bm{N}_i(u = 0, \tau) = 0$ we know that $\partial_\tau \phi_i(u = 0, \tau) = 0$, which enables us to write the first term as a total derivative
 \begin{align}
-    H_K &= \frac{1}{2}J_K\sum_{j, \lambda, \lambda'} c^\dagger_{i,\lambda}c_{i, \lambda '}\sum_{\alpha}\sigma^\alpha_{\lambda\lambda'}S_j^\alpha.
+    \int d\tau \cos\theta_i\partial_\tau\phi_i &= \int d\tau du\partial_u(\cos\theta_i\partial_\tau\phi_i)\\
+    &= \int d\tau du \partial_\tau\partial_u\phi_i \cos\theta_i - \int d\tau du \partial_u\theta_i\sin\theta_i\partial_\tau\phi_i
 \end{align}
-Notice how the last bit reads $\boldsymbol{\sigma}_{\lambda\lambda'}\cdot \boldsymbol{S}$. Since $\sigma^\alpha_{\lambda\lambda'}$ is just a number, and therefore obviously commutes with any $S_{j}^\alpha$, we can do the same transformation for $\boldsymbol{\sigma}\cdot \boldsymbol{S}$ as for $\boldsymbol{S_i}\cdot \boldsymbol{S_j}$, namely to use its \{+,-,$z$\}, and not \{$x,y,z$\} indices. The key difference is that $S^\pm$ is defined as $S^x\pm iS^y$ whilst $\sigma^\pm$ is defined with an extra half, namely $\sigma^\pm := \frac{1}{2}(\sigma^x\pm i \sigma^y)$, so we get
-\begin{align}
-    \boldsymbol{S}_{i}\cdot\boldsymbol{S}_j = \frac{1}{2}[S_i^+S_j^- + S_i^-S_j^+] + S_i^zS_j^z \quad\rightarrow\quad \boldsymbol{\sigma}\cdot\boldsymbol{S} = \sigma^+S^- + \sigma^-S^+ + \sigma^z S^z
-\end{align}
-which means that
+where on the first term we may do a partial integration of $\tau$ leaving us with
 \begin{equation}
-    H_z = \frac{1}{2}J_K\sum_{j, \lambda, \lambda'} c^\dagger_{i,\lambda}\sigma^z_{\lambda\lambda'}c_{i, \lambda '}S_j^z,
+   \int d\tau\, \cos\theta_i \partial_\tau \phi_i
+        = \int d\tau\, du\, \sin\theta_i (\partial_\tau \theta_i \partial_u \phi_i - \partial_u \theta_i \partial_\tau \phi_i)
 \end{equation}
+
+Now we recognise the expression  $\sin\phi_i(\partial_\tau \theta_i \partial_u \phi_i - \partial_u \theta_i \partial_\tau \phi_i)$  as $\bm{N}_i\cdot(\partial_\tau\bm{N_i\times\partial_u\bm{N}_i)}$, which let's us write the Berry Phase term as
 \begin{equation}
-    H_+ = \frac{1}{2}J_K\sum_{j, \lambda, \lambda'} c^\dagger_{i,\lambda}\sigma^-_{\lambda\lambda'}c_{i, \lambda '}S_j^+,
+    -i4\pi S\sum_{i}W_0[\bm{N}_i]
 \end{equation}
+with
 \begin{equation}
-    H_- = \frac{1}{2}J_K\sum_{j, \lambda, \lambda'} c^\dagger_{i,\lambda}\sigma^+_{\lambda\lambda'}c_{i, \lambda '}S_j^-,
+    \label{eq: Wess-Zumino action}
+    W_0[\bm{N_i}] = \frac{1}{8\pi} \int d\tau\, d u\, \epsilon^{\mu\nu} \bm{N}_i \cdot (\partial_\mu \bm{N}_i \times \partial_\nu \bm{N}_i).
 \end{equation}
-for $H_K = H_z + H_+ + H_-$.
+
+We have thus ended up with an integral over a set equivalent to the disk. To show how parametrising $\bm{N}$ differently for different $u$-values doesn't change the physics, we look at the phase difference between two different $\bm{N}$ maps. We may look on the two maps as having two different sets of pre-images $D$ and $D'$. As these maps must have the same value at the border $u = 1$, we may create a third set $D\cup D'$, which is homeomorphic to $S^2$. One may "see" this from the fact that there is no border anymore. My physical picture of this homeomorphism is that one morphs the circles to be half-spheres, and then glues the borders together, creating one full sphere $S^2$.Thus the phase difference may be expressed as such
+\begin{equation}
+    \begin{aligned}
+        W_0[\bm{N}]-W_0[\bm{N}'] &= \int_D d^2x\frac{1}{8\pi}\epsilon^{\mu\nu}\bm{N}\cdot(\partial_\mu\bm{N}\times\partial_\nu\bm{N})\\
+        &- \int_{D'} d^2x\frac{1}{8\pi}\epsilon^{\mu\nu}\bm{N}'\cdot(\partial_\mu\bm{N}'\times\partial_\nu\bm{N}')\\
+        &=\int_{D\cup D'}d^2x\frac{1}{8\pi}\epsilon^{\mu\nu}\bm{\tilde{N}}\cdot(\partial_\mu\bm{\tilde{N}}\times\partial_\nu\bm{\tilde{N}}),
+    \end{aligned}
+\end{equation}
+where $\bm{\tilde{N}}$ is the map that sends a point $\bm{p}$ to $\bm{N}(\bm{p})$ if $p\in D$ and to $\bm{N}'(\bm{p})$ if $p\in D'$. The minus sign before the $D'$ integral is resolved by the orientation of the two sets $D$ and $D'$, as they need to be opposite in order for the edges to coincide, and the homeomorphism to $S^2$ to hold. One may see that if one changes the coordinates, for example in order to transform the integral to be over $S^2$, the measure $d^2x$ combined with the derivatives $\partial_u$ and $\partial_\tau$ nicely combine to keep the integral independent of the coordinates chosen. We change the coordinates of the expression as such
+\begin{equation}
+\begin{aligned}
+    \int_{D\cup D'}d^2x\frac{1}{8\pi}\epsilon^{\mu\nu}\bm{\tilde{N}}\cdot(\partial_\mu\bm{\tilde{N}}\times\partial_\nu\bm{\tilde{N}})
+    &=\int_{D\cup D'}d^2x\frac{1}{4\pi}\bm{\tilde{N}}\cdot(\partial_\tau\bm{\tilde{N}}\times\partial_u\bm{\tilde{N}})\\&= \int_{S^2}d^2x'\left|\frac{\partial(u,\tau)}{\partial (u',\tau')}\right|\frac{1}{4\pi}\bm{\tilde{N}}\cdot(\partial_\tau\bm{\tilde{N}}\times\partial_u\bm{\tilde{N}}),
+\end{aligned}
+\end{equation}
+which when inserting the new coordinates derivatives gives us
+\begin{equation}
+\begin{aligned}
+    &\int_{S^2}d^2x'\left|\frac{\partial(u,\tau)}{\partial (u',\tau')}\right|\frac{1}{4\pi}\bm{\tilde{N}}\cdot\left(
+    \big(\frac{\partial\tau'}{\partial \tau}\partial_{\tau'}\bm{\tilde{N}}+\frac{\partial u'}{\partial \tau}\partial_{u'}\bm{\tilde{N}}\big)
+    \times
+    \big(\frac{\partial\tau'}{\partial  u}\partial_{\tau'}\bm{\tilde{N}}+\frac{\partial u'}{\partial u}\partial_{u'}\bm{\tilde{N}}\big)
+    \right)=\\
+    &\int_{S^2}d^2x'\left|\frac{\partial(u,\tau)}{\partial (u',\tau')}\right|\frac{1}{4\pi}\bm{\tilde{N}}\cdot\left(
+    \frac{\partial\tau'}{\partial \tau}\frac{\partial u'}{\partial u}\partial_{\tau'}\bm{\tilde{N}}\times\partial_{u'}\bm{\tilde{N}} + \frac{\partial u'}{\partial \tau}\frac{\partial\tau'}{\partial u }\partial_{u'}\bm{\tilde{N}}\times\partial_{\tau'}\bm{\tilde{N}}
+    \right)=\\
+    &\int_{S^2}d^2x'\left|\frac{\partial(u,\tau)}{\partial (u',\tau')}\right|\frac{1}{4\pi}\left(\frac{\partial\tau'}{\partial \tau}\frac{\partial u'}{\partial u}-\frac{\partial u'}{\partial \tau}\frac{\partial\tau'}{\partial u }\right)\bm{\tilde{N}}\cdot\left(\partial_{\tau'}\bm{\tilde{N}}\times\partial_{u'}\bm{\tilde{N}}\right).
+\end{aligned}
+\end{equation}
+We can recognise the expression in the first parenthesis as the inverse Jacobian determinant, which results in the final expression
+\begin{equation}
+\label{eq:winding_number_s2}
+    \int_{S^2}d^2x\frac{1}{4\pi}\bm{\tilde{N}}\cdot(\partial_\tau\bm{\tilde{N}}\times\partial_u\bm{\tilde{N}}) = \int_{S^2}d^2x\frac{1}{8\pi}\epsilon^{\mu\nu}\bm{\tilde{N}}\cdot(\partial_\mu\bm{\tilde{N}}\times\partial_\nu\bm{\tilde{N}})
+\end{equation}
+showing that the integral is invariant under a change of coordinates. We may also recognise the expression in \autoref{eq:winding_number_s2} as the winding number for the map $\bm{\tilde{N}}$, which must be an integer $m$. For half-integer or integer $S = \frac{n}{2}$, the phase difference between the two parameterisations is thus $2\pi nm$, which doesn't contribute to the action or the partition function. 
+
+% \section{Kondo Coupling}
+
+% We have the Kondo Coupling
+% \begin{equation}
+%     \label{eq: Kondo coupling}
+%     H_K := \frac{1}{2}J_K\sum_{j, \lambda, \lambda',\alpha} c^\dagger_{i,\lambda}\sigma^\alpha_{\lambda\lambda'}c_{i, \lambda '}S_j^\alpha.
+% \end{equation}
+% By dividing up the $\alpha$ summation, we can get a $S^+, S^-$ and $S^z$ part.
+% \begin{align}
+%     H_K &= \frac{1}{2}J_K\sum_{j, \lambda, \lambda'} c^\dagger_{i,\lambda}c_{i, \lambda '}\sum_{\alpha}\sigma^\alpha_{\lambda\lambda'}S_j^\alpha.
+% \end{align}
+% Notice how the last bit reads $\boldsymbol{\sigma}_{\lambda\lambda'}\cdot \boldsymbol{S}$. Since $\sigma^\alpha_{\lambda\lambda'}$ is just a number, and therefore obviously commutes with any $S_{j}^\alpha$, we can do the same transformation for $\boldsymbol{\sigma}\cdot \boldsymbol{S}$ as for $\boldsymbol{S_i}\cdot \boldsymbol{S_j}$, namely to use its \{+,-,$z$\}, and not \{$x,y,z$\} indices. The key difference is that $S^\pm$ is defined as $S^x\pm iS^y$ whilst $\sigma^\pm$ is defined with an extra half, namely $\sigma^\pm := \frac{1}{2}(\sigma^x\pm i \sigma^y)$, so we get
+% \begin{align}
+%     \boldsymbol{S}_{i}\cdot\boldsymbol{S}_j = \frac{1}{2}[S_i^+S_j^- + S_i^-S_j^+] + S_i^zS_j^z \quad\rightarrow\quad \boldsymbol{\sigma}\cdot\boldsymbol{S} = \sigma^+S^- + \sigma^-S^+ + \sigma^z S^z
+% \end{align}
+% which means that
+% \begin{equation}
+%     H_z = \frac{1}{2}J_K\sum_{j, \lambda, \lambda'} c^\dagger_{i,\lambda}\sigma^z_{\lambda\lambda'}c_{i, \lambda '}S_j^z,
+% \end{equation}
+% \begin{equation}
+%     H_+ = \frac{1}{2}J_K\sum_{j, \lambda, \lambda'} c^\dagger_{i,\lambda}\sigma^-_{\lambda\lambda'}c_{i, \lambda '}S_j^+,
+% \end{equation}
+% \begin{equation}
+%     H_- = \frac{1}{2}J_K\sum_{j, \lambda, \lambda'} c^\dagger_{i,\lambda}\sigma^+_{\lambda\lambda'}c_{i, \lambda '}S_j^-,
+% \end{equation}
+% for $H_K = H_z + H_+ + H_-$.
 
 \section{Recreation of Kasper Thesis}
 
