@@ -481,3 +481,94 @@ which when inserted into one another yields
     XY\bm{\bm{u}} = \lambda^2\bm{u}\quad\text{and}\quad YX\bm{v} = \lambda^2\bm{v}.
 \end{equation}
 It is then sufficient to find the eigenvalues $\lambda^2$ of the $n\times n$ matrices $(A-B)(A+B)$ or $(A+B)(A-B)$ in order to find the eigenvalues $\pm \lambda$ for the $2n\times 2n$ matrix $\Lambda$
+
+\subsection{Nonlinear Sigma Model for Odd-parity Magnetism}
+
+We start with the path integral representation of the partition function for our system
+\begin{equation}
+    Z = \int D\bm{N}\delta(\bm{N}^2-1)\text{exp}\{-S(\{\bm{N}_i\})\},
+\end{equation}
+with the action
+\begin{equation}
+    S(\{\bm{N}_i\}) = -i4\pi S\sum_i W_0(N_i) + \int d\tau H(\{\bm{N}_i\})
+\end{equation}
+We will now seperate the 1D chain into two 2D chains, such that the antiferromagnetic coupling is intrachain, and the DM coupling is interchain. Therefore we will specify the subchain by $\alpha\in\{1,2\}$ and the subchain index by $i$, resulting in the following Hamiltonian
+
+\begin{equation}
+\label{eq:hamiltonian_subchain_seperated}
+    H(\{\bm{N}_i\}) = \sum_{\alpha,i} S^2 J \bm{N}_{\alpha,i} \cdot \bm{N}_{\alpha,i+1}
+        - S^2 \sum_i \bm{D} \cdot \bm{N}_{1,i} \times \bm{N}_{2,i} + \bm{D} \cdot \bm{N}_{2,i} \times \bm{N}_{1,i+1},
+\end{equation}
+
+We parametrize the vectors $\bm{N}_{\alpha,i}$ by
+\begin{equation}
+\label{eq:néel_para}
+    \bm{N}_{\alpha,i} = (-1)^i\sqrt{1-(2a \bm{l}_{\alpha,i})^2}\bm{n}_{\alpha,i}+2a\bm{l}_{\alpha,i}
+\end{equation}
+with the following constraints
+\begin{equation}
+    \bm{n}_{\alpha,i}\cdot\bm{l}_{\alpha,i} = 0,\quad \bm{n}_{\alpha,i}^2 = 0
+\end{equation}
+as the lattice spacing for each subchain is not $2a$, and $\bm{n}_{\alpha,i}$ are the Néel fields, and $\bm{l}_{\alpha,i}$ are the canting fields. We want to integrate out the canting fields, as they are supposed to grasp the high energy fluctuations. Note that we do not use the einstein summmation convention in this section.
+
+We start the procedure by investigating the intrachain term in the Hamiltonian in \autoref{eq:hamiltonian_subchain_seperated}. Inserting the parameterisation in \ref{eq:néel_para} we get
+
+\begin{equation}
+    \bm{N}_{\alpha,i}\cdot\bm{N}_{\alpha,i+1} =
+    \left((-1)^i\sqrt{1-(2a \bm{l}_{\alpha,i})^2}\bm{n}_{\alpha,i}+2a\bm{l}_{\alpha,i}\right)
+    \cdot
+    \left(
+    (-1)^{i+1}\sqrt{1-(2a \bm{l}_{\alpha,i+1})^2}\bm{n}_{\alpha,i}+2a\bm{l}_{\alpha,i+1}
+    \right).
+\end{equation}
+We wish to go to second order in $a$, which means that we may safely insert the ist order expansion of $\sqrt{1-x}\approx1-\frac{x}{2}$ for $x\propto a^2$, as any higher order terms automatically go beyond our limit. Thus, we get
+\begin{equation}
+\begin{aligned}
+    \bm{N}_{\alpha,i}\cdot\bm{N}_{\alpha,i+1} =&(-1)\left[1-\frac{1}{2}(2a)^2\left(\bm{l}_{\alpha,i}^2+\bm{l}_{\alpha,i+1}^2\right)\right]\bm{n}_{\alpha,i}\cdot \bm{n}_{\alpha,i+1}+\\
+    &(-1)^i2a\left[\bm{n}_{\alpha,i}\cdot\bm{l}_{\alpha,i+1}-\bm{n}_{\alpha,i+1}\cdot\bm{l}_{\alpha,i}\right] +4a^2\bm{l}_{\alpha,i}\cdot\bm{l}_{\alpha,i+1}+\mathcal{O}(a^3).
+\end{aligned}
+\end{equation}
+Expanding $f_{\alpha,i+1}$ as $x_{\alpha,i}+2a\partial_xf_{\alpha,i}+(2a)^2/2\partial_x^2f_{\alpha,i}+...$ for any "function" $f$ we get
+\begin{equation}
+    \bm{n}_{\alpha,i}\cdot\bm{n}_{\alpha,i+1} = \bm{n}_{\alpha,i}^2 + 2a^2\bm{n}_{\alpha,i}\cdot\partial_x^2\bm{n}_{\alpha,i}+\mathcal{O}(a^3)
+\end{equation}
+due to the constraint $\bm{n}_{\alpha,i}^2 = 1$. The term proportional to $(-1)^i$ may confidently be set to 0 as the $(-1)^i$, will produce a highly perfectly oscillating term, which is multiplied with a slowly smoothly varying term on the scale of $2a$ when taking the continuum limit. The continuum limit will naturally convert the sum to an integral as such$\sum_{i} \to\int\frac{dx}{2a}$. Thus we get
+\begin{equation}
+    \sum_{\alpha,i}S^2J\bm{N}_{\alpha,i}\cdot\bm{N}_{\alpha,i+1} \approx \sum_{\alpha}S^2J\int\frac{dx}{2a}\left[8a^2\bm{l}_{\alpha}^2-2a^2\bm{n}_{\alpha}\cdot\partial_x^2\bm{n}_{\alpha}\right]+C.
+\end{equation}
+We can now integrate the second term by parts, and remove the constant $C$ as it has no physical effect, whiich gives us
+\begin{equation}
+    H_\text{intra} = \sum_{\alpha}S^2 Ja\int dx\left[(\partial_x\bm{n}_\alpha)^2+4\bm{l}_{\alpha}^2\right].
+\end{equation}
+
+We will continue with the DMI terms. In a similar manner we get
+\begin{equation}
+\begin{aligned}
+    \bm{N}_{1,i}\times \bm{N}_{2,i} &= \left[1-\frac{1}{2}(2a)^2\left(\bm{l}_{1,i}^2+\bm{l}_{2,i}^2\right)\right]\bm{n}_{1,i}\times \bm{n}_{2,i}+\\
+    &(-1)^i2a\left[\bm{n}_{1,i}\times\bm{l}_{2,i}-\bm{n}_{2,i}\times\bm{l}_{1,i}\right] +4a^2\bm{l}_{1,i}\times\bm{l}_{2,i}+\mathcal{O}(a^3),
+\end{aligned}
+\end{equation}
+and
+\begin{equation}
+\begin{aligned}
+    \bm{N}_{2,i}\times \bm{N}_{1,i+1} &= \left[1-\frac{1}{2}(2a)^2\left(\bm{l}_{2,i}^2+\bm{l}_{1,i+1}^2\right)\right]\bm{n}_{1,i+1}\times \bm{n}_{2,i}+\\
+    &(-1)^i2a\left[\bm{n}_{2,i}\times\bm{l}_{1,i+1}+\bm{n}_{1,i+1}\times\bm{l}_{2,i}\right] +4a^2\bm{l}_{2,i}\times\bm{l}_{1,i+1}+\mathcal{O}(a^3).
+\end{aligned}
+\end{equation}
+We expand the expression $\bm{n}_{1,i+1}\times \bm{n}_{2,i}$ as
+\begin{equation}
+    \bm{n}_{1,i}\times \bm{n}_{2,i}+2a\partial_x\bm{n}_{1,i}\times\bm{n_{2,i}}+2a^2\partial_x^2\bm{n}_{1,i}\times\bm{n}_{2,i}+\mathcal{O}(a^3),
+\end{equation}
+and since $\bm{l}_{1,i+1}$ always appear at second order of $a$, we may simply switch it out with $\bm{l}_{1,i}$, resulting in
+\begin{equation}
+\begin{aligned}
+    \bm{N}_{1,i}\times \bm{N}_{2,i} + \bm{N}_{2,i}\times \bm{N}_{1,i+1} &= 2\left[1-\frac{1}{2}(2a)^2\left(\bm{l}_{1,i}^2+\bm{l}_{2,i}^2\right)\right]\bm{n}_{1,i}\times \bm{n}_{2,i}\\
+    &+
+    \left[2a\partial_x\bm{n}_{1,i}\times\bm{n_{2,i}}+2a^2\partial_x^2\bm{n}_{1,i}\times\bm{n}_{2,i}\right].
+\end{aligned}
+\end{equation}
+When taking the continuum limit, we get
+\begin{equation}
+    H_\text{inter} = S^2\bm{D}\cdot\int\frac{dx}{2a}\left[(2-4a^2(\bm{l}_{1}^2+\bm{l}_{2}^2))\bm{n}_{2}\times\bm{n}_1+2a\bm{n}_2\times\partial_x\bm{n}_1-2a^2\partial_x\bm{n}_2\times\partial_x\bm{n}_1\right],
+\end{equation}
+where we have performed one set of partial integration to get rid of the double derivative expression.
