@@ -260,7 +260,42 @@ We can recognise the expression in the first parenthesis as the inverse Jacobian
 \label{eq:winding_number_s2}
     \int_{S^2}d^2x\frac{1}{4\pi}\bm{\tilde{N}}\cdot(\partial_\tau\bm{\tilde{N}}\times\partial_u\bm{\tilde{N}}) = \int_{S^2}d^2x\frac{1}{8\pi}\epsilon^{\mu\nu}\bm{\tilde{N}}\cdot(\partial_\mu\bm{\tilde{N}}\times\partial_\nu\bm{\tilde{N}})
 \end{equation}
-showing that the integral is invariant under a change of coordinates. We may also recognise the expression in \autoref{eq:winding_number_s2} as the winding number for the map $\bm{\tilde{N}}$, which must be an integer $m$. For half-integer or integer $S = \frac{n}{2}$, the phase difference between the two parameterisations is thus $2\pi nm$, which doesn't contribute to the action or the partition function. 
+showing that the integral is invariant under a change of coordinates. We may also recognise the expression in \autoref{eq:winding_number_s2} as the winding number for the map $\bm{\tilde{N}}$, which must be an integer $m$. For half-integer or integer $S = \frac{n}{2}$, the phase difference between the two parameterisations is thus $2\pi nm$, which doesn't contribute to the action or the partition function.
+
+We may also calculate the variation $\delta W_0[\bm{N},\bm{\delta N}]$, which should only depend on the physical fields evaluated at $u=1$
+
+\begin{equation}
+\begin{aligned}
+    \delta W_0[\bm{N},\bm{\delta N}] &=
+    \frac{1}{4\pi}\int d\tau d u\{
+    \bm{\delta N}\cdot(\partial_\tau \bm{N}\times\partial_ u\bm{N})\\
+    &+\bm{N}\cdot(\partial_\tau\bm{\delta N}\times\partial_u \bm{N})\\
+    &+\bm{N}\cdot(\partial_\tau\bm{N}\times\partial_u \bm{\delta N})
+    \}.
+\end{aligned}
+\end{equation}
+We explicitly assume that $\bm{\delta N}$ is orthogonal to $\bm{N}$, and from $\bm{N}^2 = 1$, we know that $\partial_\tau\bm{N}$ and $\partial_u\bm{N}$ both are orthogonal to $\bm{N}$. As the vectors are situated in a 3D space, we know that they may then all be written as a linear combination of 2 vectors $\{\bm{v_1}, \bm{v_2}\}$ ($\bm{v}_1\cdot\bm{v}_2 = 0$) orthogonal to $\bm{N}$. From this we know that the triple product
+\begin{equation}
+\label{eq:triple_product_0}
+    \bm{\delta N}\cdot(\partial_\tau\bm{N}\times\partial_u\bm{N}) = 0
+\end{equation}
+as an expansion in terms of the 2 vectors $\{\bm{v_1}, \bm{v_2}\}$, yields at least two parallell vectors in place of $\bm{A}, \bm{B}$ or $\bm{C}$ in the triple product $\bm{A}\cdot(\bm{B}\times\bm{C})$. Thus using the cyclic property of the triple product, and the relation in \autoref{eq:triple_product_0} we get
+
+\begin{equation}
+\begin{aligned}
+    \delta W_0[\bm{N},\bm{\delta N}] &=
+    \frac{1}{4\pi}\int d\tau d u\{
+    \partial_\tau\bm{\delta N}\cdot(\partial_u \bm{N}\times\bm{N})+\partial_u \bm{\delta N}\cdot(\bm{N}\times\partial_\tau\bm{N})
+    \}\\
+    &=\frac{1}{4\pi}\int d\tau d u\{
+    -\bm{\delta N}\cdot\partial_\tau(\partial_u \bm{N}\times\bm{N})+\partial_u \bm{\delta N}\cdot(\bm{N}\times\partial_\tau\bm{N})\\
+    &=\frac{1}{4\pi}\int d\tau d u\{
+    \bm{\delta N}\cdot(\bm{N}\times\partial_\tau\partial_u \bm{N})+\partial_u \bm{\delta N}\cdot(\bm{N}\times\partial_\tau\bm{N})\\
+    &=\frac{1}{4\pi}\int d\tau du\partial_u\{\bm{\delta N}\cdot(\bm{N}\times\partial_\tau\bm{N})\}\\
+    &=\frac{1}{4\pi}\int d\tau\{\bm{\delta N}\cdot(\bm{N}\times\partial_\tau\bm{N})\},
+\end{aligned}
+\end{equation}
+where we between the first lines integrated by parts in $\tau$, and dropped the surface term, as we muct have periodicty in $\bm{N}(\tau=0) = \bm{N}(\tau = \beta)$.
 
 % \section{Kondo Coupling}
 
@@ -490,7 +525,7 @@ We start with the path integral representation of the partition function for our
 \end{equation}
 with the action
 \begin{equation}
-    S(\{\bm{N}_i\}) = -i4\pi S\sum_i W_0(N_i) + \int d\tau H(\{\bm{N}_i\})
+    S(\{\bm{N}_i\}) = -i4\pi S\sum_i W_0[\bm{N_i}] + \int d\tau H(\{\bm{N}_i\})
 \end{equation}
 We will now seperate the 1D chain into two 2D chains, such that the antiferromagnetic coupling is intrachain, and the DM coupling is interchain. Therefore we will specify the subchain by $\alpha\in\{1,2\}$ and the subchain index by $i$, resulting in the following Hamiltonian
 
@@ -509,6 +544,9 @@ with the following constraints
 \begin{equation}
     \bm{n}_{\alpha,i}\cdot\bm{l}_{\alpha,i} = 0,\quad \bm{n}_{\alpha,i}^2 = 0
 \end{equation}
+
+\subsubsection{Intrachain interaction}
+
 as the lattice spacing for each subchain is not $2a$, and $\bm{n}_{\alpha,i}$ are the Néel fields, and $\bm{l}_{\alpha,i}$ are the canting fields. We want to integrate out the canting fields, as they are supposed to grasp the high energy fluctuations. Note that we do not use the einstein summmation convention in this section.
 
 We start the procedure by investigating the intrachain term in the Hamiltonian in \autoref{eq:hamiltonian_subchain_seperated}. Inserting the parameterisation in \ref{eq:néel_para} we get
@@ -541,6 +579,8 @@ We can now integrate the second term by parts, and remove the constant $C$ as it
     H_\text{intra} = \sum_{\alpha}S^2 Ja\int dx\left[(\partial_x\bm{n}_\alpha)^2+4\bm{l}_{\alpha}^2\right].
 \end{equation}
 
+\subsubsection{Interchain interaction}
+
 We will continue with the DMI terms. In a similar manner we get
 \begin{equation}
 \begin{aligned}
@@ -571,4 +611,40 @@ When taking the continuum limit, we get
 \begin{equation}
     H_\text{inter} = S^2\bm{D}\cdot\int\frac{dx}{2a}\left[(2-4a^2(\bm{l}_{1}^2+\bm{l}_{2}^2))\bm{n}_{2}\times\bm{n}_1+2a\bm{n}_2\times\partial_x\bm{n}_1-2a^2\partial_x\bm{n}_2\times\partial_x\bm{n}_1\right],
 \end{equation}
-where we have performed one set of partial integration to get rid of the double derivative expression.
+where we have performed one set of partial integration to get rid of the double derivative.
+
+\subsubsection{Berry Phase}
+
+We start with the expression for the Wezz-Zummino action
+\begin{equation}
+    \label{eq: Wess-Zumino action again}
+    W_0[\bm{N}] = \frac{1}{8\pi} \int d\tau\, d u\, \epsilon^{\mu\nu} \bm{N} \cdot (\partial_\mu \bm{N} \times \partial_\nu \bm{N}),
+\end{equation}
+and the parametrisation in \autoref{eq:néel_para} expanded to first order in $a$ as such
+\begin{equation}
+    \bm{N}_{\alpha,i} = (-1)^i\bm{n}_{\alpha,i}+2a\bm{l}_{\alpha,i}
+\end{equation}
+where we may look at the $a$ dependent terms as a small perturbation to $(-1)^i\bm{n}_{\alpha,i}$. As the argument in the Wezz-Zummino action is the field $\bm{N}_{\alpha,i}$ evaluated at different times $\tau$, our fields $\bm{n}_{\alpha,i}$ must also be evaluated at different times. We may then write
+\begin{equation}
+    W_0[\bm{N}_{i,\alpha}] \approx (-1)^iW_0[\bm{n}_{i,\alpha}]+\delta W_0[2a\bm{l}_{\alpha,i}, (-1)^i\bm{n}_{\alpha,i}].
+\end{equation}
+where $\delta W_0[\bm{\delta N}, \bm{N}]$ is the variation of the Wess-Zumino action with respect to the infinitesimal deviation field $\bm{\delta N}$ evaluated with the argument $\bm{N}$. We calculated this quantity earlier in the preliminaries as
+\begin{equation}
+    \delta W_0[\bm{\delta N}, \bm{N}] = \frac{1}{4\pi}\int d\tau\{\bm{\delta N}\cdot(\bm{N}\times\partial_\tau\bm{N})\},
+\end{equation}
+which means that we get
+\begin{equation}
+    W_0[\bm{N}_{i,\alpha}] \approx (-1)^iW_0[\bm{n}_{i,\alpha}]+\frac{a}{2\pi}\int d\tau\{\bm{l}_{\alpha,i}\cdot(\bm{n}_{\alpha,i}\times\partial_\tau\bm{n}_{\alpha,i})\}
+\end{equation}
+As we sum over all lattice points, the first term may be written as
+\begin{equation}
+\begin{aligned}
+    \sum_{\alpha,i}(-1)^iW_0[\bm{n}_{i,\alpha}] &=\sum_{\alpha,i}W_0[\bm{n}_{\alpha,2i}]-W_0[\bm{n}_{\alpha,2i+1}]\\
+    &\approx\sum_{\alpha,i}-\delta W_0[2a\partial_x\bm{n}_{i,\alpha}, \bm{n}_{i,\alpha}]\\
+    &\approx-\sum_{\alpha,i}\frac{a}{2\pi}\int d\tau\{\partial_x\bm{n}_{\alpha,i}\cdot(\bm{n}_{\alpha,i}\times\partial_\tau\bm{n}_{\alpha,i})\}.
+\end{aligned}
+\end{equation}
+When we go to the continuum limit we get
+\begin{equation}
+    -i4\pi S\sum_{i,\alpha}W_0[\bm{N}_{\alpha,i}]\approx iS\sum_\alpha\int d\tau dx(\frac{\partial_x\bm{n}_{\alpha}}{2}-\bm{l}_{\alpha})\cdot(\bm{n}_{\alpha}\times\partial_\tau\bm{n}_{\alpha})
+\end{equation}
