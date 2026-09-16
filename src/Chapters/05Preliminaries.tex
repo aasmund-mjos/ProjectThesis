@@ -641,10 +641,255 @@ As we sum over all lattice points, the first term may be written as
 \begin{aligned}
     \sum_{\alpha,i}(-1)^iW_0[\bm{n}_{i,\alpha}] &=\sum_{\alpha,i}W_0[\bm{n}_{\alpha,2i}]-W_0[\bm{n}_{\alpha,2i+1}]\\
     &\approx\sum_{\alpha,i}-\delta W_0[2a\partial_x\bm{n}_{i,\alpha}, \bm{n}_{i,\alpha}]\\
-    &\approx-\sum_{\alpha,i}\frac{a}{2\pi}\int d\tau\{\partial_x\bm{n}_{\alpha,i}\cdot(\bm{n}_{\alpha,i}\times\partial_\tau\bm{n}_{\alpha,i})\}.
+    &\approx-\sum_{\alpha,i}\frac{a}{2\pi}\int d\tau\{\partial_x\bm{n}_{\alpha,i}\cdot(\bm{n}_{\alpha,i}\times\partial_\tau\bm{n}_{\alpha,i})\}
 \end{aligned}
 \end{equation}
 When we go to the continuum limit we get
 \begin{equation}
-    -i4\pi S\sum_{i,\alpha}W_0[\bm{N}_{\alpha,i}]\approx iS\sum_\alpha\int d\tau dx(\frac{\partial_x\bm{n}_{\alpha}}{2}-\bm{l}_{\alpha})\cdot(\bm{n}_{\alpha}\times\partial_\tau\bm{n}_{\alpha})
+    -i4\pi S\sum_{i,\alpha}W_0[\bm{N}_{\alpha,i}]\approx iS\sum_\alpha\int d\tau dx(\frac{\partial_x\bm{n}_{\alpha}}{2}-\bm{l}_{\alpha})\cdot(\bm{n}_{\alpha}\times\partial_\tau\bm{n}_{\alpha}).
+\end{equation}
+We may perform an integration by parts with respect to $x$ for the first term, leaving us with
+\begin{equation}
+    -i4\pi S\sum_{i,\alpha}W_0[\bm{N}_{\alpha,i}]\approx iS\sum_\alpha\int d\tau dx
+    \left(\frac{\bm{n}_\alpha}{2}\cdot(\partial_\tau\bm{n}_{\alpha}\times\partial_x\bm{n}_{\alpha})-\bm{l}_{\alpha}\cdot(\bm{n}_{\alpha}\times\partial_\tau\bm{n}_{\alpha})\right).
+\end{equation}
+
+There is quite a big difference between the behaviour of the two terms. The second is what we call a topological term, and does not contribute to the equations of motion. The vector map
+$\bm{n}_{\alpha}$ takes you from a point $(\tau,x)$ to a point $p$ in $S^2$. If we may identify the pre-image, the 2D Euclidean space-time as a set homeomorphic to the 2-sphere $S^2$, we recognise the integral
+\begin{equation}
+    iS\int d\tau dx
+    \frac{\bm{n}_\alpha}{2}\cdot(\partial_\tau\bm{n}_{\alpha}\times\partial_x\bm{n}_{\alpha})
+\end{equation}
+as $i2S\pi m$ where $m$ is the integer winding number for the map $\bm{n}_\alpha$ from $S^2$ to $S^2$. We may argue in a similar manner as in the preliminaries, as the integral doesn't depend on the coordinate system chosen for the initial set $S^2$. From the gradient expansion for the Hamiltonian, where one integrates over $(\partial_x\bm{n}_\alpha)^2$ we may see that for the action to remain finite, the map $\bm{n}_{\alpha}$ must be sent to a constant at both the positive and negative $x$-infinities, meaning we have two infinity points, regardless of the imaginary time $\tau$. We may therefore identify the pre-image as $S^2$ with $x$ playing the role of the azimuthal angle, and $\tau$ being analogous to the polar angle, such that we have two infinity-poles at $(x,\tau) = (\pm\infty,\tau)$. For integer spins, the contribution to the partition funciton, is therefore $\text{exp}\{2\pi i n\}$ for some integer $n$, and this topoloigcal term does therefore not contribute.
+
+\subsubsection{Integrating out the canting fields}
+
+From the gradient expansions above, we may write the partition function as 
+\begin{equation}
+    Z  = \int\prod_{\alpha}\mathcal{D}\bm{n}_{\alpha}\mathcal{
+    D}\bm{l}_{\alpha}\delta(\bm{n}_{\alpha}^2-1)\delta(\bm{n}_\alpha\cdot\bm{l}_\alpha)\text{exp}\{-S[\bm{n},\bm{l}]\}
+\end{equation}
+with the action
+\begin{equation}
+\begin{aligned}
+\label{eq:effective_action_with_canting_fields}
+    S[\bm{n},\bm{l}] &= \int d\tau dx\bigg\{
+    \sum_{\alpha}S^2 Ja\left[(\partial_x\bm{n}_\alpha)^2+4\bm{l}_{\alpha}^2\right]+\sum_{\alpha}2S^2a\bm{l}_\alpha^2\bm{D}\cdot(\bm{n}_1\times\bm{n}_2)\\
+    &+\sum_{\alpha\beta}\frac{S^2}{2}\bm{D}\cdot(a\epsilon_{\alpha\beta}\partial_x\bm{n}_\alpha\times\partial_x\bm{n}_\beta+\sigma^1_{\alpha\beta}\bm{n}_\alpha\times\partial_x\bm{n}_\beta-\frac{\epsilon_{\alpha\beta}}{a}\bm{n}_\alpha\times\bm{n}_\beta)\\
+    &+\sum_\alpha iS\left(\frac{\bm{n}_\alpha}{2}\cdot(\partial_\tau\bm{n}_{\alpha}\times\partial_x\bm{n}_{\alpha})-\bm{l}_{\alpha}\cdot(\bm{n}_{\alpha}\times\partial_\tau\bm{n}_{\alpha})\right)
+    \bigg\}.
+\end{aligned}
+\end{equation}
+We wish to integrate the $\bm{l}_\alpha$ fields using Gaussian integration, as the cantring fields only apper quadratically and linearly. The constraint $\bm{l}_\alpha\cdot\bm{n}_\alpha = 0$, means that for each discretised space-time we should only integrate over the two canting components orthogonal to $\bm{n}_\alpha$. Noticing that any component of $\bm{l}_\alpha$ parallell to $\bm{n}_\alpha$ doesn't contribute to the effective action, we see that we don't need to modify it. Thus, we may write the integrand in \autoref{eq:effective_action_with_canting_fields} as
+\begin{equation}
+    \sum_\alpha A_\alpha\bm{l}_\alpha^2+\sum_\alpha\bm{B}_\alpha\cdot\bm{l}_\alpha+C
+\end{equation}
+with
+\begin{equation}
+\label{eq:integrand_effective_action}
+    A := A_\alpha :=4S^2Ja+2S^2a\bm{D}\cdot(\bm{n}_1\times\bm{n}_2),
+\end{equation}
+\begin{equation}
+    \bm{B}_\alpha := -iS(\bm{n}_\alpha\times\partial_\tau\bm{n}_\alpha)
+\end{equation}
+and
+\begin{equation}
+\begin{aligned}
+    C &:= \sum_{\alpha}S^2 Ja(\partial_x\bm{n}_\alpha)^2+\sum_\alpha iS(\frac{\bm{n}_\alpha}{2}\cdot(\partial_\tau\bm{n}_{\alpha}\times\partial_x\bm{n}_{\alpha})\\
+    &+\sum_{\alpha\beta}\frac{S^2}{2}\bm{D}\cdot(a\epsilon_{\alpha\beta}\partial_x\bm{n}_\alpha\times\partial_x\bm{n}_\beta+\sigma^1_{\alpha\beta}\bm{n}_\alpha\times\partial_x\bm{n}_\beta-\frac{\epsilon_{\alpha\beta}}{a}\bm{n}_\alpha\times\bm{n}_\beta).
+\end{aligned}
+\end{equation}
+We may now complete the square, and write \autoref{eq:integrand_effective_action} as
+\begin{equation}
+    \sum_\alpha\left[A\left(\bm{l}_\alpha+\frac{\bm{B}_\alpha}{2A}\right)^2\right]+C-\sum_\alpha\frac{\bm{B}_\alpha^2}{4A}
+\end{equation}
+In other to have $A>0$ for all values of $\bm{n}_\alpha$, we require $|\bm{D}|<2J$. Let's assume this is the case, we may then perform the gaussian integral over $\bm{l}_\alpha$. This leavs us with a factor $\frac{1}{A^2}$ in the path integral per discretised cell of space-time, as there are four units of freedom since we have 2 values of $\alpha$ and 2 orthogonal components per value of $\alpha$. For the effective action we get in the integrand $C-\sum_\alpha\frac{\bm{B}_\alpha^2}{4A}$. It's worth noting that if we didn't have the DM interaction, the $\frac{1}{A^2}$ factor would have been a constant, such that we can easily ignore it, but as $A$ depends on space-time, this term requires further care. For the effective action we then get
+\begin{equation}
+    S[\bm{n}] = \int d\tau dx\left\{
+    \left(C-\sum_\alpha\frac{\bm{B}_\alpha^2}{4A}\right)+\frac{2\ln(A)}{2a\epsilon}
+    \right\} = S'+\delta S,
+\end{equation}
+where $\epsilon = \frac{\beta}{M}$ is the width of each discretisation in time. The effective action $S'$ may be written as
+\begin{equation}
+\begin{aligned}
+    S'[\bm{n}] &= \int dx d\tau\bigg\{
+    \sum_\alpha\frac{(\partial_\tau\bm{n}_\alpha)^2}{16Ja+8a\bm{D}\cdot(\bm{n}_1\times\bm{n}_2)}+\sum_\alpha S^2Ja(\partial_x\bm{n}_\alpha)^2\\
+    &+\sum_{\alpha\beta}\frac{S^2}{2}\bm{D}\cdot\left(
+    a\epsilon_{\alpha\beta}\partial_x\bm{n}_\alpha\times\partial_x\bm{n}_\beta
+    +\sigma^1_{\alpha\beta}\bm{n}_\alpha\times\partial_x\bm{n}_\beta-\frac{\epsilon_{\alpha\beta}}{a}\bm{n}_\alpha\times\bm{n}_\beta
+    \right)\\
+    &+\sum_\alpha\frac{iS}{2}\bm{n}_\alpha\cdot(\partial_\tau\times\partial_x\bm{n}_\alpha)
+    \bigg\},
+\end{aligned}
+\end{equation}by inserting $A,\bm{B}_\alpha$ and $C$. Performing a Wick Rotation $\tau\to it$ and writing the exponent $-S_\text{eff}\to iS_\text{eff}$, we see that terms with $n$ time derivatives aquire a factor of $-(-i)^n$ leaving us with
+\begin{equation}
+\begin{aligned}
+    S'[\bm{n}] &= \int dx dt\bigg\{
+    \sum_\alpha\frac{(\partial_t\bm{n}_\alpha)^2}{16Ja+8a\bm{D}\cdot(\bm{n}_1\times\bm{n}_2)}-\sum_\alpha S^2Ja(\partial_x\bm{n}_\alpha)^2\\
+    &-\sum_{\alpha\beta}\frac{S^2}{2}\bm{D}\cdot\left(
+    a\epsilon_{\alpha\beta}\partial_x\bm{n}_\alpha\times\partial_x\bm{n}_\beta
+    +\sigma^1_{\alpha\beta}\bm{n}_\alpha\times\partial_x\bm{n}_\beta-\frac{\epsilon_{\alpha\beta}}{a}\bm{n}_\alpha\times\bm{n}_\beta
+    \right)\\
+    &-\sum_\alpha\frac{S}{2}\bm{n}_\alpha\cdot(\partial_t\times\partial_x\bm{n}_\alpha)
+    \bigg\}.
+\end{aligned}
+\end{equation}
+
+\subsection{Spin-wave spectrum of the effective field theory}
+
+Ignoring the topological term we get the following expression for the Lagrangian Density
+\begin{equation}
+\begin{aligned}
+    \mathcal{L}[\bm{n}] &=
+    \sum_\alpha\frac{(\partial_t\bm{n}_\alpha)^2}{16Ja+8a\bm{D}\cdot(\bm{n}_1\times\bm{n}_2)}-\sum_\alpha S^2Ja(\partial_x\bm{n}_\alpha)^2\\
+    &-\sum_{\alpha\beta}\frac{S^2}{2}\bm{D}\cdot\left(
+    a\epsilon_{\alpha\beta}\partial_x\bm{n}_\alpha\times\partial_x\bm{n}_\beta
+    +\sigma^1_{\alpha\beta}\bm{n}_\alpha\times\partial_x\bm{n}_\beta-\frac{\epsilon_{\alpha\beta}}{a}\bm{n}_\alpha\times\bm{n}_\beta
+    \right).
+\end{aligned}
+\end{equation}
+As $\bm{D}$ is oriented along the $y$ direction, we want the product $\bm{n}_1\times\bm{n}_2$ to be oriented mainly along $\hat{y}$, so we solve the constrains $\bm{n}_\alpha^2 = 1$ by writing
+\begin{equation}
+\begin{aligned}
+    \bm{n}_1 = (\pi_1,\pi_2,\sqrt{1-\bm{\pi}^2})^T\\
+    \bm{n}_2 = (\sqrt{1-\bm{\phi}^2},\phi_1,\phi_2)^T
+\end{aligned}
+\end{equation}
+where the fields, $\phi_{i},\pi_j$ represent small fluctuations from the classical ground state. Expanding to second order in fluctuations we get
+\begin{equation}
+\begin{aligned}
+    \hat{y}\cdot(\bm{n}_1\times\bm{n}_2) =
+    \sqrt{1-\bm{\pi}^2}\sqrt{1-\bm{\phi}^2}-\pi_1\phi_2 &\approx 1-\frac{\bm{\pi}^2+\bm{\phi}^2}{2}-\pi_1\phi_2,\\
+    \hat{y}\cdot(\bm{n}_1\times\partial_u\bm{n}_2)\approx
+    \left(1-\frac{\bm{\pi}^2}{2}\right)
+    \left(-\frac{\partial_u\{\bm{\phi}^2\}}{2}\right)-\pi_1\partial_u\phi_2&\approx-\pi_1\partial_u\phi_2-\frac{\partial_u\{\phi_1^2+\phi_2^2\}}{2}\\
+    \hat{y}\cdot(\partial_u\bm{n}_1\times\partial_v\bm{n}_2)\approx
+    \left(\frac{\partial_u\{\bm{\pi}^2\}}{2}\right)
+    \left(\frac{\partial_v\{\bm{\phi}^2\}}{2}\right)-\partial_u\pi_1\partial_v\phi_2&\approx-\partial_u\pi_1\partial_v\phi_2\\
+    (\partial_u\bm{n}_1)^2\approx
+    (\partial_u\pi_1)^2+(\partial_u\pi_2)^2+\left(\frac{\partial_u\{\pi_1^2+\pi_2^2\}}{2}\right)^2&\approx(\partial_u\pi_1)^2+(\partial_u\pi_2)^2.
+\end{aligned}
+\end{equation}
+And the generalisation is trivial for $\bm{n}_1$ and $\bm{n}_2$ changing place in the expressions. Thus, to second order in fluctuations, we get
+\begin{equation}
+\begin{aligned}
+    \mathcal{L} &=
+    \frac{(\partial_t\pi_1)^2+(\partial_t\pi_2)^2+(\partial_t\phi_1)^2+(\partial_t\phi_2)^2}{16Ja+8a|\bm{D}|}\\
+    &-S^2Ja\left((\partial_x\pi_1)^2+(\partial_x\pi_2)^2+(\partial_x\phi_1)^2+(\partial_x\phi_2)^2\right)\\
+    &+S^2|\bm{D}|\left(
+    a\partial_x\pi_1\partial_x\phi_2
+    +\frac{\partial_x\{\phi_1^2+\phi_2^2-\pi_1^2-\pi_2^2\}}{4}+\frac{\pi_1\partial_x\phi_2-\phi_2\partial_x\pi_1}{2}\right)\\
+    &-\frac{S^2|\bm{D}|}{a}
+    \left(\pi_1\phi_2+\frac{1}{2}(\pi_1^2+\pi_2^2+\phi_1^2+\phi_2^2)\right)
+\end{aligned}
+\end{equation}
+We can write this with vector notation as
+\begin{equation}
+\begin{aligned}
+    \mathcal{L} &=
+    \frac{(\partial_t\bm{\pi})^2+(\partial_t\bm{\phi})^2}{16Ja+8a|\bm{D}|}
+    -S^2Ja\left((\partial_x\bm{\pi})^2+(\partial_x\bm{\phi})^2\right)\\
+    &+S^2|\bm{D}|\left(
+    a\partial_x\pi_1\partial_x\phi_2
+    +\frac{\bm{\phi}\cdot\partial_x\bm{\phi}-\bm{\pi}\cdot\partial_x\bm{\pi}+\pi_1\partial_x\phi_2-\phi_2\partial_x\pi_1}{2}\right)\\
+    &-\frac{S^2|\bm{D}|}{a}
+    \left(\pi_1\phi_2+\frac{1}{2}(\bm{\pi}^2+\bm{\phi}^2)\right)
+\end{aligned}
+\end{equation}
+\subsection{Equations of motion}
+As we are working with a Lagrangian density, where one gets the action by integrating over both time and space, the only difference in the derivation of the equations of motion for a parameter/field, using the principle of least action, is that one must perform partial derivatives with respect to both time and space, leaving us with the following equation of motion for a parameter/field $q$
+\begin{equation}
+    \frac{\partial \mathcal{L}}{\partial q}-
+    \partial_t\frac{\partial\mathcal{L}}{\partial(\partial_tq)}-
+    \partial_x\frac{\partial\mathcal{L}}{\partial(\partial_xq)} = 0.
+\end{equation}
+We can also that the terms $\bm{\phi}\cdot\partial_x\bm{\phi}$ and similar with $\bm{\phi}$, is a total derivative in $x$, and since the action integrates over $x$, neither total derivatives in $x$ or $t$ contribute to the equations of motion, so we may neglect such terms in the Lagrangian $\mathcal{L}$. Thus we may simplify, and investigate the Lagrangian
+\begin{equation}
+\begin{aligned}
+    \mathcal{L} &=
+    \frac{(\partial_t\bm{\pi})^2+(\partial_t\bm{\phi})^2}{16Ja+8a|\bm{D}|}
+    -S^2Ja\left((\partial_x\bm{\pi})^2+(\partial_x\bm{\phi})^2\right)\\
+    &+S^2|\bm{D}|\left(
+    a\partial_x\pi_1\partial_x\phi_2
+    +\frac{\pi_1\partial_x\phi_2-\phi_2\partial_x\pi_1}{2}\right)\\
+    &-\frac{S^2|\bm{D}|}{a}
+    \left(\pi_1\phi_2+\frac{1}{2}(\bm{\pi}^2+\bm{\phi}^2)\right)
+\end{aligned}
+\end{equation}
+We begin with investigating the simplest fluctuations $\pi_2$ and $\phi_1$, as they are are fluctuations in the $\hat{y}$ direction, and decoupled from the other fluctuations in the Lagrangian. From the Lagrangian we see that $\pi_2$ and $\phi_1$ should share the same equations of motion, as they appear in the same way, which gives us the equations of motion for $u\in\{\pi_2,\phi_1\}$
+\begin{equation}
+\label{eq:eqom_pi2phi1}
+    2S^2Ja\partial_x^2u -\frac{\partial_t^2u}{8Ja+4a|\bm{D}|}-\frac{S^2|\bm{D}|}{a}u = 0.
+\end{equation}
+which when fourier transformed gives the modes
+\begin{equation}
+    \left(\frac{\omega_{\hat{y}}^2}{8Ja+4a|\bm{D}|}-2S^2Jaq^2-\frac{S^2|\bm{D}|}{a}\right)\tilde{u} = 0.
+\end{equation}
+At last this gives ut the dispersion of the $\hat{y}$ modes
+\begin{equation}
+    \omega^2_{\hat{y}} = S^2\left(8J+4|\bm{D}|\right)\left(2Ja^2q^2+|\bm{D}|\right)
+\end{equation}
+The Euler-Lagrange equation for $\pi_1$ gives
+\begin{equation}
+\label{eq:eqom_pi1}
+    S^2|\bm{D}|\left(\partial_x\phi_2-a\partial_x^2\phi_2-\frac{\phi_2}{a}\right)+2S^2Ja\partial_x^2\pi_1 -\frac{\partial_t^2\pi_1}{8Ja+4a|\bm{D}|}-\frac{S^2|\bm{D}|}{a}\pi_1 = 0,
+\end{equation}
+whilst for $\phi_2$ we get
+\begin{equation}
+\label{eq:eqom_phi2}
+    S^2|\bm{D}|\left(-\partial_x\pi_1-a\partial_x^2\pi_1-\frac{\pi_1}{a}\right)+2S^2Ja\partial_x^2\phi_2 -\frac{\partial_t^2\phi_2}{8Ja+4a|\bm{D}|}-\frac{S^2|\bm{D}|}{a}\phi_2 = 0.
+\end{equation}
+Fourier Transforming equation \autoref{eq:eqom_pi1} and \ref{eq:eqom_phi2} gives
+\begin{equation}
+    \frac{S^2|\bm{D}|}{a}\left(iqa+(qa)^2-1\right)\tilde{\phi}_2+ \left(\frac{\omega^2}{8Ja+4a|\bm{D}|}-2S^2Jaq^2-\frac{S^2|\bm{D}|}{a}\right)\tilde{\pi}_1 = 0,
+\end{equation}
+and
+\begin{equation}
+    \frac{S^2|\bm{D}|}{a}\left(-iqa+(qa)^2-1\right)\tilde{\pi}_1+ \left(\frac{\omega^2}{8Ja+4a|\bm{D}|}-2S^2Jaq^2-\frac{S^2|\bm{D}|}{a}\right)\tilde{\phi}_2 = 0.
+\end{equation}
+As these equations are coupled as
+\begin{equation}
+    M\bm{v} =
+    \begin{pmatrix}
+        A & B\\
+        B & A^*
+    \end{pmatrix}
+    \begin{pmatrix}
+        \tilde{\phi}_2\\\tilde{\pi}_1
+    \end{pmatrix}= 0,
+\end{equation}we may find the dispersions $\omega$ by setting the determinant of the matrix $M$ to 0 which gives us the following relation for
+\begin{equation}
+    \left(\frac{\omega^2}{8Ja+4a|\bm{D}|}-2S^2Jaq^2-\frac{S^2|\bm{D}|}{a}\right)^2=
+    \left(\frac{S^2|\bm{D}|}{a}\right)^2\left(q^4a^4-q^2a^2+1
+    \right)
+\end{equation}
+We define
+\begin{equation}
+\begin{aligned}
+A^{-1} &= S^2|\bm{D}|(8J+4|\bm{D}|),\\
+B&=\frac{2Ja^2q^2}{|\bm{D}|}+1\quad\text{and}\\
+C&=q^4a^4-q^2a^2+1.
+\end{aligned}
+\end{equation}
+We may then simplify and write
+\begin{equation}
+    A^2(\omega^2)^2-2AB\omega^2+B^2-C = 0
+\end{equation}
+which has the solutions
+\begin{equation}
+    \omega^2 = \frac{2AB\pm\sqrt{4A^2B ^2-4A^2(B^2-C)}}{2A^2},
+\end{equation}
+which simplifies to
+\begin{equation}
+    \omega^2 = \frac{B\pm\sqrt{C}}{A}.
+\end{equation}
+Substituting back for $A$,$B$ and $C$, we get
+\begin{equation}
+    \omega^2 = S^2|\bm{D}|(8J+4|\bm{D}|)\left(
+    \frac{2J}{|\bm{D}|}q^2a^2+1\pm\sqrt{q^4a^4-q^2a^2+1}
+    \right)
+\end{equation}
+which we may write as
+\begin{equation}
+    \omega^2 = 4\left(2J+D\right)\left(2Jq^2a^2+D\pm\sqrt{q^4a^4-q^2a^2+1}\right)
 \end{equation}
