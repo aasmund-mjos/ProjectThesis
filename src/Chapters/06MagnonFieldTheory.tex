@@ -1,0 +1,84 @@
+In this section we will construct a Nonlinear Sigma Model for the Hamiltonian with next-nearest neighbour Heisenberg coupling, and DMI nearest neighbour DMI coupling. Starting from our system, described through the path integral field theory presented in the preliminaries, we wish to parametrise the four-spin unit cell $r$
+
+\begin{equation}
+    (\bm{S}_1, \bm{S}_2, \bm{S}_3, \bm{S}_3).
+\end{equation}
+We first try using new uniform and staggered combinations based on a symmetry guess
+\begin{equation}
+\label{eq:def_new_comb_spins}
+\begin{aligned}
+\bm{M}_r &= \frac{1}{4S}\left(\bm{S}_{1,r} + \bm{S}_{2,r} + \bm{S}_{3,r} + \bm{S}_{4,r}\right), \\[4pt]
+\bm{N}_{1,r} &= \frac{1}{2S}\left(\bm{S}_{1,r} - \bm{S}_{3,r}\right), \qquad
+\bm{N}_{2,r} = \frac{1}{2S}\left(\bm{S}_{2,r} - \bm{S}_{4,r}\right), \\[4pt]
+\bm{L}_r &= \frac{1}{4S}\left(\bm{S}_{1,r} - \bm{S}_{2,r} + \bm{S}_{3,r} - \bm{S}_{4,r}\right).
+\end{aligned}
+\end{equation}
+We have the Berry Phase term
+
+\begin{equation}
+    -i4\pi S\sum_{i,r}W_0[\bm{N}_{i,r}]
+\end{equation}
+with
+\begin{equation}
+    \label{eq: Wess-Zumino action}
+    W_0[\bm{N}] = \frac{1}{8\pi} \int d\tau\, d u\, \epsilon^{\mu\nu} \bm{N} \cdot (\partial_\mu \bm{N} \times \partial_\nu \bm{N}),
+\end{equation}
+and $\bm{N}_\mu = \bm{S}_\mu/S$. IN addition we have the Hamiltonian term
+\begin{equation}
+    \int d\tau H(\{\bm{N_i}\})
+\end{equation}
+with the Hamiltonian
+\begin{equation}
+\label{eq:ham_one_spin_basis}
+    H(\{\bm{N}\}) = S^2\sum_{i}J\bm{N}_i\cdot\bm{N}_{i+2}-\bm{D}\cdot(\bm{N}_i\times\bm{N}_{i+1})
+\end{equation}
+
+We invert the expressions in \autoref{eq:def_new_comb_spins} to get
+\begin{equation}
+\label{eq:inv_new_comb_spins}
+\begin{aligned}
+\bm{S}_{1,r} &= S\left(\bm{M}_r + \bm{L}_r + \bm{N}_{1,r}\right), \\[4pt]
+\bm{S}_{2,r} &= S\left(\bm{M}_r - \bm{L}_r + \bm{N}_{2,r}\right), \\[4pt]
+\bm{S}_{3,r} &= S\left(\bm{M}_r + \bm{L}_r - \bm{N}_{1,r}\right), \\[4pt]
+\bm{S}_{4,r} &= S\left(\bm{M}_r - \bm{L}_r - \bm{N}_{2,r}\right).
+\end{aligned}
+\end{equation}
+We rewrite the Hamiltonian in \autoref{eq:ham_one_spin_basis} with the four spin basis such that we get
+\begin{equation}
+    H(\{\bm{N}_i\}) = \sum_r H_\text{intra}(\{\bm{N}_{i,r}\})+\sum_r H_\text{inter}(\{\bm{N}_{i,r},\bm{N}_{i,{r+1}}\}),
+\end{equation}
+with
+\begin{equation}
+\begin{aligned}
+    H_\text{intra}(\{\bm{N}_{i,r}\}) &= JS^2\left[
+    \bm{N}_{1r}\cdot\bm{N}_{3r}+
+    \bm{N}_{2r}\cdot\bm{N}_{4r}
+    \right]\\
+    &+DS^2\cdot\left[
+    \bm{N}_{1r}\times\bm{N}_{2r}+
+    \bm{N}_{2r}\times\bm{N}_{3r}+
+    \bm{N}_{3r}\times\bm{N}_{4r}
+    \right],
+\end{aligned}
+\end{equation}
+and
+\begin{equation}
+    H_\text{inter}(\{\bm{N}_{i,r},\bm{N}_{i,{r+1}}\}) =
+    JS^2\left[
+    \bm{N}_{3r}\cdot\bm{N}_{1r+1}+
+    \bm{N}_{4r}\cdot\bm{N}_{2r+1}
+    \right]+S^2\bm{D}\cdot\bm{N}_{4r}\times\bm{N}_{1r+1}.
+\end{equation}
+We rewrite these expressions using the inverse transformation in \autoref{eq:inv_new_comb_spins} as
+\begin{equation}
+\begin{aligned}
+    H_\text{intra} &= JS^2(2\bm{M}^2+2\bm{L}^2-\bm{N}_1^2-\bm{N}_2^2)\\
+    &+S^2\bm{D}\cdot\left[
+    2\bm{L}\times\bm{M}+(\bm{N}_1+\bm{N}_2)\times\bm{M}+(\bm{N}_2-\bm{N}_1)\times\bm{L}+3\bm{N}_1\times\bm{N}_2
+    \right],
+\end{aligned}
+\end{equation}
+and
+\begin{equation}
+    H_\text{inter} = 
+\end{equation}

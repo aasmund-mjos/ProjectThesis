@@ -532,9 +532,8 @@ We will now seperate the 1D chain into two 2D chains, such that the antiferromag
 \begin{equation}
 \label{eq:hamiltonian_subchain_seperated}
     H(\{\bm{N}_i\}) = \sum_{\alpha,i} S^2 J \bm{N}_{\alpha,i} \cdot \bm{N}_{\alpha,i+1}
-        - S^2 \sum_i \bm{D} \cdot \bm{N}_{1,i} \times \bm{N}_{2,i} + \bm{D} \cdot \bm{N}_{2,i} \times \bm{N}_{1,i+1},
+        - S^2 \sum_i \bm{D} \cdot \bm{N}_{1,i} \times \bm{N}_{2,i} + \bm{D} \cdot \bm{N}_{2,i} \times \bm{N}_{1,i+1}.
 \end{equation}
-
 We parametrize the vectors $\bm{N}_{\alpha,i}$ by
 \begin{equation}
 \label{eq:néel_para}
@@ -544,10 +543,9 @@ with the following constraints
 \begin{equation}
     \bm{n}_{\alpha,i}\cdot\bm{l}_{\alpha,i} = 0,\quad \bm{n}_{\alpha,i}^2 = 0
 \end{equation}
+as the lattice spacing for each subchain is $2a$, and $\bm{n}_{\alpha,i}$ are the Néel fields, and $\bm{l}_{\alpha,i}$ are the canting fields. We want to integrate out the canting fields, as they are supposed to grasp the high energy fluctuations. Note that we do not use the einstein summmation convention in this section.
 
 \subsubsection{Intrachain interaction}
-
-as the lattice spacing for each subchain is not $2a$, and $\bm{n}_{\alpha,i}$ are the Néel fields, and $\bm{l}_{\alpha,i}$ are the canting fields. We want to integrate out the canting fields, as they are supposed to grasp the high energy fluctuations. Note that we do not use the einstein summmation convention in this section.
 
 We start the procedure by investigating the intrachain term in the Hamiltonian in \autoref{eq:hamiltonian_subchain_seperated}. Inserting the parameterisation in \ref{eq:néel_para} we get
 
@@ -703,13 +701,21 @@ We may now complete the square, and write \autoref{eq:integrand_effective_action
 \begin{equation}
     \sum_\alpha\left[A\left(\bm{l}_\alpha+\frac{\bm{B}_\alpha}{2A}\right)^2\right]+C-\sum_\alpha\frac{\bm{B}_\alpha^2}{4A}
 \end{equation}
-In other to have $A>0$ for all values of $\bm{n}_\alpha$, we require $|\bm{D}|<2J$. Let's assume this is the case, we may then perform the gaussian integral over $\bm{l}_\alpha$. This leavs us with a factor $\frac{1}{A^2}$ in the path integral per discretised cell of space-time, as there are four units of freedom since we have 2 values of $\alpha$ and 2 orthogonal components per value of $\alpha$. For the effective action we get in the integrand $C-\sum_\alpha\frac{\bm{B}_\alpha^2}{4A}$. It's worth noting that if we didn't have the DM interaction, the $\frac{1}{A^2}$ factor would have been a constant, such that we can easily ignore it, but as $A$ depends on space-time, this term requires further care. For the effective action we then get
+In order to have $A>0$ for all values of $\bm{n}_\alpha$, we require $|\bm{D}|<2J$. Let's assume this is the case, we may then perform the gaussian integral over $\bm{l}_\alpha$. This leavs us with a factor $\frac{1}{A^2}$ in the path integral per discretised cell of space-time, as there are four units of freedom since we have 2 values of $\alpha$ and 2 orthogonal components per value of $\alpha$. For the effective action we get in the integrand $C-\sum_\alpha\frac{\bm{B}_\alpha^2}{4A}$. It's worth noting that if we didn't have the DM interaction, the $\frac{1}{A^2}$ factor would have been a constant, such that we can easily ignore it, but as $A$ depends on space-time, this term requires further care. For the effective action we then get
 \begin{equation}
     S[\bm{n}] = \int d\tau dx\left\{
     \left(C-\sum_\alpha\frac{\bm{B}_\alpha^2}{4A}\right)+\frac{2\ln(A)}{2a\epsilon}
     \right\} = S'+\delta S,
 \end{equation}
-where $\epsilon = \frac{\beta}{M}$ is the width of each discretisation in time. The effective action $S'$ may be written as
+where $\epsilon = \frac{\beta}{M}$ is the width of each discretisation in time, and $2a$ the width of discretisation in space. As we need to have a cutoff in momentum space $\Lambda_k\sim\frac{1}{a}$, we should also have a cut off in frequency space $\frac{1}{\epsilon}\sim\Lambda_\omega\sim c\Lambda_k\sim \frac{4JSa}{a}=4JS$ for the magnon velocity $c=4JS$\footnote{Here found from the LSWT for $D \to 0$. The important factor, the proportionality to S stands however for different values of $D$ and $J$, so the argument for why we may drop the determinant term still stands.}. As we expand $\ln(1+x)\approx x$ to linear order we see that up to an additive constant
+\begin{equation}
+    \frac{2\ln(A)}{2a\epsilon}\sim\frac{S\bm{D}}{a}\cdot(\bm{n}_1\times\bm{n}_2),
+\end{equation}
+whilst a similar term in $S'[\bm{n}]$ is
+\begin{equation}
+    \frac{S^2\bm{D}}{a}\bm{n}_1\times\bm{n}_2
+\end{equation}
+As the coherent state functional assumes $S$ large, and approximates $S(S+1) = S^2$, it would be wrong to keep this $\mathcal{O}(S)$ term in our analysis. The effective action $S'$ may be written as
 \begin{equation}
 \begin{aligned}
     S'[\bm{n}] &= \int dx d\tau\bigg\{
