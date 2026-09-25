@@ -652,7 +652,7 @@ We may perform an integration by parts with respect to $x$ for the first term, l
     \left(\frac{\bm{n}_\alpha}{2}\cdot(\partial_\tau\bm{n}_{\alpha}\times\partial_x\bm{n}_{\alpha})-\bm{l}_{\alpha}\cdot(\bm{n}_{\alpha}\times\partial_\tau\bm{n}_{\alpha})\right).
 \end{equation}
 
-There is quite a big difference between the behaviour of the two terms. The second is what we call a topological term, and does not contribute to the equations of motion. The vector map
+There is quite a big difference between the behaviour of the two terms. The first is what we call a topological term, and does not contribute to the equations of motion. The vector map
 $\bm{n}_{\alpha}$ takes you from a point $(\tau,x)$ to a point $p$ in $S^2$. If we may identify the pre-image, the 2D Euclidean space-time as a set homeomorphic to the 2-sphere $S^2$, we recognise the integral
 \begin{equation}
     iS\int d\tau dx
@@ -707,7 +707,7 @@ In order to have $A>0$ for all values of $\bm{n}_\alpha$, we require $|\bm{D}|<2
     \left(C-\sum_\alpha\frac{\bm{B}_\alpha^2}{4A}\right)+\frac{2\ln(A)}{2a\epsilon}
     \right\} = S'+\delta S,
 \end{equation}
-where $\epsilon = \frac{\beta}{M}$ is the width of each discretisation in time, and $2a$ the width of discretisation in space. As we need to have a cutoff in momentum space $\Lambda_k\sim\frac{1}{a}$, we should also have a cut off in frequency space $\frac{1}{\epsilon}\sim\Lambda_\omega\sim c\Lambda_k\sim \frac{4JSa}{a}=4JS$ for the magnon velocity $c=4JS$\footnote{Here found from the LSWT for $D \to 0$. The important factor, the proportionality to S stands however for different values of $D$ and $J$, so the argument for why we may drop the determinant term still stands.}. As we expand $\ln(1+x)\approx x$ to linear order we see that up to an additive constant
+where $\epsilon = \frac{\beta}{M}$ is the width of each discretisation in time, and $2a$ the width of discretisation in space. As we need to have a cutoff in momentum space $\Lambda_k\sim\frac{1}{a}$, we should also have a cut off in frequency space $\frac{1}{\epsilon}\sim\Lambda_\omega\sim c\Lambda_k\sim \frac{4JSa}{a}=4JS$\footnote{Here using the magnon velocity $c=4JSa$ from the LSWT for $D \to 0$. The important factor, the proportionality to S stands however for different values of $D$ and $J$, so the argument for why we may drop the determinant term still stands.}. As we expand $\ln(1+x)\approx x$ to linear order we see that up to an additive constant
 \begin{equation}
     \frac{2\ln(A)}{2a\epsilon}\sim\frac{S\bm{D}}{a}\cdot(\bm{n}_1\times\bm{n}_2),
 \end{equation}
@@ -715,7 +715,7 @@ whilst a similar term in $S'[\bm{n}]$ is
 \begin{equation}
     \frac{S^2\bm{D}}{a}\bm{n}_1\times\bm{n}_2
 \end{equation}
-As the coherent state functional assumes $S$ large, and approximates $S(S+1) = S^2$, it would be wrong to keep this $\mathcal{O}(S)$ term in our analysis. The effective action $S'$ may be written as
+As the coherent state functional assumes $S$ large, and approximates $S(S+1) = S^2$, the determinant term is of the same relative order $\mathcal{O}(S^{-1})$ as corrections already disregarded in this thesis. Thus it would be inconsistent to keep the determinant term in our analysis. The effective action $S'$ may be written as
 \begin{equation}
 \begin{aligned}
     S'[\bm{n}] &= \int dx d\tau\bigg\{

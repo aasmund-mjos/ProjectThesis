@@ -1,20 +1,9 @@
-In this section we will construct a Nonlinear Sigma Model for the Hamiltonian with next-nearest neighbour Heisenberg coupling, and DMI nearest neighbour DMI coupling. Starting from our system, described through the path integral field theory presented in the preliminaries, we wish to parametrise the four-spin unit cell $r$
 
-\begin{equation}
-    (\bm{S}_1, \bm{S}_2, \bm{S}_3, \bm{S}_3).
-\end{equation}
-We first try using new uniform and staggered combinations based on a symmetry guess
-\begin{equation}
-\label{eq:def_new_comb_spins}
-\begin{aligned}
-\bm{M}_r &= \frac{1}{4S}\left(\bm{S}_{1,r} + \bm{S}_{2,r} + \bm{S}_{3,r} + \bm{S}_{4,r}\right), \\[4pt]
-\bm{N}_{1,r} &= \frac{1}{2S}\left(\bm{S}_{1,r} - \bm{S}_{3,r}\right), \qquad
-\bm{N}_{2,r} = \frac{1}{2S}\left(\bm{S}_{2,r} - \bm{S}_{4,r}\right), \\[4pt]
-\bm{L}_r &= \frac{1}{4S}\left(\bm{S}_{1,r} - \bm{S}_{2,r} + \bm{S}_{3,r} - \bm{S}_{4,r}\right).
-\end{aligned}
-\end{equation}
-We have the Berry Phase term
+In this section we will construct a Nonlinear Sigma Model for the Hamiltonian with next-nearest neighbour Heisenberg coupling, and DMI nearest neighbour DMI coupling.
 
+\section{Effective Action for Hamiltonian System}
+
+In the effective action we have the Berry Phase term
 \begin{equation}
     -i4\pi S\sum_{i,r}W_0[\bm{N}_{i,r}]
 \end{equation}
@@ -23,62 +12,180 @@ with
     \label{eq: Wess-Zumino action}
     W_0[\bm{N}] = \frac{1}{8\pi} \int d\tau\, d u\, \epsilon^{\mu\nu} \bm{N} \cdot (\partial_\mu \bm{N} \times \partial_\nu \bm{N}),
 \end{equation}
-and $\bm{N}_\mu = \bm{S}_\mu/S$. IN addition we have the Hamiltonian term
+and $\bm{N}_\mu = \bm{S}_\mu/S$. In addition we have the Hamiltonian term
 \begin{equation}
     \int d\tau H(\{\bm{N_i}\})
 \end{equation}
 with the Hamiltonian
 \begin{equation}
 \label{eq:ham_one_spin_basis}
-    H(\{\bm{N}\}) = S^2\sum_{i}J\bm{N}_i\cdot\bm{N}_{i+2}-\bm{D}\cdot(\bm{N}_i\times\bm{N}_{i+1})
+    H[\bm{N}] = S^2\sum_{i}J\bm{N}_i\cdot\bm{N}_{i+2}-\bm{D}\cdot(\bm{N}_i\times\bm{N}_{i+1}).
 \end{equation}
 
+\subsection{Parametrisation}
+
+Starting from our system, described through the path integral field theory presented in the preliminaries, we wish to parametrise the four-spin unit cell $r$
+\begin{equation}
+    (\bm{S}_1, \bm{S}_2, \bm{S}_3, \bm{S}_3).
+\end{equation}
+We first try using new uniform and staggered combinations based on a symmetry guess
+\begin{equation}
+\label{eq:def_new_comb_spins}
+\begin{aligned}
+\bm{l}_{1,r} &= \frac{1}{2S}\left(\bm{S}_{1,r} + \bm{S}_{3,r}\right), \qquad
+\bm{N}_{1,r} = \frac{1}{2S}\left(\bm{S}_{1,r} - \bm{S}_{3,r}\right),
+\\[4pt]
+\bm{l}_{2,r} &= \frac{1}{2S}\left(\bm{S}_{2,r} + \bm{S}_{4,r}\right), \qquad
+\bm{N}_{2,r} = \frac{1}{2S}\left(\bm{S}_{2,r} - \bm{S}_{4,r}\right).
+\end{aligned}
+\end{equation}
 We invert the expressions in \autoref{eq:def_new_comb_spins} to get
 \begin{equation}
 \label{eq:inv_new_comb_spins}
 \begin{aligned}
-\bm{S}_{1,r} &= S\left(\bm{M}_r + \bm{L}_r + \bm{N}_{1,r}\right), \\[4pt]
-\bm{S}_{2,r} &= S\left(\bm{M}_r - \bm{L}_r + \bm{N}_{2,r}\right), \\[4pt]
-\bm{S}_{3,r} &= S\left(\bm{M}_r + \bm{L}_r - \bm{N}_{1,r}\right), \\[4pt]
-\bm{S}_{4,r} &= S\left(\bm{M}_r - \bm{L}_r - \bm{N}_{2,r}\right).
+\bm{S}_{1,r} &= S\left(\bm{l}_{1,r} + \bm{N}_{1,r}\right), \qquad
+\bm{S}_{2,r} = S\left(\bm{l}_{2,r} + \bm{N}_{2,r}\right), \\[4pt]
+\bm{S}_{3,r} &= S\left(\bm{l}_{1,r} - \bm{N}_{1,r}\right), \qquad
+\bm{S}_{4,r} = S\left(\bm{l}_{2,r} - \bm{N}_{2,r}\right).
 \end{aligned}
 \end{equation}
+Wee see that imposing the constraints $|\bm{S}_{i,r}| = S$, together with the ortogonality between $\bm{l}_{1,\alpha}$ and $\bm{N}_{1,\alpha}$ from the definitions in \autoref{eq:def_new_comb_spins} leaves us with
+\begin{equation}
+    |\bm{N}_{\alpha,r}| = \sqrt{1-\bm{l}_{\alpha,r}^2}\;,
+\end{equation}
+which makes it natural to define
+\begin{equation}
+    \bm{n}_{\alpha,r} = \frac{\bm{N}_{\alpha,r}}{\sqrt{1-\bm{l}_{\alpha,r}^2}}.
+\end{equation}
+We may now write the inverted expressions in \autoref{eq:inv_new_comb_spins} as
+\begin{equation}
+\begin{aligned}
+    \bm{S}_{1,r} &= S\left(\bm{l}_{1,r} + \sqrt{1-\bm{l}_{1,r}^2}\bm{n}_{1,r}\right), \qquad
+    \bm{S}_{2,r} = S\left(\bm{l}_{2,r} + \sqrt{1-\bm{l}_{2,r}^2}\bm{n}_{2,r}\right), \\[4pt]
+    \bm{S}_{3,r} &= S\left(\bm{l}_{1,r} - \sqrt{1-\bm{l}_{1,r}^2}\bm{n}_{1,r}\right), \qquad
+    \bm{S}_{4,r} = S\left(\bm{l}_{2,r} - \sqrt{1-\bm{l}_{2,r}^2}\bm{n}_{2,r}\right).
+\end{aligned}
+\end{equation}
+It is worth noting that in the classical ground state the vectors $\bm{l}_{\alpha,r}$ are small, so they may be seen as small fluctuations.
+
+\subsection{Gradient Expansion of the Berry Phase}
+
+Inserting the parametrisations into the Wess-Zummino action
+\begin{equation}
+    W_0[\bm{N}] = \frac{1}{8\pi} \int d\tau\, d u\, \epsilon^{\mu\nu} \bm{N} \cdot (\partial_\mu \bm{N} \times \partial_\nu \bm{N}),
+\end{equation}
+We see that both $W_0[\bm{N}_{1}] + W_0[\bm{N}_{3}]$ and $W_0[\bm{N}_{2}] + W_0[\bm{N}_{4}]$ have the form
+\begin{equation}
+    W_0\left[\bm{l}_\alpha+\sqrt{1-\bm{l_\alpha^2}}\bm{n}_\alpha\right] + W_0\left[\bm{l}_\alpha-\sqrt{1-\bm{l_\alpha^2}}\bm{n}_\alpha\right].
+\end{equation}
+We may now notice that to second order in $\bm{l}_\alpha$, this expression may be approximated by
+\begin{equation}
+    \delta W_0[\bm{l}_\alpha,\bm{n}_\alpha]+\delta W_0[\bm{l}_\alpha, -\bm{n}_\alpha],
+\end{equation}
+with
+\begin{equation}
+    \delta W_0[\bm{\delta N}, \bm{N}] = \frac{1}{4\pi}\int d\tau\{\bm{\delta N}\cdot(\bm{N}\times\partial_\tau\bm{N})\},
+\end{equation}
+which is the variation in the Wezz-Summino action, which we calculated in the preliminaries.
+
+\subsection{Gradient Expansion of the Hamiltonian}
+
 We rewrite the Hamiltonian in \autoref{eq:ham_one_spin_basis} with the four spin basis such that we get
 \begin{equation}
-    H(\{\bm{N}_i\}) = \sum_r H_\text{intra}(\{\bm{N}_{i,r}\})+\sum_r H_\text{inter}(\{\bm{N}_{i,r},\bm{N}_{i,{r+1}}\}),
+    H[\bm{N}_i] = \sum_r H_\text{intra}[\bm{N}_{i,r}]+\sum_r H_\text{inter}[\bm{N}_{i,r},\bm{N}_{i,{r+1}}],
 \end{equation}
 with
 \begin{equation}
 \begin{aligned}
-    H_\text{intra}(\{\bm{N}_{i,r}\}) &= JS^2\left[
-    \bm{N}_{1r}\cdot\bm{N}_{3r}+
-    \bm{N}_{2r}\cdot\bm{N}_{4r}
+    H_\text{intra}[\bm{N}] &= JS^2\left[
+    \bm{N}_{1}\cdot\bm{N}_{3}+
+    \bm{N}_{2}\cdot\bm{N}_{4}
     \right]\\
-    &+DS^2\cdot\left[
-    \bm{N}_{1r}\times\bm{N}_{2r}+
-    \bm{N}_{2r}\times\bm{N}_{3r}+
-    \bm{N}_{3r}\times\bm{N}_{4r}
+    &-DS^2\cdot\left[
+    \bm{N}_{1}\times\bm{N}_{2}+
+    \bm{N}_{2}\times\bm{N}_{3}+
+    \bm{N}_{3}\times\bm{N}_{4}
     \right],
 \end{aligned}
 \end{equation}
 and
 \begin{equation}
-    H_\text{inter}(\{\bm{N}_{i,r},\bm{N}_{i,{r+1}}\}) =
+    H_\text{inter}[\bm{N}_{i,r},\bm{N}_{i,{r+1}}] =
     JS^2\left[
     \bm{N}_{3r}\cdot\bm{N}_{1r+1}+
     \bm{N}_{4r}\cdot\bm{N}_{2r+1}
-    \right]+S^2\bm{D}\cdot\bm{N}_{4r}\times\bm{N}_{1r+1}.
+    \right]-S^2\bm{D}\cdot\bm{N}_{4r}\times\bm{N}_{1r+1}.
 \end{equation}
-We rewrite these expressions using the inverse transformation in \autoref{eq:inv_new_comb_spins} as
-\begin{equation}
-\begin{aligned}
-    H_\text{intra} &= JS^2(2\bm{M}^2+2\bm{L}^2-\bm{N}_1^2-\bm{N}_2^2)\\
-    &+S^2\bm{D}\cdot\left[
-    2\bm{L}\times\bm{M}+(\bm{N}_1+\bm{N}_2)\times\bm{M}+(\bm{N}_2-\bm{N}_1)\times\bm{L}+3\bm{N}_1\times\bm{N}_2
-    \right],
-\end{aligned}
-\end{equation}
-and
-\begin{equation}
-    H_\text{inter} = 
-\end{equation}
+
+% We rewrite these expressions using the inverse transformation in \autoref{eq:inv_new_comb_spins} as
+% \begin{equation}
+% \begin{aligned}
+%     H_\text{intra} &= JS^2(2\bm{M}^2+2\bm{L}^2-\bm{N}_1^2-\bm{N}_2^2)\\
+%     &-S^2\bm{D}\cdot\left[
+%     2\bm{L}\times\bm{M}+(\bm{N}_1+\bm{N}_2)\times\bm{M}+(\bm{N}_2-\bm{N}_1)\times\bm{L}+3\bm{N}_1\times\bm{N}_2
+%     \right],
+% \end{aligned}
+% \end{equation}
+% and
+% \begin{equation}
+% \begin{aligned}
+%     H_\text{inter} &= JS^2(2\bm{M}^2+2\bm{L}^2-\bm{N}_1^2-\bm{N}_2^2)\\
+%     &+4aJS^2\bigg[
+%     (\bm{M}+\bm{L}-\bm{N}_1)\cdot\partial_r(\bm{M}+\bm{L}+\bm{N}_1)
+%     \\&+
+%     (\bm{M}-\bm{L}-\bm{N}_2)\times\partial_r(\bm{M}-\bm{L}+\bm{N}_2)
+%     \bigg]\\
+%     &-S^2\bm{D}\cdot\left[2\bm{M}\times\bm{L}+\bm{M}\times(\bm{N}_1+\bm{N}_2)+\bm{L}\times(\bm{N}_2-\bm{N}_1)+\bm{N}_1\times\bm{N}_2\right]\\
+%     &-4aS^2\bm{D}\cdot(\bm{M}-\bm{L}-\bm{N}_2)\times\partial_r(\bm{M}+\bm{L}+\bm{N}_1),
+% \end{aligned}
+% \end{equation}
+% such that the full Hamiltonian may be written as such
+% \begin{equation}
+% \label{eq:gradient_expanded_hamiltonian}
+% \begin{aligned}
+%     H &= H_\text{intra}+H_\text{inter}\\
+%     &=2JS^2(2\bm{M}^2+2\bm{L}^2-\bm{N}_1^2-\bm{N}_2^2)\\
+%     &+4S^2\bm{D}\cdot\bm{N}_1\times\bm{N}_2\\
+%     &+4aJS^2\bigg[
+%     2\bm{M}\cdot\partial_r\bm{M}+2\bm{L}\cdot\partial_r\bm{L}\\&+
+%     \bm{M}\cdot\partial_r(\bm{N}_1+\bm{N}_2)+\bm{L}\cdot\partial_r(\bm{N}_1-\bm{N}_2)\\
+%     &-\partial_r\bm{M}\cdot(\bm{N}_1+\bm{N}_2)-\partial_r\bm{L}\cdot(\bm{N}_1-\bm{N}_2)-\bm{N_1}\cdot\partial_r\bm{N}_1 -\bm{N_2}\cdot\partial_r\bm{N}_2
+%     \bigg]\\
+%     &+2aS^2\bm{D}\cdot\bigg[
+%     2\bm{M}\times\partial_r\bm{M}
+%     -2\bm{L}\times\partial_r\bm{L}\\
+%     &+2\bm{M}\times\partial_r(\bm{N}_1-\bm{N}_2)
+%     -2\bm{L}\times\partial_r(\bm{N}_1+\bm{N}_2)\\
+%     &-\bm{N}_1\times\partial_r\bm{N}_2-\bm{N}
+%     _2\times\partial_r\bm{N}_1
+%     \bigg].
+% \end{aligned}
+% \end{equation}
+
+% Suppose we define
+% \begin{equation}
+%     \bm{N}_\pm := \bm{N}_1\pm\bm{N}_2,
+% \end{equation}
+% then we may rewrite \autoref{eq:gradient_expanded_hamiltonian} as
+% \begin{equation}
+% \begin{aligned}
+%     H &= JS^2(4\bm{M}_1^2+4\bm{L}_1^2-\bm{N}_+^2-\bm{N}_-^2)+2S^2\bm{D}\cdot(\bm{N}_-\times\bm{N}_+)\\
+%     &+2aJS^2\bigg[
+%     4\bm{M}\cdot\partial_r\bm{M}
+%     +4\bm{L}\cdot\partial_r\bm{L}
+%     +4\bm{M}\cdot\partial_r\bm{N}_++4\bm{L}\cdot\partial_r\bm{N}_-\\
+%     &
+%     -\bm{N}_+\cdot\partial_r\bm{N}_+
+%     -\bm{N}_-\cdot\partial_r\bm{N}_-
+%     \bigg]\\
+%     &+aS^2\bm{D}\cdot\bigg[
+%     4\bm{M}\times\partial_r\bm{M}
+%     -4\bm{L}\times\partial_r\bm{L}
+%     +4\bm{M}\times\partial_r\bm{N}_-
+%     -4\bm{L}\times\partial_r\bm{N}_+\\
+%     &-\bm{N}_+\times\partial_r\bm{N}_+
+%     +\bm{N}_-\times\partial_r\bm{N}_-
+%     \bigg]
+% \end{aligned}
+% \end{equation}
+
