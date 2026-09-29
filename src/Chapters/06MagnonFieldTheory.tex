@@ -80,42 +80,276 @@ We see that both $W_0[\bm{N}_{1}] + W_0[\bm{N}_{3}]$ and $W_0[\bm{N}_{2}] + W_0[
 \end{equation}
 We may now notice that to second order in $\bm{l}_\alpha$, this expression may be approximated by
 \begin{equation}
-    \delta W_0[\bm{l}_\alpha,\bm{n}_\alpha]+\delta W_0[\bm{l}_\alpha, -\bm{n}_\alpha],
+    W_0[\bm{n}_\alpha]+\delta W_0[\bm{l}_\alpha,\bm{n}_\alpha]-W_0[\bm{n}_\alpha]+\delta W_0[\bm{l}_\alpha, -\bm{n}_\alpha] = 2\delta W_0[\bm{l}_\alpha, \bm{n}_\alpha],
 \end{equation}
 with
 \begin{equation}
     \delta W_0[\bm{\delta N}, \bm{N}] = \frac{1}{4\pi}\int d\tau\{\bm{\delta N}\cdot(\bm{N}\times\partial_\tau\bm{N})\},
 \end{equation}
-which is the variation in the Wezz-Summino action, which we calculated in the preliminaries.
+which is the variation in the Wezz-Summino action, which we calculated in the preliminaries. We here used that $W_0[-\bm{N}] = -W_0[\bm{N}]$, and treated $\bm{l}_\alpha$ as a small orthogonal variance to $\pm\bm{n}_\alpha$. In total, we may then take the continuum limit $\sum_{r} = \frac{1}{4a}\int dx$ in order to get
+\begin{equation}
+    -i4\pi S\sum_{i,r}W_0[\bm{N}_{i,r}]\approx\frac{-iS}{4a}\sum_{\alpha}\int d\tau \{4\bm{l}_\alpha\cdot\bm{n}_\alpha\times\partial_\tau\bm{n}_\alpha\}
+\end{equation}
 
 \subsection{Gradient Expansion of the Hamiltonian}
 
-We rewrite the Hamiltonian in \autoref{eq:ham_one_spin_basis} with the four spin basis such that we get
+We rewrite the Hamiltonian in \autoref{eq:ham_one_spin_basis} with the four spin basis into Heisenberg interaction terms and DMI terms as such
 \begin{equation}
-    H[\bm{N}_i] = \sum_r H_\text{intra}[\bm{N}_{i,r}]+\sum_r H_\text{inter}[\bm{N}_{i,r},\bm{N}_{i,{r+1}}],
+    H[\bm{N}_i] = \sum_r H_\text{H}(r)+\sum_r H_\text{DMI}(r),
 \end{equation}
 with
 \begin{equation}
 \begin{aligned}
-    H_\text{intra}[\bm{N}] &= JS^2\left[
-    \bm{N}_{1}\cdot\bm{N}_{3}+
-    \bm{N}_{2}\cdot\bm{N}_{4}
-    \right]\\
-    &-DS^2\cdot\left[
-    \bm{N}_{1}\times\bm{N}_{2}+
-    \bm{N}_{2}\times\bm{N}_{3}+
-    \bm{N}_{3}\times\bm{N}_{4}
-    \right],
+    H_\text{H}(r) &= J\left[
+    \bm{S}_{1,r}\cdot\bm{S}_{3,r}+
+    \bm{S}_{2,r}\cdot\bm{S}_{4,r}+
+    \bm{S}_{3,r}\cdot\bm{S}_{1,r+1}+
+    \bm{S}_{4,r}\cdot\bm{S}_{2,r+1}
+    \right],\\[4pt]
+    H_\text{DMI}(r) &= -\bm{D}\cdot\left[
+    \bm{S}_{1,r}\times\bm{S}_{2,r}+
+    \bm{S}_{2,r}\times\bm{S}_{3,r}+
+    \bm{S}_{3,r}\times\bm{S}_{4,r}+
+    \bm{S}_{4,r}\times\bm{S}_{1,r+1}
+    \right].
 \end{aligned}
+\end{equation}
+We taylor expand $\bm{N}_{i,r+1}$ around $\bm{N}_{i,r}$ for $i\in\{1,2,3,4\}$ to second order. We will keep terms to second order in $\bm{l}, \partial_x\bm{l}$ and $\bm{\partial_x}\bm{n}$. We first look at the zeroth order expansion in the gradients. For the Heisenberg interaction $H_\text{H}$, the zero'th order terms are 
+\begin{equation}
+J(
+    \bm{S}_{1}\cdot\bm{S}_{3}+
+    \bm{S}_{2}\cdot\bm{S}_{4}+
+    \bm{S}_{3}\cdot\bm{S}_{1}+
+    \bm{S}_{4}\cdot\bm{S}_{2}
+),
+\end{equation}
+which when we insert the parametrisation becomes
+\begin{equation}
+    2JS^2\sum_{\alpha}\left\{\bm{l}_\alpha^2-\bm{N}_\alpha^2\right\} = 4JS^2\sum_\alpha\bm{l}_\alpha^2 + C.
+\end{equation}
+For the DMI interaction $H_\text{DMI}$, the zero'th order terms are
+\begin{equation}
+\bm{D}\cdot(
+    \bm{S}_1\times \bm{S}_2+
+    \bm{S}_2\times \bm{S}_3+
+    \bm{S}_3\times \bm{S}_4+
+    \bm{S}_4\times \bm{S}_1
+),
+\end{equation}
+which becomes
+\begin{equation}
+    4S^2\bm{D}\cdot\bm{N}_1\times\bm{N}_2 \approx 4S^2\bm{D}\cdot\left(1-1/2\sum_\alpha\bm{l}_\alpha^2\right)\bm{n}_1\times\bm{n}_2.
+\end{equation}
+Here, we stopped the expansion in $\bm{l}_\alpha$ to second order. For the first order in gradients we get the Heisenberg terms
+\begin{equation}
+    4aJ(\bm{S}_3\cdot\partial_x\bm{S}_1+\bm{S}_4\cdot\partial_x\bm{S}_2)
+\end{equation}
+which becomes
+\begin{equation}
+\begin{aligned}
+    4aJS^2\sum_\alpha
+    (\bm{l}_\alpha-\bm{N}_\alpha)\cdot
+    \partial_x(\bm{l}_\alpha+\bm{N}_\alpha)
+    &= 8aJS^2\sum_\alpha\left\{
+    \partial_x\bm{N}_\alpha\cdot\bm{l}_\alpha
+    \right\}\\&\approx8aJS^2\sum_\alpha\left\{\partial_x\bm{n}_\alpha\cdot\bm{l}_\alpha\right\},
+\end{aligned}
+\end{equation}
+where I've dropped terms that are total derivatives, which means that one may write $A\partial_xB = -B\partial_xA$. We may do this as we take the continuum limit which converts the sum $\sum_{r}$ to the integral $\frac{1}{4a}\int dx$, which let's us see that total derivatives do not contribute. For the DMI first order terms we get
+\begin{equation}
+    4a\bm{D}\cdot(\bm{S}_4\times\partial_x\bm{S}_1),
+\end{equation}
+which becomes
+\begin{equation}
+\begin{aligned}
+    &4aS^2\bm{D}\cdot(
+    \bm{l}_1\times\partial_x\bm{l}_2
+    -\bm{N}_1\times\partial_x\bm{N}_2
+    +\bm{N}_1\times\partial_x\bm{l}_2-\bm{N}_2\times\partial_x\bm{l}_1)\:\approx\\
+    &4aS^2\bm{D}\cdot(
+    \bm{l}_1\times\partial_x\bm{l}_2-\bm{n}_1\times\partial_x\bm{n}_2+\bm{n}_1\times\partial_x\bm{l}_2-\bm{n}_2\times\partial_x\bm{l}_1
+    )\:\approx\\
+    &4aS^2\bm{D}\cdot(
+    \bm{l}_2\times\partial_x\bm{l}_1+\bm{l}_2\times\partial_x\bm{n}_1-\bm{l}_1\times\partial_x\bm{n}_2-\bm{n}_2\times\partial_x\bm{n}_1
+    ).
+\end{aligned}
+\end{equation}
+For the Heisenberg second order terms, we get
+\begin{equation}
+    8a^2J(\bm{S}_3\cdot\partial_x^2\bm{S}_1+\bm{S}_4\cdot\partial_x^2\bm{S}_2),
+\end{equation}
+which becomes
+\begin{equation}
+\begin{aligned}
+    8a^2J\sum_\alpha(\partial_x\bm{N}_\alpha)^2-(\partial_x\bm{l}_\alpha)^2&=
+    8a^2J\sum_\alpha\left(\partial_x\bm{n}_\alpha\sqrt{1-\bm{l}_\alpha^2}+\bm{n}_\alpha\partial_x\sqrt{1-\bm{l}_\alpha^2}\right)^2-(\partial_x\bm{l}_\alpha)^2\\
+    &\approx8a^2J\sum_\alpha(\partial_x\bm{n}_\alpha)^2-(\partial_x\bm{l}_\alpha)^2
+\end{aligned}
+\end{equation}
+to second order in gradient/fluctuations, as the cross terms in the first expression don't contribute due to $\bm{n}_\alpha\partial_x\bm{n}_\alpha = \frac{1}{2}\partial_x\bm{n}_\alpha^2 = 0$. The DMI second order term
+\begin{equation}
+    8a^2\bm{D}\cdot\bm{S}_4\times\partial_x^2\bm{S}_1,
+\end{equation}
+becomes to quadratic order
+\begin{equation}
+    8a^2\bm{D}\cdot(\partial_x\bm{n}_2\times\partial_x\bm{n}_1+\partial_x\bm{n}_2\times\partial_x\bm{l}_1-\partial_x\bm{l}_2\times\partial_x\bm{N}_1-\partial_x\bm{l}_2\times\partial_x\bm{l}_1).
+\end{equation}
+\subsection{Effective action using the Gradient Expansion}
+Taking the continuum limit $\sum_r\to\frac{1}{4a}\int dx$ then leaves us with the effective action
+\begin{equation}
+\begin{aligned}
+S[\bm{n},\bm{l}]=\int d\tau\,dx\,\bigg\{&\sum_\alpha\Big[\frac{JS^2}{a}\bm{l}_\alpha^2+2JS^2\,\bm{l}_\alpha\cdot\partial_x\bm{n}_\alpha+2aJS^2(\partial_x\bm{n}_\alpha)^2-2aJS^2(\partial_x\bm{l}_\alpha)^2\Big]\\
+&+\frac{S^2D}{2a}\Big(\sum_\alpha\bm{l}_\alpha^2\Big)\hat{y}\cdot(\bm{n}_1\times\bm{n}_2)-\frac{S^2D}{a}\,\hat{y}\cdot(\bm{n}_1\times\bm{n}_2)+S^2D\,\hat{y}\cdot(\bm{n}_2\times\partial_x\bm{n}_1)\\
+&-S^2D\,\hat{y}\cdot\big(\bm{l}_2\times\partial_x\bm{n}_1-\bm{l}_1\times\partial_x\bm{n}_2\big)-S^2D\,\hat{y}\cdot(\bm{l}_2\times\partial_x\bm{l}_1)\\
+&-2aS^2D\,\hat{y}\cdot\big(\partial_x\bm{n}_2\times\partial_x\bm{n}_1+\partial_x\bm{n}_2\times\partial_x\bm{l}_1-\partial_x\bm{l}_2\times\partial_x\bm{n}_1-\partial_x\bm{l}_2\times\partial_x\bm{l}_1\big)\\
+&-\frac{iS}{2a}\sum_\alpha\bm{l}_\alpha\cdot(\bm{n}_\alpha\times\partial_\tau\bm{n}_\alpha)\bigg\}.
+\end{aligned}
+\end{equation}
+
+\section{Integrating out the canting fields}
+
+As the canting fields $\bm{l}_\alpha$ appear with derivatives in the expression, we fourier transform from position space to momentum space in order to transform $\partial_x\to iq$. We first parametrise the fluctuation fields as
+\begin{equation}
+    \bm{n}_1 = (\pi_1, \pi_2, \sqrt{1-\bm{\pi}²}),\qquad\bm{n}_2 = (\sqrt{1-\bm{\phi}^2}, \phi_1, \phi_2),
+\end{equation}
+which is a natural way to describe fluctuations around the classical ground state which has $\bm{n}_1\times\bm{n}_2 = \hat{y}$. We see that the terms $\bm{l}_1^z$ and $\bm{l}_2^x$ are the only terms in the constraint $\bm{n}_\alpha\cdot\bm{l}_\alpha$ that are first order in fluctuation fields $\pi_i, \phi_j, \bm{l}_\alpha^k$, which means that we may parametrise the canting fields as
+\begin{equation}
+    \bm{l}_1 = (l_1^x, l_1^y, 0),\qquad\bm{l}_2 = (0,l_2^y, l_2^z),
+\end{equation}
+having resolved the constraint $\bm{n}_\alpha\cdot\bm{l}_\alpha$. We may then write the integrand of the effective action as $\mathcal{L} = \mathcal{L}_{nn}+\bm{l}^TM\,\bm{l} -\bm{l}\cdot\bm{\mathcal{J}}$ after defining
+\begin{equation}
+\begin{aligned}
+\mathcal{L}_{nn} &= 2aJS^2\big[(\partial_x \bm{\pi})^2 + (\partial_x \bm{\phi})^2\big] + m(\bm{\pi}^2 + \bm{\phi}^2) + 2m\,\pi_1\phi_2\\
+&+ S^2D\,\phi_2\,\partial_x \pi_1 - 2aS^2D\,\partial_x \pi_1\,\partial_x \phi_2
+\end{aligned}
+\end{equation}
+where $m = \frac{S^2D}{2a}$,
+\begin{equation}
+\begin{aligned}
+\bm{l}^TM\,\bm{l} &= \frac{S^2\tilde{A}_0}{4a}\,\bm{l}^2 - 2aJS^2(\partial_x \bm{l})^2 - S^2D\,l_2^z\,\partial_x l_1^x + 2aS^2D\,\partial_x l_2^z\,\partial_x l_1^x,
+\end{aligned}
+\end{equation}
+where $\tilde{A}_0 = 4J + 2D = 2(2J + D)$ and $\bm{l} = (l_{1x}, l_{2z}, l_{1y}, l_{2y})^T$, 
+\begin{equation}\label{eq:sources}
+\begin{aligned}
+\mathcal{J}_{1x} &= -\frac{iS}{2a}\partial_\tau \pi_2 - S^2\big(2J\,\partial_x \pi_1 - D\,\partial_x \phi_2\big) - 2aS^2D\,\partial_x^2 \phi_2,\\
+\mathcal{J}_{1y} &= \frac{iS}{2a}\partial_\tau \pi_1 - 2JS^2\,\partial_x \pi_2,\\
+\mathcal{J}_{2z} &= \frac{iS}{2a}\partial_\tau \phi_1 - S^2\big(2J\,\partial_x \phi_2 - D\,\partial_x \pi_1\big) + 2aS^2D\,\partial_x^2 \pi_1, \\
+\mathcal{J}_{2y} &= -\frac{iS}{2a}\partial_\tau \phi_2 - 2JS^2\,\partial_x \phi_1 .
+\end{aligned}
+\end{equation}
+We may thus write the matrix $M$ as
+\begin{equation}
+M = \frac{S^2}{4a}
+\begin{pmatrix}
+M_\text{A} & 0\\
+0 & M_\text{B}
+\end{pmatrix},
+\end{equation}
+with
+\begin{equation}
+M_\text{A} :=
+\begin{pmatrix}
+    \tilde{A_0}+8Ja^2\partial_x^2
+    & 2Da\partial_x - 4Da^2\partial_x^2\\
+    -2Da\partial_x - 4Da^2\partial_x^2
+    & \tilde{A_0}+8Ja^2\partial_x^2
+\end{pmatrix},
 \end{equation}
 and
 \begin{equation}
-    H_\text{inter}[\bm{N}_{i,r},\bm{N}_{i,{r+1}}] =
-    JS^2\left[
-    \bm{N}_{3r}\cdot\bm{N}_{1r+1}+
-    \bm{N}_{4r}\cdot\bm{N}_{2r+1}
-    \right]-S^2\bm{D}\cdot\bm{N}_{4r}\times\bm{N}_{1r+1}.
+M_\text{B} := (\tilde{A_0}+8Ja^2\partial_x^2)I_2.
 \end{equation}
+We now insert the fourier transform $f_q$ of a function $f$ through the inverse definition $f(x,\tau) = \sum_q f_q(\tau)\text{exp}\{iqx\}$. We do this for all fields $\pi_i, \phi_j$ and $l_{\alpha,k}$, such that we get in momentum space
+\begin{equation}
+    \mathcal{L}_{nn}+\bm{l}^TM(q)\bm{l}-\bm{l}\cdot\bm{\mathcal{J}},
+\end{equation}
+with
+\begin{equation}
+    M(q) = \frac{S^2}{4a}\begin{pmatrix}
+        M_\text{A}(q) & 0\\
+        0 & M_\text{B}(q)
+    \end{pmatrix},
+\end{equation}
+having defined
+\begin{equation}
+    M_\text{A}(q) = \begin{pmatrix}
+        \tilde{A}(q) & c(q)\\
+        c(q)^* & \tilde{A}(q)
+    \end{pmatrix},\qquad
+    M_\text{B}(q) = \tilde{A}(q)I_2,
+\end{equation}
+where we have defined the following helper function
+\begin{equation}
+    \tilde{A}(q) = \tilde{A}_0-8J(qa)^2,\qquad c(q) = 2iDqa+4D(qa)^2.
+\end{equation}
+Completing the square, and performing the gaussian integral over $\bm{l}$, we see that the matrix $M$ doesn't depend on the fields, which means that we don't have to take the determinant of the eigenvalues into account, leaving us with
+\begin{equation}
+    \mathcal{L}_{nn}-\frac{1}{4}\bm{\mathcal{J}}^TM(q)^{-1}\bm{\mathcal{J}},
+\end{equation}
+after integrating out the canting fields. We may express the inverse of $M(q)$ explicitly as
+\begin{equation}
+    M^{-1}(q) = \begin{pmatrix}
+        M^{-1}_\text{A}(q) & 0\\
+        0 & M^{-1}_\text{B}(q)
+    \end{pmatrix},
+\end{equation}
+where we have
+\begin{equation}
+    M^{-1}_\text{A}(q) = \frac{4a}{S^2}\frac{1}{\tilde{A}(q)^2-|c(q)|^2}\begin{pmatrix}
+        \tilde{A}(q) & -c(q)\\
+        -c(q)^* & \tilde{A}(q)
+    \end{pmatrix},\qquad M^{-1}_\text{B}(q) = \frac{4a}{S^2\tilde{A}(q)}I_2.
+\end{equation}
+Expanding to second order in $q$ gives us
+\begin{equation}
+\begin{aligned}
+M_A(q)^{-1} &= \frac{4a}{S^2\tilde{A}_0}\Big[(1 + \lambda_\perp q^2)\,I - i\mu q\,\epsilon - \nu q^2 \sigma_x\Big] + \mathcal{O}(q^3),\\
+M_B(q)^{-1} &= \frac{4a}{S^2\tilde{A}_0}(1 + \lambda_\parallel q^2)\,I + \mathcal{O}(q^4),
+\end{aligned}
+\end{equation}
+with $\epsilon = \big(\begin{smallmatrix}0 & 1\\ -1 & 0\end{smallmatrix}\big)$, $\sigma_x = \big(\begin{smallmatrix}0 & 1\\ 1 & 0\end{smallmatrix}\big)$ and
+\begin{equation}\label{eq:lamdefs}
+\lambda_\parallel = \frac{8Ja^2}{\tilde{A}_0}, \qquad
+\lambda_\perp = \frac{8Ja^2}{\tilde{A}_0} + \frac{4D^2a^2}{\tilde{A}_0^2}, \qquad
+\mu = \frac{2Da}{\tilde{A}_0}, \qquad
+\nu = \frac{4Da^2}{\tilde{A}_0}.
+\end{equation}
+Going back to real space we obatin the integrand of the effective action
+\begin{equation}
+    \mathcal{L}_{nn} - \frac{1}{4}\bm{\mathcal{J}}^TM^{-1}\bm{\mathcal{J}}
+\end{equation}
+where we have
+\begin{equation}
+\begin{aligned}
+M_A^{-1} &= \frac{4a}{S^2\tilde{A}_0}\Big[(1 - \lambda_\perp \partial_x^2)\,I - \mu\epsilon\partial_x + \nu\sigma_x\partial_x^2\Big],\\
+M_B^{-1} &= \frac{4a}{S^2\tilde{A}_0}(1 - \lambda_\parallel\partial_x^2)\,I,
+\end{aligned}
+\end{equation}
+and the standard
+\begin{equation}
+    M^{-1} = \begin{pmatrix}
+        M^{-1}_A & 0\\
+        0 & M^{-1}_B
+    \end{pmatrix}.
+\end{equation}
+To simplify the calculation, we separate the field vectors $\bm{\mathcal{J}}$ into terms of different $x$ derivative orders, zeroth, first and second. Thus we write
+\begin{equation}
+    (\mathcal{J}_{1x}, \mathcal{J}_{2z}) = \tfrac{iS}{2a}\bm t_A+S^2\bm g_A+aS^2\bm h_A,\qquad (\mathcal{J}_{1y}, \mathcal{J}_{2y})=\tfrac{iS}{2a}\bm t_B+S^2\bm g_B,
+\end{equation}
+with
+\begin{equation}
+\begin{aligned}
+\bm{t}_A &= (-\partial_\tau \pi_2,\, \partial_\tau \phi_1), & \bm{g}_A &= (-2J\,\partial_x \pi_1 + D\,\partial_x \phi_2,\, -2J\,\partial_x \phi_2 + D\,\partial_x \pi_1),\\
+\bm{t}_B &= (\partial_\tau \pi_1,\, -\partial_\tau \phi_2), & \bm{g}_B &= (-2J\,\partial_x \pi_2,\, -2J\,\partial_x \phi_1),\\[2mm]
+\bm{h}_A &= (-2D\,\partial_x^2 \phi_2,\, 2D\,\partial_x^2 \pi_1).
+\end{aligned}
+\end{equation}
+The $\bm{t}$'s are zeroth order in spatial derivatives, the $\bm{g}$'s are first order, and the one $\bm{h}$ is second order
+
+\subsection{Wick Rotation}
+
+Performing a Wick Rotation $\tau\to it$ which turn the exponent $-S_\text{eff}\to iS_\text{eff}$, we see that terms with $n$ time derivatives aquire a factor of $-(-i)^n$ leaving us with
 
 % We rewrite these expressions using the inverse transformation in \autoref{eq:inv_new_comb_spins} as
 % \begin{equation}
