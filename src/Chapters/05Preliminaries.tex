@@ -297,6 +297,82 @@ as an expansion in terms of the 2 vectors $\{\bm{v_1}, \bm{v_2}\}$, yields at le
 \end{equation}
 where we between the first lines integrated by parts in $\tau$, and dropped the surface term, as we muct have periodicty in $\bm{N}(\tau=0) = \bm{N}(\tau = \beta)$.
 
+\section{Fourier transform in the path integral}
+\subsection{Measure}
+
+Suppose you have the path integral
+\begin{equation}
+    \int\prod_i{\mathcal{D}\phi}_i\text{exp}\{-S[\phi]\}.
+\end{equation}
+Changing variables to the fourier transform
+\begin{equation}
+    \phi_k = \frac{1}{\sqrt{N}}\sum_i\text{exp}\{ikx_i\}\phi_i,
+\end{equation}
+with the inverse relation
+\begin{equation}
+    \phi_i = \frac{1}{\sqrt{N}}\sum_k\text{exp}\{-ikx_i\}\phi_k\,,
+\end{equation}
+gives us the transformation Jacobian
+\begin{equation}
+    U_{ki} = \frac{1}{\sqrt{k}}\text{exp}\{ikx_i\}.
+\end{equation}
+Calculating the matrix product
+\begin{equation}
+    [U U^\dagger]_{k,k'} = \sum_iU_{ki}U^*_{k'i} = \frac{1}{N}\sum_{i}\text{exp}\{ix_i(k-k')\} = \delta_{k,k'},
+\end{equation}
+shows that $U$ is unitary, and thus the complex determinant $|U|$ has amplitude 1, illustrating how instead of looking at the fields $\phi$ in real space, we may look at the fields in momentum space.
+If one has real fields $\phi_i$, notice how the fields $\phi_k$ are complex, and $\phi_k = \phi_{-k}^*$. In other words if we have $N$ lattice sites $i$ where we evaluate and integrate the field $\phi$, we now have $N/2$ integrations over complex variables $\phi_k,\phi_{k}^*$.
+
+\subsection{Action}
+Suppose the action $S[\phi]$ is of the form
+\begin{equation}
+    \int dx\left\{\bm{\phi}^T\hat{A}[\partial_x]\bm{\phi}\;+\bm{\phi}\cdot\bm{\mathcal{J}}(\psi,\partial_x\psi,\partial_x^2\psi)\right\},
+\end{equation}
+with $A$ and $\bm{\mathcal{J}}$ real, and the components of $\bm{\mathcal{J}}$ are linear combinations of fields $\psi$. We wish to integrate out the fields $\phi$, and keep the fields $\psi$. For the first term, inserting the fourier transform gives
+\begin{equation}
+    \frac{1}{N}\int dx\sum_{k,k'}\text{exp}\{-ik'x\}\bm{\phi}_{k'}^T\hat{A}[\partial_x]\bm{\phi}_k\text{exp}\{-ikx\}.
+\end{equation}
+Now, we may let the operator with the differentiation in $x$ operate on the exponential. After this we go back from the continuum limit to an explicit sum over the lattice to get
+\begin{equation}
+\frac{a}{N}\sum_{k,k'}\bm{\phi}_{k'}^T\bm{\phi}_{k}A(-ik)\sum_i\text{exp}\{-ix_i(k+k')\} = a\sum_{k}\bm{\phi}_{-k}^TA(-ik)\bm{\phi}_k,
+\end{equation}
+where $a$ is the lattice spacing. We define
+\begin{equation}
+    A_k := A(-ik),
+\end{equation}
+and write the sum has half of two sums, relabel the summation variables $k\to-k$ for one of the sums, which means that we get
+\begin{equation}
+    \frac{a}{2}\sum_k\bm{\phi}_{-k}^T[A_k+A_{-k}^T]\bm{\phi}_k.
+\end{equation}
+This shows how it is only the hermitian part of $A_k$ that contributes, so we may use that $A_k$ is hermitian. Dividing the sum over $k$ to a sum over positive and negative $k$ and relabeling the negative $k$ sum, gives
+\begin{equation}
+    a\sum_{k>0}\{\bm{\phi}_{-k}^TA_k\bm{\phi}_k+\bm{\phi}_{k}^TA_{-k}\bm{\phi}_{-k}\}.
+\end{equation}
+Taking the transpose of the second part gives
+\begin{equation}
+    2a\sum_{k>0}\bm{\phi}_{-k}^TA_k\bm{\phi}_k
+\end{equation}Inserting the fourier transform into the second term yields
+\begin{equation}
+    a\sum_{k>0}\bm{\phi}_{-k}^T\bm{\mathcal{J}}(\psi_k,-ik\psi_k,-k^2\psi_k) + \bm{\phi}_k^T\bm{\mathcal{J}}(\psi_{-k}, ik\psi_{-k}, -k^2\psi_{-k}).
+\end{equation}
+Completing the square gives
+\begin{equation}
+    2a\sum_{k>0}\left(\bm{\phi}_k+\frac{A_k^{-1}\bm{\mathcal{J}}_k}{2}\right)^\dagger A_k\left(\bm{\phi}_k+\frac{A_k^{-1}\bm{\mathcal{J}}_k}{2}\right)-\frac{a}{2}\sum_{k>0}\bm{\mathcal{J}}_k^\dagger A_k^{-1}\bm{\mathcal{J}}_k.
+\end{equation}
+We may now shift $\bm{\phi}_k$, diagnoalise and perform the gaussian integral. Since $A$ is independent of the fields $\psi_k$, the determinant part of the gaussian integral doesn't contribute to the effective action, leaving us with
+\begin{equation}
+    -\frac{a}{2}\sum_{k>0}\bm{\mathcal{J}}_k^\dagger A_k^{-1}\bm{\mathcal{J}}_k,
+\end{equation}
+which we again by writing as half of two sums, relabeling the one sum, get
+\begin{equation}
+    -\frac{a}{4}
+\sum_k\bm{\mathcal{J}}_{-k}^TA^{-1}(-ik)\bm{\mathcal{J}}_k\end{equation}
+Going back from fourier space to real space leaves us with
+\begin{equation}
+    -\int\frac{dx}{4}\bm{\mathcal{J}}^T(\psi,\partial_x\psi,\partial_x^2\psi)A^{-1}[\partial_x]\bm{\mathcal{J}}(\psi,\partial_x\psi,\partial_x^2\psi)
+\end{equation}
+in the action. Notice how this assumed that $\bm{\mathcal{J}}$ was real. By analytic continuation this proof also holds for complex sources $\bm{\mathcal{J}}$. 
+
 % \section{Kondo Coupling}
 
 % We have the Kondo Coupling
@@ -722,19 +798,19 @@ As the coherent state functional assumes $S$ large, and approximates $S(S+1) = S
     \sum_\alpha\frac{(\partial_\tau\bm{n}_\alpha)^2}{16Ja+8a\bm{D}\cdot(\bm{n}_1\times\bm{n}_2)}+\sum_\alpha S^2Ja(\partial_x\bm{n}_\alpha)^2\\
     &+\sum_{\alpha\beta}\frac{S^2}{2}\bm{D}\cdot\left(
     a\epsilon_{\alpha\beta}\partial_x\bm{n}_\alpha\times\partial_x\bm{n}_\beta
-    +\sigma^1_{\alpha\beta}\bm{n}_\alpha\times\partial_x\bm{n}_\beta-\frac{\epsilon_{\alpha\beta}}{a}\bm{n}_\alpha\times\bm{n}_\beta
+    +\sigma^1_{\alpha\beta}\bm{n}_\alpha\times\partial_x\bm{n}_\beta-\frac{\epsilon_{\alpha\beta}}{a}(1-g)\bm{n}_\alpha\times\bm{n}_\beta
     \right)\\
     &+\sum_\alpha\frac{iS}{2}\bm{n}_\alpha\cdot(\partial_\tau\times\partial_x\bm{n}_\alpha)
     \bigg\},
 \end{aligned}
-\end{equation}by inserting $A,\bm{B}_\alpha$ and $C$. Performing a Wick Rotation $\tau\to it$ and writing the exponent $-S_\text{eff}\to iS_\text{eff}$, we see that terms with $n$ time derivatives aquire a factor of $-(-i)^n$ leaving us with
+\end{equation}by inserting $A,\bm{B}_\alpha$ and $C$. Here we have kept the determinant term by definining $g = \frac{1}{2JS^2}$Performing a Wick Rotation $\tau\to it$ and writing the exponent $-S_\text{eff}\to iS_\text{eff}$, we see that terms with $n$ time derivatives aquire a factor of $-(-i)^n$ leaving us with
 \begin{equation}
 \begin{aligned}
     S'[\bm{n}] &= \int dx dt\bigg\{
     \sum_\alpha\frac{(\partial_t\bm{n}_\alpha)^2}{16Ja+8a\bm{D}\cdot(\bm{n}_1\times\bm{n}_2)}-\sum_\alpha S^2Ja(\partial_x\bm{n}_\alpha)^2\\
     &-\sum_{\alpha\beta}\frac{S^2}{2}\bm{D}\cdot\left(
     a\epsilon_{\alpha\beta}\partial_x\bm{n}_\alpha\times\partial_x\bm{n}_\beta
-    +\sigma^1_{\alpha\beta}\bm{n}_\alpha\times\partial_x\bm{n}_\beta-\frac{\epsilon_{\alpha\beta}}{a}\bm{n}_\alpha\times\bm{n}_\beta
+    +\sigma^1_{\alpha\beta}\bm{n}_\alpha\times\partial_x\bm{n}_\beta-\frac{\epsilon_{\alpha\beta}}{a}(1-g)\bm{n}_\alpha\times\bm{n}_\beta
     \right)\\
     &-\sum_\alpha\frac{S}{2}\bm{n}_\alpha\cdot(\partial_t\times\partial_x\bm{n}_\alpha)
     \bigg\}.
@@ -750,7 +826,7 @@ Ignoring the topological term we get the following expression for the Lagrangian
     \sum_\alpha\frac{(\partial_t\bm{n}_\alpha)^2}{16Ja+8a\bm{D}\cdot(\bm{n}_1\times\bm{n}_2)}-\sum_\alpha S^2Ja(\partial_x\bm{n}_\alpha)^2\\
     &-\sum_{\alpha\beta}\frac{S^2}{2}\bm{D}\cdot\left(
     a\epsilon_{\alpha\beta}\partial_x\bm{n}_\alpha\times\partial_x\bm{n}_\beta
-    +\sigma^1_{\alpha\beta}\bm{n}_\alpha\times\partial_x\bm{n}_\beta-\frac{\epsilon_{\alpha\beta}}{a}\bm{n}_\alpha\times\bm{n}_\beta
+    +\sigma^1_{\alpha\beta}\bm{n}_\alpha\times\partial_x\bm{n}_\beta-\frac{\epsilon_{\alpha\beta}}{a}(1-g)\bm{n}_\alpha\times\bm{n}_\beta
     \right).
 \end{aligned}
 \end{equation}
