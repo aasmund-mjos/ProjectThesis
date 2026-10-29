@@ -1,0 +1,436 @@
+\section{Diagonalization of the quadratic boson Hamiltonian}
+
+A general quadratic bosonic Hamiltonian $H$ may be written as:
+\begin{equation}
+    H = \sum_{q}H(q),
+\end{equation}
+in momentum space, where $H(q)$ is defined as
+\begin{equation}
+    \label{eq:general-quadratic}
+    H(q) := \sum_{\mu,\nu} \lambda_{\mu\nu}^1(q) a_{q,\mu}^\dagger a_{q,\nu}
+        + \lambda_{\mu\nu}^2(q) a_{q,\mu}^\dagger a_{-q,\nu}^\dagger
+        + \lambda_{\mu\nu}^3(q) a_{-q,\mu} a_{q,\nu}
+        + \lambda_{\mu,\nu}^4(q) a_{-q,\mu} a_{q,\nu}^\dagger.
+\end{equation}
+We may rewrite~\eqref{eq:general-quadratic} in a more compact form as
+\begin{equation}
+    \label{eq:Hq}
+    H(q) = \bm{\alpha}^\dagger \Lambda \bm{\alpha}
+\end{equation}
+where
+\begin{equation}
+    \label{eq:alpha}
+    \bm{\alpha} = \begin{pmatrix} \mathbf{a}_q \\ (\mathbf{a}_{-q}^\dagger)^T \end{pmatrix}, \quad
+    \mathbf{a}_q = (a_{q,1}, \dots, a_{q,m})^T
+\end{equation}
+and
+\begin{equation}
+    \label{eq:Lambda}
+    \Lambda = \begin{pmatrix} \lambda^1(q) & \lambda^2(q) \\ \lambda^3(q) & \lambda^4(q) \end{pmatrix}.
+\end{equation}
+It's worth noting that the bosonic commutation relations for the operators now may be writeen as
+\begin{equation}
+    \label{eq:bosonic-commutation}
+    \bm{\alpha}\bm{\alpha}^\dagger - \left( (\bm{\alpha}^\dagger)^T \bm{\alpha}^T \right)^T = I_-
+\end{equation}
+where
+\begin{equation}
+    \label{eq:Iminus}
+    I_- = \operatorname{diag}(1, \dots, 1, -1, \dots, -1).
+\end{equation}
+Notice how this is a perfect example of how $(AB)^T\neq B^T A^T$ when both $A$ and $B$ are matrices containing creation/annihilation operators, since the elements of the matrix doesn't necessarily commute.
+
+Consider a change of basis transformation $T$ that diagonalizes the Hamiltonian
+\begin{equation}
+    \label{eq:diag-Hq}
+    \begin{aligned}
+        H(q) &= \bm{\alpha}^\dagger \Lambda \bm{\alpha}\\
+             &= \bm{\alpha}^\dagger T^\dagger (T^\dagger)^{-1} \Lambda T^{-1} T \bm{\alpha}\\
+             &= \bm{\beta}^\dagger \Omega \bm{\beta},
+    \end{aligned}
+\end{equation}
+where
+\begin{equation}
+    \label{eq:beta}
+    \bm{\beta} = T\bm{\alpha} = \begin{pmatrix} \mathbf{b}_q \\ \mathbf{b}_{-q}^\dagger \end{pmatrix}
+\end{equation}
+is the transformed basis and
+\begin{equation}
+    \label{eq:Omega}
+    \Omega = (T^\dagger)^{-1} \Lambda T^{-1}
+\end{equation}
+is diagonal. Since the operators in the new basis must also satisfy the bosonic
+commutation relations we have the condition
+\begin{equation}
+    \label{eq:bosonic-condition}
+    \bm{\beta}\bm{\beta}^\dagger - \left( (\bm{\beta}^\dagger)^T \bm{\beta}^T \right)^T = I_-
+\end{equation}
+The condition~\eqref{eq:bosonic-condition} may be rewritten using~\eqref{eq:beta} as such
+\begin{equation}
+\begin{aligned}
+    \label{eq:T-condition}
+    T\bm{\alpha}\bm{\alpha}^\dagger T^\dagger - 
+    \left(T^*\bm{\alpha}^*\bm{\alpha}^T T^T\right)^T
+    &= I_-\\
+    T\bm{\alpha}\bm{\alpha}^\dagger T^\dagger - T((\bm{\alpha}^\dagger)^T\bm{a}^T)^T T^\dagger &= I_-\\
+    T\left(\bm{\alpha}\bm{\alpha}^\dagger - \left( (\bm{\alpha}^\dagger)^T \bm{\alpha}^T \right)^T\right)T^\dagger &= I_-\\
+\end{aligned}
+\end{equation}
+Using that the original operators satisfy the commutation relations as in \autoref{eq:bosonic-commutation} we finnaly get
+\begin{equation}
+    T I_-T^\dagger = I_-
+\end{equation}
+Hence~\eqref{eq:Omega} implies
+\begin{equation}
+    \label{eq:para-diag}
+    T(I_- \Lambda) T^{-1} = I_- \Omega,
+\end{equation}
+which is diagnoal, and shows that by diagonalizing $I_- \Lambda$ we may obtain the energy spectrum of the
+Hamiltonian~\eqref{eq:Hq}.
+
+\section{Path Integral Formulation}
+
+Since we are now working with bosons, and bosonic creation/annihilation operators, it seems natural to try out the path integral formulation using the boson coherent states. Let's take the partition function $Z$ defined as such
+\begin{equation}
+\label{eq:partition_function_coherent_start}
+    Z = \text{Tr}(\text{exp}\{-\beta H\}) = \int \prod_{\mu}\frac{d\phi_{\mu} d\phi^*_{\mu}}{2\pi i}\text{exp}\{-\sum_{\mu}\phi_{\mu}\phi^*_{\mu}\}\langle\phi|\text{exp}\{-\beta H\}|\phi\rangle,
+\end{equation}
+and divide the exp$\{-\beta H\}$ into equal steps $\epsilon = \beta /M$ such that
+\begin{equation}
+     Z = \int \prod_{\mu}\frac{d\phi_{\mu} d\phi^*_{\mu}}{2\pi i}\text{exp}\{-\sum_{\mu}\phi_{\mu}\phi^*_{\mu}\}\langle\phi|\text{exp}\{-H\epsilon\}^M|\phi\rangle.
+\end{equation}
+We now insert completeness relations between each $\text{exp}\{-H\epsilon\}$, such that we get
+\begin{equation}
+     Z = \int \prod_{\mu, k}\frac{d\phi_{\mu}^k d\phi^{k*}_{\mu}}{2\pi i}\text{exp}\{-\sum_{\mu k}\phi_{\mu}^k\phi^{k*}_{\mu}\}\prod_{k=1}^Mf(\phi^k, \phi^{k-1})
+\end{equation}
+with
+\begin{equation}
+    f(\phi, \phi'):=\langle\phi|\text{exp}\{-H\epsilon\}|\phi'\rangle.
+\end{equation}
+When we let $M$ go to $\infty$, $\epsilon$ becomes very small, and we may use an expansion in $\epsilon$ to calculate $f$. If the Hamiltonian $H$ already is normal ordered, we see that
+\begin{equation}
+    \text{exp}\{-\epsilon H\} = :\text{exp}\{-\epsilon H\}: + \mathcal{O}(\epsilon ^2),
+\end{equation}
+which means that in the $M\to \infty$ limit, we may comfortably use $:\text{exp}\{-\epsilon H\}:$ instead of $\text{exp}\{-\epsilon H\}$. This leaves us with
+\begin{equation}
+    f(\phi, \phi') = \text{exp}\{-H[\phi^*,\phi']\epsilon\}\langle\phi|\phi'\rangle
+\end{equation}
+where
+\begin{equation}
+    H[\phi^*,\phi'] = H(\{b^\dagger_\mu\to\phi_\mu^*, b_\mu\to\phi'_\mu\})
+\end{equation}
+which simplifies to
+\begin{equation}
+    f(\phi, \phi') = \text{exp}\{-H[\phi^*,\phi']\epsilon +\sum_{\mu}\phi_{\mu}^*\phi_{\mu}'\},
+\end{equation}
+which when inserted into REFERENCE gives
+\begin{equation}
+    Z = \int \prod_{\mu, k}\frac{d\phi_{\mu}^k d\phi^{k*}_{\mu}}{2\pi i}\text{exp}\left\{-\epsilon\sum_{\mu k}\phi^{k*}_{\mu}\frac{\phi_{\mu}^k-\phi_{\mu}^{k-1}}{\epsilon}-\epsilon\sum_{k}H[\phi^{k*}, \phi^{k-1}]\right\}.
+\end{equation}
+Expressing the sum $\epsilon\sum_{k}$ as $\int d\tau$ and $\partial_\tau\phi = \frac{\phi^k - \phi^{k-1}}{\epsilon}$ we finally get
+\begin{equation}
+\label{eq:partition_function_coherent}
+    Z = \int \prod_{\mu, k}\frac{d\phi_{\mu}^k d\phi^{k*}_{\mu}}{2\pi i}\text{exp}\left\{-\int d\tau\sum_{\mu}\phi^{*}_{\mu}\partial_\tau\phi_{\mu}-H[\phi^*, \phi]\right\}.
+\end{equation}
+It's worth explicitly noting that since we in the starting expression in \autoref{eq:partition_function_coherent_start} for the partition function take the trace, we have the periodicity condition $\phi(\tau = \beta) = \phi(\tau = 0)$
+\section{Schwinger Bosons}
+
+The Scwinger boson representation of the spin operators is a different way of representing the spin operators as bosonic creation and annihilation operators than Holstein-Primakoff. It introduces two bosonic operators $b_\uparrow$ and $b_\downarrow$ per site, however the expression is quite simple. With the Schwinger boson representation
+
+\begin{equation}
+    \label{eq: Schwinger bosons}
+    S^a = \frac{1}{2}b_\alpha^\dagger \sigma^a_{\alpha\beta} b_\beta
+\end{equation}
+
+satisfies the spin commutation relations, as such...
+
+\begin{align}
+    [S^a, S^b] &= \frac{1}{4}\sigma^a_{\alpha\beta}\sigma^b_{\alpha'\beta'}[b_\alpha^\dagger b_\beta, b_{\alpha'}^\dagger b_{\beta'}]\\
+    &= \frac{1}{4}\sigma^a_{\alpha\beta}\sigma^b_{\alpha'\beta'}\left(b_\alpha^\dagger[b_\beta, b_{\alpha'}^\dagger b_{\beta'}] + [b_\alpha^\dagger, b_{\alpha'}^\dagger b_{\beta'}]b_\beta\right)\\
+    &= \frac{1}{4}\sigma^a_{\alpha\beta}\sigma^b_{\alpha'\beta'}\left(b_\alpha^\dagger \delta_{\beta\alpha'}b_{\beta'} - b_{\alpha'}^\dagger\delta_{\alpha\beta'}b_\beta\right)\\
+    &= \frac{1}{4}\left(\sigma^a\sigma^b-\sigma^b\sigma^a\right)_{\alpha\beta}b_\alpha^\dagger b_\beta\\
+    &= \frac{i}{2}\epsilon_{abc}S^c
+\end{align}
+
+With the constraint $N = b^\dagger_\alpha b_\alpha = 2S$ it can also be proven that $S_\alpha^2 = S(S+1)$, which concludes our requirements for spin operators.
+
+When combining the path integral formulation developed in REFERENCE with the Schwinger Boson representation, one modifies the partition function presented in \autoref{eq:partition_function_coherent} by adding a $\delta$ function as such
+
+\begin{equation}
+\label{eq:partition_function_coherent_schwinger}
+    Z = \int \prod_{i\alpha, k}\frac{d\phi_{i\alpha}^k d\phi^{k*}_{i\alpha}}{2\pi i}\delta(b^\dagger_{i\alpha} b_{i\alpha}-2S)\text{exp}\left\{-\int d\tau\sum_{i\alpha}\phi^{*}_{i\alpha}\partial_\tau\phi_{i\alpha}-H[\phi^*, \phi]\right\}.
+\end{equation}
+
+As one now has turned the bosonic operators $b_{i\alpha}$ to fields $\phi_{i\alpha}$, it is now convenient to parametrise the fields using Euler Angles $\{\theta,\psi,\phi'\}$, as this gives a clear classical physical interpretation of the spins. Defining
+\begin{align}
+    \phi_\uparrow &= \sqrt{2S}\:\text{exp}\{i(\psi-\phi')/2\}\cos(\theta/2),\\
+    \phi_\downarrow &= \sqrt{2S}\:\text{exp}\{i(\psi+\phi')/2\}\sin(\theta/2)
+\end{align}
+enforces the constraint and the spin vector becomes
+\begin{equation}
+    \label{eq:spin-vector}
+    \bm{S_i} = \frac{1}{2} b_{i\alpha}^\dagger \bm{\sigma}_{\alpha\beta} b_{i\alpha}
+        = S(\sin\theta_i \cos\phi_i', \sin\theta_i \sin\phi_i', \cos\theta_i)^T = S\bm{N_i}
+\end{equation}
+Notice how $S_i^2 = S^2$ now, not $S(S+1)$, which shows how the coherent state path integral has turned our theory semi-classical.
+
+From \autoref{eq:partition_function_coherent_schwinger} we may identify the Berry phase expression
+\begin{equation}
+    \label{eq: Berry Phase Coherent Boson}
+    \sum_{i}\int d\tau\phi_{i\alpha}^*\partial_\tau\phi_{i\alpha},
+\end{equation}
+and we want to express it with the new Euler Angles, and then later with the unit vectors $\bm{N_i}$. We see that
+\begin{equation}
+    \partial_\tau\phi_{\alpha} = \frac{i}{2}(\partial_\tau\psi\:\mp\:\partial_\tau\phi')
+    \phi_{\alpha}+\sqrt{2S}\:\text{exp}\{i(\psi-\phi')/2\}\frac{\partial_\tau\theta}{2}
+    \left\{\begin{array}{c}
+    -\sin(\theta/2)\\
+    \cos(\theta/2)
+    \end{array}\right\},
+\end{equation}
+where the upper part is for $\alpha = \uparrow$, and the lower part is for $\alpha = \downarrow$. From this we see that
+\begin{align}
+    \phi_\alpha^*\partial_\tau\phi_\alpha &= \frac{i}{2}\partial_\tau\psi b^\dagger_\alpha b_\alpha -\frac{i}{2}\partial_\tau\phi'[b^\dagger_\uparrow b_\uparrow - b^\dagger_\downarrow b_\downarrow]\\
+    &=iS\partial_\tau\psi -iS\partial_\tau\phi'\cos(\theta).
+\end{align}
+When inserted into the Berry phase expression in \autoref{eq: Berry Phase Coherent Boson} we get a total derivative, which may be neglected, thus leaving us with
+\begin{equation}
+    \label{eq: Berry phase coherent Boson Euler Angles}
+    -iS\sum_{i}\int d\tau\partial_\tau\phi_i'\cos(\theta_i).
+\end{equation}
+
+We now introduce a new coordinate $u$, which can be thought of as "turning" off/on the original parameter. There are many ways we could have done this, but we define
+
+\begin{equation}
+    \bm{N}_i(u = 1, \tau) = \bm{N}_i(\tau)\quad\text{and}\quad\bm{N}_i(u = 0, \tau) = (1,0,0)^T
+\end{equation}
+
+In other words, when $u = 0$, $\bm{N}_i$ does not depend on $\tau$ at all, and when $u = 1$, $\bm{N}_i$ is equal to it's original value one integrates the partition function over. As stated before we have the periodicity condition $\phi(\tau=\beta) = \phi(\tau = 0)$, which implies $\bm{N}(u,\beta) = \bm{N}(u,0)$. This means that we may look on the pre-image of the $\bm{N}$ map as the disk with $u$ representing the radius extending from $0$ to $1$, and $\tau$ represent the polar angle with $\beta \sim 2\pi$. Since $\partial_\tau \bm{N}_i(u = 0, \tau) = 0$ we know that $\partial_\tau \phi_i(u = 0, \tau) = 0$, which enables us to write the first term as a total derivative
+\begin{align}
+    \int d\tau \cos\theta_i\partial_\tau\phi_i &= \int d\tau du\partial_u(\cos\theta_i\partial_\tau\phi_i)\\
+    &= \int d\tau du \partial_\tau\partial_u\phi_i \cos\theta_i - \int d\tau du \partial_u\theta_i\sin\theta_i\partial_\tau\phi_i
+\end{align}
+where on the first term we may do a partial integration of $\tau$ leaving us with
+\begin{equation}
+   \int d\tau\, \cos\theta_i \partial_\tau \phi_i
+        = \int d\tau\, du\, \sin\theta_i (\partial_\tau \theta_i \partial_u \phi_i - \partial_u \theta_i \partial_\tau \phi_i)
+\end{equation}
+
+Now we recognise the expression  $\sin\phi_i(\partial_\tau \theta_i \partial_u \phi_i - \partial_u \theta_i \partial_\tau \phi_i)$  as $\bm{N}_i\cdot(\partial_\tau\bm{N_i\times\partial_u\bm{N}_i)}$, which let's us write the Berry Phase term as
+\begin{equation}
+    -i4\pi S\sum_{i}W_0[\bm{N}_i]
+\end{equation}
+with
+\begin{equation}
+    \label{eq: Wess-Zumino action}
+    W_0[\bm{N_i}] = \frac{1}{8\pi} \int d\tau\, d u\, \epsilon^{\mu\nu} \bm{N}_i \cdot (\partial_\mu \bm{N}_i \times \partial_\nu \bm{N}_i).
+\end{equation}
+
+We have thus ended up with an integral over a set equivalent to the disk. To show how parametrising $\bm{N}$ differently for different $u$-values doesn't change the physics, we look at the phase difference between two different $\bm{N}$ maps. We may look on the two maps as having two different sets of pre-images $D$ and $D'$. As these maps must have the same value at the border $u = 1$, we may create a third set $D\cup D'$, which is homeomorphic to $S^2$. One may "see" this from the fact that there is no border anymore. My physical picture of this homeomorphism is that one morphs the circles to be half-spheres, and then glues the borders together, creating one full sphere $S^2$.Thus the phase difference may be expressed as such
+\begin{equation}
+    \begin{aligned}
+        W_0[\bm{N}]-W_0[\bm{N}'] &= \int_D d^2x\frac{1}{8\pi}\epsilon^{\mu\nu}\bm{N}\cdot(\partial_\mu\bm{N}\times\partial_\nu\bm{N})\\
+        &- \int_{D'} d^2x\frac{1}{8\pi}\epsilon^{\mu\nu}\bm{N}'\cdot(\partial_\mu\bm{N}'\times\partial_\nu\bm{N}')\\
+        &=\int_{D\cup D'}d^2x\frac{1}{8\pi}\epsilon^{\mu\nu}\bm{\tilde{N}}\cdot(\partial_\mu\bm{\tilde{N}}\times\partial_\nu\bm{\tilde{N}}),
+    \end{aligned}
+\end{equation}
+where $\bm{\tilde{N}}$ is the map that sends a point $\bm{p}$ to $\bm{N}(\bm{p})$ if $p\in D$ and to $\bm{N}'(\bm{p})$ if $p\in D'$. The minus sign before the $D'$ integral is resolved by the orientation of the two sets $D$ and $D'$, as they need to be opposite in order for the edges to coincide, and the homeomorphism to $S^2$ to hold. One may see that if one changes the coordinates, for example in order to transform the integral to be over $S^2$, the measure $d^2x$ combined with the derivatives $\partial_u$ and $\partial_\tau$ nicely combine to keep the integral independent of the coordinates chosen. We change the coordinates of the expression as such
+\begin{equation}
+\begin{aligned}
+    \int_{D\cup D'}d^2x\frac{1}{8\pi}\epsilon^{\mu\nu}\bm{\tilde{N}}\cdot(\partial_\mu\bm{\tilde{N}}\times\partial_\nu\bm{\tilde{N}})
+    &=\int_{D\cup D'}d^2x\frac{1}{4\pi}\bm{\tilde{N}}\cdot(\partial_\tau\bm{\tilde{N}}\times\partial_u\bm{\tilde{N}})\\&= \int_{S^2}d^2x'\left|\frac{\partial(u,\tau)}{\partial (u',\tau')}\right|\frac{1}{4\pi}\bm{\tilde{N}}\cdot(\partial_\tau\bm{\tilde{N}}\times\partial_u\bm{\tilde{N}}),
+\end{aligned}
+\end{equation}
+which when inserting the new coordinates derivatives gives us
+\begin{equation}
+\begin{aligned}
+    &\int_{S^2}d^2x'\left|\frac{\partial(u,\tau)}{\partial (u',\tau')}\right|\frac{1}{4\pi}\bm{\tilde{N}}\cdot\left(
+    \big(\frac{\partial\tau'}{\partial \tau}\partial_{\tau'}\bm{\tilde{N}}+\frac{\partial u'}{\partial \tau}\partial_{u'}\bm{\tilde{N}}\big)
+    \times
+    \big(\frac{\partial\tau'}{\partial  u}\partial_{\tau'}\bm{\tilde{N}}+\frac{\partial u'}{\partial u}\partial_{u'}\bm{\tilde{N}}\big)
+    \right)=\\
+    &\int_{S^2}d^2x'\left|\frac{\partial(u,\tau)}{\partial (u',\tau')}\right|\frac{1}{4\pi}\bm{\tilde{N}}\cdot\left(
+    \frac{\partial\tau'}{\partial \tau}\frac{\partial u'}{\partial u}\partial_{\tau'}\bm{\tilde{N}}\times\partial_{u'}\bm{\tilde{N}} + \frac{\partial u'}{\partial \tau}\frac{\partial\tau'}{\partial u }\partial_{u'}\bm{\tilde{N}}\times\partial_{\tau'}\bm{\tilde{N}}
+    \right)=\\
+    &\int_{S^2}d^2x'\left|\frac{\partial(u,\tau)}{\partial (u',\tau')}\right|\frac{1}{4\pi}\left(\frac{\partial\tau'}{\partial \tau}\frac{\partial u'}{\partial u}-\frac{\partial u'}{\partial \tau}\frac{\partial\tau'}{\partial u }\right)\bm{\tilde{N}}\cdot\left(\partial_{\tau'}\bm{\tilde{N}}\times\partial_{u'}\bm{\tilde{N}}\right).
+\end{aligned}
+\end{equation}
+We can recognise the expression in the first parenthesis as the inverse Jacobian determinant, which results in the final expression
+\begin{equation}
+\label{eq:winding_number_s2}
+    \int_{S^2}d^2x\frac{1}{4\pi}\bm{\tilde{N}}\cdot(\partial_\tau\bm{\tilde{N}}\times\partial_u\bm{\tilde{N}}) = \int_{S^2}d^2x\frac{1}{8\pi}\epsilon^{\mu\nu}\bm{\tilde{N}}\cdot(\partial_\mu\bm{\tilde{N}}\times\partial_\nu\bm{\tilde{N}})
+\end{equation}
+showing that the integral is invariant under a change of coordinates. We may also recognise the expression in \autoref{eq:winding_number_s2} as the winding number for the map $\bm{\tilde{N}}$, which must be an integer $m$. For half-integer or integer $S = \frac{n}{2}$, the phase difference between the two parameterisations is thus $2\pi nm$, which doesn't contribute to the action or the partition function.
+
+We may also calculate the variation $\delta W_0[\bm{N},\bm{\delta N}]$, which should only depend on the physical fields evaluated at $u=1$
+
+\begin{equation}
+\begin{aligned}
+    \delta W_0[\bm{N},\bm{\delta N}] &=
+    \frac{1}{4\pi}\int d\tau d u\{
+    \bm{\delta N}\cdot(\partial_\tau \bm{N}\times\partial_ u\bm{N})\\
+    &+\bm{N}\cdot(\partial_\tau\bm{\delta N}\times\partial_u \bm{N})\\
+    &+\bm{N}\cdot(\partial_\tau\bm{N}\times\partial_u \bm{\delta N})
+    \}.
+\end{aligned}
+\end{equation}
+We explicitly assume that $\bm{\delta N}$ is orthogonal to $\bm{N}$, and from $\bm{N}^2 = 1$, we know that $\partial_\tau\bm{N}$ and $\partial_u\bm{N}$ both are orthogonal to $\bm{N}$. As the vectors are situated in a 3D space, we know that they may then all be written as a linear combination of 2 vectors $\{\bm{v_1}, \bm{v_2}\}$ ($\bm{v}_1\cdot\bm{v}_2 = 0$) orthogonal to $\bm{N}$. From this we know that the triple product
+\begin{equation}
+\label{eq:triple_product_0}
+    \bm{\delta N}\cdot(\partial_\tau\bm{N}\times\partial_u\bm{N}) = 0
+\end{equation}
+as an expansion in terms of the 2 vectors $\{\bm{v_1}, \bm{v_2}\}$, yields at least two parallell vectors in place of $\bm{A}, \bm{B}$ or $\bm{C}$ in the triple product $\bm{A}\cdot(\bm{B}\times\bm{C})$. Thus using the cyclic property of the triple product, and the relation in \autoref{eq:triple_product_0} we get
+
+\begin{equation}
+\begin{aligned}
+    \delta W_0[\bm{N},\bm{\delta N}] &=
+    \frac{1}{4\pi}\int d\tau d u\{
+    \partial_\tau\bm{\delta N}\cdot(\partial_u \bm{N}\times\bm{N})+\partial_u \bm{\delta N}\cdot(\bm{N}\times\partial_\tau\bm{N})
+    \}\\
+    &=\frac{1}{4\pi}\int d\tau d u\{
+    -\bm{\delta N}\cdot\partial_\tau(\partial_u \bm{N}\times\bm{N})+\partial_u \bm{\delta N}\cdot(\bm{N}\times\partial_\tau\bm{N})\\
+    &=\frac{1}{4\pi}\int d\tau d u\{
+    \bm{\delta N}\cdot(\bm{N}\times\partial_\tau\partial_u \bm{N})+\partial_u \bm{\delta N}\cdot(\bm{N}\times\partial_\tau\bm{N})\\
+    &=\frac{1}{4\pi}\int d\tau du\partial_u\{\bm{\delta N}\cdot(\bm{N}\times\partial_\tau\bm{N})\}\\
+    &=\frac{1}{4\pi}\int d\tau\{\bm{\delta N}\cdot(\bm{N}\times\partial_\tau\bm{N})\},
+\end{aligned}
+\end{equation}
+where we between the first lines integrated by parts in $\tau$, and dropped the surface term, as we muct have periodicty in $\bm{N}(\tau=0) = \bm{N}(\tau = \beta)$.
+
+\section{Fourier transform in the path integral}
+\subsection{Measure}
+
+Suppose you have the path integral
+\begin{equation}
+    \int\prod_i{\mathcal{D}\phi}_i\text{exp}\{-S[\phi]\}.
+\end{equation}
+Changing variables to the fourier transform
+\begin{equation}
+    \phi_k = \frac{1}{\sqrt{N}}\sum_i\text{exp}\{ikx_i\}\phi_i,
+\end{equation}
+with the inverse relation
+\begin{equation}
+    \phi_i = \frac{1}{\sqrt{N}}\sum_k\text{exp}\{-ikx_i\}\phi_k\,,
+\end{equation}
+gives us the transformation Jacobian
+\begin{equation}
+    U_{ki} = \frac{1}{\sqrt{k}}\text{exp}\{ikx_i\}.
+\end{equation}
+Calculating the matrix product
+\begin{equation}
+    [U U^\dagger]_{k,k'} = \sum_iU_{ki}U^*_{k'i} = \frac{1}{N}\sum_{i}\text{exp}\{ix_i(k-k')\} = \delta_{k,k'},
+\end{equation}
+shows that $U$ is unitary, and thus the complex determinant $|U|$ has amplitude 1, illustrating how instead of looking at the fields $\phi$ in real space, we may look at the fields in momentum space.
+If one has real fields $\phi_i$, notice how the fields $\phi_k$ are complex, and $\phi_k = \phi_{-k}^*$. In other words if we have $N$ lattice sites $i$ where we evaluate and integrate the field $\phi$, we now have $N/2$ integrations over complex variables $\phi_k,\phi_{k}^*$.
+
+\subsection{Action}
+Suppose the action $S[\phi]$ is of the form
+\begin{equation}
+    \int dx\left\{\bm{\phi}^T\hat{A}[\partial_x]\bm{\phi}\;+\bm{\phi}\cdot\bm{\mathcal{J}}(\psi,\partial_x\psi,\partial_x^2\psi)\right\},
+\end{equation}
+with $A$ and $\bm{\mathcal{J}}$ real, and the components of $\bm{\mathcal{J}}$ are linear combinations of fields $\psi$. We wish to integrate out the fields $\phi$, and keep the fields $\psi$. For the first term, inserting the fourier transform gives
+\begin{equation}
+    \frac{1}{N}\int dx\sum_{k,k'}\text{exp}\{-ik'x\}\bm{\phi}_{k'}^T\hat{A}[\partial_x]\bm{\phi}_k\text{exp}\{-ikx\}.
+\end{equation}
+Now, we may let the operator with the differentiation in $x$ operate on the exponential. After this we go back from the continuum limit to an explicit sum over the lattice to get
+\begin{equation}
+\frac{a}{N}\sum_{k,k'}\bm{\phi}_{k'}^T\bm{\phi}_{k}A(-ik)\sum_i\text{exp}\{-ix_i(k+k')\} = a\sum_{k}\bm{\phi}_{-k}^TA(-ik)\bm{\phi}_k,
+\end{equation}
+where $a$ is the lattice spacing. We define
+\begin{equation}
+    A_k := A(-ik),
+\end{equation}
+and write the sum has half of two sums, relabel the summation variables $k\to-k$ for one of the sums, which means that we get
+\begin{equation}
+    \frac{a}{2}\sum_k\bm{\phi}_{-k}^T[A_k+A_{-k}^T]\bm{\phi}_k.
+\end{equation}
+This shows how it is only the hermitian part of $A_k$ that contributes, so we may use that $A_k$ is hermitian. Dividing the sum over $k$ to a sum over positive and negative $k$ and relabeling the negative $k$ sum, gives
+\begin{equation}
+    a\sum_{k>0}\{\bm{\phi}_{-k}^TA_k\bm{\phi}_k+\bm{\phi}_{k}^TA_{-k}\bm{\phi}_{-k}\}.
+\end{equation}
+Taking the transpose of the second part gives
+\begin{equation}
+    2a\sum_{k>0}\bm{\phi}_{-k}^TA_k\bm{\phi}_k
+\end{equation}Inserting the fourier transform into the second term yields
+\begin{equation}
+    a\sum_{k>0}\bm{\phi}_{-k}^T\bm{\mathcal{J}}(\psi_k,-ik\psi_k,-k^2\psi_k) + \bm{\phi}_k^T\bm{\mathcal{J}}(\psi_{-k}, ik\psi_{-k}, -k^2\psi_{-k}).
+\end{equation}
+Completing the square gives
+\begin{equation}
+    2a\sum_{k>0}\left(\bm{\phi}_k+\frac{A_k^{-1}\bm{\mathcal{J}}_k}{2}\right)^\dagger A_k\left(\bm{\phi}_k+\frac{A_k^{-1}\bm{\mathcal{J}}_k}{2}\right)-\frac{a}{2}\sum_{k>0}\bm{\mathcal{J}}_k^\dagger A_k^{-1}\bm{\mathcal{J}}_k.
+\end{equation}
+We may now shift $\bm{\phi}_k$, diagnoalise and perform the gaussian integral. Since $A$ is independent of the fields $\psi_k$, the determinant part of the gaussian integral doesn't contribute to the effective action, leaving us with
+\begin{equation}
+    -\frac{a}{2}\sum_{k>0}\bm{\mathcal{J}}_k^\dagger A_k^{-1}\bm{\mathcal{J}}_k,
+\end{equation}
+which we again by writing as half of two sums, relabeling the one sum, get
+\begin{equation}
+    -\frac{a}{4}
+\sum_k\bm{\mathcal{J}}_{-k}^TA^{-1}(-ik)\bm{\mathcal{J}}_k\end{equation}
+Going back from fourier space to real space leaves us with
+\begin{equation}
+    -\int\frac{dx}{4}\bm{\mathcal{J}}^T(\psi,\partial_x\psi,\partial_x^2\psi)A^{-1}[\partial_x]\bm{\mathcal{J}}(\psi,\partial_x\psi,\partial_x^2\psi)
+\end{equation}
+in the action. Notice how this assumed that $\bm{\mathcal{J}}$ was real. By analytic continuation this proof also holds for complex sources $\bm{\mathcal{J}}$. 
+
+% \section{Kondo Coupling}
+
+% We have the Kondo Coupling
+% \begin{equation}
+%     \label{eq: Kondo coupling}
+%     H_K := \frac{1}{2}J_K\sum_{j, \lambda, \lambda',\alpha} c^\dagger_{i,\lambda}\sigma^\alpha_{\lambda\lambda'}c_{i, \lambda '}S_j^\alpha.
+% \end{equation}
+% By dividing up the $\alpha$ summation, we can get a $S^+, S^-$ and $S^z$ part.
+% \begin{align}
+%     H_K &= \frac{1}{2}J_K\sum_{j, \lambda, \lambda'} c^\dagger_{i,\lambda}c_{i, \lambda '}\sum_{\alpha}\sigma^\alpha_{\lambda\lambda'}S_j^\alpha.
+% \end{align}
+% Notice how the last bit reads $\boldsymbol{\sigma}_{\lambda\lambda'}\cdot \boldsymbol{S}$. Since $\sigma^\alpha_{\lambda\lambda'}$ is just a number, and therefore obviously commutes with any $S_{j}^\alpha$, we can do the same transformation for $\boldsymbol{\sigma}\cdot \boldsymbol{S}$ as for $\boldsymbol{S_i}\cdot \boldsymbol{S_j}$, namely to use its \{+,-,$z$\}, and not \{$x,y,z$\} indices. The key difference is that $S^\pm$ is defined as $S^x\pm iS^y$ whilst $\sigma^\pm$ is defined with an extra half, namely $\sigma^\pm := \frac{1}{2}(\sigma^x\pm i \sigma^y)$, so we get
+% \begin{align}
+%     \boldsymbol{S}_{i}\cdot\boldsymbol{S}_j = \frac{1}{2}[S_i^+S_j^- + S_i^-S_j^+] + S_i^zS_j^z \quad\rightarrow\quad \boldsymbol{\sigma}\cdot\boldsymbol{S} = \sigma^+S^- + \sigma^-S^+ + \sigma^z S^z
+% \end{align}
+% which means that
+% \begin{equation}
+%     H_z = \frac{1}{2}J_K\sum_{j, \lambda, \lambda'} c^\dagger_{i,\lambda}\sigma^z_{\lambda\lambda'}c_{i, \lambda '}S_j^z,
+% \end{equation}
+% \begin{equation}
+%     H_+ = \frac{1}{2}J_K\sum_{j, \lambda, \lambda'} c^\dagger_{i,\lambda}\sigma^-_{\lambda\lambda'}c_{i, \lambda '}S_j^+,
+% \end{equation}
+% \begin{equation}
+%     H_- = \frac{1}{2}J_K\sum_{j, \lambda, \lambda'} c^\dagger_{i,\lambda}\sigma^+_{\lambda\lambda'}c_{i, \lambda '}S_j^-,
+% \end{equation}
+% for $H_K = H_z + H_+ + H_-$.
+
+\subsection{Diagonalisation/Eigenvalue Techniques}
+
+Suppose you have a $2n\times 2n$ matrix $\Lambda$ of the form
+\begin{equation}
+    \Lambda = \begin{pmatrix} A & B \\ -B & -A \end{pmatrix},
+\end{equation}
+where $A$ and $B$ are $n\times n$ matrices. By introducing the unitary transformation
+\begin{equation}
+    T :=\frac{1}{\sqrt{2}}\begin{pmatrix} I & I \\ I & -I \end{pmatrix} = T^\dagger = T^{-1},
+\end{equation}
+we may define the different matrices $N, X$ and $Y$ as such
+\begin{equation}
+    N := T\Lambda T = \begin{pmatrix}
+        0 & A-B \\
+        A+B & 0
+    \end{pmatrix} =
+    \begin{pmatrix}
+        0 & X\\
+        Y & 0
+    \end{pmatrix}.
+\end{equation}
+As N is constructed from a unitary transformation from $\Lambda$, $N$ and $\Lambda$ share the same eigenvalues. By applying the unitary transformation $I_-$ on $N$ we see that the eigenvalues come in $\pm$ pairs since
+\begin{equation}
+    I_-NI_- = -N,
+\end{equation}
+and so $N$ shares eigenvalues with $-N$. We may also write down 2 coupled equations for the general eigenvector $(\bm{u}^T,\bm{v}^T)^T$
+\begin{equation}
+    X\bm{v} = \lambda \bm{u}\quad\text{and}\quad Y\bm{u} = \lambda \bm{v},
+\end{equation}
+which when inserted into one another yields
+\begin{equation}
+    XY\bm{\bm{u}} = \lambda^2\bm{u}\quad\text{and}\quad YX\bm{v} = \lambda^2\bm{v}.
+\end{equation}
+It is then sufficient to find the eigenvalues $\lambda^2$ of the $n\times n$ matrices $(A-B)(A+B)$ or $(A+B)(A-B)$ in order to find the eigenvalues $\pm \lambda$ for the $2n\times 2n$ matrix $\Lambda$

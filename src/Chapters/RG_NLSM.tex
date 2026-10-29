@@ -1,0 +1,207 @@
+\chapter*{B - NLSM Simple Theory}
+\addcontentsline{toc}{chapter}{\protect\numberline{}B - RG NLSM} 
+
+In this section I will try to investigate a simpler NLSM in order to understand why we may neglect the $\frac{1}{\epsilon}$ terms. We look at the path integral
+\begin{equation}
+    Z = \int D\bm{n}\prod_{i}\delta(\bm{n}_i^2-1)\text{exp}\{-S[\bm{n}]\},
+\end{equation}
+where $S$ is the action
+\begin{equation}
+    S = \frac{1}{2g}\int d^2 x (\nabla \bm{n})^2
+\end{equation}
+Resolving the constraints $\delta(\bm{n}_i^2-1)$ with $\bm{n} = (\pi,\sigma)$ by integrating out $\sigma$, we get a new term to the effective action at order $\pi^2$
+\begin{equation}
+    \frac{-\delta(0)}{2}\int d^2x\;\pi^2
+\end{equation}
+We have therefore transformed our path integral to
+\begin{equation}
+    Z = \int D\pi\;\text{exp}\{-S'[\pi]\},
+\end{equation}
+where $S'$ is given by
+\begin{equation}
+    S' = \frac{1}{2g}\int d^2x(\nabla\pi)^2
+    +\frac{1}{2g}\int d^2x(\pi\nabla\pi)^2-\frac{\delta(0)}{2}\int d^2x\;\pi^2
+\end{equation}
+where we have used
+\begin{equation}
+    (\nabla \sigma)^2 = (\nabla\sqrt{1-\pi^2})^2 = \frac{(-\pi\nabla\pi)^2}{1-\pi^2}\approx(\pi\nabla\pi)^2,
+\end{equation}
+to it's lowest nonvanishing order of $\pi$. We now wish to go to momentum space by introducing the fourier transform $\tilde{\pi}$ via the inverse definition
+\begin{equation}
+    \pi(x) = \int\frac{d^2q}{(2\pi)^2}\tilde{\pi}(q)\text{exp}\{iqx\},  
+\end{equation}
+which enables us to write the path integral as
+\begin{equation}
+    Z = \int D\pi\;\text{exp}\{-S'[\pi]\},
+\end{equation}
+where $S'$ is given by
+\begin{equation}
+\begin{aligned}
+    S' &= \frac{1}{2g}\int \frac{d^2q}{(2\pi)^2}\;q^2|\pi|^2\\
+    &+\frac{1}{8g}\int\prod_{i = 1}^{4}\left(\frac{d^2q_i}{(2\pi)^2}\right)(2\pi)^2\delta(q_1+q_2+q_3+q_4)(q_1+q_2)^2\pi_1\pi_2\pi_3\pi_4\\
+    &-\frac{\delta(0)}{2}\int \frac{d^2q}{(2\pi)^2}|\pi|^2.
+\end{aligned}
+\end{equation}
+We may be able to write this action as
+\begin{equation}
+    S' = S_0+U-I,
+\end{equation}
+with
+\begin{equation}
+\begin{aligned}
+    S_0 &= \frac{1}{2g}\int \frac{d^2q}{(2\pi)^2}\;q^2|\pi|^2,\\
+    U &= \frac{1}{8g}\int\prod_{i = 1}^{4}\left(\frac{d^2q_i}{(2\pi)^2}\right)(2\pi)^2\delta(q_1+q_2+q_3+q_4)(q_1+q_2)^2\pi_1\pi_2\pi_3\pi_4,\\
+    I &=\frac{\delta(0)}{2}\int \frac{d^2q}{(2\pi)^2}|\pi|^2 = \frac{\delta(0)}{2}\int\prod_{i = 1}^{2}\left(\frac{d^2q_i}{(2\pi)^2}2\right)(2\pi)^2\delta(q_1+q_2)\pi_1\pi_2.
+\end{aligned}
+\end{equation}
+Both $S_0$ and $I$ are gaussian, but we focus on the gaussian part of $S_0$, therefore identifying the "free theory" propagator $G_0(q) = \frac{g}{q^2}$. If we only look at $S_0$ as the free theory we may be able to write our partition function as
+\begin{equation}
+    Z = Z_0\langle\;\text{exp}\{I-U\}\;\rangle_0.
+\end{equation}
+Using the linked cluster expansion to first order $\langle\text{exp}\{x\}\rangle \approx\text{exp}\{\langle x\rangle\}$, we may be able to write our partition function as
+\begin{equation}
+    Z = Z_0\,\text{exp}\{\langle I-U\rangle_0\}.
+\end{equation}
+Fortunately, we have $\langle I\rangle_0-\langle U\rangle_0 = 0$, which we can see by direct calculation. Because we have the free theory propagator $G_0(q) = \frac{g}{q^2}$ we have
+\begin{equation}
+    \langle \pi_1\pi_2\rangle_0 = \frac{g}{q_1^2}(2\pi)^2\delta(q_1+q_2),
+\end{equation}
+as well as
+\begin{equation}
+    \langle \pi_1\pi_2\pi_3\pi_4\rangle_0 =
+    \langle\pi_1\pi_2\rangle_0\langle\pi_3\pi_4\rangle_0+
+    \langle\pi_1\pi_3\rangle_0\langle\pi_2\pi_4\rangle_0+
+    \langle\pi_1\pi_4\rangle_0\langle\pi_2\pi_3\rangle_0.
+\end{equation}
+We may therefore directly see that
+\begin{equation}
+    \langle I\rangle_0 = \frac{\delta(0)(2\pi)^2g\,\delta'(0)}{2}\int\frac{d^2q}{(2\pi)^2}\frac{1}{q^2}.
+\end{equation}
+For the $\langle U\rangle_0$ calculation, we see that we get no contribution from the pairing $1\leftrightarrow2$ and $3\leftrightarrow4$, as the $U$ integral contain $(q_1+q_2)^2$, which would be 0 from this pairing. We thus only get two contributions, which enables us to write
+\begin{equation}
+    \langle U\rangle_0 = \frac{1}{4g}\int\prod_{i=1}^{4}\left(\frac{d^2q_1}{(2\pi)^2}\right)(2\pi)^2\delta'(0)(2\pi)^2\delta(q_1+q_3)(2\pi)^2\delta(q_2+g_4)(q_1+q_2)^2\frac{g}{q_1^2}\frac{g}{q_2^2},
+\end{equation}
+which simplifies to
+\begin{equation}
+    \langle U\rangle_0 = \frac{(2\pi)^2g\,\delta'(0)}{4}\int\frac{d^2q}{(2\pi)^2}\frac{d^2q'}{(2\pi)^2}\frac{q^2+2q\cdot q'+q'^2}{q^2q'^2}.
+\end{equation}
+The cross terms $q\cdot q'$ compute to 0 as the integrals are odd. We are thus left with
+\begin{equation}
+    \langle U\rangle_0 = \frac{\delta(0)(2\pi)^2g\,\delta'(0)}{2}\int\frac{d^2q}{(2\pi)^2}\frac{1}{q^2},
+\end{equation}
+having shown that the free expectation values of $I$ and $U$ cancel each other, leaving us with only the free theory to first order in the linked cluster expansion. We therefore see that to first order, the special Non Linear Sigma Model Terms coming from solving the constraints give no contribution, as to first order they cancel against certain fourth order terms.
+
+\section{A Much more similar simplified model}
+
+We look at the path integral
+\begin{equation}
+    Z = \int D\bm{n}_1 D\bm{n}_2\prod_{i}\delta(\bm{n}_i^2-1)\text{exp}\{-S[\bm{n}_1,\bm{n}_2]\},
+\end{equation}
+where $S$ is the action
+\begin{equation}
+    S = \int dxd\tau\left\{\frac{\eta}{2}(\partial_x\bm{n}_1)^2+\frac{\eta}{2}(\partial_x\bm{n}_1)^2-m\hat{y}\cdot\bm{n}_1\times\bm{n}_2\right\}
+\end{equation}
+Resolving the constraints $\delta(\bm{n}_1^2-1)$ with $\bm{n}_1 = (\bm{\pi},\sigma_1)$ by integrating out $\sigma$, we get a new term to the effective action at order $\pi^2$
+\begin{equation}
+    \frac{-\delta^x(0)\delta^\tau(0)}{2}\int dxd\tau\;\bm{\pi}^2
+\end{equation}
+Similarily, resolving the constraint $\delta(\bm{n}_2^2-1)$ with $\bm{n}_2 = (\sigma_2,\bm{\phi})$ we get a new term
+\begin{equation}
+    \frac{-\delta^x(0)\delta^\tau(0)}{2}\int dxd\tau\;\bm{\phi}^2
+\end{equation}
+in the effective action. After integrating out the $\sigma$'s we are left with the effective action
+\begin{equation}
+\begin{aligned}
+    S &= \int dxd\tau\bigg\{
+    \frac{\eta}{2}(\partial_x\bm{\pi})^2+
+    \frac{\eta}{2}(\partial_x\bm{\phi})^2+
+    \frac{\eta}{2}(\bm{\pi}\cdot\partial_x\bm{\pi})^2\\
+    &+\frac{m}{2}(\bm{\pi}^2+\bm{\phi}^2)+
+    \frac{\eta}{2}(\partial_x(\bm{\pi}^2))^2+
+    \frac{\eta}{2}(\partial_x(\bm{\phi}^2))^2\\
+    &-\frac{\delta^x(0)\delta^\tau(0)}{2}(\bm{\pi}^2+\bm{\phi}^2)
+    \bigg\},
+\end{aligned}
+\end{equation}
+where I've only kept the non-cross terms between $\pi$ and $\phi$ fields, and only kept the term of fourth order which will "remove" the divergence of the measure terms. Going to fourier space $(x,\tau)\to(q,\omega)$ we may write the action as
+\begin{equation}
+\begin{aligned}
+    &\sum_{\psi\in S}\bigg\{\frac{1}{2}\int \frac{dq}{2\pi}\frac{d\omega}{2\pi}(\eta q^2+m)|\psi|^2\\
+    &+\frac{\eta}{8}\int \prod_{i=1}^2\left(\frac{dq_i}{2\pi}\frac{d\omega_i}{2\pi}\right)(2\pi)^2\delta(\Sigma_i)(q_1+q_2)^2\psi_1\psi_2\psi_3\psi_4\\
+    &-\frac{\delta^x(0)\delta^\tau(0)}{2}\int \prod_{i=1}^2\left(\frac{dq_i}{2\pi}\frac{d\omega_i}{2\pi}\right)(2\pi)^2\delta(\Sigma_i)\psi_1\psi_2
+    \bigg\}.
+\end{aligned}
+\end{equation}
+In the same way as in the previous example, I separate the action into 3 parts
+\begin{equation}
+    S = S_0+U-I,
+\end{equation}
+med
+\begin{equation}
+\begin{aligned}
+    S_0 &= \sum_{\psi\in S}\bigg\{\frac{1}{2}\int \frac{dq}{2\pi}\frac{d\omega}{2\pi}(\eta q^2+m)|\psi|^2,\\
+    U &= \frac{\eta}{8}\int \prod_{i=1}^2\left(\frac{dq_i}{2\pi}\frac{d\omega_i}{2\pi}\right)(2\pi)^2\delta(\Sigma_i)(q_1+q_2)^2\psi_1\psi_2\psi_3\psi_4,\\
+    I &= \frac{\delta^x(0)\delta^\tau(0)}{2}\int \prod_{i=1}^2\left(\frac{dq_i}{2\pi}\frac{d\omega_i}{2\pi}\right)(2\pi)^2\delta(\Sigma_i)\psi_1\psi_2.
+\end{aligned}
+\end{equation}
+We still do the linked cluster expansion, approximating the partition function
+\begin{equation}
+    Z = Z_0\langle\text{exp}\{I-U\}\rangle \approx Z_0\;\text{exp}\{\langle I-U\rangle\}
+\end{equation}
+For $\langle I\rangle$ we get
+\begin{equation}
+    \frac{\delta^x(0)(\delta^\tau(0))^2(2\pi)^2\delta^\omega(0)\delta^q(0)}{2}\int\frac{dq}{2\pi}\frac{1}{\eta q^2+m}
+\end{equation}
+For $\langle U\rangle$ we again get no contribution from the pairing $1\leftrightarrow2$ and $3\leftrightarrow4$, as the $U$ integral contain $(q_1+q_2)^2$
+\begin{equation}
+\frac{\eta(\delta^\tau(0))^2(2\pi)^2\delta^\omega(0)\delta^q(0)}{4}\int\frac{dq\;dq'}{(2\pi)^2}\frac{(q+q')^2}{(\eta q^2+m)(\eta q'^2+m)}.
+\end{equation}
+Again we see that we get no contributions from the cross terms, leaving us with
+\begin{equation}
+\label{eq:expectation_U_toy_model}
+\frac{\eta(\delta^\tau(0))^2(2\pi)^2\delta^\omega(0)\delta^q(0)}{2}\int\frac{dq}{2\pi}\frac{1}{\eta q^2+m}\int\frac{dq}{2\pi}\frac{q^2}{\eta q^2+m}.
+\end{equation}
+The expression
+\begin{equation}
+    \int\frac{dq}{2\pi}\frac{q^2}{\eta q^2+m}
+\end{equation}
+may be rewritten to
+\begin{equation}
+    \frac{1}{\eta}\left[\int\frac{dq}{2\pi}\frac{\eta q^2+m}{\eta q^2+m}-\int\frac{dq}{2\pi}\frac{m}{\eta q^2+m}\right] = \frac{\delta^x(0)}{\eta}-\frac{m}{\eta}\int\frac{dq}{2\pi}\frac{1}{\eta q^2+m}.
+\end{equation}
+The first term is now what cancels exactly with $\langle I\rangle$, as when inserted into \autoref{eq:expectation_U_toy_model} it equals
+\begin{equation}
+    \frac{\delta^x(0)(\delta^\tau(0))^2(2\pi)^2\delta^\omega(0)\delta^q(0)}{2}\int\frac{dq}{2\pi}\frac{1}{\eta q^2+m},
+\end{equation}
+which is the same expression as $\langle I\rangle$. We can thus see that to first order in the linked cluster expansion the second order $I$ terms cancel with fourth order U terms. The remaining term in $\langle U\rangle$ could also have been partially resolved by including other fourth order terms in the effective action. We may see that it has exactly the same form as a fourth order mass term would have, further showing how it's a higher order correction.
+\\[2mm]
+I chose this toy model because it has a lot of the same terms in the action as the action in the project thesis. We have a mass term coming from $m\hat{y\cdot}\bm{n}_1\times\bm{n}_2$, we have spatial derivative terms in $\eta(\partial_x\bm{n}_\alpha)^2$. We still neglect all cross-terms between fields, as these would complicate the calculations extremely.
+\textcolor{red}{I am also wondering if it is better to start from a theory with Lagrangian density $\mathcal{L} = \frac{1}{2}\eta (\partial_x\psi)^2+\frac{1}{2}\kappa(\partial_t\psi)^2+\frac{1}{2}m\psi^2+\frac{1}{2}\delta(0)\psi^2$ for the different fields $\psi$, which mimicks the end Lagrangian density, while I opted for one which mimicks the Lagrangian density at the moment we resolve the constraint.}
+% Seperating the fields $\pi$ into fields defined on "high" or "low" momenta $\pi = \pi^{<}+\pi^{>}$, where $\pi^<$ is defined on $|q|<\Lambda/b$, and $\pi^<$ is defined on $\lambda/b < |q|<\Lambda$, we may integrate out the high momentum physics. Using the linked cluster expansion to first order
+% \begin{equation}
+%     \langle\text{exp}\{-A\}\rangle \approx \text{exp}\{-\langle A\rangle\},
+% \end{equation}
+% We get the following path integral
+% \begin{equation}
+%     \int D\pi^{<}\text{exp}\{-S_0[\pi^<]\}\text{exp}\{-\langle U\rangle_0 -\langle I\rangle_0\},
+% \end{equation}
+% where the expectation values with subscript $0$ are with respect to the gaussian theory for the high momentum physics. We know that in order to get a non-zero expectatino value one needs an even number of $\pi^>$ fields. We also know from using generating functionals that
+% \begin{equation}
+%     \langle \pi^>_1\pi^>_2\rangle = \frac{g}{q_1^2}\delta(q_1-q_2).
+% \end{equation}
+% Of the $6$ ways to couple 2 2 of the four $\pi$ fields as fast modes we integrate out, the two coupling $1\leftrightarrow2$ and $3\leftrightarrow4$ give $q_1=q_2$, and thus no contribution. We therefore only get 4 contributions of the type
+% \begin{equation}
+%     \frac{1}{8}\int_{|q|<\Lambda/(b}\frac{d^2q}{(2\pi)^2}\;|\pi^<|^2\int_{shell} \frac{d^2k}{(2\pi)^2}\frac{(q+k)^2}{k^2}.
+% \end{equation}
+% We may then be able to see that the $k^2$ part of $(k+q)^2$ exactly produces
+% \begin{equation}
+%     \frac{\delta^>(0)}{2}\int_{|q|<\Lambda/(b}\frac{d^2q}{(2\pi)^2}\;|\pi^<|^2,
+% \end{equation}
+% when we take into account the four different combinations. When combined with the $|\pi^<|^2$ part of $\langle I\rangle_0$, we thus get
+% \begin{equation}
+%     -\frac{1}{2}\left(\delta(0)-\delta^>(0)\right) = -1/2\;\delta^<(0),
+% \end{equation}
+% as the prefactor. Here we have defined
+% \begin{equation}
+%     \delta(0) = \delta^<(0)+\delta^>(0) = \int_{|q|<\Lambda/b}\frac{d^2q}{(2\pi)^2} + \int_{k\in\text{shell}}\frac{d^2k}{(2\pi)^2}
+% \end{equation}

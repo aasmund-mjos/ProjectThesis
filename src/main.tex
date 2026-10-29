@@ -102,25 +102,25 @@ Department of Physics
 \pagenumbering{roman} %introductory pages should be roman
 \setcounter{page}{1}
 \addcontentsline{toc}{chapter}{\protect\numberline{}Abstract}
-\input{Chapters/00Abstract} %insert the chapter text from the files
+\input{Chapters/Abstract} %insert the chapter text from the files
 \newpage
 \myemptypagecounted
 
 \chapter*{Sammendrag} %pre-chapters should not be numbered, hence the "*"
 \addcontentsline{toc}{chapter}{\protect\numberline{}Sammendrag}
-\input{Chapters/01Sammendrag} %insert the chapter text from the files
+\input{Chapters/Sammendrag} %insert the chapter text from the files
 \newpage
 \myemptypagecounted
 
 \chapter*{Preface}
 \addcontentsline{toc}{chapter}{\protect\numberline{}Preface} 
-\input{Chapters/02Preface}
+\input{Chapters/Preface}
 \newpage
 \myemptypagecounted
 
 \chapter*{Conventions}
 \addcontentsline{toc}{chapter}{\protect\numberline{}Conventions}
-\input{Chapters/03Conventions}
+\input{Chapters/Conventions}
 \newpage
 \myemptypagecounted
 
@@ -155,15 +155,19 @@ Department of Physics
 
 \pagenumbering{arabic}
 \chapter{Introduction}
-\input{Chapters/04Introduction}
+\input{Chapters/Introduction}
 \cleardoublepage
 
 \chapter{Preliminaries}
-\input{Chapters/05Preliminaries}
+\input{Chapters/Preliminaries}
+\cleardoublepage
+
+\chapter{Recreation of Kasper's Project}
+\input{Chapters/RecreationKasperThesis}
 \cleardoublepage
 
 \chapter{Magnon Field Theory}
-\input{Chapters/06MagnonFieldTheory}
+\input{Chapters/MagnonFieldTheory}
 \cleardoublepage
 
 \addcontentsline{toc}{chapter}{\protect\numberline{}References}
@@ -182,6 +186,7 @@ Department of Physics
 \addcontentsline{toc}{chapter}{\protect\numberline{}Appendices:}
 \appendix
 \input{Chapters/Appendix}
+\input{src/Chapters/RG_NLSM}
 
 
 \end{document}
