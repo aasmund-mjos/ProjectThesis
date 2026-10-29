@@ -1,0 +1,42 @@
+In this section we will construct a Nonlinear Sigma Model for the Hamiltonian with nearest and next-nearest neighbor Heisenberg coupling, and DMI nearest neighbor coupling. The Hamiltonian we consider in this section is
+\begin{equation}
+    H = \sum_{j}\left\{
+    J_1\bm{S}_j\cdot\bm{S}_{j+1}
+    +J_2\bm{S}_j\cdot\bm{S}_{j+2}-
+    \bm{D}\cdot(\bm{S}_j\times\bm{S}_{j+1})
+    \right\},
+\end{equation}
+where $J_2 > 0,\;\bm{D} = D\hat{y}$ with $D>0$. The classical energy for this spiral spin system with angle $\theta$ between neighboring spins has the following form
+\begin{equation}
+    \varepsilon(\theta) = J_1S^2\cos(\theta)+J_2S^2\cos(2\theta) - DS^2\sin(\theta)
+\end{equation}
+We look at the region $|J_1|\ll J_2, D$, and define $\eta = J_1/J_2$. We do first order perturbation theory around the small parameter $\eta$, and expand the angle $\theta$ about the zero'th order perturbation $\theta_0 = \pi/2$ in such a way that we use $\theta = \theta_0+\eta\theta_1$ to first order in $\eta$. We also define a dimensionless energy $\tilde{\varepsilon}$, and the dimensionless quantity $\gamma$ as such
+\begin{equation}
+    \tilde{\varepsilon} = \frac{\varepsilon}{J_2S^2},\qquad \gamma = D/J_2,
+\end{equation}
+such that we may write the dimensionless energy as
+\begin{equation}
+\begin{aligned}
+    \tilde\varepsilon(\theta_1) &= \eta\cos(\frac{\pi}{2}+\eta\theta_1) +
+    \cos(2\eta\theta_1+\pi)-\gamma\sin(\eta\theta_1+\pi/2)\\
+    &=-\eta\sin(\eta\theta_1)-\cos(2\eta\theta_1)-\gamma\cos(\eta\theta_1)
+\end{aligned}
+\end{equation}
+We obtain the minimas of this function by differentiating with respect to $\theta_1$, and setting it equal to 0 as such
+\begin{equation}
+    -\eta^2\cos(\eta\theta_1) + 2\eta\sin(2\eta\theta_1)+\gamma\eta\sin(\eta\theta_1) = 0,
+\end{equation}
+which to lowest order in $\eta$ has the solution
+\begin{equation}
+    \theta_1 = \frac{1}{4+\gamma},
+\end{equation}
+such that the minimum of the energy $\varepsilon(\theta)$ is at $\theta = \pi/2+\frac{\eta}{4+\gamma} + \mathcal{O}(\eta^2)$.
+\section{LSWT Holstein Primakoff}
+For each site $n$ we define a local coordinate system rotated in such a way that the classical spin configuration is pointed in the $z$-direction in the local coordinate system. In other words, the vector $\bm{\tilde{S}}_j = R_{\hat{y}}^{-1} (j\theta)\bm{S}_j$ classically points in the $z$-direction. For any function $f(\bm{S}_j,\bm{S}_{j+n})$ that solely depends on the relative direction between the spins $\bm{S}_j$ we have
+\begin{equation}
+    f(\bm{S}_j,\bm{S}_{j+n}) = f(\bm{\tilde{S}}_j, R_{\hat{y}} (n\theta)\bm{\tilde{S}}_{j+n})
+\end{equation}
+To linear order in the Holstein-Primakoff transformation we may then write
+\begin{equation}
+    \tilde{\bm{S}}_{j,\mu} = \left(\frac{\sqrt{2S}}{2}(a^\dagger_{j,\mu}+a_{j,\mu}), \frac{\sqrt{2S}}{2i}(a_{j,\mu}-a_{j,\mu}^\dagger), S-a_{j,\mu}^\dagger a_{j,\mu}\right)
+\end{equation}
