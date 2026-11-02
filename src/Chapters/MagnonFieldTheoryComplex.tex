@@ -8,6 +8,7 @@ In this section we will construct a Nonlinear Sigma Model for the Hamiltonian wi
 \end{equation}
 where $J_2 > 0,\;\bm{D} = D\hat{y}$ with $D>0$. The classical energy for this spiral spin system with angle $\theta$ between neighboring spins has the following form
 \begin{equation}
+\label{eq:classical_energy_complex}
     \varepsilon(\theta) = J_1S^2\cos(\theta)+J_2S^2\cos(2\theta) - DS^2\sin(\theta)
 \end{equation}
 We look at the region $|J_1|\ll J_2, D$, and define $\eta = J_1/J_2$. We do first order perturbation theory around the small parameter $\eta$, and expand the angle $\theta$ about the zero'th order perturbation $\theta_0 = \pi/2$ in such a way that we use $\theta = \theta_0+\eta\theta_1$ to first order in $\eta$. We also define a dimensionless energy $\tilde{\varepsilon}$, and the dimensionless quantity $\gamma$ as such
@@ -28,9 +29,15 @@ We obtain the minimas of this function by differentiating with respect to $\thet
 \end{equation}
 which to lowest order in $\eta$ has the solution
 \begin{equation}
+\label{eq:theta1_complex}
     \theta_1 = \frac{1}{4+\gamma},
 \end{equation}
-such that the minimum of the energy $\varepsilon(\theta)$ is at $\theta = \pi/2+\frac{\eta}{4+\gamma} + \mathcal{O}(\eta^2)$.
+such that the minimum of the energy $\varepsilon(\theta)$ is at
+\begin{equation}
+\label{eq:theta_star_complex}
+    \theta^* = \frac{\pi}{2}+\frac{\eta}{4+\gamma} + \mathcal{O}(\eta^3).
+\end{equation}
+The correction is of third and not second order in $\eta$, since $\tilde\varepsilon$ is invariant under $\eta\to-\eta$ together with $\eta\theta_1\to-\eta\theta_1$, such that the shift $\eta\theta_1$ of the minimum is an odd function of $\eta$.
 \section{LSWT Holstein Primakoff}
 For each site $n$ we define a local coordinate system rotated in such a way that the classical spin configuration is pointed in the $z$-direction in the local coordinate system. In other words, the vector $\bm{\tilde{S}}_j = R_{\hat{y}}^{-1} (j\theta)\bm{S}_j$ classically points in the $z$-direction. For any function $f(\bm{S}_j,\bm{S}_{j+n})$ that solely depends on the relative direction between the spins $\bm{S}_j$ we have
 \begin{equation}
@@ -38,8 +45,209 @@ For each site $n$ we define a local coordinate system rotated in such a way that
 \end{equation}
 To linear order in the Holstein-Primakoff transformation we may then write
 \begin{equation}
-    \tilde{\bm{S}}_{j,\mu} = \left(\frac{\sqrt{2S}}{2}(a^\dagger_{j,\mu}+a_{j,\mu}), \frac{\sqrt{2S}}{2i}(a_{j,\mu}-a_{j,\mu}^\dagger), S-a_{j,\mu}^\dagger a_{j,\mu}\right)
+    \tilde{\bm{S}}_{j} = \left(\frac{\sqrt{2S}}{2}(a^\dagger_{j}+a_{j}), \frac{\sqrt{2S}}{2i}(a_{j}-a_{j}^\dagger), S-a_{j}^\dagger a_{j}\right).
 \end{equation}
+The two Heisenberg terms in the Hamiltonian may then be written as
+\begin{equation}
+    J_{n}\bm{S}_j\cdot\bm{S}_{j+n} = J_n\tilde{\bm{S}}_j\cdot R_{\hat{y}}(n\theta)\tilde{\bm{S}}_{j+n},
+\end{equation}
+or if we collect the different terms based on thetrigonometric functions we may write the expression as
+\begin{equation}
+    J_{n}\left[
+        \cos(n\theta)(\tilde{S}_{j}^x\tilde{S}_{j+n}^x+\tilde{S}_{j}^z\tilde{S}_{j+n}^z)+
+        \sin(n\theta)(\tilde{S}_{j}^x\tilde{S}_{j+n}^z-\tilde{S}_{j}^z\tilde{S}_{j+n}^x)+
+        \tilde{S}_{j}^y\tilde{S}_{j+n}^y
+    \right].
+\end{equation}
+For the DMI term we have
+\begin{equation}
+    \bm{D}\cdot(\bm{S}_j\times\bm{S}_{j+n}) = D\left[
+        S_{j}^zS_{j+1}^x-S_{j}^xS_{j+1}^z
+    \right],
+\end{equation}
+which collecting in terms of the trigonometric functions simplifies to
+\begin{equation}
+    D\left[
+        \sin(n\theta)(\tilde{S}_{j}^x\tilde{S}_{j+1}^x+\tilde{S}_{j}^z\tilde{S}_{j+1}^z)-
+        \cos(n\theta)(\tilde{S}_{j}^x\tilde{S}_{j+1}^z-\tilde{S}_{j}^z\tilde{S}_{j+1}^x)
+    \right].
+\end{equation}
+Thus, the Hamiltonian may be written as
+\begin{equation}
+    H = \sum_{j}\sum_{n=1}^{2}\left\{
+    J_{n}\tilde{S}_{j}^{y}\tilde{S}_{j+n}^{y}+
+    K_{n}\left(\tilde{S}_{j}^{x}\tilde{S}_{j+n}^{x}+\tilde{S}_{j}^{z}\tilde{S}_{j+n}^{z}\right)+
+    L_{n}\left(\tilde{S}_{j}^{x}\tilde{S}_{j+n}^{z}-\tilde{S}_{j}^{z}\tilde{S}_{j+n}^{x}\right)
+    \right\},
+\end{equation}
+where we have defined the coefficients
+\begin{equation}
+\begin{aligned}
+    K_1 &= J_1\cos(\theta) - D\sin(\theta),\\
+    K_2 &= J_2\cos(2\theta),\\
+    L_1 &= J_1\sin(\theta) + D\cos(\theta),\\
+    L_2 &= J_2\sin(2\theta).
+\end{aligned}
+\end{equation}
+We now insert the Holstein-Primakoff transformation in \autoref{eq:HP_complex}.
+For two general spins $\tilde{\bm{S}}_{i}$ and $\tilde{\bm{S}}_{j}$ we have
+\begin{equation}
+\begin{aligned}
+    \tilde{S}_i^z\tilde{S}_{j}^z + \tilde{S}_{i}^x\tilde{S}_{j}^x &=
+    S^2-S(a_{i}^\dagger a_{i} + a_{j}^\dagger a_{j}) +
+    \frac{S}{2}(a_{i}^\dagger a_{j}^\dagger + a_{i}^\dagger a_{j} + a_{j}^\dagger a_{i} + a_{i} a_{j}),\\
+    \tilde{S}_i^y\tilde{S}_{j}^y &= \frac{S}{2}(a_{i}^\dagger a_{j}+a_{j}^\dagger a_{j} - a_{i}^\dagger a_{j}^\dagger - a_{i} a_{j}).
+\end{aligned}
+\end{equation}
+The coupling that connects the $x$ and  $z$ components of the spins contribute to second order in the creation/annihilation operators in the follwing way
+\begin{equation}
+    \tilde{S}_{i}^x\tilde{S}_{j}^z - \tilde{S}_{i}^z\tilde{S}_{j}^x =
+    \frac{S^3/2}{\sqrt{2}}(a_{i}^\dagger - a_{i} - a_{j}^\dagger + a_{j}),
+\end{equation}
+which means that when summed over all sites $j$ the plus and minus terms cancel each other. Thus, we only have terms of second order in the creation/annihilation operators, as expected. In other words, only the $K$'s and the $J$'s contribute.
+We may then write the Hamiltonian as
+\begin{equation}
+    H = \sum_{j}\sum_{n=1}^{2}\left\{
+    J_{n}\tilde{S}_{j}^{y}\tilde{S}_{j+n}^{y}+
+    K_{n}\left(\tilde{S}_{j}^{x}\tilde{S}_{j+n}^{x}+\tilde{S}_{j}^{z}\tilde{S}_{j+n}^{z}\right)
+    \right\}.
+\end{equation}
+We may therefore see that the theory is the same as for the simplified case if we let $J$ in the original theory be replaced by $K_2$, and $K_1$ replace $-D$. We also have the new $J_1$ coupling for the $\tilde{S}^y_i\tilde{S}^y_{j+1}$ term.
+Still, we calculate it explicitly to get aquainted with the mathematics.
+We now introduce unit cells consisting of four sites, such that we get 4 magnon bands.
+This is done by writing the operators with two subscripts, one for the unit cell and one for the site in the unit cell, in the following way
+\begin{equation}
+    a_{j} = a_{r,\mu}
+\end{equation}
+where $r$ is the unit cell index, and $\mu = 1,2,3,4$ is the site index in the unit cell. The $S^2$ term from $\tilde{S}_i^z\tilde{S}_j^z$ contributes to the classical energy, whilst all other terms contribute to the quantum fluctuations.
+We then perform a Fourier transform of the operators in the following way
+\begin{equation}
+    a_{q,\mu} = \frac{1}{\sqrt{N}}\sum_{r}a_{r,\mu}\text{exp}\{-iqr\},
+\end{equation}
+and it's inverse
+\begin{equation}
+    a_{r,\mu} = \frac{1}{\sqrt{N}}\sum_{q}a_{q,\mu}\text{exp}\{iqr\},
+\end{equation}
+where $N$ is the number of unit cells.
+For the $J$ terms coupling two different unit cells, we have
+\begin{equation}
+    \sum_{r}\tilde{S}_{r,\mu}^y\tilde{S}_{r+1,\nu}^y = \frac{S}{2}\sum_{k}\left\{
+        u_k(a_{k,\mu}^\dagger a_{k,\nu} - a_{k,\mu}^\dagger a_{-k,\nu}^\dagger) +
+        u_k^*(a_{k,\nu}^\dagger a_{k,\mu} - a_{k,\mu} a_{-k,\nu} )
+    \right\},
+\end{equation}
+where $u_k = \text{exp}\{ik\Delta\}$, and $\Delta = 4a$ is the lattice spacing between two unit cells.
+For the $J$ terms coupling two sites in the same unit cell, we trivially get
+\begin{equation}
+    \sum_{r}\tilde{S}_{r,\mu}^y\tilde{S}_{r+1,\nu}^y = \frac{S}{2}\sum_{k}\left\{
+        a_{k,\mu}^\dagger a_{k,\nu} - a_{k,\mu}^\dagger a_{-k,\nu}^\dagger +
+        a_{k,\nu}^\dagger a_{k,\mu} - a_{k,\mu} a_{-k,\nu}
+    \right\}.
+\end{equation}
+For the $K$ terms we have
+\begin{equation}
+\begin{aligned}
+    \sum_{r}\tilde{S}_{r,\mu}^z\tilde{S}_{r+1,\nu}^z &+ \tilde{S}_{r,\mu}^x\tilde{S}_{r+1,\nu}^x = \sum_{k}\bigg\{
+        S^2-S(a_{k,\mu}^\dagger a_{k,\mu}+a_{k,\nu}^\dagger a_{k,\nu})\\
+        &+\frac{S}{2}\left(
+            u_k(a_{k,\mu}^\dagger a_{k,\nu} + a_{k,\mu}^\dagger a_{-k,\nu}^\dagger) +
+            u_k^*(a_{k,\nu}^\dagger a_{k,\mu} + a_{k,\mu} a_{-k,\nu})
+        \right)
+    \bigg\},
+\end{aligned}
+\end{equation}
+for couplings between different unit cells, and
+\begin{equation}
+\begin{aligned}
+    \sum_{r}\tilde{S}_{r,\mu}^z\tilde{S}_{r+1,\nu}^z &+ \tilde{S}_{r,\mu}^x\tilde{S}_{r+1,\nu}^x = \sum_{k}\bigg\{
+        S^2-S(a_{k,\mu}^\dagger a_{k,\mu}+a_{k,\nu}^\dagger a_{k,\nu})\\
+        &+\frac{S}{2}\left(
+            a_{k,\mu}^\dagger a_{k,\nu} + a_{k,\mu}^\dagger a_{-k,\nu}^\dagger +
+            a_{k,\nu}^\dagger a_{k,\mu} + a_{k,\mu} a_{-k,\nu}
+        \right)
+    \bigg\},
+\end{aligned}
+\end{equation}
+for couplings between sites in the same unit cell. All in all, by shifting the energy by the classical energy, we may then write the Hamiltonian in the following form
+\begin{equation}
+    H = \sum_{q>0} H(q),
+\end{equation}
+where
+\begin{equation}
+    H(q) = \bm{\alpha}^\dagger \Lambda(q) \bm{\alpha}
+\end{equation}
+with
+\begin{equation}
+    \bm{\alpha} = \begin{pmatrix} \mathbf{a}_q \\ (\mathbf{a}_{-q}^\dagger)^T \end{pmatrix}, \quad
+    \mathbf{a}_q = (a_{q,1}, \dots, a_{q,m})^T,
+\end{equation}
+we get
+\begin{equation}
+    \Lambda(q) = 
+    \begin{pmatrix} A(q) & B(q) \\ B(q) & A(q) \end{pmatrix} = \begin{pmatrix} A(q) & B(q) \\ B^*(-q) & A^T(-q) \end{pmatrix}
+\end{equation}
+where
+\begin{equation}
+\label{eq:A_full}
+    A(q) = \frac{S}{2}
+    \begin{pmatrix}
+    -4(K_1+K_2) & t_1 & t_2(1+u_q^*) & t_1 u_q^* \\
+    t_1 & -4(K_1+K_2) & t_1 & t_2(1+u_q^*) \\
+    t_2(1+u_q) & t_1 & -4(K_1+K_2) & t_1 \\
+    t_1 u_q & t_2(1+u_q) & t_1 & -4(K_1+K_2)
+    \end{pmatrix},
+\end{equation}
+and
+\begin{equation}
+    B(q) = \frac{S}{2}
+    \begin{pmatrix}
+    0 & b_1 & b_2(1+u_q^*) & b_1 u_q^* \\
+    b_1 & 0 & b_1 & b_2(1+u_q^*) \\
+    b_2(1+u_q) & b_1 & 0 & b_1 \\
+    b_1 u_q & b_2(1+u_q) & b_1 & 0
+    \end{pmatrix},
+\end{equation}
+where we have defined the following quantities
+\begin{equation}
+\begin{aligned}
+    t_1 &= K_1 + J_1,\qquad b_1 &= K_1 - J_1,\qquad u_q &= e^{iq\Delta},\\
+    t_2 &= K_2 + J_2,\qquad b_2 &= K_2 - J_2,\qquad \Delta &= 4a.
+\end{aligned}
+\end{equation}
+Inserting the rotation angle $\theta^*$ from \autoref{eq:theta_star_complex} into the coefficients $K_1$ and $K_2$, we get
+\begin{equation}
+\begin{aligned}
+    K_1 &= -J_2\Big[\gamma + \frac{\eta^2}{4+\gamma} - \frac{\gamma\eta^2}{2(4+\gamma)^2}\Big]\\
+    K_2 &= -J_2\Big[1 - \frac{2\eta^2}{(4+\gamma)^2}\Big],
+\end{aligned}
+\end{equation}
+to second order in $\eta$. Solving the eigenvalue problem gives us the magnon bands
+\begin{equation}
+    \begin{aligned}
+        \omega_1 &= c\,|q|,\\
+        \omega_{\pm} &= \Delta \pm \beta q + \gamma^* q^2,\\
+        \omega_4 &= \omega_4^{(0)} + \delta q^2,
+    \end{aligned}
+\end{equation}
+where we have defined the following quantities
+\begin{equation}
+\begin{aligned}
+        c &= c_0\left[1 + \frac{\eta}{2(\gamma+2)}\right],\\[1ex]
+        \Delta &= \Delta_0 + \mathcal{O}(\eta^2),\\[1ex]
+        \beta &= \beta_0\left[1 - \eta\,\frac{\gamma+2}{\gamma^2}\right],\\[1ex]
+        \gamma^* &= \gamma^*_0 - \eta\, S a^2 J_2\,\frac{\sqrt{\gamma}}{2\sqrt{\gamma+2}},\\[1ex]
+        \omega_4^{(0)} &= \sqrt{2}\,\Delta_0\left[1 - \frac{\eta}{2(\gamma+2)}\right],\\[1ex]
+        \delta &= \delta_0 + \eta\,\sqrt{2}\,S a^2 J_2\,\frac{5\gamma^2-2\gamma-8}{8\sqrt{\gamma}\,(\gamma+2)^{3/2}}.
+\end{aligned}
+\end{equation}
+with $c_0,\Delta_0,\beta_0,\gamma_0^*,\delta_0$ being the corresponding values of the coefficients at $J_1 = 0$, as given in \autoref{eq:smallq-coeffs}.
+We may therefore be able to see that the splitting of $\pm\beta$ in $\omega_{\pm}$ is effectively removed at
+\begin{equation}
+    \eta = \gamma^2/(\gamma+2) \to J_1 = D^2/(J_2+D^2). 
+\end{equation}
+In other words, if one has a weak DMI interaction. At $\gamma = 0.2$, one get's $J_1 = 0.018J_2$, which is a suitably small value.
+\textcolor{red}{I want to check out how accurate this is numerically, by solving the eigenvalye problem for the Hamiltonian with some different values for $D, J_1$ and $J_2$ at higher orders of eta.}
+
 \section{Effective Action for Hamiltonian System}
 
 In the effective action we have the Berry Phase term
