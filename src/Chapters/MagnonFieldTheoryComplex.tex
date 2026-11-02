@@ -45,7 +45,6 @@ For each site $n$ we define a local coordinate system rotated in such a way that
 \end{equation}
 To linear order in the Holstein-Primakoff transformation we may then write
 \begin{equation}
-\label{eq:HP_complex}
     \tilde{\bm{S}}_{j} = \left(\frac{\sqrt{2S}}{2}(a^\dagger_{j}+a_{j}), \frac{\sqrt{2S}}{2i}(a_{j}-a_{j}^\dagger), S-a_{j}^\dagger a_{j}\right).
 \end{equation}
 The two Heisenberg terms in the Hamiltonian may then be written as
@@ -248,3 +247,48 @@ We may therefore be able to see that the splitting of $\pm\beta$ in $\omega_{\pm
 \end{equation}
 In other words, if one has a weak DMI interaction. At $\gamma = 0.2$, one get's $J_1 = 0.018J_2$, which is a suitably small value.
 \textcolor{red}{I want to check out how accurate this is numerically, by solving the eigenvalye problem for the Hamiltonian with some different values for $D, J_1$ and $J_2$ at higher orders of eta.}
+
+\section{Effective Action for Hamiltonian System}
+
+In the effective action we have the Berry Phase term
+\begin{equation}
+    -i4\pi S\sum_{i,r}W_0[\bm{N}_{i,r}]
+\end{equation}
+with
+\begin{equation}
+    \label{eq: Wess-Zumino action}
+    W_0[\bm{N}] = \frac{1}{8\pi} \int d\tau\, d u\, \epsilon^{\mu\nu} \bm{N} \cdot (\partial_\mu \bm{N} \times \partial_\nu \bm{N}),
+\end{equation}
+and $\bm{N}_\mu = \bm{S}_\mu/S$. In addition we have the Hamiltonian term
+\begin{equation}
+    \int d\tau H(\{\bm{N_i}\})
+\end{equation}
+with the Hamiltonian
+\begin{equation}
+\label{eq:ham_one_spin_basis}
+    H[\bm{N}] = S^2\sum_{i}J_1\bm{N}_i\cdot\bm{N}_{i+1}+J_2\bm{N}_i\cdot\bm{N}_{i+2}-\bm{D}\cdot(\bm{N}_i\times\bm{N}_{i+1}).
+\end{equation}
+\subsection{Gradient expansion of the nearest-neighbour term}
+
+We test out the same parametrisation as in \autoref{eq:def_new_comb_spins}, and perform a gradient expansion of the Hamiltonian of the new term $J_1\bm{N}_i\cdot\bm{N}_{i+1}$ Recall the definitions of the spins in terms of the Néel and canting fields.
+\begin{equation}
+\begin{aligned}
+    \bm{S}_{1,r} &= S\left(\bm{l}_{1,r} + \sqrt{1-\bm{l}_{1,r}^2}\bm{n}_{1,r}\right), \qquad
+    \bm{S}_{2,r} = S\left(\bm{l}_{2,r} + \sqrt{1-\bm{l}_{2,r}^2}\bm{n}_{2,r}\right), \\[4pt]
+    \bm{S}_{3,r} &= S\left(\bm{l}_{1,r} - \sqrt{1-\bm{l}_{1,r}^2}\bm{n}_{1,r}\right), \qquad
+    \bm{S}_{4,r} = S\left(\bm{l}_{2,r} - \sqrt{1-\bm{l}_{2,r}^2}\bm{n}_{2,r}\right).
+\end{aligned}
+\end{equation}
+To zeroth' order we get
+\begin{equation}
+    J_1S^2 \left[
+    \bm{S}_1\cdot\bm{S}_2+\bm{S}_2\cdot\bm{S}_3+\bm{S}_3\cdot\bm{S}_4+\bm{S}_4\cdot\bm{S}_1\right],
+\end{equation}
+which beautifully simplifies to
+\begin{equation}
+    4J_1S^2\bm{l}_1\cdot\bm{l}_2,
+\end{equation}
+as we only get pairing between different $\alpha$'s. To first order we get
+\begin{equation}
+    4a \bm{S}_4\cdot\partial_x\bm{S}_1
+\end{equation}
