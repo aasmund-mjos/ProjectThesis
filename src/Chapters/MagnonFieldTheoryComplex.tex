@@ -39,7 +39,7 @@ such that the minimum of the energy $\varepsilon(\theta)$ is at
 \end{equation}
 The correction is of third and not second order in $\eta$, since $\tilde\varepsilon$ is invariant under $\eta\to-\eta$ together with $\eta\theta_1\to-\eta\theta_1$, such that the shift $\eta\theta_1$ of the minimum is an odd function of $\eta$.
 
-\section{LSWT Holstein Primakoff}
+\section{Exact minima of the classical energy}
 
 We have the classical energy
 \begin{equation}
@@ -67,80 +67,199 @@ Here we have defined $c_0 := \cos(\theta_0),\;s_0 := \sin(\theta_0)$. We restric
 \end{equation}
 As both terms are always greater than or equal to 0, and the right term is only 0 at $\theta = \theta_0$, we have shown that $\theta_0$ is actually the global minima of the classical energy. 
 
-% \section{LSWT Holstein Primakoff four magnons}
-% For each site $n$ we define a local coordinate system rotated in such a way that the classical spin configuration is pointed in the $z$-direction in the local coordinate system. In other words, the vector $\bm{\tilde{S}}_j = R_{\hat{y}}^{-1} (j\theta)\bm{S}_j$ classically points in the $z$-direction. For any function $f(\bm{S}_j,\bm{S}_{j+n})$ that solely depends on the relative direction between the spins $\bm{S}_j$ we have
-% \begin{equation}
-%     f(\bm{S}_j,\bm{S}_{j+n}) = f(\bm{\tilde{S}}_j, R_{\hat{y}} (n\theta)\bm{\tilde{S}}_{j+n})
-% \end{equation}
-% To linear order in the Holstein-Primakoff transformation we may then write
-% \begin{equation}
-%     \tilde{\bm{S}}_{j} = \left(\frac{\sqrt{2S}}{2}(a^\dagger_{j}+a_{j}), \frac{\sqrt{2S}}{2i}(a_{j}-a_{j}^\dagger), S-a_{j}^\dagger a_{j}\right).
-% \end{equation}
-% The two Heisenberg terms in the Hamiltonian may then be written as
-% \begin{equation}
-%     J_{n}\bm{S}_j\cdot\bm{S}_{j+n} = J_n\tilde{\bm{S}}_j\cdot R_{\hat{y}}(n\theta)\tilde{\bm{S}}_{j+n},
-% \end{equation}
-% or if we collect the different terms based on thetrigonometric functions we may write the expression as
-% \begin{equation}
-%     J_{n}\left[
-%         \cos(n\theta)(\tilde{S}_{j}^x\tilde{S}_{j+n}^x+\tilde{S}_{j}^z\tilde{S}_{j+n}^z)+
-%         \sin(n\theta)(\tilde{S}_{j}^x\tilde{S}_{j+n}^z-\tilde{S}_{j}^z\tilde{S}_{j+n}^x)+
-%         \tilde{S}_{j}^y\tilde{S}_{j+n}^y
-%     \right].
-% \end{equation}
-% For the DMI term we have
-% \begin{equation}
-%     \bm{D}\cdot(\bm{S}_j\times\bm{S}_{j+n}) = D\left[
-%         S_{j}^zS_{j+1}^x-S_{j}^xS_{j+1}^z
-%     \right],
-% \end{equation}
-% which collecting in terms of the trigonometric functions simplifies to
-% \begin{equation}
-%     D\left[
-%         \sin(n\theta)(\tilde{S}_{j}^x\tilde{S}_{j+1}^x+\tilde{S}_{j}^z\tilde{S}_{j+1}^z)-
-%         \cos(n\theta)(\tilde{S}_{j}^x\tilde{S}_{j+1}^z-\tilde{S}_{j}^z\tilde{S}_{j+1}^x)
-%     \right].
-% \end{equation}
-% Thus, the Hamiltonian may be written as
-% \begin{equation}
-%     H = \sum_{j}\sum_{n=1}^{2}\left\{
-%     J_{n}\tilde{S}_{j}^{y}\tilde{S}_{j+n}^{y}+
-%     K_{n}\left(\tilde{S}_{j}^{x}\tilde{S}_{j+n}^{x}+\tilde{S}_{j}^{z}\tilde{S}_{j+n}^{z}\right)+
-%     L_{n}\left(\tilde{S}_{j}^{x}\tilde{S}_{j+n}^{z}-\tilde{S}_{j}^{z}\tilde{S}_{j+n}^{x}\right)
-%     \right\},
-% \end{equation}
-% where we have defined the coefficients
-% \begin{equation}
-% \begin{aligned}
-%     K_1 &= J_1\cos(\theta) - D\sin(\theta),\\
-%     K_2 &= J_2\cos(2\theta),\\
-%     L_1 &= J_1\sin(\theta) + D\cos(\theta),\\
-%     L_2 &= J_2\sin(2\theta).
-% \end{aligned}
-% \end{equation}
-% We now insert the Holstein-Primakoff transformation in \autoref{eq:HP_complex}.
-% For two general spins $\tilde{\bm{S}}_{i}$ and $\tilde{\bm{S}}_{j}$ we have
-% \begin{equation}
-% \begin{aligned}
-%     \tilde{S}_i^z\tilde{S}_{j}^z + \tilde{S}_{i}^x\tilde{S}_{j}^x &=
-%     S^2-S(a_{i}^\dagger a_{i} + a_{j}^\dagger a_{j}) +
-%     \frac{S}{2}(a_{i}^\dagger a_{j}^\dagger + a_{i}^\dagger a_{j} + a_{j}^\dagger a_{i} + a_{i} a_{j}),\\
-%     \tilde{S}_i^y\tilde{S}_{j}^y &= \frac{S}{2}(a_{i}^\dagger a_{j}+a_{j}^\dagger a_{j} - a_{i}^\dagger a_{j}^\dagger - a_{i} a_{j}).
-% \end{aligned}
-% \end{equation}
-% The coupling that connects the $x$ and  $z$ components of the spins contribute to second order in the creation/annihilation operators in the follwing way
-% \begin{equation}
-%     \tilde{S}_{i}^x\tilde{S}_{j}^z - \tilde{S}_{i}^z\tilde{S}_{j}^x =
-%     \frac{S^3/2}{\sqrt{2}}(a_{i}^\dagger - a_{i} - a_{j}^\dagger + a_{j}),
-% \end{equation}
-% which means that when summed over all sites $j$ the plus and minus terms cancel each other. Thus, we only have terms of second order in the creation/annihilation operators, as expected. In other words, only the $K$'s and the $J$'s contribute.
-% We may then write the Hamiltonian as
-% \begin{equation}
-%     H = \sum_{j}\sum_{n=1}^{2}\left\{
-%     J_{n}\tilde{S}_{j}^{y}\tilde{S}_{j+n}^{y}+
-%     K_{n}\left(\tilde{S}_{j}^{x}\tilde{S}_{j+n}^{x}+\tilde{S}_{j}^{z}\tilde{S}_{j+n}^{z}\right)
-%     \right\}.
-% \end{equation}
+\section{LSWT Holstein Primakoff}
+
+For each site $j$ we define a local coordinate system rotated in such a way that the classical spin configuration is pointed in the $z$-direction in the local coordinate system. In other words, the vector $\bm{\tilde{S}}_j = R_{\hat{y}}^{-1} (j\theta)\bm{S}_j$ classically points in the $z$-direction. For any function $f(\bm{S}_j,\bm{S}_{j+n})$ that solely depends on the relative direction between the spins $\bm{S}_j$ we have
+\begin{equation}
+    f(\bm{S}_j,\bm{S}_{j+n}) = f(\bm{\tilde{S}}_j, R_{\hat{y}} (n\theta)\bm{\tilde{S}}_{j+n})
+\end{equation}
+The two Heisenberg terms in the Hamiltonian may then be written as
+\begin{equation}
+    J_{n}\bm{S}_j\cdot\bm{S}_{j+n} = J_n\tilde{\bm{S}}_j\cdot R_{\hat{y}}(n\theta)\tilde{\bm{S}}_{j+n},
+\end{equation}
+or if we collect the different terms based on thetrigonometric functions we may write the expression as
+\begin{equation}
+    J_{n}\left[
+        \cos(n\theta)(\tilde{S}_{j}^x\tilde{S}_{j+n}^x+\tilde{S}_{j}^z\tilde{S}_{j+n}^z)+
+        \sin(n\theta)(\tilde{S}_{j}^x\tilde{S}_{j+n}^z-\tilde{S}_{j}^z\tilde{S}_{j+n}^x)+
+        \tilde{S}_{j}^y\tilde{S}_{j+n}^y
+    \right].
+\end{equation}
+For the DMI term we have
+\begin{equation}
+    \bm{D}\cdot(\bm{S}_j\times\bm{S}_{j+n}) = D\left[
+        S_{j}^zS_{j+1}^x-S_{j}^xS_{j+1}^z
+    \right],
+\end{equation}
+which collecting in terms of the trigonometric functions simplifies to
+\begin{equation}
+    D\left[
+        \sin(n\theta)(\tilde{S}_{j}^x\tilde{S}_{j+1}^x+\tilde{S}_{j}^z\tilde{S}_{j+1}^z)-
+        \cos(n\theta)(\tilde{S}_{j}^x\tilde{S}_{j+1}^z-\tilde{S}_{j}^z\tilde{S}_{j+1}^x)
+    \right].
+\end{equation}
+Thus, the Hamiltonian may be written as
+\begin{equation}
+    H = \sum_{j}\sum_{n=1}^{2}\left\{
+    J_{n}\tilde{S}_{j}^{y}\tilde{S}_{j+n}^{y}+
+    K_{n}\left(\tilde{S}_{j}^{x}\tilde{S}_{j+n}^{x}+\tilde{S}_{j}^{z}\tilde{S}_{j+n}^{z}\right)+
+    L_{n}\left(\tilde{S}_{j}^{x}\tilde{S}_{j+n}^{z}-\tilde{S}_{j}^{z}\tilde{S}_{j+n}^{x}\right)
+    \right\},
+\end{equation}
+where we have defined the coefficients
+\begin{equation}
+\begin{aligned}
+    K_1 &= J_1\cos(\theta) - D\sin(\theta),\\
+    K_2 &= J_2\cos(2\theta),\\
+    L_1 &= J_1\sin(\theta) + D\cos(\theta),\\
+    L_2 &= J_2\sin(2\theta).
+\end{aligned}
+\end{equation}
+We now use a linear spin wave Holstein Primakoff transformation for the spins $\tilde{S}$, around the classical solution which points in the $z$ direction. We may then write
+\begin{equation}
+    \tilde{\bm{S}}_{j} = \left(\frac{\sqrt{2S}}{2}(a^\dagger_{j}+a_{j}), \frac{\sqrt{2S}}{2i}(a_{j}-a_{j}^\dagger), S-a_{j}^\dagger a_{j}\right).
+\end{equation}
+For two general spins $\tilde{\bm{S}}_{i}$ and $\tilde{\bm{S}}_{j}$ we have
+\begin{equation}
+\begin{aligned}
+    \tilde{S}_i^z\tilde{S}_{j}^z + \tilde{S}_{i}^x\tilde{S}_{j}^x &=
+    S^2-S(a_{i}^\dagger a_{i} + a_{j}^\dagger a_{j}) +
+    \frac{S}{2}(a_{i}^\dagger a_{j}^\dagger + a_{i}^\dagger a_{j} + a_{j}^\dagger a_{i} + a_{i} a_{j}),\\
+    \tilde{S}_i^y\tilde{S}_{j}^y &= \frac{S}{2}(a_{i}^\dagger a_{j}+a_{j}^\dagger a_{j} - a_{i}^\dagger a_{j}^\dagger - a_{i} a_{j}).
+\end{aligned}
+\end{equation}
+The coupling that connects the $x$ and  $z$ components of the spins contribute to second order in the creation/annihilation operators in the follwing way
+\begin{equation}
+    \tilde{S}_{i}^x\tilde{S}_{j}^z - \tilde{S}_{i}^z\tilde{S}_{j}^x =
+    \frac{S^3/2}{\sqrt{2}}(a_{i}^\dagger - a_{i} - a_{j}^\dagger + a_{j}),
+\end{equation}
+which means that when summed over all sites $j$ the plus and minus terms cancel each other. Thus, we only have terms of second order in the creation/annihilation operators, as expected. In other words, only the $K$'s and the $J$'s contribute.
+We may then write the Hamiltonian as
+\begin{equation}
+    H = \sum_{j}\sum_{n=1}^{2}\left\{
+    J_{n}\tilde{S}_{j}^{y}\tilde{S}_{j+n}^{y}+
+    K_{n}\left(\tilde{S}_{j}^{x}\tilde{S}_{j+n}^{x}+\tilde{S}_{j}^{z}\tilde{S}_{j+n}^{z}\right)
+    \right\}.
+\end{equation}
+The $S^2$ term from $\tilde{S}_i^z\tilde{S}_j^z$ is the classical energy contribution. We are then able to see that the remaining Hamiltonian only consists of terms of second order in creation/annihilation operators. This is important, as it is what allows us to write the Hamiltonian, if we neglect the classical energy, as
+\begin{equation}
+    H = \sum_{q>0}\bm{\alpha}_q^\dagger \Lambda(q) \bm{\alpha}_q,
+\end{equation}
+as described in the Preliminaries. Equivalently we could have written it as
+\begin{equation}
+\label{eq:general_quadratic_system}
+    H = \frac{1}{2}\sum_{q}\bm{\alpha}_q^\dagger \Lambda(q) \bm{\alpha}_q,
+\end{equation}
+summing over the whole Brillouin zone, with an extra factor of $1/2$ to account for overcounting.
+\subsection{Magnon eigenvalues}
+Now we introduce a $n$ spin unit cell, by relabeling
+\begin{equation}
+    j = rn+\mu,
+\end{equation}
+where $r$ denotes which unit cell the spin $j$ is in, and $\mu\in\{0,1,2,...,n-1\}$ denotes which spin in a unit cell. In order to diagonalize the Hamiltonian, we introduce the Fourier transforms
+\begin{equation}
+    \tilde{a}_{q,\mu} = \frac{1}{\sqrt{N_\mu}}\sum_{r}a_{r,\mu}\text{exp}\{-iqrna\},
+\end{equation}
+and it's inverse
+\begin{equation}
+    \tilde{a}_{r,\mu} = \frac{1}{\sqrt{N_\mu}}\sum_{q}a_{q,\mu}\text{exp}\{iqrna\},
+\end{equation}
+where $q\in[-\frac{\pi}{na},\frac{\pi}{na})$ lies in the first Brillouin zone of $\mu$ sublattice with distance $\Delta = na$. $N_\mu = \frac{N}{n}$ is the number of spin sites in each sublattice $\mu$. The labeling $\mu$ in each unit cell is what gives us $n$ magnon modes, and if we rewrite the Hamiltonian to the form in \autoref{eq:general_quadratic_system}, gives us a $\Lambda$ matrix which has the shape $2n\times 2n$. This means that we have to find the eigenvalues of a $2n\times 2n$ matrix in order to find the magnon energies. However, the magnon frequencies $\omega_m$ for $m\in\{0,1,2,....,n-1\}$ follow this relation
+\begin{equation}
+\label{eq:magnon_defolding}
+    \omega_m(q) = \tilde{\omega}(q+Q_m),
+\end{equation}
+where $Q_m = \frac{2\pi m}{na}$, and $\omega(q)$ is the 1-magnon energy, i.e if we had used the "full" Fourier Transform
+\begin{equation}
+\label{eq:full_fourier_transform}
+    \tilde{a}_{k} = \frac{1}{\sqrt{N}}\sum_{j}a_{j}\text{exp}\{-ikr_j\},
+\end{equation}
+instead of the $n$ spin unit cell ones. Here comes the proof for the relation in \autoref{eq:magnon_defolding}. In the following we will use $q$ for numbers in the first Brillouin zone of the unit cell lattice, and $k$ for numbers in the first Brillouin zone of the spin lattice. We first need a way to connect these numbers $g$ and $k$. As $k\in[-\frac{\pi}{a},\frac{\pi}{a})$ and $q\in[-\frac{\pi}{na},\frac{\pi}{na})$ we have the following relation
+\begin{equation}
+\label{eq:connection_between_brillouin_zones}
+    k = q+Q_{m},
+\end{equation}
+for some $m\in\{0,1,2,....,n-1\}$\footnote{This is only really true if we say that $k$ is equivalent to $k + 2\pi n/a$, which is the case in the Fourier Transform. In other words if $k = q+Q_m$ lies outside the first Brillouin zone, we add or subtract $2\pi/a$ in order for it to lie in the first Brillouin zone}. We now find a way to connect the two Fourier Transformations
+\begin{equation}
+    \tilde{a}_k = \tilde{a}_{q+Q_m} =\frac{1}{\sqrt{N}}\sum_{j}a_{j}\text{exp}\{-i(q+Q_m)ja\}.
+\end{equation}
+We now do the relabeling $j\to(r,\mu)$, use $N = N_\mu n$ and use that $rnaQ_m$ is an integer of $2\pi$, such that we get
+\begin{equation}
+\begin{aligned}
+    \tilde{a}_{q+Q_m} &=\frac{1}{\sqrt{n}}\sum_{\mu = 0}^{n-1}\text{exp}\{-i(q+Q_m)\mu a\}\frac{1}{\sqrt{N_\mu}}\sum_{r}a_{r,\mu}\text{exp}\{-iqra\}\\
+    &=\frac{1}{\sqrt{n}}\sum_{\mu = 0}^{n-1}\text{exp}\{-i(q+Q_m)\mu a\}a_{q,\mu} :=\sum_{\mu = 0}^{n-1}U_{m\mu}(q)a_{q,\mu},
+\end{aligned}
+\end{equation}
+with $U_{m\mu}(q) := \frac{1}{\sqrt{n}}\text{exp}\{-i(q+Q_m)\mu a\}$ being a unitary transformation connecting the two fourier transformations. In a similar manner we have
+\begin{equation}
+    \tilde{a}^\dagger_{-q-Q_m} = \sum_{\mu = 0}^{n-1}U_{mn}(q)a^\dagger_{-q,\mu},
+\end{equation}
+which means that we may be able to write
+\begin{equation}
+\label{eq:relation_one_magnon_n_magnon_fourier_operators}
+    \bm{\psi}_q := (a_{q+Q_0},a_{q+Q_1},..., a_{-q-Q_0}^\dagger,a_{-q-Q_1}^\dagger,...)^T = W\bm{\alpha}_q
+\end{equation} with the unitary transformation matrix
+\begin{equation}
+    W = \begin{pmatrix}
+        U & 0\\
+        0 & U
+    \end{pmatrix}.
+\end{equation}
+If we use the full fourier transform in equation \autoref{eq:full_fourier_transform}, we get a Hamiltonian of the form
+\begin{equation}
+    H = \sum_{k>0}\bm{\alpha}_k^\dagger \Lambda_1(k) \bm{\alpha}_k,
+\end{equation}
+which we equivalently could have represented with
+\begin{equation}
+\label{eq:Hamiltonian_one_magnon}
+    H = \frac{1}{2}\sum_k \bm{\alpha}_k^\dagger \Lambda_1(k) \bm{\alpha}_k,
+\end{equation}
+summing over the whole first brillouin zone, and adding a factor of $1/2$ in order to account for the overcounting. Here $\Lambda_1$ is a $2\times 2$ matrix, which will take the following form \textcolor{red}{Reference or simply do the proof}
+\begin{equation}
+    \Lambda_1(k) = \begin{pmatrix}
+        A(k) & B(k)\\B^*(k) & A(-k)
+    \end{pmatrix}.
+\end{equation}
+We then use the relation between $k$ and $q,\mu$ in \autoref{eq:connection_between_brillouin_zones} to see that we may write the Hamiltonian in \autoref{eq:Hamiltonian_one_magnon} as
+\begin{equation}
+    H = \frac{1}{2}\sum_{q}\sum_{m = 0}^{n-1}(a^\dagger_{q+Q_m},a_{-q-Q_m})\Lambda_1(q+Q_m)(a_{q+Q_m},a^\dagger_{-q-Q_m})^T,
+\end{equation}
+which we may wrrite as
+\begin{equation}
+    H = \frac{1}{2}\sum_{q}\bm{\psi}^\dagger_q\tilde\Lambda(q)\bm{\psi}_q,
+\end{equation}
+where we have
+\begin{equation}
+    \tilde\Lambda_q = \begin{pmatrix}
+        \tilde{A}_+(q) & \tilde{B}(q)\\
+        \tilde{B}^*(q) & \tilde{A}_-(q)
+    \end{pmatrix},
+\end{equation}
+where we have defined the matrices $\tilde A_{\pm}(q) = \text{diag}_m(A(\pm(q+Q_m)))$, and $\tilde B(q) = \text{diag}_m(B(q+Q_m))$. Using the relation in \autoref{eq:relation_one_magnon_n_magnon_fourier_operators} we are now able to rewrite the Hamiltonian as
+\begin{equation}
+\label{eq:general_quadratic_system_using_one_magnon}
+     H = \frac{1}{2}\sum_{q}\bm{\alpha}^\dagger_qW^\dagger(q)\tilde\Lambda(q)W(q)\bm{\alpha}_q.
+\end{equation}
+We have therefore found a way to relate the $\Lambda$ in \autoref{eq:general_quadratic_system} to the $\tilde{\Lambda}$ in \autoref{eq:general_quadratic_system_using_one_magnon} via the unitary transformation $W(q)$, namely
+\begin{equation}
+    \Lambda(q) = W^\dagger(q)\tilde\Lambda(q)W(q).
+\end{equation}
+As described in the Preliminaries, one finds the magnon frequencies by diagonalising or finding the eigenvalues to $I_-\Lambda(q)$, where $ I_- = \text{diag}(1, \dots, 1, -1, \dots, -1)$. Since $W(q)$ is block diagonal we see that the commutator
+\begin{equation}
+    [W(q), I_-] = \begin{pmatrix}
+        [U(q), I] & 0\\
+        0 & [U(q), -I]
+    \end{pmatrix} = 0,
+\end{equation}
+and thus $W(q)$ and $I_-$ commute. We may therefore write
+\begin{equation}
+    I_-\Lambda(q) = I_-W^\dagger(q)\tilde\Lambda(q) W(q) = W^\dagger(q)I_-\tilde\Lambda(q) W(q),
+\end{equation}
+which means that $I_-\Lambda(q)$ and $I_-\tilde\Lambda(q)$ have the same eigenvalues. In order to find the eigenvalues of $I_-\tilde\Lambda(q)$ we choose to "reorder" the $2n$ indices, which is a unitary transformation. We reorder $(1,....n,n+1,....,2n) \to (1,n+1,2, n+2,....,n,2n)$ such that $I_-$ becomes a diagonal matrix with alternating $\pm1$ elements, and $\tilde{\Lambda}(q)$ becomes the block diagonal $\text{diag}_m(\Lambda(q+Q_m))$. From here it is trivial to see that the eigenvalues of $I_-\tilde\Lambda(q)$ are equal to the eigenvalues of $I_-\Lambda_1(q)$, showing how the $n$ magnon frequencies may be obtained by the following relation
+\begin{equation}
+    \omega_m(q)=\tilde\omega(q+Q_m).
+\end{equation}
+
 % We may therefore see that the theory is the same as for the simplified case if we let $J$ in the original theory be replaced by $K_2$, and $K_1$ replace $-D$. We also have the new $J_1$ coupling for the $\tilde{S}^y_i\tilde{S}^y_{j+1}$ term.
 % Still, we calculate it explicitly to get aquainted with the mathematics.
 % We now introduce unit cells consisting of four sites, such that we get 4 magnon bands.
@@ -277,68 +396,69 @@ As both terms are always greater than or equal to 0, and the right term is only 
 % In other words, if one has a weak DMI interaction. At $\gamma = 0.2$, one get's $J_1 = 0.018J_2$, which is a suitably small value.
 % \textcolor{red}{I want to check out how accurate this is numerically, by solving the eigenvalye problem for the Hamiltonian with some different values for $D, J_1$ and $J_2$ at higher orders of eta.}
 
-% \section{Effective Action for Hamiltonian System}
+\section{Effective Action for Hamiltonian System}
 
-% In the effective action we have the Berry Phase term
-% \begin{equation}
-%     -i4\pi S\sum_{i,r}W_0[\bm{N}_{i,r}]
-% \end{equation}
-% with
-% \begin{equation}
-%     \label{eq: Wess-Zumino action}
-%     W_0[\bm{N}] = \frac{1}{8\pi} \int d\tau\, d u\, \epsilon^{\mu\nu} \bm{N} \cdot (\partial_\mu \bm{N} \times \partial_\nu \bm{N}),
-% \end{equation}
-% and $\bm{N}_\mu = \bm{S}_\mu/S$. In addition we have the Hamiltonian term
-% \begin{equation}
-%     \int d\tau H(\{\bm{N_i}\})
-% \end{equation}
-% with the Hamiltonian
-% \begin{equation}
-% \label{eq:ham_one_spin_basis}
-%     H[\bm{N}] = S^2\sum_{i}J_1\bm{N}_i\cdot\bm{N}_{i+1}+J_2\bm{N}_i\cdot\bm{N}_{i+2}-\bm{D}\cdot(\bm{N}_i\times\bm{N}_{i+1}).
-% \end{equation}
-% \subsection{Gradient expansion of the nearest-neighbour term}
+In the effective action we have the Berry Phase term
+\begin{equation}
+    -i4\pi S\sum_{i,r}W_0[\bm{N}_{i,r}]
+\end{equation}
+with
+\begin{equation}
+    \label{eq: Wess-Zumino action}
+    W_0[\bm{N}] = \frac{1}{8\pi} \int d\tau\, d u\, \epsilon^{\mu\nu} \bm{N} \cdot (\partial_\mu \bm{N} \times \partial_\nu \bm{N}),
+\end{equation}
+and $\bm{N}_\mu = \bm{S}_\mu/S$. In addition we have the Hamiltonian term
+\begin{equation}
+    \int d\tau H(\{\bm{N_i}\})
+\end{equation}
+with the Hamiltonian
+\begin{equation}
+\label{eq:ham_one_spin_basis}
+    H[\bm{N}] = S^2\sum_{i}J_1\bm{N}_i\cdot\bm{N}_{i+1}+J_2\bm{N}_i\cdot\bm{N}_{i+2}-\bm{D}\cdot(\bm{N}_i\times\bm{N}_{i+1}).
+\end{equation}
+\subsection{Gradient expansion of the nearest-neighbour term}
 
-% We test out the same parametrisation as in \autoref{eq:def_new_comb_spins}, and perform a gradient expansion of the Hamiltonian of the new term $J_1\bm{N}_i\cdot\bm{N}_{i+1}$ Recall the definitions of the spins in terms of the Néel and canting fields.
-% \begin{equation}
-% \begin{aligned}
-%     \bm{S}_{1,r} &= S\left(\bm{l}_{1,r} + \sqrt{1-\bm{l}_{1,r}^2}\bm{n}_{1,r}\right), \qquad
-%     \bm{S}_{2,r} = S\left(\bm{l}_{2,r} + \sqrt{1-\bm{l}_{2,r}^2}\bm{n}_{2,r}\right), \\[4pt]
-%     \bm{S}_{3,r} &= S\left(\bm{l}_{1,r} - \sqrt{1-\bm{l}_{1,r}^2}\bm{n}_{1,r}\right), \qquad
-%     \bm{S}_{4,r} = S\left(\bm{l}_{2,r} - \sqrt{1-\bm{l}_{2,r}^2}\bm{n}_{2,r}\right).
-% \end{aligned}
-% \end{equation}
-% To zeroth' order we get
-% \begin{equation}
-%     J_1S^2 \left[
-%     \bm{S}_1\cdot\bm{S}_2+\bm{S}_2\cdot\bm{S}_3+\bm{S}_3\cdot\bm{S}_4+\bm{S}_4\cdot\bm{S}_1\right],
-% \end{equation}
-% which beautifully simplifies to
-% \begin{equation}
-%     4J_1S^2\bm{l}_1\cdot\bm{l}_2,
-% \end{equation}
-% as we only get pairing between different $\alpha$'s.
-% At first order we get
-% \begin{equation}
-%     4a \bm{S}_4\cdot\partial_x\bm{S}_1.
-% \end{equation}
-% We first examine $\partial_x\bm{N}_\alpha$ which to second order in $l_\alpha,\partial_x l_\alpha, \partial_xn_\alpha$ is
-% \begin{equation}
-%     \partial_x\bm{N}_\alpha = \partial_x\bm{n}_\alpha-\frac{1}{2}\partial_x(\bm{l}_\alpha^2)\bm{n}_\alpha.
-% \end{equation}
-% The second term is only second order in $l_\alpha,\partial_x l_\alpha, \partial_xn_\alpha$, but when it's multiplied with a zero'th order term, we see that it is up to a total derivative actually a third order term
-% \begin{equation}
-%     \partial_x(\bm{l}_\alpha^2)\bm{n}_\alpha\cdot \bm{f}(\bm{n}_\beta) = \partial_x (\bm{l}_\alpha^2\;\bm{n}_\alpha\cdot\bm{f}(\bm{n}_\beta))-\bm{l}_\alpha^2\partial_x(\bm{n}_\alpha\cdot\bm{f}(\bm{n}_\nu))
-% \end{equation}
-% The second term is a total derivative, which we may neglect, and the third term is of third order, as the derivative of $\bm{n}_\alpha\cdot\bm{f}(\bm{n}_\nu)$ will have a $\partial_x\bm{n}_\alpha$ or a $\partial_x\bm{n}_\beta$. It is therefore sufficient to use
-% \begin{equation}
-%     \partial_x\bm{N}_\alpha = \partial_x\bm{n}_\alpha,
-% \end{equation}
-% leaving us with
-% \begin{equation}
-%     4a\bm{S}_4\cdot\partial_x\bm{S}_1 = 4aS^2(\bm{l}_2-\bm{n}_2)\cdot\partial_x(\bm{l}_1+\bm{n}_1),
-% \end{equation}
-% as we only include terms up to second order in $l_\alpha,\partial_x l_\alpha, \partial_xn_\alpha$. At second order we get in a similar manner
-% \begin{equation}
-%     8a^2\bm{S}_4\cdot\partial_x^2\bm{S}_1 = -8a^2S^2\partial_x(\bm{l}_2-\bm{n}_2)\cdot\partial_x(\bm{l}_1+\bm{n}_1).
-% \end{equation}
+We test out the same parametrisation as in \autoref{eq:def_new_comb_spins}, and perform a gradient expansion of the Hamiltonian of the new term $J_1\bm{N}_i\cdot\bm{N}_{i+1}$ Recall the definitions of the spins in terms of the Néel and canting fields.
+\begin{equation}
+\begin{aligned}
+    \bm{S}_{1,r} &= S\left(\bm{l}_{1,r} + \sqrt{1-\bm{l}_{1,r}^2}\bm{n}_{1,r}\right), \qquad
+    \bm{S}_{2,r} = S\left(\bm{l}_{2,r} + \sqrt{1-\bm{l}_{2,r}^2}\bm{n}_{2,r}\right), \\[4pt]
+    \bm{S}_{3,r} &= S\left(\bm{l}_{1,r} - \sqrt{1-\bm{l}_{1,r}^2}\bm{n}_{1,r}\right), \qquad
+    \bm{S}_{4,r} = S\left(\bm{l}_{2,r} - \sqrt{1-\bm{l}_{2,r}^2}\bm{n}_{2,r}\right).
+\end{aligned}
+\end{equation}
+To zeroth' order we get
+\begin{equation}
+    J_1S^2 \left[
+    \bm{S}_1\cdot\bm{S}_2+\bm{S}_2\cdot\bm{S}_3+\bm{S}_3\cdot\bm{S}_4+\bm{S}_4\cdot\bm{S}_1\right],
+\end{equation}
+which beautifully simplifies to
+\begin{equation}
+    4J_1S^2\bm{l}_1\cdot\bm{l}_2,
+\end{equation}
+as we only get pairing between different $\alpha$'s.
+At first order we get
+\begin{equation}
+    4a \bm{S}_4\cdot\partial_x\bm{S}_1.
+\end{equation}
+We first examine $\partial_x\bm{N}_\alpha$ which to second order in $l_\alpha,\partial_x l_\alpha, \partial_xn_\alpha$ is
+\begin{equation}
+    \partial_x\bm{N}_\alpha = \partial_x\bm{n}_\alpha-\frac{1}{2}\partial_x(\bm{l}_\alpha^2)\bm{n}_\alpha.
+\end{equation}
+The second term is only second order in $l_\alpha,\partial_x l_\alpha, \partial_xn_\alpha$, but when it's multiplied with a zero'th order term, we see that it is up to a total derivative actually a third order term
+\begin{equation}
+    \partial_x(\bm{l}_\alpha^2)\bm{n}_\alpha\cdot \bm{f}(\bm{n}_\beta) = \partial_x (\bm{l}_\alpha^2\;\bm{n}_\alpha\cdot\bm{f}(\bm{n}_\beta))-\bm{l}_\alpha^2\partial_x(\bm{n}_\alpha\cdot\bm{f}(\bm{n}_\nu))
+\end{equation}
+The second term is a total derivative, which we may neglect, and the third term is of third order, as the derivative of $\bm{n}_\alpha\cdot\bm{f}(\bm{n}_\nu)$ will have a $\partial_x\bm{n}_\alpha$ or a $\partial_x\bm{n}_\beta$. It is therefore sufficient to use
+\begin{equation}
+    \partial_x\bm{N}_\alpha = \partial_x\bm{n}_\alpha,
+\end{equation}
+leaving us with
+\begin{equation}
+    4a\bm{S}_4\cdot\partial_x\bm{S}_1 = 4aS^2(\bm{l}_2-\bm{n}_2)\cdot\partial_x(\bm{l}_1+\bm{n}_1),
+\end{equation}
+as we only include terms up to second order in $l_\alpha,\partial_x l_\alpha, \partial_xn_\alpha$. At second order we get in a similar manner
+\begin{equation}
+    8a^2\bm{S}_4\cdot\partial_x^2\bm{S}_1 = -8a^2S^2\partial_x(\bm{l}_2-\bm{n}_2)\cdot\partial_x(\bm{l}_1+\bm{n}_1).
+\end{equation}
+
