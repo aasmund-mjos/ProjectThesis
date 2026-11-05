@@ -65,7 +65,7 @@ Here we have defined $c_0 := \cos(\theta_0),\;s_0 := \sin(\theta_0)$. We restric
     &=2(\cos(\theta)-c_0)^2+\frac{\gamma}{s_0}(1-\cos(\theta-\theta_0)).
 \end{aligned}
 \end{equation}
-As both terms are always greater than or equal to 0, and the right term is only 0 at $\theta = \theta_0$, we have shown that $\theta_0$ is actually the global minima of the classical energy. 
+As both terms are always greater than or equal to 0, and the right term is only 0 at $\theta = \theta_0$, we have shown that $\theta_0$ is actually the global minima of the classical energy. This proof only real assumption is that $s_0 = \sin(\theta_0)$ is larger than 0, so if determine $\eta$ from a different $\theta'$ with $\sin(\theta')>0$, $\theta'$ will still be the global minima. Notice how $n=4$, gives $\eta = 0$ and thus no nearest-neighbour Heisenberg interaction.
 
 \section{LSWT Holstein Primakoff}
 
@@ -108,6 +108,7 @@ Thus, the Hamiltonian may be written as
 \end{equation}
 where we have defined the coefficients
 \begin{equation}
+\label{eq:def_coeff_KL}
 \begin{aligned}
     K_1 &= J_1\cos(\theta) - D\sin(\theta),\\
     K_2 &= J_2\cos(2\theta),\\
@@ -121,6 +122,7 @@ We now use a linear spin wave Holstein Primakoff transformation for the spins $\
 \end{equation}
 For two general spins $\tilde{\bm{S}}_{i}$ and $\tilde{\bm{S}}_{j}$ we have
 \begin{equation}
+\label{eq:spin_to_magnon_HP_specific}
 \begin{aligned}
     \tilde{S}_i^z\tilde{S}_{j}^z + \tilde{S}_{i}^x\tilde{S}_{j}^x &=
     S^2-S(a_{i}^\dagger a_{i} + a_{j}^\dagger a_{j}) +
@@ -136,6 +138,7 @@ The coupling that connects the $x$ and  $z$ components of the spins contribute t
 which means that when summed over all sites $j$ the plus and minus terms cancel each other. Thus, we only have terms of second order in the creation/annihilation operators, as expected. In other words, only the $K$'s and the $J$'s contribute.
 We may then write the Hamiltonian as
 \begin{equation}
+\label{eq:H_ready_to_insert_HP}
     H = \sum_{j}\sum_{n=1}^{2}\left\{
     J_{n}\tilde{S}_{j}^{y}\tilde{S}_{j+n}^{y}+
     K_{n}\left(\tilde{S}_{j}^{x}\tilde{S}_{j+n}^{x}+\tilde{S}_{j}^{z}\tilde{S}_{j+n}^{z}\right)
@@ -151,7 +154,7 @@ as described in the Preliminaries. Equivalently we could have written it as
     H = \frac{1}{2}\sum_{q}\bm{\alpha}_q^\dagger \Lambda(q) \bm{\alpha}_q,
 \end{equation}
 summing over the whole Brillouin zone, with an extra factor of $1/2$ to account for overcounting.
-\subsection{Magnon eigenvalues}
+\subsection{Magnon eigenvalues relations}
 Now we introduce a $n$ spin unit cell, by relabeling
 \begin{equation}
     j = rn+\mu,
@@ -259,6 +262,110 @@ which means that $I_-\Lambda(q)$ and $I_-\tilde\Lambda(q)$ have the same eigenva
 \begin{equation}
     \omega_m(q)=\tilde\omega(q+Q_m).
 \end{equation}
+
+\subsection{Magnon Spectrum}
+
+Inserting the spin magnon operators relations in \autoref{eq:spin_to_magnon_HP_specific}  into the Hamiltonian in \autoref{eq:H_ready_to_insert_HP}, we get the following Hamiltonian
+\begin{equation}
+\begin{aligned}
+    H &= S\sum_{j}\sum_{r = 1}^2\left\{\bigg(\frac{K_r+J_r}{2}\bigg)(a_j^\dagger a_{j+r}+ \text{h.c})+\bigg(\frac{K_r-J_r}{2}\bigg)(a_ja_{j+r}+ \text{h.c})\right\}\\
+    &-2S(K_1+K_2)\sum_{j}a_j^\dagger a_j.
+\end{aligned}
+\end{equation}
+Introducing the full fourier transform
+\begin{equation}
+    \tilde{a}_{k} = \frac{1}{\sqrt{N}}\sum_{j}a_{j}\text{exp}\{-ikr_j\},
+\end{equation}
+we get
+\begin{equation}
+    \sum_{j}a^\dagger_{j}a_{j+r} = \sum_{k}\tilde a_k^\dagger \tilde a_k\text{exp}\{ikra\},
+\end{equation}
+and it's hermitian conjugate relation
+\begin{equation}
+    \sum_{j}a^\dagger_{j+r}a_{j} = \sum_{k}\tilde a_k^\dagger \tilde a_k\text{exp}\{-ikra\}.
+\end{equation}
+In a similar manner we get
+\begin{equation}
+    \sum_{j}a_j a_{j+r} = \sum_k\tilde a_k\tilde a_{-k}\text{exp}\{-ikra\},
+\end{equation}
+together with it's hermitian conjugate relation
+\begin{equation}
+    \sum_{j}a_{j+r}^\dagger a_{j}^\dagger = \sum_k\tilde a^\dagger_k\tilde a^\dagger_{-k}\text{exp}\{-ikra\}.
+\end{equation}
+All in all we insert these results into the Hamiltonian, leaving us with
+\begin{equation}
+\begin{aligned}
+    H &= S\sum_{k}\left\{\left[\sum_{r=1}^2(K_r+J_r)\cos(kar)-2K_r\right]\tilde{a}_k^\dagger\tilde a_k\right\}\\
+    &+S\sum_{k}\left\{\left[\sum_{r=1}^2\frac{K_r-J_r}{2}\text{exp}\{-ikra\}\right]\big(\tilde a_k\tilde a_{-k}+\tilde a_{k}^\dagger\tilde a_{-k}^\dagger\big)\right\}.
+\end{aligned}
+\end{equation}
+Neglecting constants, this may be written as
+\begin{equation}
+    H = \sum_{k>0}\bm{\tilde\alpha}_k^\dagger\tilde\Lambda(k)\bm{\tilde{\alpha}}_k,
+\end{equation}
+with
+\begin{equation}
+    \tilde\Lambda(k) = S\begin{pmatrix}
+        A(k) & B(k)\\
+        B(k) & A(k)
+    \end{pmatrix} = S\begin{pmatrix}
+        A(k) & B(k)\\
+        B^*(-k) & A(-k)
+    \end{pmatrix},
+\end{equation}
+with
+\begin{equation}
+\begin{aligned}
+    A(k) &= \sum_{r=1}^2\left\{(K_r+J_r)\cos(kar)-2K_r\right\},\\
+    B(k) &= \sum_{r=1}^2(K_r-J_r)\cos(kar)
+\end{aligned}
+\end{equation}
+The magnon dispersion relation is found when taking the positive eigenvalue of $I_-\Lambda(q)$, which gives the positive eigenvalue
+\begin{equation}
+    \omega(k) = S\sqrt{A(k)^2-B(k)^2},
+\end{equation}
+where we have using the definitions of $K_r$ in \autoref{eq:def_coeff_KL}
+\begin{equation}
+\begin{aligned}
+    A(k) &= J_2\bigg[\big(\eta\cos(\theta)+\eta-\gamma\sin(\theta)\big)\cos(ka)-2\big(\eta\cos(\theta)-\gamma\sin(\theta)\big)\bigg]\\
+    &+J_2\bigg[\big(\cos(2\theta)+1 \big)\cos(2ka)-2\cos(2\theta)\bigg],\\[2mm]
+    B(k) &= J_2\bigg[\big(\eta\cos(\theta)-\eta-\gamma\sin(\theta)\big)\cos(ka)\bigg]\\
+    &+J_2\bigg[\big(\cos(2\theta)-1\big)\cos(2ka)\bigg].
+\end{aligned}
+\end{equation}
+A first check would be to check if what we get when we remove the nearest-neighbor Heisenberg interaction coincides with what Kasper got in his project thesis. Notice how for $n = 4$, as we get $\theta = \pi/2$ and $\eta = 0$, we get
+\begin{equation}
+\begin{aligned}
+    A(k) &= J_2[\gamma(2-\cos(ka))+2],\\
+    B(k) &= -J_2(\gamma\cos(ka)+2\cos(2ka)).
+\end{aligned}
+\end{equation}
+We then get
+\begin{equation}
+\begin{aligned}
+    \tilde\omega(k) &= SJ_2\sqrt{(A+B)(A-B)}\\
+    &= 2\sqrt2\,SJ_2\sqrt{\big[\gamma\sin^2(ka/2)+\sin^2(ka)\big]\big[\gamma+2\cos^2(ka)\big]}.
+\end{aligned}
+\end{equation}
+
+\begin{figure}[h!]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figures/n_3.png}
+        \caption{$n = 3$}
+        \label{fig:n_3}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Figures/n_5.png}
+        \caption{$n = 5$}
+        \label{fig:n_5}
+    \end{subfigure}
+    \caption{$\gamma = 0.3$}
+    \label{fig:n_3_n_5}
+\end{figure}
 
 % We may therefore see that the theory is the same as for the simplified case if we let $J$ in the original theory be replaced by $K_2$, and $K_1$ replace $-D$. We also have the new $J_1$ coupling for the $\tilde{S}^y_i\tilde{S}^y_{j+1}$ term.
 % Still, we calculate it explicitly to get aquainted with the mathematics.
