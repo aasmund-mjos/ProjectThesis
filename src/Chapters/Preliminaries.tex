@@ -170,7 +170,7 @@ enforces the constraint and the spin vector becomes
 \begin{equation}
     \label{eq:spin-vector}
     \bm{S_i} = \frac{1}{2} b_{i\alpha}^\dagger \bm{\sigma}_{\alpha\beta} b_{i\alpha}
-        = S(\sin\theta_i \cos\phi_i', \sin\theta_i \sin\phi_i', \cos\theta_i)^T = S\bm{N_i}
+        = S(\sin\theta_i \cos\phi_i', \sin\theta_i \sin\phi_i', \cos\theta_i)^T = S\bm{M}_i
 \end{equation}
 Notice how $S_i^2 = S^2$ now, not $S(S+1)$, which shows how the coherent state path integral has turned our theory semi-classical.
 
@@ -179,7 +179,7 @@ From \autoref{eq:partition_function_coherent_schwinger} we may identify the Berr
     \label{eq: Berry Phase Coherent Boson}
     \sum_{i}\int d\tau\phi_{i\alpha}^*\partial_\tau\phi_{i\alpha},
 \end{equation}
-and we want to express it with the new Euler Angles, and then later with the unit vectors $\bm{N_i}$. We see that
+and we want to express it with the new Euler Angles, and then later with the unit vectors $\bm{M}_i$. We see that
 \begin{equation}
     \partial_\tau\phi_{\alpha} = \frac{i}{2}(\partial_\tau\psi\:\mp\:\partial_\tau\phi')
     \phi_{\alpha}+\sqrt{2S}\:\text{exp}\{i(\psi-\phi')/2\}\frac{\partial_\tau\theta}{2}
@@ -202,10 +202,10 @@ When inserted into the Berry phase expression in \autoref{eq: Berry Phase Cohere
 We now introduce a new coordinate $u$, which can be thought of as "turning" off/on the original parameter. There are many ways we could have done this, but we define
 
 \begin{equation}
-    \bm{N}_i(u = 1, \tau) = \bm{N}_i(\tau)\quad\text{and}\quad\bm{N}_i(u = 0, \tau) = (1,0,0)^T
+    \bm{M}_i(u = 1, \tau) = \bm{M}_i(\tau)\quad\text{and}\quad\bm{M}_i(u = 0, \tau) = (1,0,0)^T
 \end{equation}
 
-In other words, when $u = 0$, $\bm{N}_i$ does not depend on $\tau$ at all, and when $u = 1$, $\bm{N}_i$ is equal to it's original value one integrates the partition function over. As stated before we have the periodicity condition $\phi(\tau=\beta) = \phi(\tau = 0)$, which implies $\bm{N}(u,\beta) = \bm{N}(u,0)$. This means that we may look on the pre-image of the $\bm{N}$ map as the disk with $u$ representing the radius extending from $0$ to $1$, and $\tau$ represent the polar angle with $\beta \sim 2\pi$. Since $\partial_\tau \bm{N}_i(u = 0, \tau) = 0$ we know that $\partial_\tau \phi_i(u = 0, \tau) = 0$, which enables us to write the first term as a total derivative
+In other words, when $u = 0$, $\bm{M}_i$ does not depend on $\tau$ at all, and when $u = 1$, $\bm{M}_i$ is equal to it's original value one integrates the partition function over. As stated before we have the periodicity condition $\phi(\tau=\beta) = \phi(\tau = 0)$, which implies $\bm{M}(u,\beta) = \bm{M}(u,0)$. This means that we may look on the pre-image of the $\bm{M}$ map as the disk with $u$ representing the radius extending from $0$ to $1$, and $\tau$ represent the polar angle with $\beta \sim 2\pi$. Since $\partial_\tau \bm{M}_i(u = 0, \tau) = 0$ we know that $\partial_\tau \phi_i(u = 0, \tau) = 0$, which enables us to write the first term as a total derivative
 \begin{align}
     \int d\tau \cos\theta_i\partial_\tau\phi_i &= \int d\tau du\partial_u(\cos\theta_i\partial_\tau\phi_i)\\
     &= \int d\tau du \partial_\tau\partial_u\phi_i \cos\theta_i - \int d\tau du \partial_u\theta_i\sin\theta_i\partial_\tau\phi_i
@@ -216,86 +216,86 @@ where on the first term we may do a partial integration of $\tau$ leaving us wit
         = \int d\tau\, du\, \sin\theta_i (\partial_\tau \theta_i \partial_u \phi_i - \partial_u \theta_i \partial_\tau \phi_i)
 \end{equation}
 
-Now we recognise the expression  $\sin\phi_i(\partial_\tau \theta_i \partial_u \phi_i - \partial_u \theta_i \partial_\tau \phi_i)$  as $\bm{N}_i\cdot(\partial_\tau\bm{N_i\times\partial_u\bm{N}_i)}$, which let's us write the Berry Phase term as
+Now we recognise the expression  $\sin\phi_i(\partial_\tau \theta_i \partial_u \phi_i - \partial_u \theta_i \partial_\tau \phi_i)$  as $\bm{M}_i\cdot(\partial_\tau\bm{M}_i\times\partial_u\bm{M}_i)$, which let's us write the Berry Phase term as
 \begin{equation}
-    -i4\pi S\sum_{i}W_0[\bm{N}_i]
+    -i4\pi S\sum_{i}W_0[\bm{M}_i]
 \end{equation}
 with
 \begin{equation}
     \label{eq: Wess-Zumino action}
-    W_0[\bm{N_i}] = \frac{1}{8\pi} \int d\tau\, d u\, \epsilon^{\mu\nu} \bm{N}_i \cdot (\partial_\mu \bm{N}_i \times \partial_\nu \bm{N}_i).
+    W_0[\bm{M}_i] = \frac{1}{8\pi} \int d\tau\, d u\, \epsilon^{\mu\nu} \bm{M}_i \cdot (\partial_\mu \bm{M}_i \times \partial_\nu \bm{M}_i).
 \end{equation}
 
-We have thus ended up with an integral over a set equivalent to the disk. To show how parametrising $\bm{N}$ differently for different $u$-values doesn't change the physics, we look at the phase difference between two different $\bm{N}$ maps. We may look on the two maps as having two different sets of pre-images $D$ and $D'$. As these maps must have the same value at the border $u = 1$, we may create a third set $D\cup D'$, which is homeomorphic to $S^2$. One may "see" this from the fact that there is no border anymore. My physical picture of this homeomorphism is that one morphs the circles to be half-spheres, and then glues the borders together, creating one full sphere $S^2$.Thus the phase difference may be expressed as such
+We have thus ended up with an integral over a set equivalent to the disk. To show how parametrising $\bm{M}$ differently for different $u$-values doesn't change the physics, we look at the phase difference between two different $\bm{M}$ maps. We may look on the two maps as having two different sets of pre-images $D$ and $D'$. As these maps must have the same value at the border $u = 1$, we may create a third set $D\cup D'$, which is homeomorphic to $S^2$. One may "see" this from the fact that there is no border anymore. My physical picture of this homeomorphism is that one morphs the circles to be half-spheres, and then glues the borders together, creating one full sphere $S^2$.Thus the phase difference may be expressed as such
 \begin{equation}
     \begin{aligned}
-        W_0[\bm{N}]-W_0[\bm{N}'] &= \int_D d^2x\frac{1}{8\pi}\epsilon^{\mu\nu}\bm{N}\cdot(\partial_\mu\bm{N}\times\partial_\nu\bm{N})\\
-        &- \int_{D'} d^2x\frac{1}{8\pi}\epsilon^{\mu\nu}\bm{N}'\cdot(\partial_\mu\bm{N}'\times\partial_\nu\bm{N}')\\
-        &=\int_{D\cup D'}d^2x\frac{1}{8\pi}\epsilon^{\mu\nu}\bm{\tilde{N}}\cdot(\partial_\mu\bm{\tilde{N}}\times\partial_\nu\bm{\tilde{N}}),
+        W_0[\bm{M}]-W_0[\bm{M}'] &= \int_D d^2x\frac{1}{8\pi}\epsilon^{\mu\nu}\bm{M}\cdot(\partial_\mu\bm{M}\times\partial_\nu\bm{M})\\
+        &- \int_{D'} d^2x\frac{1}{8\pi}\epsilon^{\mu\nu}\bm{M}'\cdot(\partial_\mu\bm{M}'\times\partial_\nu\bm{M}')\\
+        &=\int_{D\cup D'}d^2x\frac{1}{8\pi}\epsilon^{\mu\nu}\bm{\tilde{M}}\cdot(\partial_\mu\bm{\tilde{M}}\times\partial_\nu\bm{\tilde{M}}),
     \end{aligned}
 \end{equation}
-where $\bm{\tilde{N}}$ is the map that sends a point $\bm{p}$ to $\bm{N}(\bm{p})$ if $p\in D$ and to $\bm{N}'(\bm{p})$ if $p\in D'$. The minus sign before the $D'$ integral is resolved by the orientation of the two sets $D$ and $D'$, as they need to be opposite in order for the edges to coincide, and the homeomorphism to $S^2$ to hold. One may see that if one changes the coordinates, for example in order to transform the integral to be over $S^2$, the measure $d^2x$ combined with the derivatives $\partial_u$ and $\partial_\tau$ nicely combine to keep the integral independent of the coordinates chosen. We change the coordinates of the expression as such
+where $\bm{\tilde{M}}$ is the map that sends a point $\bm{p}$ to $\bm{M}(\bm{p})$ if $p\in D$ and to $\bm{M}'(\bm{p})$ if $p\in D'$. The minus sign before the $D'$ integral is resolved by the orientation of the two sets $D$ and $D'$, as they need to be opposite in order for the edges to coincide, and the homeomorphism to $S^2$ to hold. One may see that if one changes the coordinates, for example in order to transform the integral to be over $S^2$, the measure $d^2x$ combined with the derivatives $\partial_u$ and $\partial_\tau$ nicely combine to keep the integral independent of the coordinates chosen. We change the coordinates of the expression as such
 \begin{equation}
 \begin{aligned}
-    \int_{D\cup D'}d^2x\frac{1}{8\pi}\epsilon^{\mu\nu}\bm{\tilde{N}}\cdot(\partial_\mu\bm{\tilde{N}}\times\partial_\nu\bm{\tilde{N}})
-    &=\int_{D\cup D'}d^2x\frac{1}{4\pi}\bm{\tilde{N}}\cdot(\partial_\tau\bm{\tilde{N}}\times\partial_u\bm{\tilde{N}})\\&= \int_{S^2}d^2x'\left|\frac{\partial(u,\tau)}{\partial (u',\tau')}\right|\frac{1}{4\pi}\bm{\tilde{N}}\cdot(\partial_\tau\bm{\tilde{N}}\times\partial_u\bm{\tilde{N}}),
+    \int_{D\cup D'}d^2x\frac{1}{8\pi}\epsilon^{\mu\nu}\bm{\tilde{M}}\cdot(\partial_\mu\bm{\tilde{M}}\times\partial_\nu\bm{\tilde{M}})
+    &=\int_{D\cup D'}d^2x\frac{1}{4\pi}\bm{\tilde{M}}\cdot(\partial_\tau\bm{\tilde{M}}\times\partial_u\bm{\tilde{M}})\\&= \int_{S^2}d^2x'\left|\frac{\partial(u,\tau)}{\partial (u',\tau')}\right|\frac{1}{4\pi}\bm{\tilde{M}}\cdot(\partial_\tau\bm{\tilde{M}}\times\partial_u\bm{\tilde{M}}),
 \end{aligned}
 \end{equation}
 which when inserting the new coordinates derivatives gives us
 \begin{equation}
 \begin{aligned}
-    &\int_{S^2}d^2x'\left|\frac{\partial(u,\tau)}{\partial (u',\tau')}\right|\frac{1}{4\pi}\bm{\tilde{N}}\cdot\left(
-    \big(\frac{\partial\tau'}{\partial \tau}\partial_{\tau'}\bm{\tilde{N}}+\frac{\partial u'}{\partial \tau}\partial_{u'}\bm{\tilde{N}}\big)
+    &\int_{S^2}d^2x'\left|\frac{\partial(u,\tau)}{\partial (u',\tau')}\right|\frac{1}{4\pi}\bm{\tilde{M}}\cdot\left(
+    \big(\frac{\partial\tau'}{\partial \tau}\partial_{\tau'}\bm{\tilde{M}}+\frac{\partial u'}{\partial \tau}\partial_{u'}\bm{\tilde{M}}\big)
     \times
-    \big(\frac{\partial\tau'}{\partial  u}\partial_{\tau'}\bm{\tilde{N}}+\frac{\partial u'}{\partial u}\partial_{u'}\bm{\tilde{N}}\big)
+    \big(\frac{\partial\tau'}{\partial  u}\partial_{\tau'}\bm{\tilde{M}}+\frac{\partial u'}{\partial u}\partial_{u'}\bm{\tilde{M}}\big)
     \right)=\\
-    &\int_{S^2}d^2x'\left|\frac{\partial(u,\tau)}{\partial (u',\tau')}\right|\frac{1}{4\pi}\bm{\tilde{N}}\cdot\left(
-    \frac{\partial\tau'}{\partial \tau}\frac{\partial u'}{\partial u}\partial_{\tau'}\bm{\tilde{N}}\times\partial_{u'}\bm{\tilde{N}} + \frac{\partial u'}{\partial \tau}\frac{\partial\tau'}{\partial u }\partial_{u'}\bm{\tilde{N}}\times\partial_{\tau'}\bm{\tilde{N}}
+    &\int_{S^2}d^2x'\left|\frac{\partial(u,\tau)}{\partial (u',\tau')}\right|\frac{1}{4\pi}\bm{\tilde{M}}\cdot\left(
+    \frac{\partial\tau'}{\partial \tau}\frac{\partial u'}{\partial u}\partial_{\tau'}\bm{\tilde{M}}\times\partial_{u'}\bm{\tilde{M}} + \frac{\partial u'}{\partial \tau}\frac{\partial\tau'}{\partial u }\partial_{u'}\bm{\tilde{M}}\times\partial_{\tau'}\bm{\tilde{M}}
     \right)=\\
-    &\int_{S^2}d^2x'\left|\frac{\partial(u,\tau)}{\partial (u',\tau')}\right|\frac{1}{4\pi}\left(\frac{\partial\tau'}{\partial \tau}\frac{\partial u'}{\partial u}-\frac{\partial u'}{\partial \tau}\frac{\partial\tau'}{\partial u }\right)\bm{\tilde{N}}\cdot\left(\partial_{\tau'}\bm{\tilde{N}}\times\partial_{u'}\bm{\tilde{N}}\right).
+    &\int_{S^2}d^2x'\left|\frac{\partial(u,\tau)}{\partial (u',\tau')}\right|\frac{1}{4\pi}\left(\frac{\partial\tau'}{\partial \tau}\frac{\partial u'}{\partial u}-\frac{\partial u'}{\partial \tau}\frac{\partial\tau'}{\partial u }\right)\bm{\tilde{M}}\cdot\left(\partial_{\tau'}\bm{\tilde{M}}\times\partial_{u'}\bm{\tilde{M}}\right).
 \end{aligned}
 \end{equation}
 We can recognise the expression in the first parenthesis as the inverse Jacobian determinant, which results in the final expression
 \begin{equation}
 \label{eq:winding_number_s2}
-    \int_{S^2}d^2x\frac{1}{4\pi}\bm{\tilde{N}}\cdot(\partial_\tau\bm{\tilde{N}}\times\partial_u\bm{\tilde{N}}) = \int_{S^2}d^2x\frac{1}{8\pi}\epsilon^{\mu\nu}\bm{\tilde{N}}\cdot(\partial_\mu\bm{\tilde{N}}\times\partial_\nu\bm{\tilde{N}})
+    \int_{S^2}d^2x\frac{1}{4\pi}\bm{\tilde{M}}\cdot(\partial_\tau\bm{\tilde{M}}\times\partial_u\bm{\tilde{M}}) = \int_{S^2}d^2x\frac{1}{8\pi}\epsilon^{\mu\nu}\bm{\tilde{M}}\cdot(\partial_\mu\bm{\tilde{M}}\times\partial_\nu\bm{\tilde{M}})
 \end{equation}
-showing that the integral is invariant under a change of coordinates. We may also recognise the expression in \autoref{eq:winding_number_s2} as the winding number for the map $\bm{\tilde{N}}$, which must be an integer $m$. For half-integer or integer $S = \frac{n}{2}$, the phase difference between the two parameterisations is thus $2\pi nm$, which doesn't contribute to the action or the partition function.
+showing that the integral is invariant under a change of coordinates. We may also recognise the expression in \autoref{eq:winding_number_s2} as the winding number for the map $\bm{\tilde{M}}$, which must be an integer $m$. For half-integer or integer $S = \frac{n}{2}$, the phase difference between the two parameterisations is thus $2\pi nm$, which doesn't contribute to the action or the partition function.
 
-We may also calculate the variation $\delta W_0[\bm{N},\bm{\delta N}]$, which should only depend on the physical fields evaluated at $u=1$
+We may also calculate the variation $\delta W_0[\bm{M},\bm{\delta M}]$, which should only depend on the physical fields evaluated at $u=1$
 
 \begin{equation}
 \begin{aligned}
-    \delta W_0[\bm{N},\bm{\delta N}] &=
+    \delta W_0[\bm{M},\bm{\delta M}] &=
     \frac{1}{4\pi}\int d\tau d u\{
-    \bm{\delta N}\cdot(\partial_\tau \bm{N}\times\partial_ u\bm{N})\\
-    &+\bm{N}\cdot(\partial_\tau\bm{\delta N}\times\partial_u \bm{N})\\
-    &+\bm{N}\cdot(\partial_\tau\bm{N}\times\partial_u \bm{\delta N})
+    \bm{\delta M}\cdot(\partial_\tau \bm{M}\times\partial_ u\bm{M})\\
+    &+\bm{M}\cdot(\partial_\tau\bm{\delta M}\times\partial_u \bm{M})\\
+    &+\bm{M}\cdot(\partial_\tau\bm{M}\times\partial_u \bm{\delta M})
     \}.
 \end{aligned}
 \end{equation}
-We explicitly assume that $\bm{\delta N}$ is orthogonal to $\bm{N}$, and from $\bm{N}^2 = 1$, we know that $\partial_\tau\bm{N}$ and $\partial_u\bm{N}$ both are orthogonal to $\bm{N}$. As the vectors are situated in a 3D space, we know that they may then all be written as a linear combination of 2 vectors $\{\bm{v_1}, \bm{v_2}\}$ ($\bm{v}_1\cdot\bm{v}_2 = 0$) orthogonal to $\bm{N}$. From this we know that the triple product
+We explicitly assume that $\bm{\delta M}$ is orthogonal to $\bm{M}$, and from $\bm{M}^2 = 1$, we know that $\partial_\tau\bm{M}$ and $\partial_u\bm{M}$ both are orthogonal to $\bm{M}$. As the vectors are situated in a 3D space, we know that they may then all be written as a linear combination of 2 vectors $\{\bm{v_1}, \bm{v_2}\}$ ($\bm{v}_1\cdot\bm{v}_2 = 0$) orthogonal to $\bm{M}$. From this we know that the triple product
 \begin{equation}
 \label{eq:triple_product_0}
-    \bm{\delta N}\cdot(\partial_\tau\bm{N}\times\partial_u\bm{N}) = 0
+    \bm{\delta M}\cdot(\partial_\tau\bm{M}\times\partial_u\bm{M}) = 0
 \end{equation}
 as an expansion in terms of the 2 vectors $\{\bm{v_1}, \bm{v_2}\}$, yields at least two parallell vectors in place of $\bm{A}, \bm{B}$ or $\bm{C}$ in the triple product $\bm{A}\cdot(\bm{B}\times\bm{C})$. Thus using the cyclic property of the triple product, and the relation in \autoref{eq:triple_product_0} we get
 
 \begin{equation}
 \begin{aligned}
-    \delta W_0[\bm{N},\bm{\delta N}] &=
+    \delta W_0[\bm{M},\bm{\delta M}] &=
     \frac{1}{4\pi}\int d\tau d u\{
-    \partial_\tau\bm{\delta N}\cdot(\partial_u \bm{N}\times\bm{N})+\partial_u \bm{\delta N}\cdot(\bm{N}\times\partial_\tau\bm{N})
+    \partial_\tau\bm{\delta M}\cdot(\partial_u \bm{M}\times\bm{M})+\partial_u \bm{\delta M}\cdot(\bm{M}\times\partial_\tau\bm{M})
     \}\\
     &=\frac{1}{4\pi}\int d\tau d u\{
-    -\bm{\delta N}\cdot\partial_\tau(\partial_u \bm{N}\times\bm{N})+\partial_u \bm{\delta N}\cdot(\bm{N}\times\partial_\tau\bm{N})\\
+    -\bm{\delta M}\cdot\partial_\tau(\partial_u \bm{M}\times\bm{M})+\partial_u \bm{\delta M}\cdot(\bm{M}\times\partial_\tau\bm{M})\\
     &=\frac{1}{4\pi}\int d\tau d u\{
-    \bm{\delta N}\cdot(\bm{N}\times\partial_\tau\partial_u \bm{N})+\partial_u \bm{\delta N}\cdot(\bm{N}\times\partial_\tau\bm{N})\\
-    &=\frac{1}{4\pi}\int d\tau du\partial_u\{\bm{\delta N}\cdot(\bm{N}\times\partial_\tau\bm{N})\}\\
-    &=\frac{1}{4\pi}\int d\tau\{\bm{\delta N}\cdot(\bm{N}\times\partial_\tau\bm{N})\},
+    \bm{\delta M}\cdot(\bm{M}\times\partial_\tau\partial_u \bm{M})+\partial_u \bm{\delta M}\cdot(\bm{M}\times\partial_\tau\bm{M})\\
+    &=\frac{1}{4\pi}\int d\tau du\partial_u\{\bm{\delta M}\cdot(\bm{M}\times\partial_\tau\bm{M})\}\\
+    &=\frac{1}{4\pi}\int d\tau\{\bm{\delta M}\cdot(\bm{M}\times\partial_\tau\bm{M})\},
 \end{aligned}
 \end{equation}
-where we between the first lines integrated by parts in $\tau$, and dropped the surface term, as we muct have periodicty in $\bm{N}(\tau=0) = \bm{N}(\tau = \beta)$.
+where we between the first lines integrated by parts in $\tau$, and dropped the surface term, as we muct have periodicty in $\bm{M}(\tau=0) = \bm{M}(\tau = \beta)$.
 
 \section{Fourier transform in the path integral}
 \subsection{Measure}
