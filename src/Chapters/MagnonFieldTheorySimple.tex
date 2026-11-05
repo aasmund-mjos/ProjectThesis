@@ -5,21 +5,21 @@ In this section we will construct a Nonlinear Sigma Model for the Hamiltonian wi
 
 In the effective action we have the Berry Phase term
 \begin{equation}
-    -i4\pi S\sum_{i,r}W_0[\bm{N}_{i,r}]
+    -i4\pi S\sum_{i,r}W_0[\bm{M}_{i,r}]
 \end{equation}
 with
 \begin{equation}
     \label{eq: Wess-Zumino action}
-    W_0[\bm{N}] = \frac{1}{8\pi} \int d\tau\, d u\, \epsilon^{\mu\nu} \bm{N} \cdot (\partial_\mu \bm{N} \times \partial_\nu \bm{N}),
+    W_0[\bm{M}] = \frac{1}{8\pi} \int d\tau\, d u\, \epsilon^{\mu\nu} \bm{M} \cdot (\partial_\mu \bm{M} \times \partial_\nu \bm{M}),
 \end{equation}
-and $\bm{N}_\mu = \bm{S}_\mu/S$. In addition we have the Hamiltonian term
+and $\bm{M}_\mu = \bm{S}_\mu/S$. In addition we have the Hamiltonian term
 \begin{equation}
-    \int d\tau H(\{\bm{N_i}\})
+    \int d\tau H(\{\bm{M}_i\})
 \end{equation}
 with the Hamiltonian
 \begin{equation}
 \label{eq:ham_one_spin_basis}
-    H[\bm{N}] = S^2\sum_{i}J\bm{N}_i\cdot\bm{N}_{i+2}-\bm{D}\cdot(\bm{N}_i\times\bm{N}_{i+1}).
+    H[\bm{M}] = S^2\sum_{i}J\bm{M}_i\cdot\bm{M}_{i+2}-\bm{D}\cdot(\bm{M}_i\times\bm{M}_{i+1}).
 \end{equation}
 
 \subsection{Parametrisation}
@@ -72,7 +72,7 @@ It is worth noting that in the classical ground state the vectors $\bm{l}_{\alph
 
 It's easy to see that the measure going from the spin unit vectors to the fields $\bm{l}_\alpha$ and $\bm{N}_\alpha$ changes trivially, and thus doesn't contribute to the action. However, the rescaling of $\bm{N}$ does, as $d\bm{N}_\alpha = (1-\bm{l}_\alpha^2)^{3/2}d\bm{n}_\alpha$ as there are 3 components to the field. We may also see that the constraints may be written using the new parametrisation as
 \begin{equation}
-    \delta(|\bm{N}_1|^2-1)\delta(|\bm{N}_3|^2-1) = (1-\bm{l}_1^2)^{-3/2}\delta(\bm{n}_1^2-1)\delta(\bm{n}_1\cdot\bm{l}_1).
+    \delta(|\bm{M}_1|^2-1)\delta(|\bm{M}_3|^2-1) = (1-\bm{l}_1^2)^{-3/2}\delta(\bm{n}_1^2-1)\delta(\bm{n}_1\cdot\bm{l}_1).
 \end{equation}
 Here we have used $\delta(a+b)\delta(a-b) = 2\delta(a)\delta(b)$ with
 \begin{equation}
@@ -81,7 +81,7 @@ Here we have used $\delta(a+b)\delta(a-b) = 2\delta(a)\delta(b)$ with
 \end{equation}
 and then $\delta(cx) = \frac{1}{c}\delta(x)$ for the rescaling of $\bm{N}_1$. The calculation for the constraints connected to the second and the fourth spin vector in the basis is very similar. Thus all in all we have
 \begin{equation}
-    \prod_{\tau,i,r}d\bm{N}_{i,r}(\tau)\delta(|\bm{N}_i|^2-1) = \prod_{\tau,i,\alpha}d\bm{n}_{i,\alpha}(\tau)d\bm{l}_{i,\alpha}(\tau)\delta(\bm{n}_{i,\alpha}^2-1)\delta(\bm{n}_{i,\alpha}\cdot\bm{l}_{i,\alpha}),
+    \prod_{\tau,i,r}d\bm{M}_{i,r}(\tau)\delta(|\bm{M}_i|^2-1) = \prod_{\tau,i,\alpha}d\bm{n}_{i,\alpha}(\tau)d\bm{l}_{i,\alpha}(\tau)\delta(\bm{n}_{i,\alpha}^2-1)\delta(\bm{n}_{i,\alpha}\cdot\bm{l}_{i,\alpha}),
 \end{equation}
 where we see that the parametrisation changes in the delta function cancel the parametrisation changes in the measure.
 
@@ -89,9 +89,9 @@ where we see that the parametrisation changes in the delta function cancel the p
 
 Inserting the parametrisations into the Wess-Zummino action
 \begin{equation}
-    W_0[\bm{N}] = \frac{1}{8\pi} \int d\tau\, d u\, \epsilon^{\mu\nu} \bm{N} \cdot (\partial_\mu \bm{N} \times \partial_\nu \bm{N}),
+    W_0[\bm{M}] = \frac{1}{8\pi} \int d\tau\, d u\, \epsilon^{\mu\nu} \bm{M} \cdot (\partial_\mu \bm{M} \times \partial_\nu \bm{M}),
 \end{equation}
-We see that both $W_0[\bm{N}_{1}] + W_0[\bm{N}_{3}]$ and $W_0[\bm{N}_{2}] + W_0[\bm{N}_{4}]$ have the form
+We see that both $W_0[\bm{M}_{1}] + W_0[\bm{M}_{3}]$ and $W_0[\bm{M}_{2}] + W_0[\bm{M}_{4}]$ have the form
 \begin{equation}
     W_0\left[\bm{l}_\alpha+\sqrt{1-\bm{l_\alpha^2}}\bm{n}_\alpha\right] + W_0\left[\bm{l}_\alpha-\sqrt{1-\bm{l_\alpha^2}}\bm{n}_\alpha\right].
 \end{equation}
@@ -101,18 +101,18 @@ We may now notice that to second order in $\bm{l}_\alpha$, this expression may b
 \end{equation}
 with
 \begin{equation}
-    \delta W_0[\bm{\delta N}, \bm{N}] = \frac{1}{4\pi}\int d\tau\{\bm{\delta N}\cdot(\bm{N}\times\partial_\tau\bm{N})\},
+    \delta W_0[\bm{\delta M}, \bm{M}] = \frac{1}{4\pi}\int d\tau\{\bm{\delta M}\cdot(\bm{M}\times\partial_\tau\bm{M})\},
 \end{equation}
-which is the variation in the Wezz-Summino action, which we calculated in the preliminaries. We here used that $W_0[-\bm{N}] = -W_0[\bm{N}]$, and treated $\bm{l}_\alpha$ as a small orthogonal variance to $\pm\bm{n}_\alpha$. In total, we may then take the continuum limit $\sum_{r} = \frac{1}{4a}\int dx$ in order to get
+which is the variation in the Wezz-Summino action, which we calculated in the preliminaries. We here used that $W_0[-\bm{M}] = -W_0[\bm{M}]$, and treated $\bm{l}_\alpha$ as a small orthogonal variance to $\pm\bm{n}_\alpha$. In total, we may then take the continuum limit $\sum_{r} = \frac{1}{4a}\int dx$ in order to get
 \begin{equation}
-    -i4\pi S\sum_{i,r}W_0[\bm{N}_{i,r}]\approx\frac{-iS}{4a}\sum_{\alpha}\int d\tau \{4\bm{l}_\alpha\cdot\bm{n}_\alpha\times\partial_\tau\bm{n}_\alpha\}
+    -i4\pi S\sum_{i,r}W_0[\bm{M}_{i,r}]\approx\frac{-iS}{4a}\sum_{\alpha}\int d\tau \{4\bm{l}_\alpha\cdot\bm{n}_\alpha\times\partial_\tau\bm{n}_\alpha\}
 \end{equation}
 
 \subsection{Gradient Expansion of the Hamiltonian}
 
 We rewrite the Hamiltonian in \autoref{eq:ham_one_spin_basis} with the four spin basis into Heisenberg interaction terms and DMI terms as such
 \begin{equation}
-    H[\bm{N}_i] = \sum_r H_\text{H}(r)+\sum_r H_\text{DMI}(r),
+    H[\bm{M}_i] = \sum_r H_\text{H}(r)+\sum_r H_\text{DMI}(r),
 \end{equation}
 with
 \begin{equation}
@@ -131,7 +131,7 @@ with
     \right].
 \end{aligned}
 \end{equation}
-We taylor expand $\bm{N}_{i,r+1}$ around $\bm{N}_{i,r}$ for $i\in\{1,2,3,4\}$ to second order. We will keep terms to second order in $\bm{l}, \partial_x\bm{l}$ and $\bm{\partial_x}\bm{n}$. We first look at the zeroth order expansion in the gradients. For the Heisenberg interaction $H_\text{H}$, the zero'th order terms are 
+We taylor expand $\bm{M}_{i,r+1}$ around $\bm{M}_{i,r}$ for $i\in\{1,2,3,4\}$ to second order. We will keep terms to second order in $\bm{l}, \partial_x\bm{l}$ and $\bm{\partial_x}\bm{n}$. We first look at the zeroth order expansion in the gradients. For the Heisenberg interaction $H_\text{H}$, the zero'th order terms are 
 \begin{equation}
 J(
     \bm{S}_{1}\cdot\bm{S}_{3}+
