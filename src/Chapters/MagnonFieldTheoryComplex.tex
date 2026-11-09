@@ -367,6 +367,60 @@ We then get
     \label{fig:n_3_n_5}
 \end{figure}
 
+\subsection{Chirality}
+
+We wish to investigate the chirality of the different diagonalised modes. This may be done in a similar manner as the diagonalisation of the Hamiltonian. We start with the expression
+\begin{equation}
+    \chi = \sum_j\chi_j,
+\end{equation}
+with
+\begin{equation}
+    \chi_j = \bm{S}_j\cdot(\bm{S}_{j+1}\times\bm{S}_{j+2}),
+\end{equation}
+which we may express using the rotated spin frames and the Holstein Primakoff transformation, express to second order in operators, and then go to reciprocal space using the full fourier transformation, such that we get
+\begin{equation}
+    \chi = \frac{1}{2}\sum_k \bm{\alpha}_k^\dagger \chi_1(k) \bm{\alpha}_k.
+\end{equation}
+We may then express the momentum $k$ using the relation in \autoref{eq:connection_between_brillouin_zones}, such that we may write
+\begin{equation}
+    \chi = \frac{1}{2}\sum_{q}\sum_{m = 0}^{n-1}(a^\dagger_{q+Q_m},a_{-q-Q_m})\chi_1(q+Q_m)(a_{q+Q_m},a^\dagger_{-q-Q_m})^T,
+\end{equation}
+which we may wrrite as
+\begin{equation}
+    \chi = \frac{1}{2}\sum_{q}\bm{\alpha}_{q}^\dagger W_{g}^\dagger\tilde\chi(q) W_q\bm{\alpha}_q,
+\end{equation}
+where we have
+\begin{equation}
+    \tilde\chi = \begin{pmatrix}
+        \tilde{\chi}_{11}(q) & \tilde{\chi}_{12}(q)\\
+        \tilde{\chi}_{21}(q) & \tilde{\chi}_{22}(q)
+    \end{pmatrix},
+\end{equation}
+where we have defined the matrices $\tilde \chi_{ij}(q) = \text{diag}_m({\chi_1}_{ij}(q+Q_m))$. We now wish to express the chirality in terms of the new diagonalised magnon moes $\bm{\beta}_q = T^{-1}\bm{\alpha}_q$ where $T$ is the diagonalisation transformation described in the preliminaries. We then get
+\begin{equation}
+    \chi = \frac{1}{2}\sum_{q}\bm{\beta}_{q}^\dagger(T^{-1})^\dagger(q)W_{g}^\dagger\tilde\chi(q) W_qT^{-1}(q)\bm{\beta}_q.
+\end{equation}
+Now we denote that $T^{-1}(q)$ is the matrix where the columns are the different eigenvectors of
+\begin{equation}
+    I_- \Lambda(q) = I_- W^\dagger(q)\tilde\Lambda(q) W(q) = W^\dagger(q) I_-\tilde\Lambda(q)W(q),
+\end{equation}
+which shows that these eigenvectors are then $W^\dagger(q)\bm{v}_{m\pm}$, when $\bm{v}_{m\pm}$ is an eigenvector of of $I_-\tilde\Lambda(q)$. These eigenvectors we do know, as the eigenvector $\bm{v}_{m\pm}$ are the two one-magnon eigenvectors of the matrix $I_-\Lambda_1(q+Q_m)$ with the two entries of this 2 dimensional vector being replaced to be positioned at the $m$'th and $m+n$'th entry. Thus we may write
+\begin{equation}
+    T^{-1} = W(q)^\dagger V(q),
+\end{equation}
+with $V(q)$ being the the eigenvector matrix of the eigenvalues $\bm{v}_{m\pm}$. We may then write the chirality as
+\begin{equation}
+    \chi = \frac{1}{2}\sum_{q}\bm{\beta}_{q}^\dagger V^\dagger(q)\tilde\chi(q) V(q)\bm{\beta}_q.
+\end{equation}
+The expectation value of the chirality at one mode
+\begin{equation}
+    \langle\chi\rangle_m(q) = \langle 0|b_{m}(q)\chi b_m^\dagger (q)|0\rangle,
+\end{equation}
+may therefore simply be found by
+\begin{equation}
+    \langle\chi\rangle_m(q) = \frac{\big[V^\dagger(q)\tilde\chi(q)V(q)\big]_{mm}+\big[V^\dagger(-q)\tilde\chi(-q)V(-q)]_{n+m,n+m}}{2} + \langle 0|\chi|0\rangle.
+\end{equation}
+
 % We may therefore see that the theory is the same as for the simplified case if we let $J$ in the original theory be replaced by $K_2$, and $K_1$ replace $-D$. We also have the new $J_1$ coupling for the $\tilde{S}^y_i\tilde{S}^y_{j+1}$ term.
 % Still, we calculate it explicitly to get aquainted with the mathematics.
 % We now introduce unit cells consisting of four sites, such that we get 4 magnon bands.
