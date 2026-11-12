@@ -78,6 +78,7 @@ The condition~\eqref{eq:bosonic-condition} may be rewritten using~\eqref{eq:beta
 \end{equation}
 Using that the original operators satisfy the commutation relations as in \autoref{eq:bosonic-commutation} we finnaly get
 \begin{equation}
+\label{eq:T-condition-final}
     T I_-T^\dagger = I_-
 \end{equation}
 Hence~\eqref{eq:Omega} implies
@@ -86,7 +87,34 @@ Hence~\eqref{eq:Omega} implies
     T(I_- \Lambda) T^{-1} = I_- \Omega,
 \end{equation}
 which is diagnoal, and shows that by diagonalizing $I_- \Lambda$ we may obtain the energy spectrum of the
-Hamiltonian~\eqref{eq:Hq}.
+Hamiltonian~\eqref{eq:Hq}. $T^{-1}$ is then a matrix whose columns are the eigenvectors of $I_-\Lambda$. Seperating the vectors and the matrices into positive spectrum parts, and negative spectrum parts we may write
+\begin{equation}
+    T^{-1} = \begin{pmatrix}
+        \bm{u}_1 & \bm{u}_2 & ... & \bm{u}_n & \overline{\bm{u}}_1 & \overline{\bm{u}}_2 & ... & \overline{\bm{u}}_n\\
+        \bm{v}_1 & \bm{v}_2 & ... & \bm{v}_n & \overline{\bm{v}}_1 & \overline{\bm{v}}_2 & ... & \overline{\bm{v}}_n
+    \end{pmatrix},
+\end{equation}
+the inverse of \autoref{eq:T-condition-final} yields the "normalization" conditions
+\begin{equation}
+    |\bm{u}_m|^2-|\bm{v}_m|^2 = 1, \qquad
+    |\overline{\bm{u}}_m|^2-|\overline{\bm{v}}_m|^2 = -1.
+\end{equation}
+Introducing a unitary transformation $U$ on the eigenvectors $(\bm{u}_m^T, \bm{v}_n^T)^T$ that commutes with $I_-$, we see that the new matrix $V = UT^{-1}$ preserves this "normalisation" condition
+\begin{equation}
+    I_- = (T^{-1})^\dagger I_- T^{-1} = V^\dagger UI_-U^\dagger V = V^\dagger I_- V,
+\end{equation}
+such that if one defines
+\begin{equation}
+    V = \begin{pmatrix}
+        \bm{u}_1 & \bm{u}_2 & ... & \bm{u}_n & \overline{\bm{u}}_1 & \overline{\bm{u}}_2 & ... & \overline{\bm{u}}_n\\
+        \bm{v}_1 & \bm{v}_2 & ... & \bm{v}_n & \overline{\bm{v}}_1 & \overline{\bm{v}}_2 & ... & \overline{\bm{v}}_n
+    \end{pmatrix},
+\end{equation}
+we must have
+\begin{equation}
+    |\bm{u}_m|^2-|\bm{v}_m|^2 = 1, \qquad
+    |\overline{\bm{u}}_m|^2-|\overline{\bm{v}}_m|^2 = -1.
+\end{equation}
 
 \section{Path Integral Formulation}
 
