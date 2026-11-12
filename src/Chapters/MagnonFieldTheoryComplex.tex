@@ -125,7 +125,7 @@ At zeroth order in gradients we have the 6 terms which it is natural to divide i
     &=2S^2\left[\bm{l}_1\cdot\bm{l}_3-\bm{N}_1\cdot\bm{N}_3\right],
 \end{aligned}
 \end{equation}
-where we see that the pairing between the antiferromagnetic chains $\alpha = 3,1$ is different from the pairings $\alpha = 1,2$ and $\alpha = 2,3$. At first order in gradients we only have one term
+where we see that the pairing between the antiferromagnetic chains $\alpha = 3,1$ is different from the pairings $\alpha = 1,2$ and $\alpha = 2,3$. The $\bm{N}_\alpha\cdot\bm{N}_{\beta}$ terms will contribute with $(1 -\frac{\bm{l}_\alpha^2+\bm{l}_\beta^2}{2})\bm{n}_\alpha\cdot\bm{n}_\beta$ to second order in $\bm{l},\partial_x\bm{l},\partial_x\bm{n}$. At first order in gradients we only have one term
 \begin{equation}
     6a\bm{S}_6\cdot\partial_x\bm{S}_1 = 6aS^2\left[(\bm{l}_3-\bm{N}_3)\cdot\partial_x(\bm{l}_1+\bm{N}_1)\right]
 \end{equation}
@@ -210,6 +210,25 @@ and for the second order term
     18a^2\bm{S}_6\times\partial_x^2\bm{S}_1 = -18a^2S^2\partial_x(\bm{l}_3-\bm{n}_3)\times\partial_x(\bm{l}_1+\bm{n}_1).
 \end{equation}
 
+\section{Parametrized Effective Action}
+
+Taking the continuum limit $\sum_r\to\frac{1}{6a}\int dx$ and collecting all terms we get an effective action
+\begin{equation}
+\begin{aligned}
+    S[\bm{n},\bm{l}] &= \int d\tau dx\bigg\{
+    \frac{S^2}{3a}(J_1+J_2)\sum_{(\alpha,\beta)}\bm{l}_\alpha\cdot\bm{l}_\beta
+    -\frac{S^2}{3a}\bm{D}\cdot\sum_{(\alpha,\beta)}\bm{l}_\alpha\times\bm{l}_\beta\\
+    &+\frac{S^2}{3a}(J_1-J_2)\sum_{(\alpha,\beta)}\left(1-\frac{\bm{l}_\alpha^2+\bm{l}_\beta^2}{2}\right)s_{\alpha\beta}\;\bm{n}_\alpha \cdot\bm{n}_\beta\\
+    &-\frac{S^2}{3a}\bm{D}\cdot\sum_{(\alpha,\beta)}\left(1-\frac{\bm{l}_\alpha^2+\bm{l}_\beta^2}{2}\right)\bm{n}_\alpha\times\bm{n}_\beta\\
+    &+\textcolor{red}{\text{Derivative terms and Berry Phase}}\bigg
+    \},
+\end{aligned}
+\end{equation}
+where $\sum_{(\alpha,\beta)}$ sums over the ${3\choose 2} = 3 $ pairs $(\alpha,\beta) = (1,2),(2,3),(1,3)$. The order of the subchains in each pair is important, as $\bm{n}_\alpha\times\bm{n}_\beta$ depends on the ordering.
+
+\section{Componentwise Parametrisation}
+
+We wish to derive a nonlinear sigma model for the frustrated odd-parity magnet, which means that we wish to mainly parametrize the fields $\psi$ along two of its three directions, and integrate out the third direction via the constraints $\delta(\bm{n}_\alpha^2-1)$, replacing it with $\sqrt{1-\psi_1^2-\psi_2^2}$. In the non-frustrated case we could use the three cartesian directions, however in this case, as the antiferromagnetic subchains are classically rotated $\frac{2\pi}{3}$ around the $y$-axis relative to each other, we can no longer simply use the cartesian components for this task.
 
 % \subsection{Gradient expansion of the nearest-neighbour term}
 % We test out the same parametrisation as in \autoref{eq:Frustrateddef_new_comb_spins}, and perform a gradient expansion of the Hamiltonian of the new term $J_1\bm{M}_i\cdot\bm{M}_{i+1}$ Recall the definitions of the spins in terms of the Néel and canting fields.
