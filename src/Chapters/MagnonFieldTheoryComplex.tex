@@ -221,7 +221,7 @@ Taking the continuum limit $\sum_r\to\frac{1}{6a}\int dx$ and collecting all ter
     -\frac{S^2}{3a}\bm{D}\cdot\sum_{(\alpha,\beta)}s_{\alpha\beta}\;\bm{l}_\alpha\times\bm{l}_\beta\\
     &+\frac{S^2}{3a}(J_1-J_2)\sum_{(\alpha,\beta)}\left(1-\frac{\bm{l}_\alpha^2+\bm{l}_\beta^2}{2}\right)s_{\alpha\beta}\;\bm{n}_\alpha \cdot\bm{n}_\beta\\
     &-\frac{S^2}{3a}\bm{D}\cdot\sum_{(\alpha,\beta)}\left(1-\frac{\bm{l}_\alpha^2+\bm{l}_\beta^2}{2}\right)\bm{n}_\alpha\times\bm{n}_\beta\\
-    &+S^2\big[\bm{D}\cdot\tilde\partial_x\{\bm{l}_3-\bm{n}_3\}\times\partial_x(\bm{l}_1+\bm{n}_1)+J_1\tilde\partial_x\{\bm{l}_3-\bm{n}_3\}\cdot\partial_x(\bm{l}_1+\bm{n}_1)\big]\\
+    &+S^2\big[J_1\tilde\partial_x\{\bm{l}_3-\bm{n}_3\}\cdot\partial_x(\bm{l}_1+\bm{n}_1)-\bm{D}\cdot\tilde\partial_x\{\bm{l}_3-\bm{n}_3\}\times\partial_x(\bm{l}_1+\bm{n}_1)\big]\\
     &+S^2J_2\big[\tilde\partial_x\{\bm{l}_2-\bm{n}_2\}\cdot\partial_x(\bm{l}_1+\bm{n}_1)+\tilde\partial_x\{\bm{l}_3-\bm{n}_3\}\cdot\partial_x(\bm{l}_2+\bm{n}_2)\big]\\
     &-\frac{iS}{3a}\sum_\alpha\bm{l}_\alpha\cdot(\bm{n}_\alpha\times\partial_\tau\bm{n}_\alpha)
     \bigg
@@ -268,13 +268,13 @@ We may therefore see that $\tilde{l}_\alpha^z$ is to lowest order second order i
 \end{equation}
 The two terms with $\partial_x\sigma_\beta$ has $\tilde{l}_\alpha^z$ or $\partial_x\tilde{l}_\alpha^z$ multiplied with $\partial_x\sigma_\beta \approx-2\bm{\pi}_\beta\cdot\partial_x\bm{\pi}_\beta$, so these are also multiplied with fields. The term $\partial_x\tilde{l}_\alpha^z\sigma_\beta \approx \partial_x\tilde{l}_\alpha$ after neglecting terms of higher order in fields. The only possible term involving $\tilde{l}_\alpha^z$, which isn't higher order in fields is a total derivative, which means that it doesn't contribute to the equations of motion, and may be neglected. In the process of resolving the constraint in \autoref{eq:rewrite_constraint_orthogonality_canting}, we may therefore set $\tilde{l}_\alpha^z = 0$.
 
-\subsection{Effective action using componentwise fields}
+\subsection{Canting - Canting Interactions}
 
 We now calculate some of the terms in the effective action using the new rotated fields.
 \begin{equation}
     \bm{l}_\alpha\cdot\bm{l}_\beta = \tilde{\bm{l}}_\alpha\cdot R_{\hat{y}}(\theta_{\beta}-\theta_{\alpha})\tilde{l}_\beta = \cos(\theta_\beta - \theta_\alpha)\tilde{l}_\alpha^x\tilde{l}_\beta^x + \tilde{l}_\alpha^y\tilde{l}_\beta^y,
 \end{equation}
-as we may neglect the effect from the $z$ components of the canting fields.
+as we may neglect the effect from the $z$ components of the canting fields. Moving on to the cross product
 \begin{equation}
 \begin{aligned}
     \hat{y}\cdot\bm{l}_\alpha\times\bm{l}_\beta &= 
@@ -283,7 +283,14 @@ as we may neglect the effect from the $z$ components of the canting fields.
     &=\sin(\theta_\beta-\theta_\alpha)\tilde{l}_\alpha^x\tilde{l}_\beta^x,
 \end{aligned}
 \end{equation}
-where we used that rotations around the $y$ axis commute and don't change the $y$ component.
+where we used that rotations around the $y$ axis commute and don't change the $y$ component. From this we easily see the generalizations when including derivatives
+\begin{equation}
+\begin{aligned}
+    \bm{l}_\alpha\cdot\partial_x^n\bm{l}_\beta &= \cos(\theta_\beta - \theta_\alpha)\tilde{l}_\alpha^x\partial_x^n\tilde{l}_\beta^x + \tilde{l}_\alpha^y\partial_x^n\tilde{l}_\beta^y.\\
+    \hat{y}\cdot\bm{l}_\alpha\times\partial_x^n\bm{l}_\beta&=\sin(\theta_\beta-\theta_\alpha)\tilde{l}_\alpha^x\partial_x^n\tilde{l}_\beta^x.
+\end{aligned}
+\end{equation}
+\subsection{Néel - Néel Interactions}
 \begin{equation}
 \begin{aligned}
     \bm{n}_\alpha\cdot\bm{n}_\beta &= \tilde{\bm{\pi}}_\alpha\cdot R_{\hat{y}}(\theta_\beta-\theta_\alpha)\tilde{\bm{\pi}}_\beta\\
@@ -291,7 +298,7 @@ where we used that rotations around the $y$ axis commute and don't change the $y
     &\approx \pi_\alpha^y\pi_\beta^y + \cos(\theta_\beta-\theta_\alpha)[\pi_\alpha^x\pi_\beta^x+1-\frac{1}{2}(\bm{\pi}_\alpha^2+\bm{\pi}_\beta^2)]+\sin(\theta_\beta-\theta_\alpha)][\pi_\alpha^x-\pi_\beta^x].
 \end{aligned}
 \end{equation}
-As $\sin(\frac{\pi}{3}) = \sin(\frac{2\pi}{3})$ the last term which is linear in the fields will cancel, when summed over all $(\alpha,\beta)$ pairs, as expected.
+As $\sin(\frac{\pi}{3}) = \sin(\frac{2\pi}{3}) = \frac{\sqrt{3}}{2}$ the last term which is linear in the fields will cancel, when summed over all $(\alpha,\beta)$ pairs, as expected.
 \begin{equation}
 \begin{aligned}
     \hat{y}\cdot\bm{n}_\alpha\times\bm{n}_\beta &= 
@@ -301,16 +308,47 @@ As $\sin(\frac{\pi}{3}) = \sin(\frac{2\pi}{3})$ the last term which is linear in
     &\approx\cos(\theta_\beta-\theta_\alpha)[\pi_\beta^x-\pi_\alpha^x]+\sin(\theta_\beta-\theta_\alpha)[\pi_\alpha^x\pi_\beta^x+1-\frac{1}{2}(\bm{\pi}_\alpha^2+\bm{\pi}_\beta^2)].
 \end{aligned}
 \end{equation}
-As $\cos(\frac{2\pi}{3}) = -\cos(\frac{\pi}{3})$, the first term which is linear will cancel when summed over all $(\alpha,\beta)$ pairs. We therefore have an effective action
+As $\cos(\frac{2\pi}{3}) = -\cos(\frac{\pi}{3}) = -\frac{1}{2}$, the first term which is linear will cancel when summed over all $(\alpha,\beta)$ pairs. We may also write down the generalizations when including derivatives
+\begin{equation}
+\begin{aligned}
+        \bm{n}_\alpha\cdot\partial_x^n\bm{n}_\beta &\approx \pi_\alpha^y\partial_x^n\pi_\beta^y + \cos(\theta_\beta-\theta_\alpha)\pi_\alpha^x\partial_x^n\pi_\beta^x,\\
+        \hat{y}\cdot\bm{n}_\alpha\times\partial_x^n\bm{n}_\beta &\approx\sin(\theta_\beta-\theta_\alpha)\pi_\alpha^x\partial_x^n\pi_\beta^x.
+\end{aligned}
+\end{equation}
+after removing terms which are total derivatives, which we may do as the derivative terms come with pre-factors that don't depend on the fields.
 
+\subsection{Néel - Canting Interactions}
+For the Néel - Canting interactions we have
+\begin{equation}
+\begin{aligned}
+    \bm{l}_\alpha\cdot\partial_x^n\bm{n}_\beta &= \tilde{\bm{l}}_\alpha\cdot R_{\hat{y}}(\theta_\beta-\theta_\alpha)\partial_x^n\tilde{\bm{n}}_\beta \\
+    &= \cos(\theta_\beta-\theta_\alpha)\tilde{l}_\alpha^x\partial_x^n\pi_\alpha^x+\tilde{l}_\alpha^y\partial_x^n\pi_\alpha^y+\sin(\theta_\beta-\theta_\alpha)\tilde{l}_\alpha^x\partial_x^n\sigma_\alpha\\
+    &\approx\cos(\theta_\beta-\theta_\alpha)\tilde{l}_\alpha^x\partial_x^n\pi_\alpha^x+\tilde{l}_\alpha^y\partial_x^n\pi_\alpha^y.
+\end{aligned}
+\end{equation}
+Performing a partial integration also leaves us with
+\begin{equation}
+    \bm{n}_\beta\cdot\partial_x^n\bm{l}_\alpha = (-1)^n\bm{l}_\alpha\cdot\partial_x^n\bm{n}_\beta \approx (-1)^n[\cos(\theta_\beta-\theta_\alpha)\tilde{l}_\alpha^x\partial_x^n\pi_\alpha^x+\tilde{l}_\alpha^y\partial_x^n\pi_\alpha^y].
+\end{equation}
+For the DMI terms we have
+\begin{equation}
+    \hat{y}\cdot\bm{l}_\alpha\times\partial_x^n\bm{n}_\beta = -\tilde{l}_\alpha^x[R_{\hat{y}}(\theta_\beta-\theta_\alpha)\partial_x^n\bm{n}_\beta]_z \approx\sin(\theta_\beta-\theta_\alpha)\tilde{l}_\alpha^x\partial_x^n\pi_\beta^x.
+\end{equation}
+Switching the order of the cross product and doing partial integration leaves us with
+\begin{equation}
+    \hat{y}\cdot\bm{n}_\beta\times\partial_x^n\bm{l}_\alpha = (-1)^{n+1}\hat{y}\cdot\bm{l}_\alpha\times\partial_x^n\bm{n}_\beta\approx(-1)^{n+1}\sin(\theta_\beta-\theta_\alpha)\tilde{l}_\alpha^x\partial_x^n\pi_\beta^x
+\end{equation}
+
+\section{Effective Action Before Integrating out Canting Fields}
+After having integrated out the constraints, and inserting the nonlinear sigma model parameterizations, we are left with the effective action
 \begin{equation}
 \begin{aligned}
     S[\bm{n},\bm{l}] &= \int d\tau dx\bigg\{
     \frac{S^2}{3a}(J_1+J_2)\sum_{(\alpha,\beta)}\left(s_{\alpha\beta}\cos(\frac{\pi}{3})\tilde{l}_\alpha^x\tilde{l}_\beta^x+\tilde{l}_\alpha^y\tilde{l}_\beta^y\right)
     -\frac{S^2D}{3a}\sin(\frac{\pi}{3})\sum_{(\alpha,\beta)}s_{\alpha\beta}\;\tilde{l}_\alpha^x\tilde{l}_\beta^x\\
-    &+\frac{S^2}{3a}(J_1-J_2)\sum_{(\alpha,\beta)}s_{\alpha\beta}\left(\pi_\alpha^y\pi_\beta^y + \cos(\theta_\beta-\theta_\alpha)[\pi_\alpha^x\pi_\beta^x-\frac{1}{2}(\bm{\pi}_\alpha^2+\bm{\pi}_\beta^2)]\right)\\
-    &-\frac{S^2}{3a}(J_1-J_2)\cos(\frac{\pi}{3})\sum_\alpha\bm{l}_\alpha^2\\
-    &-\frac{S^2}{3a}\bm{D}\cdot\sum_{(\alpha,\beta)}\left(1-\frac{\bm{l}_\alpha^2+\bm{l}_\beta^2}{2}\right)\bm{n}_\alpha\times\bm{n}_\beta\\
+    &+\frac{S^2}{3a}(J_1-J_2)\sum_{(\alpha,\beta)}\left(s_{\alpha\beta}\pi_\alpha^y\pi_\beta^y + \frac{1}{2}[\pi_\alpha^x\pi_\beta^x-\frac{1}{2}(\bm{\pi}_\alpha^2+\bm{\pi}_\beta^2)]\right)\\
+    &+\frac{S^2}{3a}\sum_\alpha\left[D\sin(\frac{\pi}{3})-(J_1-J_2)\cos(\frac{\pi}{3})\right]\bm{l}_\alpha^2\\
+    &-\frac{S^2}{3a}D\sum_{(\alpha,\beta)}\sin(\theta_\beta-\theta_\alpha)[\pi_\alpha^x\pi_\beta^x-\frac{1}{2}(\bm{\pi}_\alpha^2+\bm{\pi}_\beta^2)]\\
     &+\textcolor{red}{\text{Gradient terms and Berry Phase}}
     \bigg
     \},
