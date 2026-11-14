@@ -235,15 +235,15 @@ where $\sum_{(\alpha,\beta)}$ sums over the ${3\choose 2} = 3 $ pairs $(\alpha,\
 We wish to derive a nonlinear sigma model for the frustrated odd-parity magnet, which means that we wish to mainly parametrize the fields $\bm{n}_\alpha$ along two of its three directions, and integrate out the third direction via the constraints $\delta(\bm{n}_\alpha^2-1)$, replacing it with $\sqrt{1-\pi_1^2-\pi_2^2}$. In the non-frustrated case we could use the three cartesian directions, however in this case, as the three antiferromagnetic subchains are classically rotated $\frac{2\pi}{6}$ around the $y$-axis relative to each other, we can no longer simply use the cartesian components for this task.
 We use the rotation to write the fields
 \begin{equation}
-    \bm{n}_\alpha = R_{\hat{y}}(\theta_\alpha)\tilde{\bm{\pi}}_\alpha,
+    \bm{n}_\alpha = R_{\hat{y}}(\theta_\alpha)\tilde{\bm{n}}_\alpha,
 \end{equation}
-where we have $\theta_\alpha = (\alpha-1)\frac{2\pi}{6}$ and $\tilde{\bm{\pi}}_\alpha = (\pi_\alpha^x,\pi_\alpha^y,\sigma_\alpha)$. Similarily we define
+where we have $\theta_\alpha = (\alpha-1)\frac{2\pi}{6}$ and $\tilde{\bm{n}}_\alpha = (\pi_\alpha^x,\pi_\alpha^y,\sigma_\alpha)$. Similarily we define
 \begin{equation}
     \bm{l}_\alpha = R_{\hat{y}}(\theta_\alpha)\tilde{\bm{l}}_\alpha,
 \end{equation}
-with $\tilde{\bm{l}}_\alpha = (\tilde{l}_\alpha^x, \tilde{l}_\alpha^y, \tilde{l}_\alpha^z)$, which is a unitary transformation from $\{\bm{n}_\alpha,\bm{l}_\alpha\}\to\{\tilde{\bm{\pi}}_\alpha,\tilde{\bm{l}}_\alpha\}$, such that the measure doesn't change and the constraints keep the same form
+with $\tilde{\bm{l}}_\alpha = (\tilde{l}_\alpha^x, \tilde{l}_\alpha^y, \tilde{l}_\alpha^z)$, which is a unitary transformation from $\{\bm{n}_\alpha,\bm{l}_\alpha\}\to\{\tilde{\bm{n}}_\alpha,\tilde{\bm{l}}_\alpha\}$, such that the measure doesn't change and the constraints keep the same form
 \begin{equation}
-    \delta(\bm{n}_\alpha^2-1) = \delta(\tilde{\bm{\pi}}_\alpha^2-1),\qquad\delta(\bm{n}_\alpha\cdot\bm{l}_\alpha) = \delta(\tilde{\bm{\pi}}_\alpha\cdot\tilde{\bm{l}}_\alpha).
+    \delta(\bm{n}_\alpha^2-1) = \delta(\tilde{\bm{n}}_\alpha^2-1),\qquad\delta(\bm{n}_\alpha\cdot\bm{l}_\alpha) = \delta(\tilde{\bm{n}}_\alpha\cdot\tilde{\bm{l}}_\alpha).
 \end{equation}
 We rewrite the constraints as
 \begin{equation}
@@ -255,10 +255,10 @@ where we have introduced the vector $\bm{\pi}_\alpha = (\pi_\alpha^x,\pi_\alpha^
 \begin{equation}
     \sigma_\alpha = \sqrt{1-\bm{\pi}_\alpha^2},
 \end{equation}
-where $\sigma_\alpha$ is now no longer an individual field, but an expression of the $\pi_\alpha$ fields. The constraint $\delta(\tilde{\bm{\pi}}_\alpha\cdot\tilde{\bm{l}}_\alpha)$ may now be written as
+where $\sigma_\alpha$ is now no longer an individual field, but an expression of the $\pi_\alpha$ fields. The constraint $\delta(\tilde{\bm{n}}_\alpha\cdot\tilde{\bm{l}}_\alpha)$ may now be written as
 \begin{equation}
 \label{eq:rewrite_constraint_orthogonality_canting}
-    \delta(\tilde{\bm{\pi}}_\alpha\cdot\tilde{\bm{l}}_\alpha) = \delta(\sigma_\alpha\tilde{l}_\alpha^z+(\tilde{l}_\alpha^x,\tilde{l}_\alpha^y)\cdot\bm{\pi}) = \frac{1}{\sqrt{1-\bm{\pi}_\alpha^2}}\delta(\tilde{l}_\alpha^z+\frac{\tilde{l}_\alpha^x\pi_\alpha^x + \tilde{l}_\alpha^y\pi_\alpha^y}{\sqrt{1-\bm{\pi}_\alpha^2}}).
+    \delta(\tilde{\bm{n}}_\alpha\cdot\tilde{\bm{l}}_\alpha) = \delta(\sigma_\alpha\tilde{l}_\alpha^z+(\tilde{l}_\alpha^x,\tilde{l}_\alpha^y)\cdot\bm{\pi}) = \frac{1}{\sqrt{1-\bm{\pi}_\alpha^2}}\delta(\tilde{l}_\alpha^z+\frac{\tilde{l}_\alpha^x\pi_\alpha^x + \tilde{l}_\alpha^y\pi_\alpha^y}{\sqrt{1-\bm{\pi}_\alpha^2}}).
 \end{equation}
 We may therefore see that $\tilde{l}_\alpha^z$ is to lowest order second order in the fields $\pi_\alpha,\tilde{l}_\alpha$, and it's contribution may therefore be neglected as long as wherever the effective action contains $\tilde{l}_\alpha^z$, the $\tilde{l}_\alpha^z$. From \autoref{eq:effective_action_6spin_before_comp}, it is clear that in the zeroth order Taylor expansion terms, $\tilde{l}_\alpha^z$ is always multiplied by $\tilde{l}_{\beta}^j$, so these terms are third order or higher in the fields, which we neglect. In the derivative terms there are 3 kinds of terms which have a possibility to break this
 \begin{equation}
@@ -266,7 +266,58 @@ We may therefore see that $\tilde{l}_\alpha^z$ is to lowest order second order i
     \partial_x\tilde{l}_\alpha^z\sigma_\beta,\qquad
     \partial_x\tilde{l}_\alpha^z\partial_x\sigma_\beta.
 \end{equation}
-The two terms with $\partial_x\sigma_\beta$ has $\tilde{l}_\alpha^z$ or $\partial_x\tilde{l}_\alpha^z$ multiplied with $\partial_x\sigma_\beta \approx-2\bm{\pi}_\beta\cdot\partial_x\bm{\pi}_\beta$, so these are also multiplied with fields. The term $\partial_x\tilde{l}_\alpha^z\sigma_\beta \approx \partial_x\tilde{l}_\alpha$ after neglecting terms of higher order in fields. The only possible term involving $\tilde{l}_\alpha^z$, which isn't higher order in fields is a total derivative, which means that it doesn't contribute to the equations of motion, and may be neglected. In the process of resolving the constraint in \autoref{eq:rewrite_constraint_orthogonality_canting}, we may therefore set $\tilde{l}_\alpha^z = 0$. 
+The two terms with $\partial_x\sigma_\beta$ has $\tilde{l}_\alpha^z$ or $\partial_x\tilde{l}_\alpha^z$ multiplied with $\partial_x\sigma_\beta \approx-2\bm{\pi}_\beta\cdot\partial_x\bm{\pi}_\beta$, so these are also multiplied with fields. The term $\partial_x\tilde{l}_\alpha^z\sigma_\beta \approx \partial_x\tilde{l}_\alpha$ after neglecting terms of higher order in fields. The only possible term involving $\tilde{l}_\alpha^z$, which isn't higher order in fields is a total derivative, which means that it doesn't contribute to the equations of motion, and may be neglected. In the process of resolving the constraint in \autoref{eq:rewrite_constraint_orthogonality_canting}, we may therefore set $\tilde{l}_\alpha^z = 0$.
+
+\subsection{Effective action using componentwise fields}
+
+We now calculate some of the terms in the effective action using the new rotated fields.
+\begin{equation}
+    \bm{l}_\alpha\cdot\bm{l}_\beta = \tilde{\bm{l}}_\alpha\cdot R_{\hat{y}}(\theta_{\beta}-\theta_{\alpha})\tilde{l}_\beta = \cos(\theta_\beta - \theta_\alpha)\tilde{l}_\alpha^x\tilde{l}_\beta^x + \tilde{l}_\alpha^y\tilde{l}_\beta^y,
+\end{equation}
+as we may neglect the effect from the $z$ components of the canting fields.
+\begin{equation}
+\begin{aligned}
+    \hat{y}\cdot\bm{l}_\alpha\times\bm{l}_\beta &= 
+    \hat{y}\cdot R_{\hat{y}}(\theta_\alpha)\left[\tilde{\bm{l}}_\alpha\times R_{\hat{y}}(\theta_\beta-\theta_\alpha)\tilde{\bm{l}}_\beta\right]\\
+    &=\left[\tilde{\bm{l}}_\alpha\times R_{\hat{y}}(\theta_\beta-\theta_\alpha)\tilde{\bm{l}}_\beta\right]_y\\
+    &=\sin(\theta_\beta-\theta_\alpha)\tilde{l}_\alpha^x\tilde{l}_\beta^x,
+\end{aligned}
+\end{equation}
+where we used that rotations around the $y$ axis commute and don't change the $y$ component.
+\begin{equation}
+\begin{aligned}
+    \bm{n}_\alpha\cdot\bm{n}_\beta &= \tilde{\bm{\pi}}_\alpha\cdot R_{\hat{y}}(\theta_\beta-\theta_\alpha)\tilde{\bm{\pi}}_\beta\\
+    &=\pi_\alpha^y\pi_\beta^y + \cos(\theta_\beta-\theta_\alpha)[\pi_\alpha^x\pi_\beta^x+\sigma_\alpha\sigma_\beta]+\sin(\theta_\beta-\theta_\alpha)][\pi_\alpha^x\sigma_\beta-\sigma_\alpha\pi_\beta^x]\\
+    &\approx \pi_\alpha^y\pi_\beta^y + \cos(\theta_\beta-\theta_\alpha)[\pi_\alpha^x\pi_\beta^x+1-\frac{1}{2}(\bm{\pi}_\alpha^2+\bm{\pi}_\beta^2)]+\sin(\theta_\beta-\theta_\alpha)][\pi_\alpha^x-\pi_\beta^x].
+\end{aligned}
+\end{equation}
+As $\sin(\frac{\pi}{3}) = \sin(\frac{2\pi}{3})$ the last term which is linear in the fields will cancel, when summed over all $(\alpha,\beta)$ pairs, as expected.
+\begin{equation}
+\begin{aligned}
+    \hat{y}\cdot\bm{n}_\alpha\times\bm{n}_\beta &= 
+    \hat{y}\cdot R_{\hat{y}}(\theta_\alpha)\left[\tilde{\bm{n}}_\alpha\times R_{\hat{y}}(\theta_\beta-\theta_\alpha)\tilde{\bm{n}}_\beta\right]\\
+    &=\left[\tilde{\bm{n}}_\alpha\times R_{\hat{y}}(\theta_\beta-\theta_\alpha)\tilde{\bm{n}}_\beta\right]_y\\
+    &=\cos(\theta_\beta-\theta_\alpha)(\sigma_\alpha\pi_\beta^x-\pi_\alpha^x\sigma_\beta)+\sin(\theta_\beta-\theta_\alpha)(\sigma_\alpha\sigma_\beta+\pi_\alpha^x\pi_\beta^x)\\
+    &\approx\cos(\theta_\beta-\theta_\alpha)[\pi_\beta^x-\pi_\alpha^x]+\sin(\theta_\beta-\theta_\alpha)[\pi_\alpha^x\pi_\beta^x+1-\frac{1}{2}(\bm{\pi}_\alpha^2+\bm{\pi}_\beta^2)].
+\end{aligned}
+\end{equation}
+As $\cos(\frac{2\pi}{3}) = -\cos(\frac{\pi}{3})$, the first term which is linear will cancel when summed over all $(\alpha,\beta)$ pairs. We therefore have an effective action
+
+\begin{equation}
+\begin{aligned}
+    S[\bm{n},\bm{l}] &= \int d\tau dx\bigg\{
+    \frac{S^2}{3a}(J_1+J_2)\sum_{(\alpha,\beta)}\left(s_{\alpha\beta}\cos(\frac{\pi}{3})\tilde{l}_\alpha^x\tilde{l}_\beta^x+\tilde{l}_\alpha^y\tilde{l}_\beta^y\right)
+    -\frac{S^2D}{3a}\sin(\frac{\pi}{3})\sum_{(\alpha,\beta)}s_{\alpha\beta}\;\tilde{l}_\alpha^x\tilde{l}_\beta^x\\
+    &+\frac{S^2}{3a}(J_1-J_2)\sum_{(\alpha,\beta)}s_{\alpha\beta}\left(\pi_\alpha^y\pi_\beta^y + \cos(\theta_\beta-\theta_\alpha)[\pi_\alpha^x\pi_\beta^x-\frac{1}{2}(\bm{\pi}_\alpha^2+\bm{\pi}_\beta^2)]\right)\\
+    &-\frac{S^2}{3a}(J_1-J_2)\cos(\frac{\pi}{3})\sum_\alpha\bm{l}_\alpha^2\\
+    &-\frac{S^2}{3a}\bm{D}\cdot\sum_{(\alpha,\beta)}\left(1-\frac{\bm{l}_\alpha^2+\bm{l}_\beta^2}{2}\right)\bm{n}_\alpha\times\bm{n}_\beta\\
+    &+\textcolor{red}{\text{Gradient terms and Berry Phase}}
+    \bigg
+    \},
+\end{aligned}
+\end{equation}
+
+\section{Integrating out the Canting Fields in Momentum Space}
 
 % \subsection{Gradient expansion of the nearest-neighbour term}
 % We test out the same parametrisation as in \autoref{eq:Frustrateddef_new_comb_spins}, and perform a gradient expansion of the Hamiltonian of the new term $J_1\bm{M}_i\cdot\bm{M}_{i+1}$ Recall the definitions of the spins in terms of the Néel and canting fields.
