@@ -721,7 +721,36 @@ The six equations of motion may then be written as
 \end{equation}
 where $\mathbb{K}$ is Hermitian. Non-trivial solutions require
 \begin{equation}
+\label{eq:frustrated_determinant_problem}
     \det\mathbb{K}(q,\omega) = 0.
 \end{equation}
+In order to get analytic expressions I used sympy, a python package for symbolic mathematics, to solve \autoref{eq:frustrated_determinant_problem} to second order in $q$, obatining the 6 magnon dispersion relations
+\begin{equation}
+\begin{aligned}
+    \omega_0 &= c|q|,\\
+    \omega_{1\pm} &= \Delta_1\pm\beta_1|q|+\gamma_1|q|^2,\\
+    \omega_{2\pm} &= \Delta_2\pm\beta_2|q|+\gamma_2|q|^2,\\
+    \omega_{3} &= \Delta_3 + \gamma_3|q|^2,
+\end{aligned}
+\end{equation}
+with
+\begin{equation}
+\begin{aligned}
+    c &= SJ_2a\sqrt{(2u+1)(2u+3)},\\[4pt]
+    \Delta_1 &= \frac{SJ_2}{2}\sqrt{6u(4u+5)},\\
+    \beta_1 &= \frac{SJ_2a}{4}\,(16u+17)\sqrt{\frac{2u}{4u+5}},\\
+    \gamma_1 &= \sqrt{6}SJ_2a^2\frac{64u^3+232u^2+421u+300}{48\sqrt{u}(4u+5)^{3/2}},\\[4pt]
+    \Delta_2 &= \frac{SJ_2}{2}\sqrt{6(4u+3)(5u+4)},\\
+    \beta_2 &= \frac{SJ_2a}{4}\,(32u^2+73u+36)\sqrt{\frac{2}{(4u+3)(5u+4)}},\\
+    \gamma_2 &= -\sqrt{6}SJ_2a^2\frac{448u^4+856u^3+1345u^2+1356u+480}{16(4u+3)^{3/2}(5u+4)^{3/2}},\\[4pt]
+    \Delta_3 &= 2\sqrt{3}SJ_2\sqrt{(2u+1)(2u+3)},\\
+    \gamma_3 &= -\sqrt{3}SJ_2a^2\frac{20u^2+64u+15}{12\sqrt{(2u+1)(2u+3)}},
+\end{aligned}
+\end{equation}
+where we have defined the dimensionless quantity
+\begin{equation}
+    u = \frac{D}{\sqrt{3}J_2}.
+\end{equation}
+All coefficients up to second order in q correspond to the coefficients from the Holstein-Primakoff LSWT. 
 
 \textcolor{red}{I suspect that there maybe was a way we could skip going to real space in order to get the equations of motion, and thus the magnon spectrum, as the matrices that show up in the final matrix are the much the same as in the process of integrating out the canting fields.}
