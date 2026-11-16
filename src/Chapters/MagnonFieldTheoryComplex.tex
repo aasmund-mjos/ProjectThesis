@@ -266,7 +266,7 @@ We may therefore see that $\tilde{l}_\alpha^z$ is to lowest order second order i
     \partial_x\tilde{l}_\alpha^z\sigma_\beta,\qquad
     \partial_x\tilde{l}_\alpha^z\partial_x\sigma_\beta.
 \end{equation}
-The two terms with $\partial_x\sigma_\beta$ has $\tilde{l}_\alpha^z$ or $\partial_x\tilde{l}_\alpha^z$ multiplied with $\partial_x\sigma_\beta \approx-2\bm{\pi}_\beta\cdot\partial_x\bm{\pi}_\beta$, so these are also multiplied with fields. The term $\partial_x\tilde{l}_\alpha^z\sigma_\beta \approx \partial_x\tilde{l}_\alpha$ after neglecting terms of higher order in fields. The only possible term involving $\tilde{l}_\alpha^z$, which isn't higher order in fields is a total derivative, which means that it doesn't contribute to the equations of motion, and may be neglected. In the process of resolving the constraint in \autoref{eq:rewrite_constraint_orthogonality_canting}, we may therefore set $\tilde{l}_\alpha^z = 0$.
+The two terms with $\partial_x\sigma_\beta$ has $\tilde{l}_\alpha^z$ or $\partial_x\tilde{l}_\alpha^z$ multiplied with $\partial_x\sigma_\beta \approx-\bm{\pi}_\beta\cdot\partial_x\bm{\pi}_\beta$, so these are also multiplied with fields. The term $\partial_x\tilde{l}_\alpha^z\sigma_\beta \approx \partial_x\tilde{l}_\alpha$ after neglecting terms of higher order in fields. The only possible term involving $\tilde{l}_\alpha^z$, which isn't higher order in fields is a total derivative, which means that it doesn't contribute to the equations of motion, and may be neglected. In the process of resolving the constraint in \autoref{eq:rewrite_constraint_orthogonality_canting}, we may therefore set $\tilde{l}_\alpha^z = 0$.
 
 \subsection{Canting - Canting Interactions}
 
@@ -349,56 +349,378 @@ After having integrated out the constraints, and inserting the nonlinear sigma m
     &+\frac{S^2}{3a}(J_1-J_2)\sum_{(\alpha,\beta)}\left(s_{\alpha\beta}\pi_\alpha^y\pi_\beta^y + \frac{1}{2}[\pi_\alpha^x\pi_\beta^x-\frac{1}{2}(\bm{\pi}_\alpha^2+\bm{\pi}_\beta^2)]\right)\\
     &+\frac{S^2}{3a}\sum_\alpha\left[D\sin(\frac{\pi}{3})-(J_1-J_2)\cos(\frac{\pi}{3})\right]\bm{l}_\alpha^2\\
     &-\frac{S^2}{3a}D\sum_{(\alpha,\beta)}\sin(\theta_\beta-\theta_\alpha)[\pi_\alpha^x\pi_\beta^x-\frac{1}{2}(\bm{\pi}_\alpha^2+\bm{\pi}_\beta^2)]\\
-    &+\textcolor{red}{\text{Gradient terms and Berry Phase}}
+    &+S^2\Big[-K_1\,\tilde\partial_x\{\tilde{l}_3^x-\pi_3^x\}\,\partial_x(\tilde{l}_1^x+\pi_1^x)+J_1\,\tilde\partial_x\{\tilde{l}_3^y-\pi_3^y\}\,\partial_x(\tilde{l}_1^y+\pi_1^y)\Big]\\
+    &-S^2K_2\Big[\tilde\partial_x\{\tilde{l}_2^x-\pi_2^x\}\,\partial_x(\tilde{l}_1^x+\pi_1^x)+\tilde\partial_x\{\tilde{l}_3^x-\pi_3^x\}\,\partial_x(\tilde{l}_2^x+\pi_2^x)\Big]\\
+    &+S^2J_2\Big[\tilde\partial_x\{\tilde{l}_2^y-\pi_2^y\}\,\partial_x(\tilde{l}_1^y+\pi_1^y)+\tilde\partial_x\{\tilde{l}_3^y-\pi_3^y\}\,\partial_x(\tilde{l}_2^y+\pi_2^y)\Big]\\
+    &-\frac{iS}{3a}\sum_\alpha\left(\tilde{l}_\alpha^y\,\partial_\tau\pi_\alpha^x-\tilde{l}_\alpha^x\,\partial_\tau\pi_\alpha^y\right)
     \bigg
     \},
 \end{aligned}
 \end{equation}
+where we have also introduced the constants
+\begin{equation}
+    K_1 = J_1\cos(\tfrac{\pi}{3})-D\sin(\tfrac{\pi}{3}),\qquad
+    K_2 = J_2\cos(\tfrac{2\pi}{3}) = -\tfrac{1}{2}J_2,
+\end{equation}
+which are the coefficients in \autoref{eq:def_coeff_KL} evaluated at $\theta = \frac{\pi}{3}$. From this we may write down the effective action in the following form
+\begin{equation}
+\label{eq:frustrated_action_matrix_form}
+    S[\bm{\pi},\bm{l}] = \int d\tau dx\left\{\mathcal{L}_{nn} + \bm{l}^TM\bm{l}-\bm{l}\cdot\bm{\mathcal{J}}\right\},
+\end{equation}
+such that we may use Gaussian integration to integrate out the canting fields. Here we have collected the canting and Néel components into the six-component vectors
+\begin{equation}
+    \bm{l} = \begin{pmatrix}\bm{l}^x\\ \bm{l}^y\end{pmatrix},\qquad
+    \bm{\pi} = \begin{pmatrix}\bm{\pi}^x\\ \bm{\pi}^y\end{pmatrix},\qquad\text{with}\qquad
+    \bm{l}^s = \begin{pmatrix}\tilde{l}_1^s\\ \tilde{l}_2^s\\ \tilde{l}_3^s\end{pmatrix},\qquad
+    \bm{\pi}^s = \begin{pmatrix}\pi_1^s\\ \pi_2^s\\ \pi_3^s\end{pmatrix},
+\end{equation}
+with $s\in\{x,y\}$, such that the three in-plane components come first and the three out-of-plane components last. We also define the differential operator
+\begin{equation}
+    \mathcal{T} = 1+3a\partial_x+9a^2\partial_x^2,\qquad
+    \mathcal{T}^\dagger = 1-3a\partial_x+9a^2\partial_x^2,
+\end{equation}
+where $\mathcal{T}^\dagger$ is the adjoint of $\mathcal{T}$, in the sense as the adjoint of $\partial_x$ is $-\partial_x$, which one can clearly see by going to Fourier space. We do this such that we may collect all of the terms coming from the interactions between two unit cells, into one operator which takes into account the zeroth, first and second order terms in the Taylor expansion.
+We also define the constant
+\begin{equation}
+    \tilde{A}_0 = -2(K_1+K_2) = J_2-J_1+\sqrt{3}D,
+\end{equation}
+Inserting the condition for $\theta = \frac{2\pi}{6}$ to minimise the classical energy in \autoref{eq:classical_energy_complex}, gives $\tilde{A}_0 = 3J_2+4D/\sqrt{3}>0$. In terms of these constants, the prefactors of the zeroth order terms in the effective action are
+\begin{equation}
+    D\sin(\tfrac{\pi}{3})-(J_1-J_2)\cos(\tfrac{\pi}{3}) = \tfrac{1}{2}\tilde{A}_0,\qquad
+    (J_1+J_2)\cos(\tfrac{\pi}{3})-D\sin(\tfrac{\pi}{3}) = K_1-K_2.
+\end{equation}
+We now write the effective action in the form of \autoref{eq:frustrated_action_matrix_form}, having defined the following terms
+\begin{equation}
+\begin{aligned}
+    \mathcal{L}_{nn} &= \frac{S^2}{6a}\left[(\bm{\pi}^x)^T\mathcal{N}_\text{A}\,\bm{\pi}^x+(\bm{\pi}^y)^T\mathcal{N}_\text{B}\,\bm{\pi}^y\right],\\
+    M &= \frac{S^2}{6a}\begin{pmatrix} M_\text{A} & 0\\ 0 & M_\text{B}\end{pmatrix},\\
+    \bm{\mathcal{J}} &= \begin{pmatrix}\bm{\mathcal{J}}^x\\ \bm{\mathcal{J}}^y\end{pmatrix}
+    = \begin{pmatrix}
+        -\frac{iS}{3a}\partial_\tau\bm{\pi}^y+\frac{S^2}{3a}C_\text{A}\,\bm{\pi}^x\\[4pt]
+        \frac{iS}{3a}\partial_\tau\bm{\pi}^x+\frac{S^2}{3a}C_\text{B}\,\bm{\pi}^y
+    \end{pmatrix},
+\end{aligned}
+\end{equation}
+where we see that $M$ is block diagonal in the in-plane and out-of-plane components. Here we have defined the four $3\times3$ matrices
+\begin{equation}
+\begin{aligned}
+    M_\text{A} &= \Gamma_-[K_1,K_2],\qquad &
+    M_\text{B} &= \Gamma_+[J_1,J_2],\\
+    \mathcal{N}_\text{A} &= \Gamma_+[K_1,K_2],\qquad &
+    \mathcal{N}_\text{B} &= \Gamma_-[J_1,J_2],
+\end{aligned}
+\end{equation}
+that follow the same structure with
+\begin{equation}
+\label{eq:frustrated_Gamma}
+    \Gamma_\pm[X_1,X_2] = \begin{pmatrix}
+        \tilde{A}_0 & X_1\pm X_2\,\mathcal{T}^\dagger & X_2\pm X_1\,\mathcal{T}^\dagger\\
+        X_1\pm X_2\,\mathcal{T} & \tilde{A}_0 & X_1\pm X_2\,\mathcal{T}^\dagger\\
+        X_2\pm X_1\,\mathcal{T} & X_1\pm X_2\,\mathcal{T} & \tilde{A}_0
+    \end{pmatrix}.
+\end{equation}
+We have also defined the matrices
+\begin{equation}
+\begin{aligned}
+    C_\text{A} &= \begin{pmatrix}
+        0 & K_2(1-\mathcal{T}^\dagger) & K_1(1-\mathcal{T}^\dagger)\\
+        -K_2(1-\mathcal{T}) & 0 & K_2(1-\mathcal{T}^\dagger)\\
+        -K_1(1-\mathcal{T}) & -K_2(1-\mathcal{T}) & 0
+    \end{pmatrix},\\[4pt]
+    C_\text{B} &= \begin{pmatrix}
+        0 & -J_2(1-\mathcal{T}^\dagger) & -J_1(1-\mathcal{T}^\dagger)\\
+        J_2(1-\mathcal{T}) & 0 & -J_2(1-\mathcal{T}^\dagger)\\
+        J_1(1-\mathcal{T}) & J_2(1-\mathcal{T}) & 0
+    \end{pmatrix},
+\end{aligned}
+\end{equation}
+which are the source terms coming from the Néel - Canting interactions. 
 
-\section{Integrating out the Canting Fields in Momentum Space}
+\section{Integrating out the canting fields}
 
-% \subsection{Gradient expansion of the nearest-neighbour term}
-% We test out the same parametrisation as in \autoref{eq:Frustrateddef_new_comb_spins}, and perform a gradient expansion of the Hamiltonian of the new term $J_1\bm{M}_i\cdot\bm{M}_{i+1}$ Recall the definitions of the spins in terms of the Néel and canting fields.
-% \begin{equation}
-% \begin{aligned}
-%     \bm{S}_{1,r} &= S\left(\bm{l}_{1,r} + \sqrt{1-\bm{l}_{1,r}^2}\bm{n}_{1,r}\right), \qquad
-%     \bm{S}_{2,r} = S\left(\bm{l}_{2,r} + \sqrt{1-\bm{l}_{2,r}^2}\bm{n}_{2,r}\right), \\[4pt]
-%     \bm{S}_{3,r} &= S\left(\bm{l}_{1,r} - \sqrt{1-\bm{l}_{1,r}^2}\bm{n}_{1,r}\right), \qquad
-%     \bm{S}_{4,r} = S\left(\bm{l}_{2,r} - \sqrt{1-\bm{l}_{2,r}^2}\bm{n}_{2,r}\right).
-% \end{aligned}
-% \end{equation}
-% To zeroth' order we get
-% \begin{equation}
-%     J_1S^2 \left[
-%     \bm{S}_1\cdot\bm{S}_2+\bm{S}_2\cdot\bm{S}_3+\bm{S}_3\cdot\bm{S}_4+\bm{S}_4\cdot\bm{S}_1\right],
-% \end{equation}
-% which beautifully simplifies to
-% \begin{equation}
-%     4J_1S^2\bm{l}_1\cdot\bm{l}_2,
-% \end{equation}
-% as we only get pairing between different $\alpha$'s.
-% At first order we get
-% \begin{equation}
-%     4a \bm{S}_4\cdot\partial_x\bm{S}_1.
-% \end{equation}
-% We first examine $\partial_x\bm{N}_\alpha$ which to second order in $l_\alpha,\partial_x l_\alpha, \partial_xn_\alpha$ is
-% \begin{equation}
-%     \partial_x\bm{N}_\alpha = \partial_x\bm{n}_\alpha-\frac{1}{2}\partial_x(\bm{l}_\alpha^2)\bm{n}_\alpha.
-% \end{equation}
-% The second term is only second order in $l_\alpha,\partial_x l_\alpha, \partial_xn_\alpha$, but when it's multiplied with a zero'th order term, we see that it is up to a total derivative actually a third order term
-% \begin{equation}
-%     \partial_x(\bm{l}_\alpha^2)\bm{n}_\alpha\cdot \bm{f}(\bm{n}_\beta) = \partial_x (\bm{l}_\alpha^2\;\bm{n}_\alpha\cdot\bm{f}(\bm{n}_\beta))-\bm{l}_\alpha^2\partial_x(\bm{n}_\alpha\cdot\bm{f}(\bm{n}_\nu))
-% \end{equation}
-% The second term is a total derivative, which we may neglect, and the third term is of third order, as the derivative of $\bm{n}_\alpha\cdot\bm{f}(\bm{n}_\nu)$ will have a $\partial_x\bm{n}_\alpha$ or a $\partial_x\bm{n}_\beta$. It is therefore sufficient to use
-% \begin{equation}
-%     \partial_x\bm{N}_\alpha = \partial_x\bm{n}_\alpha,
-% \end{equation}
-% leaving us with
-% \begin{equation}
-%     4a\bm{S}_4\cdot\partial_x\bm{S}_1 = 4aS^2(\bm{l}_2-\bm{n}_2)\cdot\partial_x(\bm{l}_1+\bm{n}_1),
-% \end{equation}
-% as we only include terms up to second order in $l_\alpha,\partial_x l_\alpha, \partial_xn_\alpha$. At second order we get in a similar manner
-% \begin{equation}
-%     8a^2\bm{S}_4\cdot\partial_x^2\bm{S}_1 = -8a^2S^2\partial_x(\bm{l}_2-\bm{n}_2)\cdot\partial_x(\bm{l}_1+\bm{n}_1).
-% \end{equation}
+As the matrix $M$ contains derivative expressions, we go to Fourier space in order to integrate out the canting fields. In Fourier space, the operators become
+\begin{equation}
+    \mathcal{T}\to t(q) := 1+3iqa-9(qa)^2,\qquad \mathcal{T}^\dagger\to t(q)^*,
+\end{equation}
+such that $M(q)$, $\mathcal{N}_\text{A}(q)$ and $\mathcal{N}_\text{B}(q)$ are Hermitian matrices, while $C_\text{A}(q)$ and $C_\text{B}(q)$ are anti-Hermitian. Note that $t(q)$ is the second order expansion of $\frac{1}{2}(1+e^{6iqa})$, which is the average of an intra-cell bond and a bond to the neighbouring unit cell. Completing the square, and performing the gaussian integral over $\bm{l}$, we see that the matrix $M$ doesn't depend on the fields, which means that we don't have to take the determinant of the eigenvalues into account. 
 
+\subsection{Inverting $M(q)$}
+
+In order to invert $M(q)$ we split every matrix into a $q$-independent part, a part
+linear in $q$ and a part quadratic in $q$. Since
+$1-t(q)^* = 3iqa+9(qa)^2$ and $1-t(q) = -3iqa+9(qa)^2$, we see from
+\autoref{eq:frustrated_Gamma} that for both blocks $s\in\{\text{A},\text{B}\}$
+\begin{equation}
+\label{eq:frustrated_q_expansion}
+\begin{aligned}
+    M_s(q) &= M_s^{(0)} + 3iqa\,\mathcal{A}_s - 9(qa)^2\,\mathcal{S}_s,\\
+    \mathcal{N}_s(q) &= \mathcal{N}_s^{(0)} - 3iqa\,\mathcal{A}_s + 9(qa)^2\,\mathcal{S}_s,\\
+    C_s(q) &= -3iqa\,\mathcal{S}_s + 9(qa)^2\,\mathcal{A}_s,
+\end{aligned}
+\end{equation}
+with the real antisymmetric and symmetric matrices
+\begin{equation}
+\begin{aligned}
+    \mathcal{A}_\text{A} &= \begin{pmatrix} 0 & K_2 & K_1\\ -K_2 & 0 & K_2\\ -K_1 & -K_2 & 0\end{pmatrix},\qquad &
+    \mathcal{S}_\text{A} &= -\begin{pmatrix} 0 & K_2 & K_1\\ K_2 & 0 & K_2\\ K_1 & K_2 & 0\end{pmatrix},\\
+    \mathcal{A}_\text{B} &= -\begin{pmatrix} 0 & J_2 & J_1\\ -J_2 & 0 & J_2\\ -J_1 & -J_2 & 0\end{pmatrix},\qquad &
+    \mathcal{S}_\text{B} &= \begin{pmatrix} 0 & J_2 & J_1\\ J_2 & 0 & J_2\\ J_1 & J_2 & 0\end{pmatrix}.
+\end{aligned}
+\end{equation}
+At $q=0$ we have $t=t^*=1$, so \autoref{eq:frustrated_Gamma} becomes
+\begin{equation}
+    \Gamma_\pm[X_1,X_2]\big|_{q=0} = \begin{pmatrix}
+        \tilde{A}_0 & X_1\pm X_2 & X_2\pm X_1\\
+        X_1\pm X_2 & \tilde{A}_0 & X_1\pm X_2\\
+        X_2\pm X_1 & X_1\pm X_2 & \tilde{A}_0
+    \end{pmatrix}.
+\end{equation}
+We may write $\Gamma_+|_{q=0}=\tilde{A}_0+(X_1+X_2)U$ and $\Gamma_-|_{q=0}=\tilde{A}_0+(X_1-X_2)T$, with
+\begin{equation}
+    T = \begin{pmatrix} 0 & 1 & -1\\ 1 & 0 & 1\\ -1 & 1 & 0\end{pmatrix},\qquad
+    U = \begin{pmatrix} 0 & 1 & 1\\ 1 & 0 & 1\\ 1 & 1 & 0\end{pmatrix},
+\end{equation}
+which gives
+\begin{equation}
+\begin{aligned}
+    M_\text{A}^{(0)} &= \tilde{A}_0 + (K_1-K_2)\,T, &\qquad
+    \mathcal{N}_\text{A}^{(0)} &= \tilde{A}_0 + (K_1+K_2)\,U,\\
+    M_\text{B}^{(0)} &= \tilde{A}_0 + (J_1+J_2)\,U, &\qquad
+    \mathcal{N}_\text{B}^{(0)} &= \tilde{A}_0 + (J_1-J_2)\,T.
+\end{aligned}
+\end{equation}
+The Matrices $T$ and $U$, together with the identiry matrix, close under multiplication,
+\begin{equation}
+    T^2 = 2-T,\qquad U^2 = 2+U,
+\end{equation}
+which means that the inverse of $\tilde{A}_0+(K_1-K_2)T$ must be of the form $\alpha+\beta T$. We may therefore solve for $\alpha$ and $\beta$ by setting
+\begin{equation}
+\begin{aligned}
+    (\tilde{A}_0+(K_1-K_2)T)(\alpha+\beta T) &= 1\\
+    \alpha\tilde{A}_0 + [\beta\tilde{A}_0+\alpha(K_1-K_2)]T + \beta(K_1-K_2)T^2 &= 1\\
+    [\alpha\tilde{A}_0 + 2\beta(K_1-K_2)] + [\beta\tilde{A}_0+(\alpha-\beta)(K_1-K_2)]T &= 1,
+\end{aligned}
+\end{equation}
+such that we have the two equations
+\begin{equation}
+\begin{aligned}
+    \alpha\tilde{A}_0 + 2\beta(K_1-K_2) &= 1,\\
+    \beta\tilde{A}_0+(\alpha-\beta)(K_1-K_2) &= 0.
+\end{aligned}
+\end{equation}
+These equations are easily solved for $\alpha$ and $\beta$, leaving us with
+\begin{equation}
+    \Lambda_\text{A}\equiv \big(M_\text{A}^{(0)}\big)^{-1}
+    = \frac{(\tilde{A}_0-t_\text{A}) - t_\text{A}\,T}{(\tilde{A}_0+t_\text{A})(\tilde{A}_0-2t_\text{A})}
+\end{equation}
+with $t_\text{A} = K_1-K_2$. A similar calcultion for the B block gives
+\begin{equation}
+    \Lambda_\text{B}\equiv \big(M_\text{B}^{(0)}\big)^{-1}
+    = \frac{(\tilde{A}_0+t_\text{B}) - t_\text{B}\,U}{(\tilde{A}_0+2t_\text{B})(\tilde{A}_0-t_\text{B})},
+\end{equation}
+with $t_\text{B}=J_1+J_2$. We now solve for the inverse of $M_s(q)$ to second order in $q$
+\begin{equation}
+\begin{aligned}
+    M_s(q)^{-1} &= (M_s^{(0)}+E_s(q))^{-1}\\
+    &= (M_s^{(0)}(1+M_s^{(0)-1}E_s(q)))^{-1}\\
+    &= (1+\Lambda_sE_s(q))^{-1}\Lambda_s\\
+    &\approx[1-\Lambda_sE_s(q)+\Lambda_sE_s(q)\Lambda_sE_s(q)]\Lambda_s\\
+    &= \Lambda_s - \Lambda_sE_s(q)\Lambda_s + \Lambda_sE_s(q)\Lambda_sE_s(q)\Lambda_s,
+\end{aligned}
+\end{equation}
+such that to second order in $q$ we have
+\begin{equation}
+    M_s(q)^{-1} = \Lambda_s - 3iqa\,\Lambda_s^{(1)} + 9(qa)^2\,\Lambda_s^{(2)},
+\end{equation}
+where we have defined the first and second order matrices
+\begin{equation}
+    \Lambda_s^{(1)} = \Lambda_s\mathcal{A}_s\Lambda_s,\qquad
+    \Lambda_s^{(2)} = \Lambda_s\mathcal{S}_s\Lambda_s - \Lambda_s\mathcal{A}_s\Lambda_s\mathcal{A}_s\Lambda_s.
+\end{equation}
+The full inverse is then
+$M^{-1} = \frac{6a}{S^2}\operatorname{diag}(M_\text{A}^{-1},M_\text{B}^{-1})$. We now go back to real space, such that we get $iq\to\partial_x$.
+
+\textcolor{red}{Remember to prove that the matrix is positive definite, so that the Gaussian integral is well defined. }
+
+\section{The Effective Action After Integrating out the Canting Fields}
+We now go back to real space, $iq\to\partial_x$ and $q^2\to-\partial_x^2$. The only place where we needed momentum space
+was to invert $M$. In real space, \autoref{eq:frustrated_q_expansion} reads
+\begin{equation}
+\label{eq:frustrated_real_space_ops}
+\begin{aligned}
+    M_s &= M_s^{(0)} + 3a\,\mathcal{A}_s\partial_x + 9a^2\,\mathcal{S}_s\partial_x^2,\\
+    \mathcal{N}_s &= \mathcal{N}_s^{(0)} - 3a\,\mathcal{A}_s\partial_x - 9a^2\,\mathcal{S}_s\partial_x^2,\\
+    C_s &= -3a\,\mathcal{S}_s\partial_x - 9a^2\,\mathcal{A}_s\partial_x^2.
+\end{aligned}
+\end{equation}
+The inverse of $M_s$ is the differential operator
+\begin{equation}
+\label{eq:frustrated_Minv_real}
+    M_s^{-1} = \Lambda_s - 3a\,\Lambda_s^{(1)}\partial_x - 9a^2\,\Lambda_s^{(2)}\partial_x^2 ,
+\end{equation}
+After performing the Gaussian integration as in the preliminaries we are left with
+\begin{equation}
+    \mathcal{L}_{nn} - \frac{1}{4}\bm{\mathcal{J}}^TM^{-1}\bm{\mathcal{J}}
+    = \mathcal{L}_{nn} - \frac{3a}{2S^2}\Big[\bm{\mathcal{J}}^{xT}M_\text{A}^{-1}\bm{\mathcal{J}}^x + \bm{\mathcal{J}}^{yT}M_\text{B}^{-1}\bm{\mathcal{J}}^y\Big],
+\end{equation}
+We keep terms up to second order in spatial derivatives.
+\subsection{A Block Calculation}
+For the A block we insert
+$\bm{\mathcal{J}}^x = -\frac{iS}{3a}\partial_\tau\bm{\pi}^y+\frac{S^2}{3a}C_\text{A}\bm{\pi}^x$, which gives three types of terms,
+\begin{equation}
+\begin{aligned}
+    -\frac{3a}{2S^2}\bm{\mathcal{J}}^{xT}M_\text{A}^{-1}\bm{\mathcal{J}}^x
+    &= \frac{1}{6a}\,\partial_\tau\bm{\pi}^{yT} M_\text{A}^{-1}\,\partial_\tau\bm{\pi}^y\\
+    &\quad+\frac{iS}{6a}\Big[\partial_\tau\bm{\pi}^{yT} M_\text{A}^{-1}C_\text{A}\bm{\pi}^x + (C_\text{A}\bm{\pi}^x)^T M_\text{A}^{-1}\partial_\tau\bm{\pi}^y\Big]\\
+    &\quad-\frac{S^2}{6a}\,(C_\text{A}\bm{\pi}^x)^T M_\text{A}^{-1}(C_\text{A}\bm{\pi}^x).
+\end{aligned}
+\end{equation}
+Inserting \autoref{eq:frustrated_Minv_real} into the first term, and partially integrating the $\partial_x^2$ term once,
+\begin{equation}
+    \frac{1}{6a}\,\partial_\tau\bm{\pi}^{yT} M_\text{A}^{-1}\,\partial_\tau\bm{\pi}^y
+    = \frac{1}{6a}\Big[\partial_\tau\bm{\pi}^{yT}\Lambda_\text{A}\,\partial_\tau\bm{\pi}^y
+    -3a\,\partial_\tau\bm{\pi}^{yT}\Lambda_\text{A}^{(1)}\partial_x\partial_\tau\bm{\pi}^y
+    +9a^2\,\partial_x\partial_\tau\bm{\pi}^{yT}\Lambda_\text{A}^{(2)}\partial_x\partial_\tau\bm{\pi}^y\Big].
+\end{equation}
+For the second term, both terms in the bracket are eual as $M_A^{-1}$ is self-adjoint. We first calculate the matrix product
+\begin{equation}
+\begin{aligned}
+    M_\text{A}^{-1}C_\text{A}
+    &= \big(\Lambda_\text{A}-3a\Lambda^{(1)}_\text{A}\partial_x\big)\big(-3a\,\mathcal{S}_\text{A}\partial_x-9a^2\mathcal{A}_\text{A}\partial_x^2\big)\\
+    &= -3a\,\Lambda_\text{A}\mathcal{S}_\text{A}\partial_x - 9a^2\big(\Lambda_\text{A}\mathcal{A}_\text{A}-\Lambda_\text{A}\mathcal{A}_\text{A}\Lambda_\text{A}\mathcal{S}_\text{A}\big)\partial_x^2,
+\end{aligned}
+\end{equation}
+where we included at most second-order terms in $\partial_x$, such that
+\begin{equation}
+    \frac{iS}{3a}\partial_\tau\bm{\pi}^{yT}M_\text{A}^{-1}C_\text{A}\bm{\pi}^x
+    = -iS\,\partial_\tau\bm{\pi}^{yT}\big[G_\text{A}\partial_x + H_\text{A}\partial_x^2\big]\bm{\pi}^x .
+\end{equation}
+For the last term with $C_\text{A}\bm{\pi}^x$ twice, which already is second order in $\partial_x$, to second order we only need
+$C_\text{A}\bm{\pi}^x\approx-3a\,\mathcal{S}_\text{A}\partial_x\bm{\pi}^x$ and $M_\text{A}^{-1}\approx\Lambda_\text{A}$,
+\begin{equation}
+    -\frac{S^2}{6a}\,(C_\text{A}\bm{\pi}^x)^T M_\text{A}^{-1}(C_\text{A}\bm{\pi}^x)
+    = -\frac{3aS^2}{2}\,\partial_x\bm{\pi}^{xT}\mathcal{S}_\text{A}\Lambda_\text{A}\mathcal{S}_\text{A}\,\partial_x\bm{\pi}^x .
+\end{equation}
+
+\subsection{B Block Calculation}
+The B block calculation is similar to the A block, but with $x\leftrightarrow y$ and A$\to$B, as well as having the opposite
+sign on the cross term, since $\bm{\mathcal{J}}^y$ has $+\frac{iS}{3a}\partial_\tau\bm{\pi}^x$ instead of $+\frac{iS}{3a}\partial_\tau\bm{\pi}^y$ which $\bm{\mathcal{J}}^x$ has. Finally, inserting \autoref{eq:frustrated_real_space_ops}
+into $\mathcal{L}_{nn}$ and partially integrating the $\partial_x^2$ term,
+\begin{equation}
+    \frac{S^2}{6a}\bm{\pi}^{xT}\mathcal{N}_\text{A}\bm{\pi}^x
+    = \frac{S^2}{6a}\,\bm{\pi}^{xT}\mathcal{N}_\text{A}^{(0)}\bm{\pi}^x
+    -\frac{S^2}{2}\,\bm{\pi}^{xT}\mathcal{A}_\text{A}\,\partial_x\bm{\pi}^x
+    +\frac{3aS^2}{2}\,\partial_x\bm{\pi}^{xT}\mathcal{S}_\text{A}\,\partial_x\bm{\pi}^x ,
+\end{equation}
+and the same for $\bm{\pi}^y$ with $\mathcal{N}_\text{B}$. The last term combines with the source--source term into the stiffness
+$\mathcal{R}_s=\mathcal{S}_s-\mathcal{S}_s\Lambda_s\mathcal{S}_s$.
+
+\subsection{Effective Lagrangian Density}
+
+Collecting everything, we are left with
+\begin{equation}
+\begin{aligned}
+    \mathcal{L}^E_\text{eff} &= \frac{1}{6a}\Big[\partial_\tau\bm{\pi}^{yT}\Lambda_\text{A}\,\partial_\tau\bm{\pi}^y
+    -3a\,\partial_\tau\bm{\pi}^{yT}\Lambda_\text{A}^{(1)}\partial_x\partial_\tau\bm{\pi}^y
+    +9a^2\,\partial_x\partial_\tau\bm{\pi}^{yT}\Lambda_\text{A}^{(2)}\partial_x\partial_\tau\bm{\pi}^y\Big]\\
+    &+\frac{1}{6a}\Big[\partial_\tau\bm{\pi}^{xT}\Lambda_\text{B}\,\partial_\tau\bm{\pi}^x
+    -3a\,\partial_\tau\bm{\pi}^{xT}\Lambda_\text{B}^{(1)}\partial_x\partial_\tau\bm{\pi}^x
+    +9a^2\,\partial_x\partial_\tau\bm{\pi}^{xT}\Lambda_\text{B}^{(2)}\partial_x\partial_\tau\bm{\pi}^x\Big]\\
+    &+\frac{S^2}{6a}\,\bm{\pi}^{xT}\mathcal{N}_\text{A}^{(0)}\bm{\pi}^x
+    -\frac{S^2}{2}\,\bm{\pi}^{xT}\mathcal{A}_\text{A}\,\partial_x\bm{\pi}^x
+    +\frac{3aS^2}{2}\,\partial_x\bm{\pi}^{xT}\mathcal{R}_\text{A}\,\partial_x\bm{\pi}^x\\
+    &+\frac{S^2}{6a}\,\bm{\pi}^{yT}\mathcal{N}_\text{B}^{(0)}\bm{\pi}^y
+    -\frac{S^2}{2}\,\bm{\pi}^{yT}\mathcal{A}_\text{B}\,\partial_x\bm{\pi}^y
+    +\frac{3aS^2}{2}\,\partial_x\bm{\pi}^{yT}\mathcal{R}_\text{B}\,\partial_x\bm{\pi}^y\\
+    &-iS\,\partial_\tau\bm{\pi}^{yT}\big[G_\text{A}\partial_x+H_\text{A}\partial_x^2\big]\bm{\pi}^x
+    +iS\,\partial_\tau\bm{\pi}^{xT}\big[G_\text{B}\partial_x+H_\text{B}\partial_x^2\big]\bm{\pi}^y,
+\end{aligned}
+\end{equation}
+where we have defined
+\begin{equation}
+    \mathcal{R}_s = \mathcal{S}_s-\mathcal{S}_s\Lambda_s\mathcal{S}_s,\qquad
+    G_s = \Lambda_s\mathcal{S}_s,\qquad
+    H_s = 3a\big(\Lambda_s\mathcal{A}_s-\Lambda_s\mathcal{A}_s\Lambda_s\mathcal{S}_s\big).
+\end{equation}
+
+\section{Wick rotation}
+Performing the Wick rotation $\tau\to it$, a term with $n$ time derivatives picks up a factor $-(-i)^n$, such that we have the real-time Lagrangian density
+\begin{equation}
+\begin{aligned}
+    \mathcal{L}_\text{eff} &= \frac{1}{6a}\Big[\partial_t\bm{\pi}^{yT}\Lambda_\text{A}\,\partial_t\bm{\pi}^y
+    -3a\,\partial_t\bm{\pi}^{yT}\Lambda_\text{A}^{(1)}\partial_x\partial_t\bm{\pi}^y
+    +9a^2\,\partial_x\partial_t\bm{\pi}^{yT}\Lambda_\text{A}^{(2)}\partial_x\partial_t\bm{\pi}^y\Big]\\
+    &+ \frac{1}{6a}\Big[\partial_t\bm{\pi}^{xT}\Lambda_\text{B}\,\partial_t\bm{\pi}^x
+    -3a\,\partial_t\bm{\pi}^{xT}\Lambda_\text{B}^{(1)}\partial_x\partial_t\bm{\pi}^x
+    +9a^2\,\partial_x\partial_t\bm{\pi}^{xT}\Lambda_\text{B}^{(2)}\partial_x\partial_t\bm{\pi}^x\Big]\\
+    &-\frac{S^2}{6a}\,\bm{\pi}^{xT}\mathcal{N}_\text{A}^{(0)}\bm{\pi}^x
+    +\frac{S^2}{2}\,\bm{\pi}^{xT}\mathcal{A}_\text{A}\,\partial_x\bm{\pi}^x
+    -\frac{3aS^2}{2}\,\partial_x\bm{\pi}^{xT}\mathcal{R}_\text{A}\,\partial_x\bm{\pi}^x\\
+    &-\frac{S^2}{6a}\,\bm{\pi}^{yT}\mathcal{N}_\text{B}^{(0)}\bm{\pi}^y
+    +\frac{S^2}{2}\,\bm{\pi}^{yT}\mathcal{A}_\text{B}\,\partial_x\bm{\pi}^y
+    -\frac{3aS^2}{2}\,\partial_x\bm{\pi}^{yT}\mathcal{R}_\text{B}\,\partial_x\bm{\pi}^y\\
+    &+S\,\partial_t\bm{\pi}^{yT}\big[G_\text{A}\partial_x+H_\text{A}\partial_x^2\big]\bm{\pi}^x
+    -S\,\partial_t\bm{\pi}^{xT}\big[G_\text{B}\partial_x+H_\text{B}\partial_x^2\big]\bm{\pi}^y .
+\end{aligned}
+\end{equation}
+\section{Equations of motion}
+As in Section 4, the principle of least action $\delta S=0$ gives the
+Euler-Lagrange equation
+\begin{equation}
+    \frac{\partial\mathcal{L}}{\partial\psi}
+    -\partial_t\frac{\partial\mathcal{L}}{\partial(\partial_t\psi)}
+    -\partial_x\frac{\partial\mathcal{L}}{\partial(\partial_x\psi)}
+    +\partial_x^2\frac{\partial\mathcal{L}}{\partial(\partial_x^2\psi)}
+    +\partial_t\partial_x\frac{\partial\mathcal{L}}{\partial(\partial_t\partial_x\psi)} = 0,
+\end{equation}
+for each of the six fields $\psi\in\{\pi^x_\alpha,\pi^y_\alpha\}$. Because everything is written with $3\times3$
+matrices, we can do all three $\alpha$ at once. The equations of motion for the $\bm{\pi}^x$ fields are
+\begin{equation}
+\label{eq:frustrated_EOMx}
+\begin{aligned}
+    0 =\;& -\frac{1}{3a}\Lambda_\text{B}\,\partial_t^2\bm{\pi}^x
+    + \Lambda_\text{B}^{(1)}\partial_x\partial_t^2\bm{\pi}^x
+    + 3a\,\Lambda_\text{B}^{(2)}\partial_x^2\partial_t^2\bm{\pi}^x\\
+    & -\frac{S^2}{3a}\mathcal{N}_\text{A}^{(0)}\bm{\pi}^x + S^2\mathcal{A}_\text{A}\,\partial_x\bm{\pi}^x
+    + 3aS^2\mathcal{R}_\text{A}\,\partial_x^2\bm{\pi}^x\\
+    & + S\,\mathcal{G}\,\partial_x\partial_t\bm{\pi}^y + S\,\mathcal{H}\,\partial_x^2\partial_t\bm{\pi}^y ,
+\end{aligned}
+\end{equation}
+and for the $\bm{\pi}^y$ fields,
+\begin{equation}
+\label{eq:frustrated_EOMy}
+\begin{aligned}
+    0 =\;& -\frac{1}{3a}\Lambda_\text{A}\,\partial_t^2\bm{\pi}^y
+    + \Lambda_\text{A}^{(1)}\partial_x\partial_t^2\bm{\pi}^y
+    + 3a\,\Lambda_\text{A}^{(2)}\partial_x^2\partial_t^2\bm{\pi}^y\\
+    & -\frac{S^2}{3a}\mathcal{N}_\text{B}^{(0)}\bm{\pi}^y + S^2\mathcal{A}_\text{B}\,\partial_x\bm{\pi}^y
+    + 3aS^2\mathcal{R}_\text{B}\,\partial_x^2\bm{\pi}^y\\
+    & + S\,\mathcal{G}^T\partial_x\partial_t\bm{\pi}^x - S\,\mathcal{H}^T\partial_x^2\partial_t\bm{\pi}^x ,
+\end{aligned}
+\end{equation}
+where the two mixed terms in $\mathcal{L}_\text{eff}$ have combined into
+\begin{equation}
+    \mathcal{G} = G_\text{B}-G_\text{A}^T,\qquad \mathcal{H} = H_\text{B}+H_\text{A}^T .
+\end{equation}
+\section{Magnon spectrum}
+Going to momentum and energy space by setting $\bm{\pi}^s = \bm{\pi}^s_0\,e^{i(qx-\omega t)}$, such that
+$\partial_x\to iq$ and $\partial_t\to -i\omega$. The first line of \autoref{eq:frustrated_EOMx} then becomes
+$\frac{\omega^2}{3a}\big[\Lambda_\text{B}-3iqa\Lambda_\text{B}^{(1)}+9(qa)^2\Lambda_\text{B}^{(2)}\big] = \frac{\omega^2}{3a}M_\text{B}(q)^{-1}$,
+The second line becomes $-\frac{S^2}{3a}\tilde{\mathcal{N}}_\text{A}(q)$, with
+\begin{equation}
+    \tilde{\mathcal{N}}_s(q) = \mathcal{N}_s^{(0)} - 3iqa\,\mathcal{A}_s + 9(qa)^2\mathcal{R}_s
+    = \mathcal{N}_s(q) - 9(qa)^2\,\mathcal{S}_s\Lambda_s\mathcal{S}_s ,
+\end{equation}
+The six equations of motion may then be written as
+\begin{equation}
+    \mathbb{K}(q,\omega)\begin{pmatrix}\bm{\pi}^x_0\\ \bm{\pi}^y_0\end{pmatrix} = 0,\qquad
+    \mathbb{K} = \begin{pmatrix}
+        \omega^2M_\text{B}(q)^{-1}-S^2\tilde{\mathcal{N}}_\text{A}(q) & 3aS\omega\,\big(q\,\mathcal{G}+iq^2\mathcal{H}\big)\\[4pt]
+        3aS\omega\,\big(q\,\mathcal{G}^T-iq^2\mathcal{H}^T\big) & \omega^2M_\text{A}(q)^{-1}-S^2\tilde{\mathcal{N}}_\text{B}(q)
+    \end{pmatrix},
+\end{equation}
+where $\mathbb{K}$ is Hermitian. Non-trivial solutions require
+\begin{equation}
+    \det\mathbb{K}(q,\omega) = 0.
+\end{equation}
+\textcolor{red}{I suspect that there maybe was a way we could skip going to real space in order to get the equations of motion, and thus the magnon spectrum, as the matrices that show up in the final matrix are the much the same as in the process of integrating out the canting fields.}
