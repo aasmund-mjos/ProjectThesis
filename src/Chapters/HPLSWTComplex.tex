@@ -189,13 +189,13 @@ for some $m\in\{0,1,2,....,n-1\}$\footnote{This is only really true if we say th
 We now do the relabeling $j\to(r,\mu)$, use $N = N_\mu n$ and use that $rnaQ_m$ is an integer of $2\pi$, such that we get
 \begin{equation}
 \begin{aligned}
-    \tilde{a}_{q+Q_m} &=\frac{1}{\sqrt{n}}\sum_{\mu = 0}^{n-1}\text{exp}\{-i(q+Q_m)\mu a\}\frac{1}{\sqrt{N_\mu}}\sum_{r}a_{r,\mu}\text{exp}\{-iqra\}\\
+    \tilde{a}_{q+Q_m} &=\frac{1}{\sqrt{n}}\sum_{\mu = 0}^{n-1}\text{exp}\{-i(q+Q_m)\mu a\}\frac{1}{\sqrt{N_\mu}}\sum_{r}a_{r,\mu}\text{exp}\{-iqrna\}\\
     &=\frac{1}{\sqrt{n}}\sum_{\mu = 0}^{n-1}\text{exp}\{-i(q+Q_m)\mu a\}a_{q,\mu} :=\sum_{\mu = 0}^{n-1}U_{m\mu}(q)a_{q,\mu},
 \end{aligned}
 \end{equation}
 with $U_{m\mu}(q) := \frac{1}{\sqrt{n}}\text{exp}\{-i(q+Q_m)\mu a\}$ being a unitary transformation connecting the two fourier transformations. In a similar manner we have
 \begin{equation}
-    \tilde{a}^\dagger_{-q-Q_m} = \sum_{\mu = 0}^{n-1}U_{mn}(q)a^\dagger_{-q,\mu},
+    \tilde{a}^\dagger_{-q-Q_m} = \sum_{\mu = 0}^{n-1}U_{m\mu}(q)a^\dagger_{-q,\mu},
 \end{equation}
 which means that we may be able to write
 \begin{equation}
@@ -396,7 +396,7 @@ where we have
         \tilde{\chi}_{21}(q) & \tilde{\chi}_{22}(q)
     \end{pmatrix},
 \end{equation}
-where we have defined the matrices $\tilde \chi_{ij}(q) = \text{diag}_m({\chi_1}_{ij}(q+Q_m))$. We now wish to express the chirality in terms of the new diagonalised magnon moes $\bm{\beta}_q = T^{-1}\bm{\alpha}_q$ where $T$ is the diagonalisation transformation described in the preliminaries. We then get
+where we have defined the matrices $\tilde \chi_{ij}(q) = \text{diag}_m({\chi_1}_{ij}(q+Q_m))$. We now wish to express the chirality in terms of the new diagonalised magnon moes $\bm{\beta}_q = T\bm{\alpha}_q$ where $T$ is the diagonalisation transformation described in the preliminaries. We then get
 \begin{equation}
     \chi = \frac{1}{2}\sum_{q}\bm{\beta}_{q}^\dagger(T^{-1})^\dagger(q)W_{g}^\dagger\tilde\chi(q) W_qT^{-1}(q)\bm{\beta}_q.
 \end{equation}
@@ -404,7 +404,7 @@ Now we note that $T^{-1}(q)$ is the matrix where the columns are the different e
 \begin{equation}
     I_- \Lambda(q) = I_- W^\dagger(q)\tilde\Lambda(q) W(q) = W^\dagger(q) I_-\tilde\Lambda(q)W(q),
 \end{equation}
-which shows that these eigenvectors are then $W^\dagger(q)(\bm{u}_q^T, \bm{v}_q^T)^T$, when $(\bm{u}_q^T, \bm{v}_q^T)^T$ is an eigenvector of of $I_-\tilde\Lambda(q)$. These eigenvectors we do know as the one-magnon eigenvectors of the matrix $I_-\Lambda_1(q+Q_m)$. Thus we may write
+which shows that these eigenvectors are $W^\dagger(q)\bm{\lambda}_q$, when $\bm{\lambda}_q$ is an eigenvector of $I_-\tilde\Lambda(q)$. The eigenvectors $\bm\lambda_q$ may also be obtained directly from the one-magnon problem of diagonalising $I_-\Lambda_1(k)$. Thus $\bm{\lambda}_q$ are the defolded eigenvectors of the matrix $I_-\Lambda_1(q+Q_m)$. Thus we may write
 \begin{equation}
     T^{-1} = W(q)^\dagger V(q),
 \end{equation}
