@@ -233,6 +233,7 @@ which we may wrrite as
 \end{equation}
 where we have
 \begin{equation}
+\label{eq:relation_between_tilde_lambda_and_one_magnon_lambda}
     \tilde\Lambda_q = \begin{pmatrix}
         \tilde{A}_+(q) & \tilde{B}(q)\\
         \tilde{B}^*(q) & \tilde{A}_-(q)
@@ -350,14 +351,14 @@ We then get
 
 \begin{figure}[h!]
     \centering
-    \begin{subfigure}[b]{0.48\textwidth}
+    \begin{subfigure}[b]{0.45\textwidth}
         \centering
         \includegraphics[width=\textwidth]{Figures/n_3.png}
         \caption{$n = 3$}
         \label{fig:n_3}
     \end{subfigure}
     \hfill
-    \begin{subfigure}[b]{0.48\textwidth}
+    \begin{subfigure}[b]{0.45\textwidth}
         \centering
         \includegraphics[width=\textwidth]{Figures/n_5.png}
         \caption{$n = 5$}
@@ -366,6 +367,155 @@ We then get
     \caption{$\gamma = 0.3$}
     \label{fig:n_3_n_5}
 \end{figure}
+
+\subsection{One Magnon Diagonalisation Matrix}
+
+We first give expressions for the transformation matrix $T_1(k)$ for the one-magnon diagonalisation problem. As described in the preliminaries $T_1^{-1}(k)$ is a matrix whose columns are the eigenvectors of $I_-\Lambda_1(k)$. We may then write
+\begin{equation}
+    T_1^{-1}(k) = \begin{pmatrix}
+        u(k) & \overline{u}(k)\\
+        v(k) & \overline{v}(k)
+    \end{pmatrix},
+\end{equation}
+with the conditions
+\begin{equation}
+    |u(k)|^2-|v(k)|^2 = 1,\quad|\overline{u}(k)|^2-|\overline{v}(k)|^2 = -1.
+\end{equation}
+As $\Lambda_1(k)$ is a real matrix, the Bogolibov coefficients $u,v,\overline{u},\overline{v}$ are real. The coefficients are also even in $k$ as the matrix $\Lambda_1(k)$ is even in $k$. The two vectors $(u(k),v(k))^T$ and $(\overline{u}(k),\overline{v}(k))^T$ should be eigenvalues of $I_-\Lambda_1(k)$. We therefore have the positive spectrum
+\begin{equation}
+    I_-\Lambda_1\begin{pmatrix}
+        u\\
+        v
+    \end{pmatrix} = S\begin{pmatrix}
+        Au + Bv\\
+        -(Bu + Av)
+    \end{pmatrix} = \omega\begin{pmatrix}
+        u\\
+        v
+    \end{pmatrix},
+\end{equation}
+such that
+\begin{equation}
+\label{eq:eigenvalue_equation_u_v}
+    \varepsilon u = (Au+Bv),\qquad\varepsilon v = -(Bu+Av),
+\end{equation}
+where we have defined $\varepsilon(k) = \omega(k)/S$. We may also be able to see that
+\begin{equation}
+    I_-\Lambda_1\begin{pmatrix}
+        v\\
+        u
+    \end{pmatrix} = \begin{pmatrix}
+        Bu + Av\\
+        -(Au + Bv)
+    \end{pmatrix} = -\omega\begin{pmatrix}
+        v\\
+        u
+    \end{pmatrix},
+\end{equation}
+such that $\overline{u}(k) = v(k)$ and $\overline{v}(k) = u(k)$, meaning we may write
+\begin{equation}
+    T_1^{-1}(k) = \begin{pmatrix}
+        u(k) & v(k)\\
+        v(k) & u(k)
+    \end{pmatrix}.
+\end{equation}
+From the constraint $u^2-v^2 = 1$, we may define
+\begin{equation}
+    u_k := \cosh(\eta_k),\quad v_k:=\sinh(\eta_k)
+\end{equation}
+Inserting this parametrization into the eigenvalue equations in \autoref{eq:eigenvalue_equation_u_v} yields
+\begin{equation}
+\begin{aligned}
+    A+B\tanh(\eta) &= -B\frac{1}{\tanh(\eta)}-A,\\
+    \frac{2\tanh(\eta)}{1+\tanh(\eta)^2} &= -B/A,\\[2mm]
+    \tanh(2\eta) &= -B/A.
+\end{aligned}
+\end{equation}
+Further algebra yields
+\begin{equation}
+\begin{aligned}
+    u(k)&=\sqrt{\frac{A(k)+\varepsilon(k)}{2\varepsilon(k)}},\\
+    v(k)&=-\frac{B(k)}{|B(k)|}\sqrt{\frac{A(k)-\varepsilon(k)}{2\varepsilon(k)}}.
+\end{aligned}
+\end{equation}
+
+\subsection{Diagonalised Magnon Modes}
+
+We have the following relation $\bm{\beta}_q = T(q)\bm{\alpha}_q$ betweeen the diagonalised $\beta$ magnon vector $\bm{\beta}_q$ and the original HP $\alpha$ magnon vector. We wish to find an expression for $T$ such that we may express the $\beta$-bosonic operators in terms of the original $\alpha$-operators. We now note that the $T$ matrix is a transformation chosen such that $T(q)I_-\Lambda(q)T^{-1}(q)$ becomes diagonal. Thus we know that the different columns should be the eigenvectors of
+\begin{equation}
+    I_- \Lambda(q) = I_- W^\dagger(q)\tilde\Lambda(q) W(q) = W^\dagger(q) I_-\tilde\Lambda(q)W(q),
+\end{equation}
+such that we may express the columns as $W^\dagger(q)\bm{\lambda}_q$, when $\bm{\lambda}_q$ is an eigenvector of $I_-\tilde\Lambda(q)$. As $\tilde\Lambda(q)$ follows the relation in \autoref{eq:relation_between_tilde_lambda_and_one_magnon_lambda} to $\Lambda_1$, the eigenvectors $\bm\lambda_q$ directly follow from the one-magnon problem of diagonalising $I_-\Lambda_1(k)$. Thus $\bm{\lambda}_q$ are the defolded eigenvectors of the matrix $I_-\Lambda_1(q+Q_m)$, and we may write
+\begin{equation}
+\label{eq:T_inverse_as_unitary_with_bogolibov}
+    T^{-1} = W(q)^\dagger V(q),
+\end{equation}
+with the matrix $V$ and its inverse given by
+\begin{equation}
+    V(q) = \begin{pmatrix}
+        V_{11}(q) & V_{12}(q)\\
+        V_{21}(q) & V_{22}(q)
+    \end{pmatrix}
+\end{equation}
+where
+\begin{equation}
+\begin{aligned}
+    V_{11} &= \text{diag}_m(u(q+Q_m)),\qquad
+    V_{21} = \text{diag}_m(v(q+Q_m)),\\
+    V_{12} &= \text{diag}_m(\overline{u}(q+Q_m)),\qquad
+    V_{22} = \text{diag}_m(\overline{v}(q+Q_m)).
+\end{aligned}
+\end{equation}
+Using that the Bogolibov coefficients are real, we find that the inverse of $V$ is
+\begin{equation}
+    V^{-1}(q) = \begin{pmatrix}
+        V_{11}(q) & -V_{21}(q)\\
+        -V_{12}(q) & V_{22}(q)
+    \end{pmatrix}.
+\end{equation}
+We write the new diagonalised boson operators $b_{m}(q)$ in terms of the old boson operators
+\begin{equation}
+    \begin{aligned}
+        b_{q.m} &= [\bm{\beta}_q]_m\\
+        &= \sum_{\mu=0}^{2n-1}\sum_{\nu=0}^{2n-1}\bigg[
+        [V^{-1}(q)]_{m\mu}[W(q)]_{\mu\nu}\bm{\alpha}_{\nu,q}
+        \bigg]\\
+        &=\sum_{\mu=0}^{n-1}\sum_{\nu=0}^{n-1}\bigg[
+        [V_{11}(q)]_{m\mu}[U(q)]_{\mu\nu}a_{\nu}(q)-
+        [V_{21}(q)]_{m\mu}[U(q)]_{\mu\nu}a_{\nu}^\dagger(-q)
+        \bigg]\\
+        &=\sum_{\mu=0}^{n-1}\bigg[
+        u(q+Q_m)[U(q)]_{m\mu}a_{\mu}(q)-
+        v(q+Q_m)[U(q)]_{m\mu}a_{\mu}^\dagger(-q)
+        \bigg],
+    \end{aligned}
+\end{equation}
+such that the adjoint follows the relation
+\begin{equation}
+\begin{aligned}
+        b_{q,m}^\dagger &=\sum_{\mu=0}^{n-1}\bigg[
+        u(-q-Q_m)[U(-q)]_{-m\mu}a_{\mu}^\dagger(q)-
+        v(-q-Q_m)[U(-q)]_{-m\mu}a_{\mu}(-q)
+        \bigg],\\
+        &=\sum_{\mu=0}^{n-1}\bigg[
+        \overline{v}(-q-Q_m)[U(-q)]_{-m\mu}a_{\mu}^\dagger(q)-
+        \overline{u}(-q-Q_m)[U(-q)]_{-m\mu}a_{\mu}(-q)
+        \bigg],\\
+        &=\sum_{\mu=0}^{n-1}\sum_{\nu=0}^{n-1}\bigg[
+        [V_{22}(-q)]_{(n-m)\mu}[U(-q)]_{\mu\nu}a_{\nu}^\dagger(q)-
+        [V_{12}(-q)]_{(n-m)\mu}[U(-q)]_{\mu\nu}a_{\nu}^\dagger(-q)
+        \bigg]\\
+        &= \sum_{\mu=0}^{2n-1}\sum_{\nu=0}^{2n-1}\bigg[
+        [V^{-1}(-q)]_{(2n-m)\mu}[W(-q)]_{\mu\nu}\bm{\alpha}_{\nu,-q}
+        \bigg]\\
+        &=[\bm{\beta}_{-q}]_{2n-m}
+\end{aligned}
+\end{equation}
+where we used that $U(q)_{m\mu}^* = U(-q)_{-m\mu}$ from it's definition, the Bogolibov coefficients are even in $k$, $\overline{u}(k) = v(k)$ and $\overline{v}(k) = u(k)$. The index $(n-m)$ refers to the 0'th entry if $m = 0$ and the $(n-m)$'th entry if $m\neq0$. Similarily, the index $(2n-m)$ refers to the $n$'th entry if $m = 0$ and the $(2n-m)$'th entry if $m\neq0$. We have therefore shown that the vector $\bm{\beta}(q)$ has the following structure
+\begin{equation}
+\label{eq:ordering_of_the_beta_bosons}
+    \bm{\beta}(q) = \left(b_0(q),\;b_1(q)\dots b_{n-1}(q),\;b^\dagger_{0}(-q),\;b_{n-1}^\dagger(-q),\;b_{n-2}^\dagger(-q)\dots b_{1}^\dagger(-q)\right)^T
+\end{equation}
 
 \subsection{Chirality}
 
@@ -385,7 +535,7 @@ We may then express the momentum $k$ using the relation in \autoref{eq:connectio
 \begin{equation}
     \chi = \frac{1}{2}\sum_{q}\sum_{m = 0}^{n-1}(a^\dagger_{q+Q_m},a_{-q-Q_m})\chi_1(q+Q_m)(a_{q+Q_m},a^\dagger_{-q-Q_m})^T,
 \end{equation}
-which we may wrrite as
+which we may write as
 \begin{equation}
     \chi = \frac{1}{2}\sum_{q}\bm{\alpha}_{q}^\dagger W_{g}^\dagger\tilde\chi(q) W_q\bm{\alpha}_q,
 \end{equation}
@@ -396,46 +546,39 @@ where we have
         \tilde{\chi}_{21}(q) & \tilde{\chi}_{22}(q)
     \end{pmatrix},
 \end{equation}
-where we have defined the matrices $\tilde \chi_{ij}(q) = \text{diag}_m({\chi_1}_{ij}(q+Q_m))$. We now wish to express the chirality in terms of the new diagonalised magnon moes $\bm{\beta}_q = T\bm{\alpha}_q$ where $T$ is the diagonalisation transformation described in the preliminaries. We then get
+where we have defined the matrices $\tilde \chi_{ij}(q) = \text{diag}_m({\chi_1}_{ij}(q+Q_m))$. We now wish to express the chirality in terms of the new diagonalised magnon modes $\bm{\beta}_q = T\bm{\alpha}_q$, leaving us with
 \begin{equation}
     \chi = \frac{1}{2}\sum_{q}\bm{\beta}_{q}^\dagger(T^{-1})^\dagger(q)W_{g}^\dagger\tilde\chi(q) W_qT^{-1}(q)\bm{\beta}_q.
 \end{equation}
-Now we note that $T^{-1}(q)$ is the matrix where the columns are the different eigenvectors of
-\begin{equation}
-    I_- \Lambda(q) = I_- W^\dagger(q)\tilde\Lambda(q) W(q) = W^\dagger(q) I_-\tilde\Lambda(q)W(q),
-\end{equation}
-which shows that these eigenvectors are $W^\dagger(q)\bm{\lambda}_q$, when $\bm{\lambda}_q$ is an eigenvector of $I_-\tilde\Lambda(q)$. The eigenvectors $\bm\lambda_q$ may also be obtained directly from the one-magnon problem of diagonalising $I_-\Lambda_1(k)$. Thus $\bm{\lambda}_q$ are the defolded eigenvectors of the matrix $I_-\Lambda_1(q+Q_m)$. Thus we may write
-\begin{equation}
-    T^{-1} = W(q)^\dagger V(q),
-\end{equation}
-with
-\begin{equation}
-    V = \begin{pmatrix}
-        V_{11} & V_{12}\\
-        V_{21} & V_{22}
-    \end{pmatrix},
-\end{equation}
-where
-\begin{equation}
-\begin{aligned}
-    V_{11} &= \text{diag}_m(u(q+Q_m)),\qquad
-    V_{21} = \text{diag}_m(v(q+Q_m)),\\
-    V_{12} &= \text{diag}_m(\overline{u}(q+Q_m)),\qquad
-    V_{22} = \text{diag}_m(\overline{v}(q+Q_m)).
-\end{aligned}
-\end{equation}
-We may then write the chirality as
+Inserting the relation between the matrix $T(q)$ and $V(q)$ in \autoref{eq:T_inverse_as_unitary_with_bogolibov}, we may then write the chirality as
 \begin{equation}
     \chi = \frac{1}{2}\sum_{q}\bm{\beta}_{q}^\dagger V^\dagger(q)\tilde\chi(q) V(q)\bm{\beta}_q.
 \end{equation}
 The expectation value of the chirality at one mode
 \begin{equation}
-    \langle\chi\rangle_m(q) = \langle 0|b_{m}(q)\chi b_m^\dagger (q)|0\rangle,
+    \langle\chi\rangle_m(q) = \langle 0|b_{m}(q)\chi b_m^\dagger (q)|0\rangle.
 \end{equation}
 may therefore simply be found by
 \begin{equation}
-    \langle\chi\rangle_m(q) = \frac{\big[V^\dagger(q)\tilde\chi(q)V(q)\big]_{mm}+\big[V^\dagger(-q)\tilde\chi(-q)V(-q)]_{n+m,n+m}}{2} + \langle 0|\chi|0\rangle.
+    \langle\chi\rangle_m(q) = \frac{\big[V^\dagger(q)\tilde\chi(q)V(q)\big]_{mm}+\big[V^\dagger(-q)\tilde\chi(-q)V(-q)]_{2n-m,2n-m}}{2} + \langle 0|\chi|0\rangle.
 \end{equation}
+Once again, using that $\overline{u}(-k) = v(k)$, and $\overline{v}(-k) = u(k)$, we may simplify this to
+\begin{equation}
+    \langle\chi\rangle_m(q) = \big[V^\dagger(q)\tilde\chi(q)_\text{sym}V(q)\big]_{mm} + \langle 0|\chi|0\rangle.
+\end{equation}
+where
+\begin{equation}
+    \tilde\chi(q)_\text{sym} = \frac{\tilde\chi(q)+\tilde\chi(-q)}{2}.
+\end{equation}
+This procedure works for any operator $A$ that is a combination of spin operators summed over the lattice, such that
+\begin{equation}
+    \langle A\rangle_m(q) = \big[V^\dagger(q)\tilde A(q)_\text{sym}V(q)\big]_{mm} + \langle 0|\chi|0\rangle.
+\end{equation}
+where
+\begin{equation}
+    \tilde A(q)_\text{sym} = \frac{\tilde A(q)+\tilde A(-q)}{2}.
+\end{equation}
+
 
 % We may therefore see that the theory is the same as for the simplified case if we let $J$ in the original theory be replaced by $K_2$, and $K_1$ replace $-D$. We also have the new $J_1$ coupling for the $\tilde{S}^y_i\tilde{S}^y_{j+1}$ term.
 % Still, we calculate it explicitly to get aquainted with the mathematics.
