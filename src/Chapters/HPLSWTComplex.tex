@@ -1,55 +1,66 @@
+In this chapter, we investigate the LSWT magnon spectrum of a one-dimensional odd-parity magnet using the Holstein-Primakoff transformation. We use a spin-lattice model with nearest- and next-nearest-neighbor Heisenberg interactions and a nearest-neighbor Dzyaloshinskii–Moriya interaction. 
+\section{The Spin Unit Cell and the Hamiltonian}
 The Hamiltonian we consider in this section is
 \begin{equation}
+\label{eq:Hamiltonian_frustrated}
     H = \sum_{j}\left\{
     J_1\bm{S}_j\cdot\bm{S}_{j+1}
     +J_2\bm{S}_j\cdot\bm{S}_{j+2}-
     \bm{D}\cdot(\bm{S}_j\times\bm{S}_{j+1})
     \right\},
 \end{equation}
-where $J_2 > 0,\;\bm{D} = D\hat{y}$ with $D>0$. The classical energy for this spiral spin system with angle $\theta$ between neighboring spins has the following form
+where $J_2 > 0,\;\bm{D} = D\hat{y}$ with $D>0$. The Dzyaloshinskii–Moriya interaction reduces the global spin rotation symmetry, and favors a spiraling spin configuration where the spins lie in the $xz$ plane, rotating along the $y$ direction. The classical energy for this spiral spin system with angle $\theta$ between neighboring spins has the following form
 \begin{equation}
 \label{eq:classical_energy_complex}
-    \varepsilon(\theta) = J_1S^2\cos(\theta)+J_2S^2\cos(2\theta) - DS^2\sin(\theta)
+    \varepsilon(\theta) = J_1S^2\cos(\theta)+J_2S^2\cos(2\theta) - DS^2\sin(\theta).
 \end{equation}
-We look at the region $|J_1|\ll J_2, D$, and define $\eta = J_1/J_2$. We do first order perturbation theory around the small parameter $\eta$, and expand the angle $\theta$ about the zero'th order perturbation $\theta_0 = \pi/2$ in such a way that we use $\theta = \theta_0+\eta\theta_1$ to first order in $\eta$. We also define a dimensionless energy $\tilde{\varepsilon}$, and the dimensionless quantity $\gamma$ as such
-\begin{equation}
-    \tilde{\varepsilon} = \frac{\varepsilon}{J_2S^2},\qquad \gamma = D/J_2,
-\end{equation}
-such that we may write the dimensionless energy as
-\begin{equation}
-\begin{aligned}
-    \tilde\varepsilon(\theta_1) &= \eta\cos(\frac{\pi}{2}+\eta\theta_1) +
-    \cos(2\eta\theta_1+\pi)-\gamma\sin(\eta\theta_1+\pi/2)\\
-    &=-\eta\sin(\eta\theta_1)-\cos(2\eta\theta_1)-\gamma\cos(\eta\theta_1)
-\end{aligned}
-\end{equation}
-We obtain the minimas of this function by differentiating with respect to $\theta_1$, and setting it equal to 0 as such
-\begin{equation}
-    -\eta^2\cos(\eta\theta_1) + 2\eta\sin(2\eta\theta_1)+\gamma\eta\sin(\eta\theta_1) = 0,
-\end{equation}
-which to lowest order in $\eta$ has the solution
-\begin{equation}
-\label{eq:theta1_complex}
-    \theta_1 = \frac{1}{4+\gamma},
-\end{equation}
-such that the minimum of the energy $\varepsilon(\theta)$ is at
-\begin{equation}
-\label{eq:theta_star_complex}
-    \theta^* = \frac{\pi}{2}+\frac{\eta}{4+\gamma} + \mathcal{O}(\eta^3).
-\end{equation}
-The correction is of third and not second order in $\eta$, since $\tilde\varepsilon$ is invariant under $\eta\to-\eta$ together with $\eta\theta_1\to-\eta\theta_1$, such that the shift $\eta\theta_1$ of the minimum is an odd function of $\eta$.
+For the Hamiltonian in \autoref{eq:Hamiltonian_frustrated} to describe a system with an $n$ spin unit cell, we need the classical energy in \autoref{eq:classical_energy_complex} to be minimized for the angle $\theta = \frac{2\pi}{n}$. This ensures that each spin is classically rotated $\frac{2\pi}{n}$ relative each other, such that after $n$ lattice sites, the spin is classically oriented in the same direction. \autoref{fig:unit-cell} shows the classical ground state for a unit cell consisting of 4 and 6 spin sites. For an even number $n$, the ground state has the required $\mathcal{T}\bm{\tau}$-symmetry of an odd-parity magnet.
+\begin{figure}[b!]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \begin{tikzpicture}[>=stealth, line width=4pt, black]
+            \draw[->] (0,-0.5) -- (0,0.5);
+            \draw[->] (1.1,0) -- (2.3,0);
+            \draw[->] (3.4,0.6) -- (3.4,-0.6);
+            \draw[->] (5.7,0) -- (4.5,0);
+        \end{tikzpicture}
+        \caption[Magnetic unit cell n = 4]{The magnetic unit cell for a 4 spin unit cell}
+        \label{fig:unit-cell-n-4}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \begin{tikzpicture}[>=stealth, line width=4pt, black, scale=0.8]
+            \foreach \i [evaluate=\i as \a using 90-60*\i] in {0,...,5} {
+                \draw[->] (1.4*\i,0) ++(\a+180:0.6) -- ++(\a:1.2);
+            }
+        \end{tikzpicture}
+        \caption[Magnetic unit cell n = 6]{The magnetic unit cell for a 6 spin unit cell}
+        \label{fig:unit-cell-n-6}
+    \end{subfigure}
+    \caption[Magnetic unit cell]{The magnetic unit cell of the ground state of
+        the one-dimensional odd-parity magnet under consideration.}
+    \label{fig:unit-cell}
+\end{figure}
 
-\section{Exact minima of the classical energy}
+\section{Exact Minima of the Classical Energy}
 
-We have the classical energy
+In order to make the calculations simpler, we define a dimensionless energy $\tilde{\varepsilon}$, and the dimensionless coupling constant ratios $\gamma$ and $\eta$ as such
 \begin{equation}
-    \tilde{\varepsilon}(\theta) = \eta\cos(\theta)+\cos(2\theta) - \gamma\sin(\theta)
+    \tilde{\varepsilon} = \frac{\varepsilon}{J_2S^2},\qquad \gamma = D/J_2, \qquad\eta = J_1/J_2.
 \end{equation}
-which we want to have a minimised value for $\theta = \frac{2\pi}{n}$, such that after $n$ spins we have reached a $2\pi$ rotation. We then use a $n$ spin unit cell, introduce $n$ magnons, and do a similar procedure as gone through in the prerequisites. We find the minima of the classical energy by differentiating and setting equal to 0, which gives us
+We start with the classical energy
 \begin{equation}
+\label{eq:classical_energy_complex_dimensionless}
+    \tilde{\varepsilon}(\theta) = \eta\cos(\theta)+\cos(2\theta) - \gamma\sin(\theta),
+\end{equation}
+which we require to be minimised for $\theta = \frac{2\pi}{n}$. We find the minima of the classical energy by differentiating and setting equal to 0, which gives us the relation
+\begin{equation}
+\label{eq:condition_classical_energy_minimised}
     \eta\sin(\theta_0)+2\sin(2\theta_0) + \gamma\cos(\theta_0) = 0.
 \end{equation}
-We now insert $\theta_0 = \frac{2\pi}{n}$, which then determines $\eta$ as a function of $\gamma$ for a given $n$. Using $\sin(2\theta) = 2\cos(\theta)\sin(2\theta)$, we get
+We now insert $\theta_0 = \frac{2\pi}{n}$, and determine $\eta$ as a function of $\gamma$ for a given $n$. We thus tune the nearest-neighbor Heisenberg coupling constant, such that the classical ground state indeed is an $n$ spin unit cell. Equivalently we could have tuned the DMI coupling constant or the next-nearest-neighbor Heisenberg coupling constant, as long as the relation in \autoref{eq:condition_classical_energy_minimised} holds. Using $\sin(2\theta) = 2\cos(\theta)\sin(2\theta)$, we get
 \begin{equation}
     \eta s_0+4s_0c_0+\gamma c_0 = 0\qquad\implies\eta = -c_0(4+\frac{\gamma}{s_0}),
 \end{equation}
@@ -57,15 +68,16 @@ such that
 \begin{equation}
     \tilde{\varepsilon}(\theta) = 2\cos^2(\theta)-1-c_0(4+\frac{\gamma}{s_0})\cos(\theta)-\gamma\sin(\theta)
 \end{equation}
-Here we have defined $c_0 := \cos(\theta_0),\;s_0 := \sin(\theta_0)$. We restrict us to $n\geq 3$, which means that $s_0 > 0$. We now wish to prove that $\theta_0 = \frac{2\pi}{n}$ is actually the global minima for the classical energy function. We do that by showing that $\varepsilon(\theta) - \varepsilon(\theta_0) > 0$ for all $\theta\neq\theta_0$.
+Here we have defined $c_0 := \cos(\theta_0),\;s_0 := \sin(\theta_0)$. We restrict our calculations to $n\geq 3$, which means that $s_0 > 0$. In order for the configuration to be the classical ground state, we require $\theta_0 = \frac{2\pi}{n}$ to be the global minima of the classical energy in \autoref{eq:classical_energy_complex_dimensionless}. We see that the energy difference $\tilde{\varepsilon}(\theta) - \tilde{\varepsilon}(\theta_0)$ may be rewritten as
 \begin{equation}
 \begin{aligned}
     \tilde{\varepsilon}(\theta) - \tilde{\varepsilon}(\theta_0) &= 2(\cos^2(\theta)-c_0^2)-\gamma(\sin(\theta)-s_0)-c_0(4+\frac{\gamma}{s_0})(\cos(\theta)-c_0)\\
     &=2(\cos^2(\theta)+c_0^2-2\cos(\theta)c_0)+\frac{\gamma}{s_0}(s_0^2+c_0^2-\sin(\theta)s_0-\cos(\theta)c_0)\\
-    &=2(\cos(\theta)-c_0)^2+\frac{\gamma}{s_0}(1-\cos(\theta-\theta_0)).
+    &=2(\cos(\theta)-c_0)^2+\frac{\gamma}{s_0}(1-\cos(\theta-\theta_0)). 
 \end{aligned}
 \end{equation}
-As both terms are always greater than or equal to 0, and the right term is only 0 at $\theta = \theta_0$, we have shown that $\theta_0$ is actually the global minima of the classical energy. This proof only real assumption is that $s_0 = \sin(\theta_0)$ is larger than 0, so if determine $\eta$ from a different $\theta'$ with $\sin(\theta')>0$, $\theta'$ will still be the global minima. Notice how $n=4$, gives $\eta = 0$ and thus no nearest-neighbour Heisenberg interaction.
+As both terms are always greater than or equal to 0, and the right term is only 0 at $\theta = \theta_0$, we have shown that $\varepsilon(\theta) - \varepsilon(\theta_0) > 0$ for all $\theta\neq\theta_0$, and thus that $\theta_0$ is the global minima of the classical energy. 
+% This proof only real assumption is that $s_0 = \sin(\theta_0)$ is larger than 0, so if determine $\eta$ from a different $\theta'$ with $\sin(\theta')>0$, $\theta'$ will still be the global minima. Notice how $n=4$, gives $\eta = 0$ and thus no nearest-neighbour Heisenberg interaction.
 
 \section{LSWT Holstein Primakoff}
 
@@ -838,3 +850,31 @@ This procedure works for any operator $A$ that is a combination of spin operator
 % \end{equation}
 % In other words, if one has a weak DMI interaction. At $\gamma = 0.2$, one get's $J_1 = 0.018J_2$, which is a suitably small value.
 % \textcolor{red}{I want to check out how accurate this is numerically, by solving the eigenvalye problem for the Hamiltonian with some different values for $D, J_1$ and $J_2$ at higher orders of eta.}
+
+% We look at the region $|J_1|\ll J_2, D$, and define $\eta = J_1/J_2$. We do first order perturbation theory around the small parameter $\eta$, and expand the angle $\theta$ about the zero'th order perturbation $\theta_0 = \pi/2$ in such a way that we use $\theta = \theta_0+\eta\theta_1$ to first order in $\eta$. We also define a dimensionless energy $\tilde{\varepsilon}$, and the dimensionless quantity $\gamma$ as such
+% \begin{equation}
+%     \tilde{\varepsilon} = \frac{\varepsilon}{J_2S^2},\qquad \gamma = D/J_2,
+% \end{equation}
+% such that we may write the dimensionless energy as
+% \begin{equation}
+% \begin{aligned}
+%     \tilde\varepsilon(\theta_1) &= \eta\cos(\frac{\pi}{2}+\eta\theta_1) +
+%     \cos(2\eta\theta_1+\pi)-\gamma\sin(\eta\theta_1+\pi/2)\\
+%     &=-\eta\sin(\eta\theta_1)-\cos(2\eta\theta_1)-\gamma\cos(\eta\theta_1)
+% \end{aligned}
+% \end{equation}
+% We obtain the minimas of this function by differentiating with respect to $\theta_1$, and setting it equal to 0 as such
+% \begin{equation}
+%     -\eta^2\cos(\eta\theta_1) + 2\eta\sin(2\eta\theta_1)+\gamma\eta\sin(\eta\theta_1) = 0,
+% \end{equation}
+% which to lowest order in $\eta$ has the solution
+% \begin{equation}
+% \label{eq:theta1_complex}
+%     \theta_1 = \frac{1}{4+\gamma},
+% \end{equation}
+% such that the minimum of the energy $\varepsilon(\theta)$ is at
+% \begin{equation}
+% \label{eq:theta_star_complex}
+%     \theta^* = \frac{\pi}{2}+\frac{\eta}{4+\gamma} + \mathcal{O}(\eta^3).
+% \end{equation}
+% The correction is of third and not second order in $\eta$, since $\tilde\varepsilon$ is invariant under $\eta\to-\eta$ together with $\eta\theta_1\to-\eta\theta_1$, such that the shift $\eta\theta_1$ of the minimum is an odd function of $\eta$.
