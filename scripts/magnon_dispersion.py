@@ -58,9 +58,11 @@ def plot_magnon_mode_whole(gamma, n, J2=1.0, S=1.0, a=1.0, num=500):
     """
     theta, eta, omega, _ = model(gamma, n, J2, S, a)
     k = np.linspace(-np.pi / (a), np.pi / (a), num)
-
+    v_points = np.arange(-np.pi/a, np.pi/a, np.pi/(n*a))
+    omega = omega(k)
     fig, ax = plt.subplots(figsize=(6, 4))
-    ax.plot(k * a / np.pi, omega(k), label=r"$\omega$")
+    ax.plot(k * a / np.pi, omega, label=r"$\omega$")
+    ax.vlines(v_points * a/np.pi, np.min(omega), np.max(omega), colors = "black", linestyles = "dashdot")
     ax.set_xlabel(r"$q\,a/\pi$")
     ax.set_ylabel(r"$\omega(k)$")
     ax.set_xlim(-1, 1)
@@ -118,10 +120,10 @@ def plot_magnon_modes_chirality(gamma, n, J2=1.0, S=1.0, a=1.0, num=150, cmap="c
 
 
 if __name__ == "__main__":
-    n = 6
-    gamma = 0.3
+    n = 5
+    gamma = 1
     plot_magnon_mode_signed(gamma = gamma, n = n)
     plot_magnon_modes(gamma=gamma, n=n)
     plot_magnon_mode_whole(gamma=gamma, n =n)
-    plot_magnon_modes_chirality(gamma=gamma, n=n)
+    #plot_magnon_modes_chirality(gamma=gamma, n=n)
     plt.show()
