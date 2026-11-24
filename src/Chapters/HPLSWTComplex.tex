@@ -362,22 +362,31 @@ We then get
 \end{aligned}
 \end{equation}
 
-\begin{figure}[h!]
+\begin{figure}[t!]
     \centering
     \begin{subfigure}[b]{0.45\textwidth}
         \centering
-        \includegraphics[width=\textwidth]{Figures/n_3.png}
-        \caption{$n = 3$}
-        \label{fig:n_3}
+        \includesvg[width=\textwidth]{Figures/magnon_modes_magnetic_signed_6}
     \end{subfigure}
     \hfill
     \begin{subfigure}[b]{0.45\textwidth}
         \centering
-        \includegraphics[width=\textwidth]{Figures/n_5.png}
-        \caption{$n = 5$}
-        \label{fig:n_5}
+        \includesvg[width=\textwidth]{Figures/magnon_modes_magnetic_unsigned_6}
     \end{subfigure}
-    \caption{$\gamma = 0.3$}
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includesvg[width=\textwidth]{Figures/magnon_modes_signed_6}
+        \caption{Magnon spectrum with the labeling $\omega_m(q) = \tilde\omega(q+\text{sgn}(q)Q_m)$}
+        \label{fig:n6_signed}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includesvg[width=\textwidth]{Figures/magnon_modes_unsigned_6}
+        \caption{Magnon spectrum with the labeling $\omega_m(q) = \tilde\omega(q+Q_m)$}
+        \label{fig:n6_unsigned}
+    \end{subfigure}
+    \caption{Magnon spectrum calculated for a $n=6$ spin unit cell, with $\gamma = 1$. The top panels show the magnon spectrum in the first magnetic Brillouin zone. The bottom panels shows $\tilde\omega(k)$ over the $n=6$ first Brillouin zones in such a way that the colors of the dispersion relation coincide with the different magnon modes in the top panels.}
     \label{fig:n_3_n_5}
 \end{figure}
 
