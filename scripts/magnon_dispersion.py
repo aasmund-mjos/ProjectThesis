@@ -90,7 +90,7 @@ def plot_magnon_modes(gamma, n, J2=1.0, S=1.0, a=1.0, num=500, signed = True, ti
         else:
             ax.plot(q * n * a / np.pi, omega(q + 2 * np.pi * p / (n * a)),
                     color=mode_colors[p], label=fr"$\omega_{{{p}}}$")
-    ax.set_xlabel(r"$q\;[\pi/a]$")
+    ax.set_xlabel(r"$q\;[\frac{\pi}{na}]$")
     ax.set_ylabel(r"$\omega(q)\;[SJ_2]$")
     ax.set_xlim(-1, 1)
     if title:
@@ -147,7 +147,7 @@ def plot_magnon_modes_whole(gamma, n, J2=1.0, S=1.0, a=1.0, num=500, signed = Tr
     # y runs from 0 to 1 in axes coordinates, i.e. the full height of the plot
     ax.vlines(v_points * a/np.pi, 0, 1, transform=ax.get_xaxis_transform(), colors = "black", linestyles = "dashdot",
               linewidths=0.8, alpha=0.3, zorder=1)
-    ax.set_xlabel(r"$q\;[\pi/a]$")
+    ax.set_xlabel(r"$k\;[\frac{\pi}{a}]$")
     ax.set_ylabel(r"$\tilde\omega(k)\;[SJ_2]$")
     ax.set_xlim(-1, 1)
     if title:
@@ -178,7 +178,7 @@ def plot_magnon_modes_chirality(gamma, n, J2=1.0, S=1.0, a=1.0, num=150, cmap="c
     sc = ax.scatter(qs * n * a / np.pi, w, c=x, cmap=cmap, norm=norm, s=8, edgecolors="none")
     cb = fig.colorbar(sc, ax=ax)
     cb.set_label(r"$\langle\chi\rangle_m(q)$")
-    ax.set_xlabel(r"$q\;[\pi/a]$")
+    ax.set_xlabel(r"$q\;[\frac{\pi}{na}]$")
     ax.set_ylabel(r"$\omega(q)\;[SJ_2]$")
     ax.set_xlim(-1, 1)
     ax.set_title(fr"$\theta = 2\pi/{n}$,  $\gamma = {gamma:g}$,  $\eta = {eta:.3g}$")
