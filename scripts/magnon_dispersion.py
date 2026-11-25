@@ -157,7 +157,7 @@ def plot_magnon_modes_whole(gamma, n, J2=1.0, S=1.0, a=1.0, num=500, signed = Tr
     save_or_keep(fig, save)
     return fig, ax
 
-def plot_magnon_modes_chirality(gamma, n, J2=1.0, S=1.0, a=1.0, num=150, cmap="coolwarm", save=None):
+def plot_magnon_modes_chirality(gamma, n, J2=1.0, S=1.0, a=1.0, num=150, cmap="coolwarm", title=True, save=None):
     """
     Same dispersion as plot_magnon_modes, drawn with points whose colour is the
     scalar chirality <chi>_p(q) = 2 S^2 c(q + Q_p) of each mode.
@@ -181,18 +181,19 @@ def plot_magnon_modes_chirality(gamma, n, J2=1.0, S=1.0, a=1.0, num=150, cmap="c
     ax.set_xlabel(r"$q\;[\frac{\pi}{na}]$")
     ax.set_ylabel(r"$\omega(q)\;[SJ_2]$")
     ax.set_xlim(-1, 1)
-    ax.set_title(fr"$\theta = 2\pi/{n}$,  $\gamma = {gamma:g}$,  $\eta = {eta:.3g}$")
+    if title:
+        ax.set_title(fr"$\theta = 2\pi/{n}$,  $\gamma = {gamma:g}$,  $\eta = {eta:.3g}$")
     fig.tight_layout()
     save_or_keep(fig, save)
     return fig, ax
 
 
 if __name__ == "__main__":
-    n = 6
+    n = 4
     gamma = 1
-    plot_magnon_modes(gamma=gamma, n=n, signed = True, title = False, save=f"src/Figures/magnon_modes_magnetic_signed_{n}.svg")
-    plot_magnon_modes(gamma=gamma, n=n, signed = False, title = False, save=f"src/Figures/magnon_modes_magnetic_unsigned_{n}.svg")
-    plot_magnon_modes_whole(gamma=gamma, n=n, signed = True, title = False, save=f"src/Figures/magnon_modes_signed_{n}.svg")
-    plot_magnon_modes_whole(gamma=gamma, n=n, signed = False, title = False, save=f"src/Figures/magnon_modes_unsigned_{n}.svg")
-    #plot_magnon_modes_chirality(gamma=gamma, n=n)
+    # plot_magnon_modes(gamma=gamma, n=n, signed = True, title = False, save=f"src/Figures/magnon_modes_magnetic_signed_{n}.svg")
+    # plot_magnon_modes(gamma=gamma, n=n, signed = False, title = False, save=f"src/Figures/magnon_modes_magnetic_unsigned_{n}.svg")
+    # plot_magnon_modes_whole(gamma=gamma, n=n, signed = True, title = False, save=f"src/Figures/magnon_modes_signed_{n}.svg")
+    # plot_magnon_modes_whole(gamma=gamma, n=n, signed = False, title = False, save=f"src/Figures/magnon_modes_unsigned_{n}.svg")
+    plot_magnon_modes_chirality(gamma=gamma, n=n, title = False, save = f"src/Figures/magnon_modes_chirality_{n}.svg")
     plt.show()
