@@ -1,5 +1,5 @@
 
-In this section we will construct a Nonlinear Sigma Model for the Hamiltonian with next-nearest neighbour Heisenberg coupling, and DMI nearest neighbour DMI coupling.
+In this section we derive a Nonlinear Sigma Model for the odd-parity magnet presented in section \ref{sec:HPLSWT} in the case of a $4$ spin unit cell, and no nearest-neighbor Heisenberg interaction. We start from the path integral formulation for the Schwinger Boson representation of spin as presented in section \ref{sec:schwinger_bosons}. 
 
 \section{Effective Action for Hamiltonian System}
 
@@ -263,7 +263,6 @@ as well as an additional term in the effective action
 \label{eq:additional_term_canting_param}
     \frac{1}{8a\epsilon}\int dxd\tau\left\{\bm{\phi}^2+\bm{\pi}^2\right\}.
 \end{equation}
-\textcolor{red}{Something that confuses me is how fourth order terms in the fields can revert this change. If one were to write $l_1^z = -\frac{l_1^x\pi_1+l_1^y\pi_2}{\sqrt{1-\bm{\pi}^2}}$ as in \autoref{eq:constraint_problem} the matrix M in the section below changes, and the determinant from this matrix then cancel the term in \autoref{eq:additional_term_canting_param}. I again wonder if this is tied to these $\frac{1}{\epsilon}$ terms not "contributing" to the action at the level we investigate at. As one can see from the next sections, setting $1/\epsilon$ to 0 reproduces the LSWT results}
 
 \subsection{Effective action using componentwise fields}
 
@@ -507,7 +506,7 @@ The solution to $\text{det}(M) = 0$ has the small $q$ expansion:
     \label{eq:smallq-lswt}
     \begin{aligned}
         \omega_1 &= c|q|\\
-        \omega_{\pm} &= \Delta\pm \beta|q| + \gamma q^2\\
+        \omega_{\pm} &= \Delta\pm \beta q + \gamma q^2\\
         \omega_4 &= \sqrt{2}\Delta + \delta q^2
     \end{aligned}
 \end{equation}
@@ -521,8 +520,6 @@ where
         \delta &= S a^2 \frac{8J^2 - 6DJ - D^2}{2\sqrt{2}\sqrt{D(D + 2J)}}. &&
     \end{aligned}
 \end{equation}
-
-\textcolor{red}{This agrees with Kaspers LSWT (The $\beta$ I present here is different by a factor of 4, but I believe that the $1/4$ might be a typo in Kaspers project). If one does not neglect the $\frac{c}{a\epsilon}$ mass term, it is clear that the equations of motion become much more complicated, as we then get another parameter $\epsilon$ coupled to the other parameters. }
 
 % We rewrite these expressions using the inverse transformation in \autoref{eq:inv_new_comb_spins} as
 % \begin{equation}

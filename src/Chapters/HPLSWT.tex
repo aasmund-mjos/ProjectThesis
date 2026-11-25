@@ -1,3 +1,4 @@
+\label{sec:HPLSWT}
 In this chapter, we investigate the LSWT magnon spectrum of a one-dimensional odd-parity magnet using the Holstein-Primakoff transformation. We use a spin-lattice model with nearest- and next-nearest-neighbor Heisenberg interactions and a nearest-neighbor Dzyaloshinskii–Moriya interaction. 
 \section{The Spin Unit Cell and the Hamiltonian}
 The Hamiltonian we consider in this section is
@@ -336,9 +337,9 @@ with
 \end{equation}
 The magnon dispersion relation is found when taking the positive eigenvalue of $I_-\Lambda(q)$, which gives the positive eigenvalue
 \begin{equation}
-    \omega(k) = S\sqrt{A(k)^2-B(k)^2},
+    \tilde\omega(k) = S\sqrt{A(k)^2-B(k)^2},
 \end{equation}
-where we have using the definitions of $K_r$ in \autoref{eq:def_coeff_KL}
+where we have, using the definitions of $K_r$ in \autoref{eq:def_coeff_KL}, $A(k)$ and $B(k)$ given by
 \begin{equation}
 \begin{aligned}
     A(k) &= J_2\bigg[\big(\eta\cos(\theta)+\eta-\gamma\sin(\theta)\big)\cos(ka)-2\big(\eta\cos(\theta)-\gamma\sin(\theta)\big)\bigg]\\
@@ -347,119 +348,95 @@ where we have using the definitions of $K_r$ in \autoref{eq:def_coeff_KL}
     &+J_2\bigg[\big(\cos(2\theta)-1\big)\cos(2ka)\bigg].
 \end{aligned}
 \end{equation}
-A first check would be to check if what we get when we remove the nearest-neighbor Heisenberg interaction coincides with what Kasper got in his project thesis. Notice how for $n = 4$, as we get $\theta = \pi/2$ and $\eta = 0$, we get
-\begin{equation}
-\begin{aligned}
-    A(k) &= J_2[\gamma(2-\cos(ka))+2],\\
-    B(k) &= -J_2(\gamma\cos(ka)+2\cos(2ka)).
-\end{aligned}
-\end{equation}
-We then get
-\begin{equation}
-\begin{aligned}
-    \tilde\omega(k) &= SJ_2\sqrt{(A+B)(A-B)}\\
-    &= 2\sqrt2\,SJ_2\sqrt{\big[\gamma\sin^2(ka/2)+\sin^2(ka)\big]\big[\gamma+2\cos^2(ka)\big]}.
-\end{aligned}
-\end{equation}
+% A first check would be to check if what we get when we remove the nearest-neighbor Heisenberg interaction coincides with what Kasper got in his project thesis. Notice how for $n = 4$, as we get $\theta = \pi/2$ and $\eta = 0$, we get
+% \begin{equation}
+% \begin{aligned}
+%     A(k) &= J_2[\gamma(2-\cos(ka))+2],\\
+%     B(k) &= -J_2(\gamma\cos(ka)+2\cos(2ka)).
+% \end{aligned}
+% \end{equation}
+% We then get
+% \begin{equation}
+% \begin{aligned}
+%     \tilde\omega(k) &= SJ_2\sqrt{(A+B)(A-B)}\\
+%     &= 2\sqrt2\,SJ_2\sqrt{\big[\gamma\sin^2(ka/2)+\sin^2(ka)\big]\big[\gamma+2\cos^2(ka)\big]}.
+% \end{aligned}
+% \end{equation}
 
-\begin{figure}[t!]
-    \centering
-    \begin{subfigure}[b]{0.45\textwidth}
-        \centering
-        \includesvg[width=\textwidth]{Figures/magnon_modes_magnetic_signed_6}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}[b]{0.45\textwidth}
-        \centering
-        \includesvg[width=\textwidth]{Figures/magnon_modes_magnetic_unsigned_6}
-    \end{subfigure}
-    \begin{subfigure}[b]{0.45\textwidth}
-        \centering
-        \includesvg[width=\textwidth]{Figures/magnon_modes_signed_6}
-        \caption{Magnon spectrum with the labeling $\omega_m(q) = \tilde\omega(q+\text{sgn}(q)Q_m)$}
-        \label{fig:n6_signed}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}[b]{0.45\textwidth}
-        \centering
-        \includesvg[width=\textwidth]{Figures/magnon_modes_unsigned_6}
-        \caption{Magnon spectrum with the labeling $\omega_m(q) = \tilde\omega(q+Q_m)$}
-        \label{fig:n6_unsigned}
-    \end{subfigure}
-    \caption{Magnon spectrum calculated for a $n=6$ spin unit cell, with $\gamma = 1$. The top panels show the magnon spectrum in the first magnetic Brillouin zone. The bottom panels shows $\tilde\omega(k)$ over the $n=6$ first Brillouin zones in such a way that the colors of the dispersion relation coincide with the different magnon modes in the top panels.}
-    \label{fig:n_3_n_5}
-\end{figure}
+\subsection{One Magnon Diagonalisation Transformation}
 
-\subsection{One Magnon Diagonalisation Matrix}
-
-We first give expressions for the transformation matrix $T_1(k)$ for the one-magnon diagonalisation problem. As described in the preliminaries $T_1^{-1}(k)$ is a matrix whose columns are the eigenvectors of $I_-\Lambda_1(k)$. We may then write
+In this section we drop the label $k$, implicitly evaluating all expressions at a given $k$. We find an expression for the transformation matrix $T_1$ in the one-magnon diagonalisation problem. As described in the preliminaries, $T_1^{-1}$ is a matrix whose columns are the eigenvectors of $I_-\Lambda_1$. We may then write
 \begin{equation}
-    T_1^{-1}(k) = \begin{pmatrix}
-        u(k) & \overline{u}(k)\\
-        v(k) & \overline{v}(k)
+    T_1^{-1} = \begin{pmatrix}
+        u & \overline{u}\\
+        v & \overline{v}
     \end{pmatrix},
 \end{equation}
-with the conditions
+where the Bogoliubov coefficients $u,v,\overline{u},\overline{v}$ are real, since $\Lambda_1$ is real, and thus follow the constraints
 \begin{equation}
-    |u(k)|^2-|v(k)|^2 = 1,\quad|\overline{u}(k)|^2-|\overline{v}(k)|^2 = -1.
+    u^2-v^2 = 1,\quad\overline{u}^2-\overline{v}^2 = -1.
 \end{equation}
-As $\Lambda_1(k)$ is a real matrix, the Bogolibov coefficients $u,v,\overline{u},\overline{v}$ are real. The coefficients are also even in $k$ as the matrix $\Lambda_1(k)$ is even in $k$. The two vectors $(u(k),v(k))^T$ and $(\overline{u}(k),\overline{v}(k))^T$ should be eigenvalues of $I_-\Lambda_1(k)$. We therefore have the positive spectrum
+We have the two eigenvalue equations
 \begin{equation}
     I_-\Lambda_1\begin{pmatrix}
         u\\
         v
-    \end{pmatrix} = S\begin{pmatrix}
-        Au + Bv\\
-        -(Bu + Av)
     \end{pmatrix} = \omega\begin{pmatrix}
         u\\
         v
-    \end{pmatrix},
-\end{equation}
-such that
-\begin{equation}
-\label{eq:eigenvalue_equation_u_v}
-    \varepsilon u = (Au+Bv),\qquad\varepsilon v = -(Bu+Av),
-\end{equation}
-where we have defined $\varepsilon(k) = \omega(k)/S$. We may also be able to see that
-\begin{equation}
+    \end{pmatrix},\qquad
     I_-\Lambda_1\begin{pmatrix}
-        v\\
-        u
-    \end{pmatrix} = \begin{pmatrix}
-        Bu + Av\\
-        -(Au + Bv)
+        \overline{u}\\
+        \overline{v}
     \end{pmatrix} = -\omega\begin{pmatrix}
-        v\\
-        u
+        \overline{u}\\
+        \overline{v}
     \end{pmatrix},
 \end{equation}
-such that $\overline{u}(k) = v(k)$ and $\overline{v}(k) = u(k)$, meaning we may write
+which gives us the four equations
 \begin{equation}
-    T_1^{-1}(k) = \begin{pmatrix}
-        u(k) & v(k)\\
-        v(k) & u(k)
+\begin{aligned}
+\label{eq:eigenvalue_equation_u_v}
+    \varepsilon u &= (Au+Bv),\qquad
+    \varepsilon v = -(Bu+Av),\\
+    \varepsilon\overline{v} &= (A\overline{v}+B\overline{u}),\qquad
+    \varepsilon \overline{u} = -(B\overline{v}+A\overline{u}),
+\end{aligned}
+\end{equation}
+where we have defined $\varepsilon(k) = \omega(k)/S$. It is clear that $\overline{u} = v$ and $\overline{v} = u$, meaning we may write
+\begin{equation}
+    T_1^{-1} = \begin{pmatrix}
+        u & v\\
+        v & u
     \end{pmatrix}.
 \end{equation}
-From the constraint $u^2-v^2 = 1$, we may define
-\begin{equation}
-    u_k := \cosh(\eta_k),\quad v_k:=\sinh(\eta_k)
-\end{equation}
-Inserting this parametrization into the eigenvalue equations in \autoref{eq:eigenvalue_equation_u_v} yields
-\begin{equation}
-\begin{aligned}
-    A+B\tanh(\eta) &= -B\frac{1}{\tanh(\eta)}-A,\\
-    \frac{2\tanh(\eta)}{1+\tanh(\eta)^2} &= -B/A,\\[2mm]
-    \tanh(2\eta) &= -B/A.
-\end{aligned}
-\end{equation}
-Further algebra yields
-\begin{equation}
-\begin{aligned}
-    u(k)&=\sqrt{\frac{A(k)+\varepsilon(k)}{2\varepsilon(k)}},\\
-    v(k)&=-\frac{B(k)}{|B(k)|}\sqrt{\frac{A(k)-\varepsilon(k)}{2\varepsilon(k)}}.
-\end{aligned}
-\end{equation}
+% In order to enforce the constraint $u^2-v^2 = 1$, we parametrize the Bogoliubov coefficients using hyperbolic functions as such
+% \begin{equation}
+%     u := \cosh(\eta),\quad v:=\sinh(\eta).
+% \end{equation}
+% Inserting this parametrization into the eigenvalue equations in \autoref{eq:eigenvalue_equation_u_v} yields the textbook relations
+% \begin{equation}
+% \begin{aligned}
+%     \tanh(2\eta) &= -B/A,\\
+%     u(k)&=\sqrt{\frac{A(k)+\varepsilon(k)}{2\varepsilon(k)}},\\
+%     v(k)&=-\frac{B(k)}{|B(k)|}\sqrt{\frac{A(k)-\varepsilon(k)}{2\varepsilon(k)}}.
+% \end{aligned}
+% \end{equation}
+
+% \begin{equation}
+% \begin{aligned}
+%     A+B\tanh(\eta) &= -B\frac{1}{\tanh(\eta)}-A,\\
+%     \frac{2\tanh(\eta)}{1+\tanh(\eta)^2} &= -B/A,\\[2mm]
+%     \tanh(2\eta) &= -B/A.
+% \end{aligned}
+% \end{equation}
+% Further algebra yields
+% \begin{equation}
+% \begin{aligned}
+%     u(k)&=\sqrt{\frac{A(k)+\varepsilon(k)}{2\varepsilon(k)}},\\
+%     v(k)&=-\frac{B(k)}{|B(k)|}\sqrt{\frac{A(k)-\varepsilon(k)}{2\varepsilon(k)}}.
+% \end{aligned}
+% \end{equation}
 
 \subsection{Diagonalised Magnon Modes}
 
@@ -533,7 +510,7 @@ such that the adjoint follows the relation
         &=[\bm{\beta}_{-q}]_{2n-m}
 \end{aligned}
 \end{equation}
-where we used that $U(q)_{m\mu}^* = U(-q)_{-m\mu}$ from it's definition, the Bogolibov coefficients are even in $k$, $\overline{u}(k) = v(k)$ and $\overline{v}(k) = u(k)$. The index $(n-m)$ refers to the 0'th entry if $m = 0$ and the $(n-m)$'th entry if $m\neq0$. Similarily, the index $(2n-m)$ refers to the $n$'th entry if $m = 0$ and the $(2n-m)$'th entry if $m\neq0$. We have therefore shown that the vector $\bm{\beta}(q)$ has the following structure
+where we used that $U(q)_{m\mu}^* = U(-q)_{-m\mu}$ from it's definition, the Bogolibov coefficients are even in $k$, since $\Lambda_1(k)$ is even in $k$, $\overline{u}(k) = v(k)$ and $\overline{v}(k) = u(k)$. The index $(n-m)$ refers to the 0'th entry if $m = 0$ and the $(n-m)$'th entry if $m\neq0$. Similarily, the index $(2n-m)$ refers to the $n$'th entry if $m = 0$ and the $(2n-m)$'th entry if $m\neq0$. We have therefore shown that the vector $\bm{\beta}(q)$ has the following structure
 \begin{equation}
 \label{eq:ordering_of_the_beta_bosons}
     \bm{\beta}(q) = \left(b_0(q),\;b_1(q)\dots b_{n-1}(q),\;b^\dagger_{0}(-q),\;b_{n-1}^\dagger(-q),\;b_{n-2}^\dagger(-q)\dots b_{1}^\dagger(-q)\right)^T
@@ -723,6 +700,37 @@ This procedure works for any operator $A$ that is a combination of spin operator
     \langle A\rangle_m(q) = \frac{\big[V^\dagger\tilde A(q)V(q)\big]_{mm}+\big[V^\dagger(-q)\tilde A(-q)V(-q)]_{2n-m,2n-m}}{2} + \langle 0|\chi|0\rangle.
 \end{equation}
 
+\section{Discussion}
+
+In figure \autoref{fig:magnon_spectrum_n6} we see the magnon spectrum for two kinds of labeling bands, $\omega_m(q) = \tilde{\omega}(q+\text{sgn}(q)Q_m)$ in the left panel, and $\omega(q+Q_m)$ in the right panel. There are advantages to both, with $\tilde{\omega}(q+\text{sgn}(q)Q_m)$ folding out such that each label corresponds to one Brillouin zone. This labeling orders the bands by energy as well. The ordering $\tilde{\omega}(q+\text{sgn}(q)Q_m)$ ensures that the bands that come in pairs have a definite handedness, which we can see from the chirality, as given in 
+
+\begin{figure}[b!]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includesvg[width=\textwidth]{Figures/magnon_modes_magnetic_signed_6}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includesvg[width=\textwidth]{Figures/magnon_modes_magnetic_unsigned_6}
+    \end{subfigure}
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includesvg[width=\textwidth]{Figures/magnon_modes_signed_6}
+        \caption{Magnon spectrum with the labeling $\omega_m(q) = \tilde\omega(q+\text{sgn}(q)Q_m)$}
+        \label{fig:n6_signed}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includesvg[width=\textwidth]{Figures/magnon_modes_unsigned_6}
+        \caption{Magnon spectrum with the labeling $\omega_m(q) = \tilde\omega(q+Q_m)$}
+        \label{fig:n6_unsigned}
+    \end{subfigure}
+    \caption{Magnon spectrum calculated for a $n=6$ spin unit cell, with $\gamma = 1$. The top panels show the magnon spectrum in the first magnetic Brillouin zone. The bottom panels shows $\tilde\omega(k)$ over the $n=6$ first Brillouin zones in such a way that the colors of the dispersion relation coincide with the different magnon modes in the top panels.}
+    \label{fig:magnon_spectrum_n6}
+\end{figure}
 
 % We may therefore see that the theory is the same as for the simplified case if we let $J$ in the original theory be replaced by $K_2$, and $K_1$ replace $-D$. We also have the new $J_1$ coupling for the $\tilde{S}^y_i\tilde{S}^y_{j+1}$ term.
 % Still, we calculate it explicitly to get aquainted with the mathematics.

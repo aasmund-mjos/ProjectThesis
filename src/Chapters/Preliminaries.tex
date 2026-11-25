@@ -116,17 +116,22 @@ we must have
 
 \section{Path Integral Formulation}
 
-Since we are now working with bosons, and bosonic creation/annihilation operators, it seems natural to try out the path integral formulation using the boson coherent states. Let's take the partition function $Z$ defined as such
+In this section, we give an overview of the path integral formulation for the partition function, using bosonic coherent states. This section is loosely based on \cite{Negele1998Quantum}. We start with the partition function $Z$ defined as
+\begin{equation}
+    Z = \text{Tr}(\text{exp}\{-\beta H\}).
+\end{equation}
+Inserting the coherent state representation of the trace leaves us with
 \begin{equation}
 \label{eq:partition_function_coherent_start}
-    Z = \text{Tr}(\text{exp}\{-\beta H\}) = \int \prod_{\mu}\frac{d\phi_{\mu} d\phi^*_{\mu}}{2\pi i}\text{exp}\{-\sum_{\mu}\phi_{\mu}\phi^*_{\mu}\}\langle\phi|\text{exp}\{-\beta H\}|\phi\rangle,
+    Z = \text{Tr}(\text{exp}\{-\beta H\}) = \int \prod_{\mu}\frac{d\phi_{\mu} d\phi^*_{\mu}}{2\pi i}\text{exp}\{-\sum_{\mu}\phi_{\mu}\phi^*_{\mu}\}\langle\phi|\text{exp}\{-\beta H\}|\phi\rangle.
 \end{equation}
-and divide the exp$\{-\beta H\}$ into equal steps $\epsilon = \beta /M$ such that
+We now divide the exp$\{-\beta H\}$ into equal steps $\epsilon = \beta /M$ such that
 \begin{equation}
-     Z = \int \prod_{\mu}\frac{d\phi_{\mu} d\phi^*_{\mu}}{2\pi i}\text{exp}\{-\sum_{\mu}\phi_{\mu}\phi^*_{\mu}\}\langle\phi|\text{exp}\{-H\epsilon\}^M|\phi\rangle.
+     Z = \int \prod_{\mu}\frac{d\phi_{\mu} d\phi^*_{\mu}}{2\pi i}\text{exp}\{-\sum_{\mu}\phi_{\mu}\phi^*_{\mu}\}\langle\phi|\text{exp}\{-H\epsilon\}^M|\phi\rangle,
 \end{equation}
-We now insert completeness relations between each $\text{exp}\{-H\epsilon\}$, such that we get
+and insert completeness relations between each $\text{exp}\{-H\epsilon\}$, such that we get
 \begin{equation}
+\label{eq:path_integral_mid_calculation}
      Z = \int \prod_{\mu, k}\frac{d\phi_{\mu}^k d\phi^{k*}_{\mu}}{2\pi i}\text{exp}\{-\sum_{\mu k}\phi_{\mu}^k\phi^{k*}_{\mu}\}\prod_{k=1}^Mf(\phi^k, \phi^{k-1})
 \end{equation}
 with
@@ -149,7 +154,7 @@ which simplifies to
 \begin{equation}
     f(\phi, \phi') = \text{exp}\{-H[\phi^*,\phi']\epsilon +\sum_{\mu}\phi_{\mu}^*\phi_{\mu}'\},
 \end{equation}
-which when inserted into REFERENCE gives
+which when inserted into \autoref{eq:path_integral_mid_calculation} gives
 \begin{equation}
     Z = \int \prod_{\mu, k}\frac{d\phi_{\mu}^k d\phi^{k*}_{\mu}}{2\pi i}\text{exp}\left\{-\epsilon\sum_{\mu k}\phi^{k*}_{\mu}\frac{\phi_{\mu}^k-\phi_{\mu}^{k-1}}{\epsilon}-\epsilon\sum_{k}H[\phi^{k*}, \phi^{k-1}]\right\}.
 \end{equation}
@@ -158,8 +163,8 @@ Expressing the sum $\epsilon\sum_{k}$ as $\int d\tau$ and $\partial_\tau\phi = \
 \label{eq:partition_function_coherent}
     Z = \int \prod_{\mu, k}\frac{d\phi_{\mu}^k d\phi^{k*}_{\mu}}{2\pi i}\text{exp}\left\{-\int d\tau\sum_{\mu}\phi^{*}_{\mu}\partial_\tau\phi_{\mu}-H[\phi^*, \phi]\right\}.
 \end{equation}
-It's worth explicitly noting that since we in the starting expression in \autoref{eq:partition_function_coherent_start} for the partition function take the trace, we have the periodicity condition $\phi(\tau = \beta) = \phi(\tau = 0)$
-\section{Schwinger Bosons}
+% It's worth explicitly noting that since we in the starting expression in \autoref{eq:partition_function_coherent_start} for the partition function take the trace, we have the periodicity condition $\phi(\tau = \beta) = \phi(\tau = 0)$
+\section{Schwinger Bosons}\label{sec:schwinger_bosons}
 
 The Scwinger boson representation of the spin operators is a different way of representing the spin operators as bosonic creation and annihilation operators than Holstein-Primakoff. It introduces two bosonic operators $b_\uparrow$ and $b_\downarrow$ per site, however the expression is quite simple. With the Schwinger boson representation
 
@@ -179,8 +184,8 @@ satisfies the spin commutation relations, as such...
 \end{align}
 
 With the constraint $N = b^\dagger_\alpha b_\alpha = 2S$ it can also be proven that $S_\alpha^2 = S(S+1)$, which concludes our requirements for spin operators.
-
-When combining the path integral formulation developed in REFERENCE with the Schwinger Boson representation, one modifies the partition function presented in \autoref{eq:partition_function_coherent} by adding a $\delta$ function as such
+\subsection{Path Integral Formulation for Schwinger Bosons}
+When combining the path integral formulation with the Schwinger Boson representation, one modifies the partition function presented in \autoref{eq:partition_function_coherent} by adding a $\delta$ function as such
 
 \begin{equation}
 \label{eq:partition_function_coherent_schwinger}
@@ -426,37 +431,37 @@ in the action. Notice how this assumed that $\bm{\mathcal{J}}$ was real. By anal
 % \end{equation}
 % for $H_K = H_z + H_+ + H_-$.
 
-\subsection{Diagonalisation/Eigenvalue Techniques}
+% \subsection{Diagonalisation/Eigenvalue Techniques}
 
-Suppose you have a $2n\times 2n$ matrix $\Lambda$ of the form
-\begin{equation}
-    \Lambda = \begin{pmatrix} A & B \\ -B & -A \end{pmatrix},
-\end{equation}
-where $A$ and $B$ are $n\times n$ matrices. By introducing the unitary transformation
-\begin{equation}
-    T :=\frac{1}{\sqrt{2}}\begin{pmatrix} I & I \\ I & -I \end{pmatrix} = T^\dagger = T^{-1},
-\end{equation}
-we may define the different matrices $N, X$ and $Y$ as such
-\begin{equation}
-    N := T\Lambda T = \begin{pmatrix}
-        0 & A-B \\
-        A+B & 0
-    \end{pmatrix} =
-    \begin{pmatrix}
-        0 & X\\
-        Y & 0
-    \end{pmatrix}.
-\end{equation}
-As N is constructed from a unitary transformation from $\Lambda$, $N$ and $\Lambda$ share the same eigenvalues. By applying the unitary transformation $I_-$ on $N$ we see that the eigenvalues come in $\pm$ pairs since
-\begin{equation}
-    I_-NI_- = -N,
-\end{equation}
-and so $N$ shares eigenvalues with $-N$. We may also write down 2 coupled equations for the general eigenvector $(\bm{u}^T,\bm{v}^T)^T$
-\begin{equation}
-    X\bm{v} = \lambda \bm{u}\quad\text{and}\quad Y\bm{u} = \lambda \bm{v},
-\end{equation}
-which when inserted into one another yields
-\begin{equation}
-    XY\bm{\bm{u}} = \lambda^2\bm{u}\quad\text{and}\quad YX\bm{v} = \lambda^2\bm{v}.
-\end{equation}
-It is then sufficient to find the eigenvalues $\lambda^2$ of the $n\times n$ matrices $(A-B)(A+B)$ or $(A+B)(A-B)$ in order to find the eigenvalues $\pm \lambda$ for the $2n\times 2n$ matrix $\Lambda$
+% Suppose you have a $2n\times 2n$ matrix $\Lambda$ of the form
+% \begin{equation}
+%     \Lambda = \begin{pmatrix} A & B \\ -B & -A \end{pmatrix},
+% \end{equation}
+% where $A$ and $B$ are $n\times n$ matrices. By introducing the unitary transformation
+% \begin{equation}
+%     T :=\frac{1}{\sqrt{2}}\begin{pmatrix} I & I \\ I & -I \end{pmatrix} = T^\dagger = T^{-1},
+% \end{equation}
+% we may define the different matrices $N, X$ and $Y$ as such
+% \begin{equation}
+%     N := T\Lambda T = \begin{pmatrix}
+%         0 & A-B \\
+%         A+B & 0
+%     \end{pmatrix} =
+%     \begin{pmatrix}
+%         0 & X\\
+%         Y & 0
+%     \end{pmatrix}.
+% \end{equation}
+% As N is constructed from a unitary transformation from $\Lambda$, $N$ and $\Lambda$ share the same eigenvalues. By applying the unitary transformation $I_-$ on $N$ we see that the eigenvalues come in $\pm$ pairs since
+% \begin{equation}
+%     I_-NI_- = -N,
+% \end{equation}
+% and so $N$ shares eigenvalues with $-N$. We may also write down 2 coupled equations for the general eigenvector $(\bm{u}^T,\bm{v}^T)^T$
+% \begin{equation}
+%     X\bm{v} = \lambda \bm{u}\quad\text{and}\quad Y\bm{u} = \lambda \bm{v},
+% \end{equation}
+% which when inserted into one another yields
+% \begin{equation}
+%     XY\bm{\bm{u}} = \lambda^2\bm{u}\quad\text{and}\quad YX\bm{v} = \lambda^2\bm{v}.
+% \end{equation}
+% It is then sufficient to find the eigenvalues $\lambda^2$ of the $n\times n$ matrices $(A-B)(A+B)$ or $(A+B)(A-B)$ in order to find the eigenvalues $\pm \lambda$ for the $2n\times 2n$ matrix $\Lambda$
