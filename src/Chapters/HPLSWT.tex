@@ -80,7 +80,7 @@ Here we have defined $c_0 := \cos(\theta_0),\;s_0 := \sin(\theta_0)$. We restric
 As both terms are always greater than or equal to 0, and the right term is only 0 at $\theta = \theta_0$, we have shown that $\varepsilon(\theta) - \varepsilon(\theta_0) > 0$ for all $\theta\neq\theta_0$, and thus that $\theta_0$ is the global minima of the classical energy. 
 % This proof only real assumption is that $s_0 = \sin(\theta_0)$ is larger than 0, so if determine $\eta$ from a different $\theta'$ with $\sin(\theta')>0$, $\theta'$ will still be the global minima. Notice how $n=4$, gives $\eta = 0$ and thus no nearest-neighbour Heisenberg interaction.
 
-\section{LSWT Holstein Primakoff}
+\section{Holstein Primakoff Transformation}
 
 For each site $j$ we define a local coordinate system rotated in such a way that the classical spin configuration is pointed in the $z$-direction in the local coordinate system. In other words, the vector $\bm{\tilde{S}}_j = R_{\hat{y}}^{-1} (j\theta)\bm{S}_j$ classically points in the $z$-direction. For any function $f(\bm{S}_j,\bm{S}_{j+n})$ that solely depends on the relative direction between the spins $\bm{S}_j$ we have
 \begin{equation}
@@ -168,7 +168,7 @@ as described in the Preliminaries. Equivalently we could have written it as
     H = \frac{1}{2}\sum_{q}\bm{\alpha}_q^\dagger \Lambda(q) \bm{\alpha}_q,
 \end{equation}
 summing over the whole Brillouin zone, with an extra factor of $1/2$ to account for overcounting.
-\subsection{Magnon eigenvalues relations}
+\section{Magnon Eigenvalue Relation}
 Now we introduce a $n$ spin unit cell, by relabeling
 \begin{equation}
     j = rn+\mu,
@@ -278,7 +278,7 @@ which means that $I_-\Lambda(q)$ and $I_-\tilde\Lambda(q)$ have the same eigenva
     \omega_m(q)=\tilde\omega(q+Q_m).
 \end{equation}
 
-\subsection{Magnon Spectrum}
+\section{Magnon Spectrum}
 
 Inserting the spin magnon operators relations in \autoref{eq:spin_to_magnon_HP_specific}  into the Hamiltonian in \autoref{eq:H_ready_to_insert_HP}, we get the following Hamiltonian
 \begin{equation}
@@ -363,342 +363,45 @@ where we have, using the definitions of $K_r$ in \autoref{eq:def_coeff_KL}, $A(k
 % \end{aligned}
 % \end{equation}
 
-\subsection{One Magnon Diagonalisation Transformation}
+\section{Chirality}
 
-In this section we drop the label $k$, implicitly evaluating all expressions at a given $k$. We find an expression for the transformation matrix $T_1$ in the one-magnon diagonalisation problem. As described in the preliminaries, $T_1^{-1}$ is a matrix whose columns are the eigenvectors of $I_-\Lambda_1$. We may then write
+The total spin chirality is given by
 \begin{equation}
-    T_1^{-1} = \begin{pmatrix}
-        u & \overline{u}\\
-        v & \overline{v}
-    \end{pmatrix},
+    \chi = \sum_j\chi_j = \sum_j\bm{S}_j\cdot\bm{S}_{j+1}\times\bm{S}_{j+2}.
 \end{equation}
-where the Bogoliubov coefficients $u,v,\overline{u},\overline{v}$ are real, since $\Lambda_1$ is real, and thus follow the constraints
+In appendix \ref{sec:diag_appendix}, we compute the expectation value
 \begin{equation}
-    u^2-v^2 = 1,\quad\overline{u}^2-\overline{v}^2 = -1.
+\label{eq:chirality_expectation_value}
+    \langle\chi\rangle_m(q) = \langle m,q|\chi|m,q\rangle,
 \end{equation}
-We have the two eigenvalue equations
+where $|m,q\rangle = b^\dagger_{m,q}|0\rangle$, such that $\langle\chi\rangle_m(q)$ represents the chirality of the magnon mode $m$ at momentum $q$. We find that the expectation value in
+\autoref{eq:chirality_expectation_value} follows the relation
 \begin{equation}
-    I_-\Lambda_1\begin{pmatrix}
-        u\\
-        v
-    \end{pmatrix} = \omega\begin{pmatrix}
-        u\\
-        v
-    \end{pmatrix},\qquad
-    I_-\Lambda_1\begin{pmatrix}
-        \overline{u}\\
-        \overline{v}
-    \end{pmatrix} = -\omega\begin{pmatrix}
-        \overline{u}\\
-        \overline{v}
-    \end{pmatrix},
-\end{equation}
-which gives us the four equations
-\begin{equation}
-\begin{aligned}
-\label{eq:eigenvalue_equation_u_v}
-    \varepsilon u &= (Au+Bv),\qquad
-    \varepsilon v = -(Bu+Av),\\
-    \varepsilon\overline{v} &= (A\overline{v}+B\overline{u}),\qquad
-    \varepsilon \overline{u} = -(B\overline{v}+A\overline{u}),
-\end{aligned}
-\end{equation}
-where we have defined $\varepsilon(k) = \omega(k)/S$. It is clear that $\overline{u} = v$ and $\overline{v} = u$, meaning we may write
-\begin{equation}
-    T_1^{-1} = \begin{pmatrix}
-        u & v\\
-        v & u
-    \end{pmatrix}.
-\end{equation}
-% In order to enforce the constraint $u^2-v^2 = 1$, we parametrize the Bogoliubov coefficients using hyperbolic functions as such
-% \begin{equation}
-%     u := \cosh(\eta),\quad v:=\sinh(\eta).
-% \end{equation}
-% Inserting this parametrization into the eigenvalue equations in \autoref{eq:eigenvalue_equation_u_v} yields the textbook relations
-% \begin{equation}
-% \begin{aligned}
-%     \tanh(2\eta) &= -B/A,\\
-%     u(k)&=\sqrt{\frac{A(k)+\varepsilon(k)}{2\varepsilon(k)}},\\
-%     v(k)&=-\frac{B(k)}{|B(k)|}\sqrt{\frac{A(k)-\varepsilon(k)}{2\varepsilon(k)}}.
-% \end{aligned}
-% \end{equation}
-
-% \begin{equation}
-% \begin{aligned}
-%     A+B\tanh(\eta) &= -B\frac{1}{\tanh(\eta)}-A,\\
-%     \frac{2\tanh(\eta)}{1+\tanh(\eta)^2} &= -B/A,\\[2mm]
-%     \tanh(2\eta) &= -B/A.
-% \end{aligned}
-% \end{equation}
-% Further algebra yields
-% \begin{equation}
-% \begin{aligned}
-%     u(k)&=\sqrt{\frac{A(k)+\varepsilon(k)}{2\varepsilon(k)}},\\
-%     v(k)&=-\frac{B(k)}{|B(k)|}\sqrt{\frac{A(k)-\varepsilon(k)}{2\varepsilon(k)}}.
-% \end{aligned}
-% \end{equation}
-
-\subsection{Diagonalised Magnon Modes}
-
-We have the following relation $\bm{\beta}_q = T(q)\bm{\alpha}_q$ betweeen the diagonalised $\beta$ magnon vector $\bm{\beta}_q$ and the original HP $\alpha$ magnon vector. We wish to find an expression for $T$ such that we may express the $\beta$-bosonic operators in terms of the original $\alpha$-operators. We now note that the $T$ matrix is a transformation chosen such that $T(q)I_-\Lambda(q)T^{-1}(q)$ becomes diagonal. Thus we know that the different columns should be the eigenvectors of
-\begin{equation}
-    I_- \Lambda(q) = I_- W^\dagger(q)\tilde\Lambda(q) W(q) = W^\dagger(q) I_-\tilde\Lambda(q)W(q),
-\end{equation}
-such that we may express the columns as $W^\dagger(q)\bm{\lambda}_q$, when $\bm{\lambda}_q$ is an eigenvector of $I_-\tilde\Lambda(q)$. As $\tilde\Lambda(q)$ follows the relation in \autoref{eq:relation_between_tilde_lambda_and_one_magnon_lambda} to $\Lambda_1$, the eigenvectors $\bm\lambda_q$ directly follow from the one-magnon problem of diagonalising $I_-\Lambda_1(k)$. Thus $\bm{\lambda}_q$ are the defolded eigenvectors of the matrix $I_-\Lambda_1(q+Q_m)$, and we may write
-\begin{equation}
-\label{eq:T_inverse_as_unitary_with_bogolibov}
-    T^{-1} = W(q)^\dagger V(q),
-\end{equation}
-with the matrix $V$ and its inverse given by
-\begin{equation}
-    V(q) = \begin{pmatrix}
-        V_{11}(q) & V_{12}(q)\\
-        V_{21}(q) & V_{22}(q)
-    \end{pmatrix}
+    \langle\chi\rangle_m(q) = c(q+Q_m),
 \end{equation}
 where
 \begin{equation}
-\begin{aligned}
-    V_{11} &= \text{diag}_m(u(q+Q_m)),\qquad
-    V_{21} = \text{diag}_m(v(q+Q_m)),\\
-    V_{12} &= \text{diag}_m(\overline{u}(q+Q_m)),\qquad
-    V_{22} = \text{diag}_m(\overline{v}(q+Q_m)).
-\end{aligned}
+    c(k) = 2S^2\bigg[\big(\cos(2\theta)+\cos(\theta)\big)\sin(ka)-\cos(\theta)\sin(2ka)\bigg].
 \end{equation}
-Using that the Bogolibov coefficients are real, we find that the inverse of $V$ is
-\begin{equation}
-    V^{-1}(q) = \begin{pmatrix}
-        V_{11}(q) & -V_{21}(q)\\
-        -V_{12}(q) & V_{22}(q)
-    \end{pmatrix}.
-\end{equation}
-We write the new diagonalised boson operators $b_{m}(q)$ in terms of the old boson operators
-\begin{equation}
-    \begin{aligned}
-        b_{q.m} &= [\bm{\beta}_q]_m\\
-        &= \sum_{\mu=0}^{2n-1}\sum_{\nu=0}^{2n-1}\bigg[
-        [V^{-1}(q)]_{m\mu}[W(q)]_{\mu\nu}\bm{\alpha}_{\nu,q}
-        \bigg]\\
-        &=\sum_{\mu=0}^{n-1}\sum_{\nu=0}^{n-1}\bigg[
-        [V_{11}(q)]_{m\mu}[U(q)]_{\mu\nu}a_{\nu}(q)-
-        [V_{21}(q)]_{m\mu}[U(q)]_{\mu\nu}a_{\nu}^\dagger(-q)
-        \bigg]\\
-        &=\sum_{\mu=0}^{n-1}\bigg[
-        u(q+Q_m)[U(q)]_{m\mu}a_{\mu}(q)-
-        v(q+Q_m)[U(q)]_{m\mu}a_{\mu}^\dagger(-q)
-        \bigg],
-    \end{aligned}
-\end{equation}
-such that the adjoint follows the relation
-\begin{equation}
-\begin{aligned}
-        b_{q,m}^\dagger &=\sum_{\mu=0}^{n-1}\bigg[
-        u(-q-Q_m)[U(-q)]_{-m\mu}a_{\mu}^\dagger(q)-
-        v(-q-Q_m)[U(-q)]_{-m\mu}a_{\mu}(-q)
-        \bigg],\\
-        &=\sum_{\mu=0}^{n-1}\bigg[
-        \overline{v}(-q-Q_m)[U(-q)]_{-m\mu}a_{\mu}^\dagger(q)-
-        \overline{u}(-q-Q_m)[U(-q)]_{-m\mu}a_{\mu}(-q)
-        \bigg],\\
-        &=\sum_{\mu=0}^{n-1}\sum_{\nu=0}^{n-1}\bigg[
-        [V_{22}(-q)]_{(n-m)\mu}[U(-q)]_{\mu\nu}a_{\nu}^\dagger(q)-
-        [V_{12}(-q)]_{(n-m)\mu}[U(-q)]_{\mu\nu}a_{\nu}^\dagger(-q)
-        \bigg]\\
-        &= \sum_{\mu=0}^{2n-1}\sum_{\nu=0}^{2n-1}\bigg[
-        [V^{-1}(-q)]_{(2n-m)\mu}[W(-q)]_{\mu\nu}\bm{\alpha}_{\nu,-q}
-        \bigg]\\
-        &=[\bm{\beta}_{-q}]_{2n-m}
-\end{aligned}
-\end{equation}
-where we used that $U(q)_{m\mu}^* = U(-q)_{-m\mu}$ from it's definition, the Bogolibov coefficients are even in $k$, since $\Lambda_1(k)$ is even in $k$, $\overline{u}(k) = v(k)$ and $\overline{v}(k) = u(k)$. The index $(n-m)$ refers to the 0'th entry if $m = 0$ and the $(n-m)$'th entry if $m\neq0$. Similarily, the index $(2n-m)$ refers to the $n$'th entry if $m = 0$ and the $(2n-m)$'th entry if $m\neq0$. We have therefore shown that the vector $\bm{\beta}(q)$ has the following structure
-\begin{equation}
-\label{eq:ordering_of_the_beta_bosons}
-    \bm{\beta}(q) = \left(b_0(q),\;b_1(q)\dots b_{n-1}(q),\;b^\dagger_{0}(-q),\;b_{n-1}^\dagger(-q),\;b_{n-2}^\dagger(-q)\dots b_{1}^\dagger(-q)\right)^T
-\end{equation}
+\begin{table}[htbp]
+    \centering
+    \renewcommand{\arraystretch}{1.6}
+    \begin{tabular}{c c l}
+        \hline\hline
+        $n$ & $\theta$ & $c(k)$ \\
+        \hline
+        3 & $2\pi/3$ & $S^2\big[\sin(2ka) - 2\sin(ka)\big]$ \\
+        4 & $\pi/2$  & $-2S^2\sin(ka)$ \\
+        5 & $2\pi/5$ & $-S^2\Big[\sin(ka) + \frac{\sqrt{5}-1}{2}\sin(2ka)\Big]$ \\
+        6 & $\pi/3$  & $-S^2\sin(2ka)$ \\
+        7 & $2\pi/7$ & $2S^2\Big[\big(\cos\tfrac{4\pi}{7}+\cos\tfrac{2\pi}{7}\big)\sin(ka) - \cos\tfrac{2\pi}{7}\sin(2ka)\Big]$ \\
+        8 & $\pi/4$  & $\sqrt{2}\,S^2\big[\sin(ka) - \sin(2ka)\big]$ \\
+        \hline\hline
+    \end{tabular}
+    \caption{$c(k)$ for $\theta = 2\pi/n$.}
+    \label{tab:ck}
+\end{table}
 
-\subsection{Chirality}
-
-We wish to investigate the chirality of the different diagonalised modes. This may be done in a similar manner as the diagonalisation of the Hamiltonian. We start with the expression
-\begin{equation}
-    \chi = \sum_j\chi_j,
-\end{equation}
-with
-\begin{equation}
-    \chi_j = \bm{S}_j\cdot(\bm{S}_{j+1}\times\bm{S}_{j+2}),
-\end{equation}
-which we may express using the rotated spin frames and the Holstein Primakoff transformation, express to second order in operators, and then go to reciprocal space using the full fourier transformation, such that we get
-\begin{equation}
-    \chi = \frac{1}{2}\sum_k \bm{\alpha}_k^\dagger \chi_1(k) \bm{\alpha}_k.
-\end{equation}
-We may then express the momentum $k$ using the relation in \autoref{eq:connection_between_brillouin_zones}, such that we may write
-\begin{equation}
-    \chi = \frac{1}{2}\sum_{q}\sum_{m = 0}^{n-1}(a^\dagger_{q+Q_m},a_{-q-Q_m})\chi_1(q+Q_m)(a_{q+Q_m},a^\dagger_{-q-Q_m})^T,
-\end{equation}
-which we may write as
-\begin{equation}
-    \chi = \frac{1}{2}\sum_{q}\bm{\alpha}_{q}^\dagger W_{g}^\dagger\tilde\chi(q) W_q\bm{\alpha}_q,
-\end{equation}
-where we have
-\begin{equation}
-    \tilde\chi = \begin{pmatrix}
-        \tilde{\chi}_{11}(q) & \tilde{\chi}_{12}(q)\\
-        \tilde{\chi}_{21}(q) & \tilde{\chi}_{22}(q)
-    \end{pmatrix},
-\end{equation}
-where we have defined the matrices $\tilde \chi_{ij}(q) = \text{diag}_m({\chi_1}_{ij}(q+Q_m))$. We now wish to express the chirality in terms of the new diagonalised magnon modes $\bm{\beta}_q = T\bm{\alpha}_q$, leaving us with
-\begin{equation}
-    \chi = \frac{1}{2}\sum_{q}\bm{\beta}_{q}^\dagger(T^{-1})^\dagger(q)W_{g}^\dagger\tilde\chi(q) W_qT^{-1}(q)\bm{\beta}_q.
-\end{equation}
-Inserting the relation between the matrix $T(q)$ and $V(q)$ in \autoref{eq:T_inverse_as_unitary_with_bogolibov}, we may then write the chirality as
-\begin{equation}
-    \chi = \frac{1}{2}\sum_{q}\bm{\beta}_{q}^\dagger V^\dagger(q)\tilde\chi(q) V(q)\bm{\beta}_q.
-\end{equation}
-The expectation value of the chirality at one mode
-\begin{equation}
-    \langle\chi\rangle_m(q) = \langle 0|b_{m}(q)\chi b_m^\dagger (q)|0\rangle.
-\end{equation}
-may therefore simply be found by
-\begin{equation}
-    \langle\chi\rangle_m(q) = \frac{\big[V^\dagger(q)\tilde\chi(q)V(q)\big]_{mm}+\big[V^\dagger(-q)\tilde\chi(-q)V(-q)]_{2n-m,2n-m}}{2} + \langle 0|\chi|0\rangle.
-\end{equation}
-In order to find the expectation value of the chirality, we start by expressing $\chi_j$ in terms of the local spin frames
-\begin{equation}
-\begin{aligned}
-    \chi_j &= \bm{S}_j\cdot(\bm{S}_{j+1}\times\bm{S}_{j+2})\\
-    &=\tilde{\bm{S}}_j\cdot(R(\theta)\tilde{\bm{S}}_{j+1})\times(R(2\theta)\tilde{\bm{S}}_{j+2})\\
-    &=\tilde{\bm{S}}_j\cdot R(\theta)\{\tilde{\bm{S}}_{j+1}\times (R(\theta)\tilde{\bm{S}}_{j+2})\}.
-\end{aligned}
-\end{equation}
-We first calculate
-\begin{equation}
-    \tilde{\bm{S}}_{j+1}\times (R(\theta)\tilde{\bm{S}}_{j+2}),
-\end{equation}
-which written in terms of components become
-\begin{equation}
-    \begin{pmatrix}
-        \cos(\theta)\tilde{S}_{j+1}^y\tilde{S}_{j+2}^z-\sin(\theta)\tilde{S}_{j+1}^y\tilde{S}_{j+2}^x-\tilde{S}_{j+1}^z\tilde{S}_{j+2}^y\\
-        \cos(\theta)[\tilde{S}_{j+1}^z\tilde{S}_{j+2}^x-\tilde{S}_{j+1}^x\tilde{S}_{j+2}^z]+\sin(\theta)[\tilde{S}_{j+1}^z\tilde{S}_{j+2}^z+\tilde{S}_{j+1}^x\tilde{S}_{j+2}^x]\\
-        \tilde{S}_{j+1}^x\tilde{S}_{j+2}^y-\cos(\theta)\tilde{S}_{j+1}^y\tilde{S}_{j+2}^x-\sin(\theta)\tilde{S}_{j+1}^y\tilde{S}_{j+2}^z.
-    \end{pmatrix}
-\end{equation}
-Inserting this into the full expression, and taking the last scalar product yields
-\begin{equation}
-\begin{aligned}
-    \chi_j &=\bigg\{\cos^2(\theta)\tilde{S}_{j}^x\tilde{S}_{j+1}^y\tilde{S}_{j+2}^z
-    -\cos(\theta)\sin(\theta)\tilde{S}_{j}^x\tilde{S}_{j+1}^y\tilde{S}_{j+2}^x
-    -\cos(\theta)\tilde{S}_{j}^x\tilde{S}_{j+1}^z\tilde{S}_{j+2}^y\\
-    &+\sin(\theta)\tilde{S}_{j}^x\tilde{S}_{j+1}^x\tilde{S}_{j+2}^y
-    -\sin(\theta)\cos(\theta)\tilde{S}_{j}^x\tilde{S}_{j+1}^y\tilde{S}_{j+2}^x
-    -\sin^2(\theta)\tilde{S}_{j}^x\tilde{S}_{j+1}^y\tilde{S}_{j+2}^z\\
-    &+\cos(\theta)\tilde{S}_{j}^y\tilde{S}_{j+1}^z\tilde{S}_{j+2}^x
-    -\cos(\theta)\tilde{S}_{j}^y\tilde{S}_{j+1}^x\tilde{S}_{j+2}^z
-    +\sin(\theta)\tilde{S}_{j}^y\tilde{S}_{j+1}^z\tilde{S}_{j+2}^z
-    +\sin(\theta)\tilde{S}_{j}^y\tilde{S}_{j+1}^x\tilde{S}_{j+2}^x\\
-    &-\sin(\theta)\cos(\theta)\tilde{S}_{j}^z\tilde{S}_{j+1}^y\tilde{S}_{j+2}^z
-    +\sin^2(\theta)\tilde{S}_{j}^z\tilde{S}_{j+1}^y\tilde{S}_{j+2}^x
-    +\sin(\theta)\tilde{S}_{j}^z\tilde{S}_{j+1}^z\tilde{S}_{j+2}^y\\
-    &+\cos(\theta)\tilde{S}_{j}^z\tilde{S}_{j+1}^x\tilde{S}_{j+2}^y
-    -\cos^2(\theta)\tilde{S}_{j}^z\tilde{S}_{j+1}^y\tilde{S}_{j+2}^x
-    -\cos(\theta)\sin(\theta)\tilde{S}_{j}^z\tilde{S}_{j+1}^y\tilde{S}_{j+2}^z\bigg\}.
-\end{aligned}
-\end{equation}
-As every turn has exactly one $y$ spin component, which is linear in creation/annihilation operators, we may to second order in creation/annihilation operators set $\tilde{S}_{n}^z \to S$, as any higher order contributions will give terms of order 3 or higher in the bosonic operators. Terms having no $z$ component will be third order in the bosonic operators, and their effect may be neglected. The effects of terms having two $z$-spin operators may also be neglected, as they are linear in in creation/annihilation operators, meaning that they don't contribute to the expectation value of vacuum or one mode. All in all, this simplifies to
-\begin{equation}
-\begin{aligned}
-    \chi_j &=S\bigg\{
-    \cos^2(\theta)\tilde{S}_{j}^x\tilde{S}_{j+1}^y
-    -\cos(\theta)\tilde{S}_{j}^x\tilde{S}_{j+2}^y
-    -\sin^2(\theta)\tilde{S}_{j}^x\tilde{S}_{j+1}^y
-    +\cos(\theta)\tilde{S}_{j}^y\tilde{S}_{j+2}^x\\
-    &-\cos(\theta)\tilde{S}_{j}^y\tilde{S}_{j+1}^x
-    +\sin^2(\theta)\tilde{S}_{j+1}^y\tilde{S}_{j+2}^x
-    +\cos(\theta)\tilde{S}_{j+1}^x\tilde{S}_{j+2}^y
-    -\cos^2(\theta)\tilde{S}_{j+1}^y\tilde{S}_{j+2}^x\bigg\}.
-\end{aligned}
-\end{equation}
-As we sum over all $\chi_j$, we only need to consider the relative lattice sites between operators. That means that $\tilde{S}_{j+1}^i\tilde{S}_{j+2}^j$ have the same effect as terms of type $\tilde{S}_{j}^i\tilde{S}_{j+1}^j$. We may thus collect these together, leaving us with
-\begin{equation}
-\begin{aligned}
-    \sum_j\chi_j &=S\sum_j\bigg\{
-    (\cos^2(\theta)+\cos(\theta)-\sin^2(\theta))\tilde{S}_{j}^x\tilde{S}_{j+1}^y
-    -\cos(\theta)\tilde{S}_{j}^x\tilde{S}_{j+2}^y\\
-    &+\cos(\theta)\tilde{S}_{j}^y\tilde{S}_{j+2}^x
-    +(\sin^2(\theta)-\cos^2(\theta)-\cos(\theta))\tilde{S}_{j+1}^y\tilde{S}_{j+2}^x\bigg\}\\
-    &=S\sum_j\sum_{i=1}^{2}\bigg\{
-    K_i[\tilde{S}_{j}^x\tilde{S}_{j+i}^y-\tilde{S}_{j+i}^y\tilde{S}_{j+i}^x]\bigg\},
-\end{aligned}
-\end{equation}
-with
-\begin{equation}
-    K_1 = \cos(2\theta)+\cos(\theta),\quad K_2 = -\cos(\theta).
-\end{equation}
-We now insert the HP expression in \autoref{eq:HP_around_z_local_spin_frame} into the expression
-\begin{equation}
-    \tilde{S}_{j}^x\tilde{S}_{j+i}^y-\tilde{S}_{j}^y\tilde{S}_{j+i}^x,
-\end{equation}
-leaving us with
-\begin{equation}
-\begin{aligned}
-    \tilde{S}_{j}^x\tilde{S}_{j+i}^y-\tilde{S}_{j}^y\tilde{S}_{j+i}^x &= \frac{S}{2i}\left[(a_j^\dagger+a_j)(a_{j+i}-a_{j+i}^\dagger)-(a_i-a_i^\dagger)(a_{j+i}^\dagger+a_{j+i})\right]\\
-    &=-iS(a_j^\dagger a_{j+i}-a_{j+i}^\dagger a_{j}).
-\end{aligned}
-\end{equation}
-Going to reciprocal space we get
-\begin{equation}
-    \sum_{\chi_j}\{a_{j}^\dagger a_{j+n}-a_{j+n}^\dagger a_{j}\} = \sum_{k}\tilde{a}_k^\dagger \tilde{a}_k\left(e^{ikna}-e^{ikna}\right),
-\end{equation}
-such that
-\begin{equation}
-\label{eq:chirality_in_terms_of_full_fourier_transform}
-    \sum_{j}\chi_j = 2S^2\sum_{k}\tilde{a}_k^\dagger\tilde{a}_k\left[K_1\sin(ka)+K_2\sin(2ka)\right].
-\end{equation}
-If we split the $k$ summation into two halves, we are left with
-\begin{equation}
-    \chi = \frac{1}{2}\sum_kc(k)\tilde{a}_k^\dagger\tilde{a}_k -\frac{1}{2}\sum_kc(k)\tilde{a}_{-k}\tilde{a}_{-k}^\dagger-\frac{1}{2}\sum_kc(k),
-\end{equation}
-with
-\begin{equation}
-    c(k) := 2S^2[K_1\sin(ka)+K_2\sin(2ka)].
-\end{equation}
-As $c(k)$ is odd in $k$, the last sum vanishes leaving us with
-\begin{equation}
-    \chi = \frac{1}{2}\sum_{k}\bm{\alpha}_k^\dagger\chi_1(k)\bm{\alpha}_k,
-\end{equation}
-where
-\begin{equation}
-    \chi_1(k) := \begin{pmatrix}
-        c(k) & 0\\
-        0 & -c(k)
-    \end{pmatrix}.
-\end{equation}
-We first compute the particle part of the chirality expectation value
-\begin{equation}
-\begin{aligned}
-    [V^\dagger(q)\tilde{\chi}(q)V(q)]_{mm} &= \sum_{\mu,\nu=0}^{2n-1}V(q)_{m\mu}\tilde{\chi}(q)_{\mu\nu}V(q)_{\nu m}\\
-    &=\sum_{\mu=0}^{2n-1}V(q)_{m\mu}\tilde{\chi}(q)_{\mu\mu}V(q)_{\mu m}\\
-    &=u^2(q+Q_m)c(q+Q_m)-v^2(q+Q_m)c(q+Q_m)\\[2mm]
-    &=c(q+Q_m),
-\end{aligned}
-\end{equation}
-and then the hole part
-\begin{equation}
-\begin{aligned}
-    [V^\dagger(-q)\tilde{\chi}(-q)V(-q)]_{2n-m,2n-m} &=\sum_{\mu=0}^{2n-1}V(-q)_{2n-m,\mu}\tilde{\chi}(-q)_{\mu\mu}V(-q)_{\mu,2n-m}\\
-    &=v^2(-q-Q_m)c(-q-Q_m)-u^2(-q-Q_m)c(-q-Q_m)\\[2mm]
-    &=c(q+Q_m),
-\end{aligned}
-\end{equation}
-which come out identical, such that
-\begin{equation}
-    \langle\chi\rangle_m(q) = c(q+Q_m). 
-\end{equation}
-
-\subsection{Expectation Value for General Operator}
-
-This procedure works for any operator $A$ that is a combination of spin operators summed over the lattice, such that we have the following relation
-\begin{equation}
-    \langle A\rangle_m(q) = \frac{\big[V^\dagger\tilde A(q)V(q)\big]_{mm}+\big[V^\dagger(-q)\tilde A(-q)V(-q)]_{2n-m,2n-m}}{2} + \langle 0|\chi|0\rangle.
-\end{equation}
 
 \section{Discussion}
 
@@ -708,35 +411,47 @@ In \autoref{fig:magnon_spectrum_n6} we see the magnon spectrum, using two differ
     \centering
     \begin{subfigure}[b]{0.45\textwidth}
         \centering
-        \includesvg[width=\textwidth]{Figures/magnon_modes_magnetic_signed_6}
+        \includesvg[width=\textwidth]{Figures/n6/magnon_modes_signed_gamma0.3.svg}
     \end{subfigure}
     \hfill
     \begin{subfigure}[b]{0.45\textwidth}
         \centering
-        \includesvg[width=\textwidth]{Figures/magnon_modes_magnetic_unsigned_6}
+        \includesvg[width=\textwidth]{Figures/n6/magnon_modes_unsigned_gamma0.3.svg}
     \end{subfigure}
     \begin{subfigure}[b]{0.45\textwidth}
         \centering
-        \includesvg[width=\textwidth]{Figures/magnon_modes_signed_6}
+        \includesvg[width=\textwidth]{Figures/n6/magnon_modes_magnetic_signed_gamma0.3.svg}
         \caption{Magnon spectrum with the labeling $\omega_m(q) = \tilde\omega(q+\text{sgn}(q)Q_m)$}
         \label{fig:n6_signed}
     \end{subfigure}
     \hfill
     \begin{subfigure}[b]{0.45\textwidth}
         \centering
-        \includesvg[width=\textwidth]{Figures/magnon_modes_unsigned_6}
+        \includesvg[width=\textwidth]{Figures/n6/magnon_modes_magnetic_unsigned_gamma0.3.svg}
         \caption{Magnon spectrum with the labeling $\omega_m(q) = \tilde\omega(q+Q_m)$}
         \label{fig:n6_unsigned}
     \end{subfigure}
-    \caption{Magnon spectrum calculated for a $n=6$ spin unit cell, with $\gamma = 1$. The top panels show the magnon spectrum in the first magnetic Brillouin zone. The bottom panels shows $\tilde\omega(k)$ over the $n=6$ first Brillouin zones in such a way that the colors of the dispersion relation coincide with the different magnon modes in the top panels.}
+    \caption{Magnon spectrum calculated for a $n=6$ spin unit cell, with $\gamma = 0.3$. The top panels show the magnon spectrum in the first magnetic Brillouin zone. The bottom panels shows $\tilde\omega(k)$ over the $n=6$ first Brillouin zones in such a way that the colors of the dispersion relation coincide with the different magnon modes in the top panels.}
     \label{fig:magnon_spectrum_n6}
 \end{figure}
 
-\begin{figure}
+\begin{figure}[b!]
     \centering
-    \includesvg[width=0.5\linewidth]{Figures/magnon_modes_chirality_6}
-    \caption{Chirality}
-    \label{fig:chirality_n6}
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includesvg[width=\textwidth]{Figures/n6/magnon_modes_chirality_gamma0.3.svg}
+        \caption{n = 6}
+        \label{fig:chirality_n6}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includesvg[width=\textwidth]{Figures/n4/magnon_modes_chirality_gamma0.3.svg}
+        \caption{n = 4}
+        \label{fig:chirality_n4}
+    \end{subfigure}
+    \caption{Magnon spectrum plotted with chirality.}
+    \label{fig:chirality}
 \end{figure}
 
 % We may therefore see that the theory is the same as for the simplified case if we let $J$ in the original theory be replaced by $K_2$, and $K_1$ replace $-D$. We also have the new $J_1$ coupling for the $\tilde{S}^y_i\tilde{S}^y_{j+1}$ term.

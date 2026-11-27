@@ -180,40 +180,36 @@ satisfies the spin commutation relations, as such...
     &= \frac{1}{4}\sigma^a_{\alpha\beta}\sigma^b_{\alpha'\beta'}\left(b_\alpha^\dagger[b_\beta, b_{\alpha'}^\dagger b_{\beta'}] + [b_\alpha^\dagger, b_{\alpha'}^\dagger b_{\beta'}]b_\beta\right)\\
     &= \frac{1}{4}\sigma^a_{\alpha\beta}\sigma^b_{\alpha'\beta'}\left(b_\alpha^\dagger \delta_{\beta\alpha'}b_{\beta'} - b_{\alpha'}^\dagger\delta_{\alpha\beta'}b_\beta\right)\\
     &= \frac{1}{4}\left(\sigma^a\sigma^b-\sigma^b\sigma^a\right)_{\alpha\beta}b_\alpha^\dagger b_\beta\\
-    &= \frac{i}{2}\epsilon_{abc}S^c
+    &= \frac{i}{2}\epsilon_{abc}S^c.
 \end{align}
-
 With the constraint $N = b^\dagger_\alpha b_\alpha = 2S$ it can also be proven that $S_\alpha^2 = S(S+1)$, which concludes our requirements for spin operators.
 \subsection{Path Integral Formulation for Schwinger Bosons}
 When combining the path integral formulation with the Schwinger Boson representation, one modifies the partition function presented in \autoref{eq:partition_function_coherent} by adding a $\delta$ function as such
 
 \begin{equation}
 \label{eq:partition_function_coherent_schwinger}
-    Z = \int \prod_{i\alpha, k}\frac{d\phi_{i\alpha}^k d\phi^{k*}_{i\alpha}}{2\pi i}\delta(b^\dagger_{i\alpha} b_{i\alpha}-2S)\text{exp}\left\{-\int d\tau\sum_{i\alpha}\phi^{*}_{i\alpha}\partial_\tau\phi_{i\alpha}-H[\phi^*, \phi]\right\}.
+    Z = \int \prod_{i\alpha, k}\frac{dz_{i\alpha}^k dz^{k*}_{i\alpha}}{2\pi i}\delta(|z_{i\alpha}|^2-2S)\text{exp}\left\{-\int d\tau\sum_{i\alpha}z^{*}_{i\alpha}\partial_\tau z_{i\alpha}-H[z^*,z]\right\}.
 \end{equation}
-
-As one now has turned the bosonic operators $b_{i\alpha}$ to fields $\phi_{i\alpha}$, it is now convenient to parametrise the fields using Euler Angles $\{\theta,\psi,\phi'\}$, as this gives a clear classical physical interpretation of the spins. Defining
+As one now has turned the bosonic operators $b_{i\alpha}$ to complex number fields $z_{i\alpha}$, it is now convenient to parametrise the fields using Euler Angles $\{\theta,\psi,\phi\}$, as this gives a clear classical physical interpretation of the spins. Defining
 \begin{align}
-    \phi_\uparrow &= \sqrt{2S}\:\text{exp}\{i(\psi-\phi')/2\}\cos(\theta/2),\\
-    \phi_\downarrow &= \sqrt{2S}\:\text{exp}\{i(\psi+\phi')/2\}\sin(\theta/2)
+    z_\uparrow &= \sqrt{2S}\:\text{exp}\{i(\psi-\phi)/2\}\cos(\theta/2),\\
+    z_\downarrow &= \sqrt{2S}\:\text{exp}\{i(\psi+\phi)/2\}\sin(\theta/2)
 \end{align}
 enforces the constraint and the spin vector becomes
 \begin{equation}
     \label{eq:spin-vector}
     \bm{S_i} = \frac{1}{2} b_{i\alpha}^\dagger \bm{\sigma}_{\alpha\beta} b_{i\alpha}
-        = S(\sin\theta_i \cos\phi_i', \sin\theta_i \sin\phi_i', \cos\theta_i)^T = S\bm{M}_i
+        = S(\sin\theta_i \cos\phi_i, \sin\theta_i \sin\phi_i, \cos\theta_i)^T = S\bm{M}_i
 \end{equation}
-Notice how $S_i^2 = S^2$ now, not $S(S+1)$, which shows how the coherent state path integral has turned our theory semi-classical.
-
-From \autoref{eq:partition_function_coherent_schwinger} we may identify the Berry phase expression
+Notice how $S_i^2 = S^2$ now, not $S(S+1)$, which shows how the coherent state path integral has turned our theory semi-classical. From \autoref{eq:partition_function_coherent_schwinger} we may identify the Berry phase expression
 \begin{equation}
     \label{eq: Berry Phase Coherent Boson}
-    \sum_{i}\int d\tau\phi_{i\alpha}^*\partial_\tau\phi_{i\alpha},
+    \sum_{i}\int d\tau z_{i\alpha}^*\partial_\tau z_{i\alpha},
 \end{equation}
 and we want to express it with the new Euler Angles, and then later with the unit vectors $\bm{M}_i$. We see that
 \begin{equation}
-    \partial_\tau\phi_{\alpha} = \frac{i}{2}(\partial_\tau\psi\:\mp\:\partial_\tau\phi')
-    \phi_{\alpha}+\sqrt{2S}\:\text{exp}\{i(\psi-\phi')/2\}\frac{\partial_\tau\theta}{2}
+    \partial_\tau z_{\alpha} = \frac{i}{2}(\partial_\tau\psi\:\mp\:\partial_\tau\phi)
+    z_{\alpha}+\sqrt{2S}\:\text{exp}\{i(\psi\mp\phi)/2\}\frac{\partial_\tau\theta}{2}
     \left\{\begin{array}{c}
     -\sin(\theta/2)\\
     \cos(\theta/2)
@@ -221,21 +217,18 @@ and we want to express it with the new Euler Angles, and then later with the uni
 \end{equation}
 where the upper part is for $\alpha = \uparrow$, and the lower part is for $\alpha = \downarrow$. From this we see that
 \begin{align}
-    \phi_\alpha^*\partial_\tau\phi_\alpha &= \frac{i}{2}\partial_\tau\psi b^\dagger_\alpha b_\alpha -\frac{i}{2}\partial_\tau\phi'[b^\dagger_\uparrow b_\uparrow - b^\dagger_\downarrow b_\downarrow]\\
-    &=iS\partial_\tau\psi -iS\partial_\tau\phi'\cos(\theta).
+    z_\alpha^*\partial_\tau z_\alpha &= \frac{i}{2}\partial_\tau\psi|z_\alpha|^2 -\frac{i}{2}\partial_\tau\phi[|z_\uparrow|^2 - |z_\downarrow|^2]\\
+    &=iS\partial_\tau\psi -iS\partial_\tau\phi\cos(\theta).
 \end{align}
-When inserted into the Berry phase expression in \autoref{eq: Berry Phase Coherent Boson} we get a total derivative, which may be neglected, thus leaving us with
+When inserted into the Berry phase expression in \autoref{eq: Berry Phase Coherent Boson} we get a total derivative, which may be neglected, thus leaving us with the Berry phase term
 \begin{equation}
     \label{eq: Berry phase coherent Boson Euler Angles}
-    -iS\sum_{i}\int d\tau\partial_\tau\phi_i'\cos(\theta_i).
+    -iS\sum_{i}\int d\tau\partial_\tau\phi_i\cos(\theta_i).
 \end{equation}
-
 We now introduce a new coordinate $u$, which can be thought of as "turning" off/on the original parameter. There are many ways we could have done this, but we define
-
 \begin{equation}
-    \bm{M}_i(u = 1, \tau) = \bm{M}_i(\tau)\quad\text{and}\quad\bm{M}_i(u = 0, \tau) = (1,0,0)^T
+    \bm{M}_i(u = 1, \tau) = \bm{M}_i(\tau)\quad\text{and}\quad\bm{M}_i(u = 0, \tau) = (1,0,0)^T.
 \end{equation}
-
 In other words, when $u = 0$, $\bm{M}_i$ does not depend on $\tau$ at all, and when $u = 1$, $\bm{M}_i$ is equal to it's original value one integrates the partition function over. As stated before we have the periodicity condition $\phi(\tau=\beta) = \phi(\tau = 0)$, which implies $\bm{M}(u,\beta) = \bm{M}(u,0)$. This means that we may look on the pre-image of the $\bm{M}$ map as the disk with $u$ representing the radius extending from $0$ to $1$, and $\tau$ represent the polar angle with $\beta \sim 2\pi$. Since $\partial_\tau \bm{M}_i(u = 0, \tau) = 0$ we know that $\partial_\tau \phi_i(u = 0, \tau) = 0$, which enables us to write the first term as a total derivative
 \begin{align}
     \int d\tau \cos\theta_i\partial_\tau\phi_i &= \int d\tau du\partial_u(\cos\theta_i\partial_\tau\phi_i)\\

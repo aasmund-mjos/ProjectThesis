@@ -1,0 +1,124 @@
+In this section we derive a field theory for an arbitrary number of spin sites.
+\section{Hamiltonian}
+We start with the Hamiltonian (\autoref{eq:Hamiltonian_frustrated})
+\begin{equation}
+    H = \sum_{j}\left\{
+    J_1\bm{S}_j\cdot\bm{S}_{j+1}
+    +J_2\bm{S}_j\cdot\bm{S}_{j+2}-
+    \bm{D}\cdot(\bm{S}_j\times\bm{S}_{j+1})
+    \right\},
+\end{equation}
+for a general unit cell consisting of $n$ spins. Writing the Hamiltonian in terms of local spin frames we get
+\begin{equation}
+    H = \sum_{j}\left\{
+    J_1\tilde{\bm{S}}_j\cdot R_{\hat{y}}(\theta)\tilde{\bm{S}}_{j+1}
+    +J_2\tilde{\bm{S}}_j\cdot R_{\hat{y}}(2\theta)\tilde{\bm{S}}_{j+2}-
+    \bm{D}\cdot(\tilde{\bm{S}}_j\times R_{\hat{y}}(\theta)\tilde{\bm{S}}_{j+1})
+    \right\}.
+\end{equation}
+\section{Coherent State Path Integral Representation}
+Starting from the Schwinger boson coherent state path integral representation for the partition function, we promote the local spin frames to fields instead of promoting the lab frame spins to fields. We therefore get the fields
+\begin{equation}
+        \tilde{\bm{S}}_i=S\bm{M}_i:= S(\sin\theta_i \cos\phi_i, \sin\theta_i \sin\phi_i, \cos\theta_i)^T,
+\end{equation}
+in terms of polar and azimuthal angles. We parametrise the field vector $\bm{M}_i$ as
+\begin{equation}
+    \bm{M}_i = (\pi_i^1, \pi_i^2,\sigma_i),    
+\end{equation}
+such that
+\begin{equation}
+\label{eq:trig_def_pi_fields}
+    \pi_i^1 = \sin\theta_i \cos\phi_i,\qquad\pi_i^2 = \sin\theta_i \sin\phi_i
+\end{equation}
+\subsection{Berry Phase Parametrisation}
+We start with the expression for the Berry Phase (\autoref{eq: Berry phase coherent Boson Euler Angles})
+\begin{equation}
+    -iS\sum_{i}\int d\tau\partial_\tau\phi_i\cos(\theta_i),
+\end{equation}
+and add derivative in $\tau$, which doesn't contribute to the action, leaving us with
+\begin{equation}
+\label{eq:berry_phase_added_total_derivative}
+    iS\sum_{i}\int d\tau\partial_\tau\phi_i(1-\cos(\theta_i)).
+\end{equation}
+We see that we may express
+\begin{equation}
+    \pi_i^1\partial_\tau\pi_i^2-\pi_i^2\partial_\tau\pi_i^1,
+\end{equation}
+as
+\begin{equation}
+    \sin^2\theta_i\partial_\tau\phi_i,
+\end{equation}
+using the trigonometric definitions of $\pi_i^1$ and $\pi_i^2$ in \autoref{eq:trig_def_pi_fields}. Using $1-\cos(\theta) = \sin^2(\theta)/(1+\cos(\theta))$, we see that the Berry phase term in \autoref{eq:berry_phase_added_total_derivative} may be expressed as
+\begin{equation}
+    iS\sum_i\int d\tau\frac{\pi_i^1\partial_\tau\pi_i^2-\pi_i^2\partial_\tau\pi_i^1}{1+\sigma_i}.
+\end{equation}
+\subsection{Hamiltonian Parametrisation}
+The Heisenberg terms $\bm{M}_j\cdot R_{\hat{y}}(\theta_n)\bm{M}_{j+n}$ written in terms of the $\pi$ and $\sigma$ fields are
+\begin{equation}
+    \cos(n\theta)[\pi_j^1\pi_{j+n}^1+\sigma_j\sigma_{j+n}]+\sin(n\theta)[\pi_j^1\sigma_{j+n}-\sigma_j\pi_{j+n}^1] + \pi_{j}^2\pi_{j+n}^2.
+\end{equation}
+The DMI terms $\bm{D}\cdot \bm{M}_{j}\times (R_{\hat{y}}(\theta)\bm{M}_{j+1})$ written in terms of the $\pi$ and $\sigma$ fields are
+\begin{equation}
+    \cos(\theta)[\sigma_j\pi_{j+1}^1-\pi_j^1\sigma_{j+1}]+\sin(\theta)[\sigma_j\sigma_{j+1}+\pi_j^1\pi_{j+1}^1].
+\end{equation}
+\section{Nonlinear $\sigma$ Model}
+We integrate out the constraints
+\begin{equation}
+    \delta(\bm{M}_j^2-1),
+\end{equation}
+in the standard NL$\sigma$M procedure, such that $\sigma_j\to\sqrt{1-\bm{\pi}_j^2}$. We are then left with the effective action
+\begin{equation}
+    S[\bm{\pi}] = S_B[\bm{\pi}]+\int d\tau H[\bm{\pi}],
+\end{equation}
+where the Berry Phase term is
+\begin{equation}
+    S_B[\bm{\pi}] = \frac{iS}{2}\sum_i\int d\tau\pi_i^1\partial_\tau\pi_i^2-\pi_i^2\partial_\tau\pi_i^1+\mathcal{O}(\pi^4),
+\end{equation}
+and the Hamiltonian is
+\begin{equation}
+\begin{aligned}
+    H[\bm{\pi}] &= S^2\sum_j\bigg\{
+    J_1\left[
+    \cos(\theta)[\pi_j^1\pi_{j+1}^1+1-\frac{\bm{\pi}_j^2+\bm{\pi}_{j+1}^2}{2}]+\sin(\theta)[\pi_j^1-\pi_{j+1}^1] + \pi_{j}^2\pi_{j+1}^2
+    \right]\\
+    &+J_2\left[
+    \cos(2\theta)[\pi_j^1\pi_{j+2}^1+1-\frac{\bm{\pi}_j^2+\bm{\pi}_{j+2}^2}{2}]+\sin(2\theta)[\pi_j^1-\pi_{j+2}^1] + \pi_{j}^2\pi_{j+2}^2
+    \right]\\
+    &-D\left[
+    \cos(\theta)[\pi_{j+1}^1-\pi_j^1]+\sin(\theta)[1-\frac{\bm{\pi}_j^2+\bm{\pi}_{j+1}^2}{2}+\pi_j^1\pi_{j+1}^1]
+    \right]
+    \bigg\}+\mathcal{O}(\pi^3).
+\end{aligned}
+\end{equation}
+For the Hamiltonian term $H[\bm{\pi}]$, as we sum over all lattice sites $j$ the linear terms cancel leaving us with
+\begin{equation}
+    H[\bm{\pi}] =S^2\sum_{j}\bigg\{J_2\tilde{\varepsilon}+\sum_{p=1}^{2}\{K_p\pi_j^1\pi_{j+p}^1+J_p\pi_j^2\pi_{j+p}^2\}-\tilde{\varepsilon}J_2\bm{\pi}_j^2\bigg\},
+\end{equation}
+with
+\begin{equation}
+    K_1 := J_1\cos(\theta)-D\sin(\theta),\qquad K_2 = J_2\cos(2\theta).
+\end{equation}
+\section{Gradient Expansion of the Action}
+\subsection{Hamiltonian}
+We now change to sum over magnetic unit cells $r$ and spin sites in the magnetic unit cell $\mu$, such that
+\begin{equation}
+    j = rn+\mu,\qquad\sum_j = \sum_r\sum_{\mu=0}^{n-1},
+\end{equation}
+and we relabel
+\begin{equation}
+    \bm{\pi}_{rn+\mu}\to\bm{\pi}_{r,\mu} = \bm{\pi}_\mu(x).
+\end{equation}
+We do a second order spatial Taylor expansion of the fields as such
+\begin{equation}
+    \bm{\pi}_{r+1,\mu} = \bm{\pi}_\mu(x+na)\approx\bm{\pi}_\mu(x)+na\partial_x\bm{\pi}_\mu(x)+\frac{n^2a^2}{2}\partial_x^2\bm{\pi}_\mu(x)
+\end{equation}
+on the terms in the Hamiltonian coupling two unit cells. We then take the continuum limit $\sum_r\to\int\frac{dx}{na}$, leaving us with
+\begin{equation}
+\begin{aligned}
+    H[\bm{\pi}] &=S^2\int\frac{dx}{na}\bigg\{nJ_2\tilde{\varepsilon}+\sum_{\mu=0}^{n-1}\left\{\sum_{p=1}^{2}\{K_p\pi_\mu^1\pi_{\mu+p}^1+J_p\pi_\mu^2\pi_{\mu+p}^2\}-\tilde{\varepsilon}J_2\bm{\pi}_{\mu}^2\right\}\\
+    &+K_2\pi_{n-2}^1\mathcal{D}\pi_{0}^1+J_2\pi_{n-2}^2\mathcal{D}\pi_{0}^2+K_2\pi_{n-1}^1\mathcal{D}\pi_{1}^1+J_2\pi_{n-1}^2\mathcal{D}\pi_{1}^2\\
+    &+K_1\pi_{n-1}^1\mathcal{D}\pi_{0}^1+J_1\pi_{n-1}^2\mathcal{D}\pi_{0}^2
+    \bigg\},
+\end{aligned}
+\end{equation}
+where we have defined the differential operator $\mathcal{D} := na\partial_x+\frac{n^2a^2}{2}\partial_x^2$
