@@ -108,31 +108,28 @@ with
     K_1 := J_1\cos(\theta)-D\sin(\theta),\qquad K_2 = J_2\cos(2\theta).
 \end{equation}
 \section{Gradient Expansion of the Action}
-We now change to sum over magnetic unit cells $r$ and spin sites in the magnetic unit cell $\mu$, such that
+We go to the continuum limit such that
 \begin{equation}
-    j = rn+\mu,\qquad\sum_j = \sum_r\sum_{\mu=0}^{n-1},
+    \bm{\pi}_{j+p}\to\bm{\pi}_{j+p}(ja+pa),
 \end{equation}
-and we relabel
-\begin{equation}
-    \bm{\pi}_{rn+\mu}\to\bm{\pi}_{r,\mu} = \bm{\pi}_\mu(x).
-\end{equation}
+and $\pi^i_{nr+\mu}(x)=\pi^i_{\mu}(x)$, such that we have $n$ fields for each $i\in(1,2)$.
 \subsection{Hamiltonian}
-We do a second order spatial Taylor expansion of the fields as such
+We then do a Taylor expansion as such
 \begin{equation}
-    \bm{\pi}_{r+1,\mu} = \bm{\pi}_\mu(x+na)\approx\bm{\pi}_\mu(x)+na\partial_x\bm{\pi}_\mu(x)+\frac{n^2a^2}{2}\partial_x^2\bm{\pi}_\mu(x)
+    \bm{\pi}_{j+p}(x+pa) = \text{exp}\{pa\partial_x\}\bm{\pi}_{j+p}(x) :=\mathcal{D}_p\bm{\pi}_{j+p}(x),
 \end{equation}
-on the terms in the Hamiltonian coupling two unit cells. We then take the continuum limit $\sum_r\to\int\frac{dx}{na}$, leaving us with
+for the $\pi_{j+p}^i$ fields in the $K_p\pi_{j}^{1}\pi_{j+p}^{1}$ and $J_p \pi_{j}^{2}\pi_{j+p}^{2}$ interaction terms. We divide the sum over spin sites $j$ into a sum over unit cells $r$ and spin sites in a unit cell $\mu$ as such
 \begin{equation}
-\begin{aligned}
-    H[\bm{\pi}] &=S^2\int\frac{dx}{na}\bigg\{nJ_2\tilde{\varepsilon}+\sum_{\mu=0}^{n-1}\left\{\sum_{p=1}^{2}\{K_p\pi_\mu^1\pi_{\mu+p}^1+J_p\pi_\mu^2\pi_{\mu+p}^2\}-\tilde{\varepsilon}J_2\bm{\pi}_{\mu}^2\right\}\\
-    &+K_2\pi_{n-2}^1\mathcal{D}\pi_{0}^1+J_2\pi_{n-2}^2\mathcal{D}\pi_{0}^2+K_2\pi_{n-1}^1\mathcal{D}\pi_{1}^1+J_2\pi_{n-1}^2\mathcal{D}\pi_{1}^2\\
-    &+K_1\pi_{n-1}^1\mathcal{D}\pi_{0}^1+J_1\pi_{n-1}^2\mathcal{D}\pi_{0}^2
-    \bigg\},
-\end{aligned}
+    \sum_{j} = \sum_{r}\sum_{\mu = 0}^{n-1}.
 \end{equation}
-where we have defined the differential operator $\mathcal{D} := na\partial_x+\frac{n^2a^2}{2}\partial_x^2$, and $\pi_{\nu}^i := \pi_{\nu-n}^i$ if $\nu\ge n$. We see that there is no massive canting field to integrate out.
+In the continuum limit $\sum_r\to\int\frac{dx}{na}$, leaving us with
+\begin{equation}
+    H[\bm{\pi}] =S^2\int\frac{dx}{na}\bigg\{nJ_2\tilde{\varepsilon}+\sum_{\mu=0}^{n-1}\left\{\sum_{p=1}^{2}\{K_p\pi_\mu^1\mathcal{D}_p\pi_{\mu+p}^1+J_p\pi_\mu^2\mathcal{D}_p\pi_{\mu+p}^2\}-\tilde{\varepsilon}J_2\bm{\pi}_{\mu}^2\right\}
+    \bigg\}.
+\end{equation}
+Here $\pi_{\nu}^i := \pi_{\nu-n}^i$ if $\nu\ge n$.
 \subsection{Berry Phase}
-Taking the continuum limit, and entering the relabeling of the fields in the Berry Phase term leaves us with
+Taking the continuum limit leaves us with the berry phase term
 \begin{equation}
     S_B[\bm{\pi}] = \frac{iS}{2na}\int dxd\tau\sum_{\mu=0}^{n-1}\{\pi_\mu^1\partial_\tau\pi_\mu^2-\pi_\mu^2\partial_\tau\pi_\mu^1\}.
 \end{equation}
@@ -144,25 +141,69 @@ Performing a Wick Rotation $\tau\to it$ which turns the exponent $-S_\text{eff}\
 with the Lagrangian density
 \begin{equation}
 \begin{aligned}
+\label{eq:lagrangian_density_general_n}
     \mathcal{L}[\bm{\pi}]&=-\frac{S}{2na}\sum_{\mu=0}^{n-1}\{\pi_\mu^1\partial_t\pi_\mu^2-\pi_\mu^2\partial_t\pi_\mu^1\}\\
-    &-\frac{S^2}{na}\bigg\{nJ_2\tilde{\varepsilon}+\sum_{\mu=0}^{n-1}\left\{\sum_{p=1}^{2}\{K_p\pi_\mu^1\pi_{\mu+p}^1+J_p\pi_\mu^2\pi_{\mu+p}^2\}-\tilde{\varepsilon}J_2\bm{\pi}_{\mu}^2\right\}\\
-    &+K_2\pi_{n-2}^1\mathcal{D}\pi_{0}^1+J_2\pi_{n-2}^2\mathcal{D}\pi_{0}^2+K_2\pi_{n-1}^1\mathcal{D}\pi_{1}^1+J_2\pi_{n-1}^2\mathcal{D}\pi_{1}^2\\
-    &+K_1\pi_{n-1}^1\mathcal{D}\pi_{0}^1+J_1\pi_{n-1}^2\mathcal{D}\pi_{0}^2
+    &-\frac{S^2}{na}\bigg\{nJ_2\tilde{\varepsilon}+\sum_{\mu=0}^{n-1}\left\{\sum_{p=1}^{2}\{K_p\pi_\mu^1\mathcal{D}_p\pi_{\mu+p}^1+J_p\pi_\mu^2\mathcal{D}_p\pi_{\mu+p}^2\}-\tilde{\varepsilon}J_2\bm{\pi}_{\mu}^2\right\}
     \bigg\}
 \end{aligned}
 \end{equation}
-\section{Equations of motion}
-Employing the principle of least action leaves us with the equations of motions for a field $\psi$
+\section{Reciprocal space to the unit cell lattice}
+We introduce the Fourier transform over the unit cell
 \begin{equation}
-    \frac{\partial\mathcal{L}}{\partial\psi}-
-    \partial_t\frac{\partial\mathcal{L}}{\partial(\partial_t\psi)}-
-    \partial_x\frac{\partial\mathcal{L}}{\partial(\partial_x\psi)}+
-    \partial_x^2\frac{\partial\mathcal{L}}{\partial(\partial_x^2\psi)} = 0.
+\label{eq:FT_unit_cell}
+    \tilde\pi^i_m = \frac{1}{\sqrt{n}}\sum_{\mu=0}^{n-1}\text{exp}\{-i\theta m\mu\}\pi_{\mu}^i :=\sum_{\mu = 0}^{n-1}\tilde U_{m\mu}\pi^i_\mu,
 \end{equation}
-The equations of motion for $\nu\notin\{n-2,n-1,0,1\}$ are
+It is clear that $\tilde{U}$ is a unitary matrix, such that we have the inverse relation
+\begin{equation}
+\label{eq:FT_inverse_unit_cell}
+    \pi_\mu^i = \sum_{m = 0}\tilde{U}_{\mu m}^*\tilde{\pi}^i_m = \frac{1}{\sqrt{n}}\sum_{m=0}^{n-1}\text{exp}\{i\theta m\mu\}\tilde\pi^i_m,
+\end{equation}
+as the right hand side in \autoref{eq:FT_inverse_unit_cell} when we insert \autoref{eq:FT_unit_cell} comes out to
+\begin{equation}
+    \frac{1}{n}\sum_{\nu = 0}^{n-1}\pi_\nu^i\sum_{m=0}^{n-1}\text{exp}\{i\theta m(\mu-\nu)\}=\sum_{\nu = 0}^{n-1}\pi_\nu^i\delta_{\mu\nu} = \pi_\mu^i.
+\end{equation}
+It is clear that $\tilde\pi_m^{i*} = \tilde{\pi}_{-m}^i$, and that $\tilde{\pi}_{n+m}^i = \tilde{\pi}_{n}$ as $\text{exp}\{i\theta\mu n\} = 1$ for all $\mu\in \mathbb{Z}$. We see that
 \begin{equation}
 \begin{aligned}
-    \partial_t\pi_\nu^2 &= 2\tilde{\varepsilon}SJ_2\pi_\nu^1-S\sum_{p=1}^{2}K_p(\pi_{\nu+p}^1+\pi_{\nu-p}^1)\\
-    \partial_t\pi_\nu^1 &= -2\tilde{\varepsilon}SJ_2\pi_\nu^2+S\sum_{p=1}^{2}J_p(\pi_{\nu+p}^2+\pi_{\nu-p}^2)
+    \sum_{\mu = 0}^{n-1}\pi^i_\mu\mathcal{D}\pi^j_{\mu+p} &=
+    \sum_{m=0}^{n-1}\sum_{m'=0}^{n-1}\frac{1}{n}\sum_{\mu = 0}^{n-1}\tilde{\pi}_{m'}^i\mathcal{D}\tilde{\pi}_{m}^j\text{exp}\{i\theta\mu(m+m')\}\text{exp}\{i\theta pm\}\\
+    &=\sum_{m=0}^{n-1}\sum_{m'=0}^{n-1}\tilde{\pi}_{m'}^i\mathcal{D}\tilde{\pi}_m^{j}\delta_{m,-m'}\text{exp}\{i\theta pm\}\\
+    &=\sum_{m=0}^{n-1}\tilde{\pi}_{m}^{i*}\mathcal{D}\tilde{\pi}_m^{j}\text{exp}\{i\theta pm\},
 \end{aligned}
 \end{equation}
+for any differential operator $\mathcal{D}$. Inserting this into the Lagrangian density in \autoref{eq:lagrangian_density_general_n} yields
+\begin{equation}
+    \mathcal{L}[\bm{\tilde\pi}] = -\frac{S}{na}\sum_{m=0}^{n-1}\left\{\bm{\tilde\pi}_m^\dagger M_m\bm{\tilde\pi}_m\right\} -\frac{S^2\tilde{\varepsilon} J_2}{a},
+\end{equation}
+with the matrix
+\begin{equation}
+    M_m = \begin{pmatrix}
+        -S\tilde{\varepsilon}J_2+S\sum_{p=1}^{2}K_p\mathcal{D}_p\text{exp}\{i\theta pm\} & \frac{1}{2}\partial_t\\
+        -\frac{1}{2}\partial_t & -S\tilde{\varepsilon}J_2+S\sum_{p=1}^{2}J_p\mathcal{D}_p\text{exp}\{i\theta pm\}
+    \end{pmatrix}.
+\end{equation}
+Entering a plane-wave $\bm{\tilde\pi}\propto\text{exp}\{iq-\omega t\}$ yields
+\begin{equation}
+    M_m = \begin{pmatrix}
+        -S\tilde{\varepsilon}J_2+S\sum_{p=1}^{2}K_p\mathcal{D}_p\text{exp}\{i\theta pm\} & \frac{1}{2}\partial_t\\
+        -\frac{1}{2}\partial_t & -S\tilde{\varepsilon}J_2+S\sum_{p=1}^{2}J_p\mathcal{D}_p\text{exp}\{i\theta pm\}
+    \end{pmatrix}.
+\end{equation}
+
+
+
+% \section{Equations of motion}
+% Employing the principle of least action leaves us with the equations of motions for a field $\psi$
+% \begin{equation}
+%     \frac{\partial\mathcal{L}}{\partial\psi}-
+%     \partial_t\frac{\partial\mathcal{L}}{\partial(\partial_t\psi)}-
+%     \partial_x\frac{\partial\mathcal{L}}{\partial(\partial_x\psi)}+
+%     \partial_x^2\frac{\partial\mathcal{L}}{\partial(\partial_x^2\psi)} = 0.
+% \end{equation}
+% The equations of motion for $\nu\notin\{n-2,n-1,0,1\}$ are
+% \begin{equation}
+% \begin{aligned}
+%     \partial_t\pi_\nu^2 &= 2\tilde{\varepsilon}SJ_2\pi_\nu^1-S\sum_{p=1}^{2}K_p(\pi_{\nu+p}^1+\pi_{\nu-p}^1)\\
+%     \partial_t\pi_\nu^1 &= -2\tilde{\varepsilon}SJ_2\pi_\nu^2+S\sum_{p=1}^{2}J_p(\pi_{\nu+p}^2+\pi_{\nu-p}^2)
+% \end{aligned}
+% \end{equation}
