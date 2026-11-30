@@ -1,3 +1,17 @@
+In this chapter, we give a brief introduction to some of the main techniques used in the later chapters of this project. This section assumes that the reader is known with the quantum mechanical framework second quantization.
+
+\section{Linear Spin-wave Theory and the Holstein Primakoff Transformation}
+
+Linear spin-wave theory (LSWT) models small excitations of magnetically ordered systems. The procedure starts by treating the excitations as small fluctuations around the classical ground state. The Holstein-Primakoff transformation
+\begin{equation}
+\begin{aligned}
+    S^+ &= \sqrt{2S-a^\dagger a}\;a\\
+    S^- &= a^\dagger\sqrt{2S-a^\dagger a}\\
+    S^z &= S-a^\dagger a
+\end{aligned}
+\end{equation}
+presented by Holstein and Primakoff in 1940~\cite{HolsteinPrimakoffTransformation} maps the spin operators to creation and annihilation operators for bosonic quasiparticles. These quasiparticles are called magnons, and are the quantized version of the energy fluctuations. It is here assumed that one aligns the coordinate system such that $\hat{z}$ is along the classical ground state. 
+
 \section{Diagonalization of a Quadratic Bosonic Hamiltonian}
 
 A general quadratic bosonic Hamiltonian $H$ may be written as:
@@ -76,8 +90,7 @@ Hence \autoref{eq:Omega} implies
     \label{eq:para-diag}
     T(I_- \Lambda) T^{-1} = I_- \Omega,
 \end{equation}
-which is diagnoal, and shows that by diagonalizing $I_- \Lambda$ we may obtain the energy spectrum of the
-Hamiltonian~\eqref{eq:Hq}. $T^{-1}$ is then a matrix whose columns are the eigenvectors of $I_-\Lambda$. Seperating the vectors and the matrices into positive spectrum parts, and negative spectrum parts we may write
+which is diagonal, and shows that by diagonalizing $I_- \Lambda$ we may obtain the energy spectrum of the Hamiltonian in \autoref{eq:Hq}. $T^{-1}$ is then a matrix whose columns are the eigenvectors of $I_-\Lambda$. Seperating the vectors and the matrices into positive spectrum parts, and negative spectrum parts we may write
 \begin{equation}
     T^{-1} = \begin{pmatrix}
         \bm{u}_1 & \bm{u}_2 & ... & \bm{u}_n & \overline{\bm{u}}_1 & \overline{\bm{u}}_2 & ... & \overline{\bm{u}}_n\\
