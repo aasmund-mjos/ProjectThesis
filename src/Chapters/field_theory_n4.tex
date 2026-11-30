@@ -23,12 +23,26 @@ with the Hamiltonian
 \end{equation}
 
 \subsection{Parametrisation}
-
-Starting from our system, described through the path integral field theory presented in the preliminaries, we wish to parametrise the four-spin unit cell $r$
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[>=stealth, line width=4pt]
+        \draw[->, black] (0,-0.5) -- (0,0.5);
+        \draw[->, red]   (1.1,0) -- (2.3,0);
+        \draw[->, black] (3.4,0.6) -- (3.4,-0.6);
+        \draw[->, red]   (5.7,0) -- (4.5,0);
+        \draw[->, black] (6.8,-0.5) -- (6.8,0.5);
+        \draw[->, red]   (7.9,0) -- (9.1,0);
+        \draw[->, black] (10.2,0.6) -- (10.2,-0.6);
+        \draw[->, red]   (12.5,0) -- (11.3,0);
+    \end{tikzpicture}
+    \caption[Coupled Antiferromagnets n4]{The spin lattice at classical ground state divided into 2 coupled antiferromagnetic sublattices, one black and one red.}
+    \label{fig:coupled-antiferromagnets-n-4}
+\end{figure}
+The spin chain may be viewed as two coupled antiferromagnetic subchains, as illustrated in \autoref{fig:coupled-antiferromagnets-n-4}. For the four-spin unit cell
 \begin{equation}
-    (\bm{S}_1, \bm{S}_2, \bm{S}_3, \bm{S}_3).
+    (\bm{S}_{1,r}, \bm{S}_{2,r}, \bm{S}_{3,r}, \bm{S}_{3,r}),
 \end{equation}
-We first try using new uniform and staggered combinations
+we parametrize the two sub-chains using the standard Néel and canting vectors \cite{PhysRevLett.106.107206} as such
 \begin{equation}
 \label{eq:def_new_comb_spins}
 \begin{aligned}
@@ -53,7 +67,7 @@ Wee see that imposing the constraints $|\bm{S}_{i,r}| = S$, together with the or
 \begin{equation}
     |\bm{N}_{\alpha,r}| = \sqrt{1-\bm{l}_{\alpha,r}^2}\;,
 \end{equation}
-which makes it natural to define
+which makes it natural to define the unit length vector
 \begin{equation}
     \bm{n}_{\alpha,r} = \frac{\bm{N}_{\alpha,r}}{\sqrt{1-\bm{l}_{\alpha,r}^2}}.
 \end{equation}

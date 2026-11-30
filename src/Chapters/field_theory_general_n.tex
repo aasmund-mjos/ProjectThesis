@@ -1,4 +1,4 @@
-In this section we derive a field theory for an arbitrary number of spin sites.
+In this section we derive a NL$\sigma$M for the odd-parity magnet. We expand the theory to quadratic order in fluctuations around the classical ground state, which reproduces the LSWT presented in the last section.
 \section{Hamiltonian}
 We start with the Hamiltonian (\autoref{eq:Hamiltonian_frustrated})
 \begin{equation}
@@ -17,7 +17,7 @@ for a general unit cell consisting of $n$ spins. Writing the Hamiltonian in term
     \right\}.
 \end{equation}
 \section{Coherent State Path Integral Representation}
-Starting from the Schwinger boson coherent state path integral representation for the partition function, we promote the local spin frames to fields instead of promoting the lab frame spins to fields. We therefore get the fields
+Starting from the Schwinger boson coherent state path integral representation, as presented in section \ref{sec:schwinger_bosons}, we promote the local spin frames to fields instead of promoting the lab frame spins to fields. We therefore get the fields
 \begin{equation}
         \tilde{\bm{S}}_i=S\bm{M}_i:= S(\sin\theta_i \cos\phi_i, \sin\theta_i \sin\phi_i, \cos\theta_i)^T,
 \end{equation}
@@ -28,14 +28,23 @@ in terms of polar and azimuthal angles. We parametrise the field vector $\bm{M}_
 such that
 \begin{equation}
 \label{eq:trig_def_pi_fields}
-    \pi_i^1 = \sin\theta_i \cos\phi_i,\qquad\pi_i^2 = \sin\theta_i \sin\phi_i
+    \pi_i^1 = \sin\theta_i \cos\phi_i,\qquad\pi_i^2 = \sin\theta_i \sin\phi_i.
 \end{equation}
+The partition function is then given by
+\begin{equation}
+    Z = \int \prod_{j}\Big\{d\bm{M}_i\;\delta(\bm{M}_i^2-1)\Big\}\;\text{exp}\{-S[\bm{M}]\},
+\end{equation}
+with
+\begin{equation}
+    S[\bm{M}] = S_B[\bm{M}]+\int d\tau H[\bm{M}].
+\end{equation}
+
 \subsection{Berry Phase Parametrisation}
 We start with the expression for the Berry Phase (\autoref{eq: Berry phase coherent Boson Euler Angles})
 \begin{equation}
     -iS\sum_{i}\int d\tau\partial_\tau\phi_i\cos(\theta_i),
 \end{equation}
-and add derivative in $\tau$, which doesn't contribute to the action, leaving us with
+and add a total derivative in $\tau$, which doesn't contribute to the action, leaving us with
 \begin{equation}
 \label{eq:berry_phase_added_total_derivative}
     iS\sum_{i}\int d\tau\partial_\tau\phi_i(1-\cos(\theta_i)).
@@ -50,7 +59,7 @@ as
 \end{equation}
 using the trigonometric definitions of $\pi_i^1$ and $\pi_i^2$ in \autoref{eq:trig_def_pi_fields}. Using $1-\cos(\theta) = \sin^2(\theta)/(1+\cos(\theta))$, we see that the Berry phase term in \autoref{eq:berry_phase_added_total_derivative} may be expressed as
 \begin{equation}
-    iS\sum_i\int d\tau\frac{\pi_i^1\partial_\tau\pi_i^2-\pi_i^2\partial_\tau\pi_i^1}{1+\sigma_i}.
+    S_B[\bm{M}] = iS\sum_i\int d\tau\frac{\pi_i^1\partial_\tau\pi_i^2-\pi_i^2\partial_\tau\pi_i^1}{1+\sigma_i}.
 \end{equation}
 \subsection{Hamiltonian Parametrisation}
 The Heisenberg terms $\bm{M}_j\cdot R_{\hat{y}}(\theta_n)\bm{M}_{j+n}$ written in terms of the $\pi$ and $\sigma$ fields are
@@ -99,7 +108,6 @@ with
     K_1 := J_1\cos(\theta)-D\sin(\theta),\qquad K_2 = J_2\cos(2\theta).
 \end{equation}
 \section{Gradient Expansion of the Action}
-\subsection{Hamiltonian}
 We now change to sum over magnetic unit cells $r$ and spin sites in the magnetic unit cell $\mu$, such that
 \begin{equation}
     j = rn+\mu,\qquad\sum_j = \sum_r\sum_{\mu=0}^{n-1},
@@ -108,6 +116,7 @@ and we relabel
 \begin{equation}
     \bm{\pi}_{rn+\mu}\to\bm{\pi}_{r,\mu} = \bm{\pi}_\mu(x).
 \end{equation}
+\subsection{Hamiltonian}
 We do a second order spatial Taylor expansion of the fields as such
 \begin{equation}
     \bm{\pi}_{r+1,\mu} = \bm{\pi}_\mu(x+na)\approx\bm{\pi}_\mu(x)+na\partial_x\bm{\pi}_\mu(x)+\frac{n^2a^2}{2}\partial_x^2\bm{\pi}_\mu(x)
@@ -121,4 +130,32 @@ on the terms in the Hamiltonian coupling two unit cells. We then take the contin
     \bigg\},
 \end{aligned}
 \end{equation}
-where we have defined the differential operator $\mathcal{D} := na\partial_x+\frac{n^2a^2}{2}\partial_x^2$
+where we have defined the differential operator $\mathcal{D} := na\partial_x+\frac{n^2a^2}{2}\partial_x^2$, and $\pi_{\nu}^i := \pi_{\nu-n}^i$ if $\nu\ge n$. We see that there is no massive canting field to integrate out.
+\subsection{Berry Phase}
+Taking the continuum limit, and entering the relabeling of the fields in the Berry Phase term leaves us with
+\begin{equation}
+    S_B[\bm{\pi}] = \frac{iS}{2na}\int dxd\tau\sum_{\mu=0}^{n-1}\{\pi_\mu^1\partial_\tau\pi_\mu^2-\pi_\mu^2\partial_\tau\pi_\mu^1\}.
+\end{equation}
+\section{Wick rotation}
+Performing a Wick Rotation $\tau\to it$ which turns the exponent $-S_\text{eff}\to iS_\text{eff}$, we see that terms with $n$ time derivatives aquire a factor of $-(-i)^n$ leaving us with
+\begin{equation}
+    S[\bm{\pi}] = \int dxdt\mathcal{L}[\bm{\pi}],
+\end{equation}
+with the Lagrangian density
+\begin{equation}
+\begin{aligned}
+    \mathcal{L}[\bm{\pi}]&=-\frac{S}{2na}\sum_{\mu=0}^{n-1}\{\pi_\mu^1\partial_t\pi_\mu^2-\pi_\mu^2\partial_t\pi_\mu^1\}\\
+    &-\frac{S^2}{na}\bigg\{nJ_2\tilde{\varepsilon}+\sum_{\mu=0}^{n-1}\left\{\sum_{p=1}^{2}\{K_p\pi_\mu^1\pi_{\mu+p}^1+J_p\pi_\mu^2\pi_{\mu+p}^2\}-\tilde{\varepsilon}J_2\bm{\pi}_{\mu}^2\right\}\\
+    &+K_2\pi_{n-2}^1\mathcal{D}\pi_{0}^1+J_2\pi_{n-2}^2\mathcal{D}\pi_{0}^2+K_2\pi_{n-1}^1\mathcal{D}\pi_{1}^1+J_2\pi_{n-1}^2\mathcal{D}\pi_{1}^2\\
+    &+K_1\pi_{n-1}^1\mathcal{D}\pi_{0}^1+J_1\pi_{n-1}^2\mathcal{D}\pi_{0}^2
+    \bigg\}
+\end{aligned}
+\end{equation}
+\section{Equations of motion}
+Employing the principle of least action leaves us with the equations of motions for a field $\psi$
+\begin{equation}
+    \frac{\partial\mathcal{L}}{\partial\psi}-
+    \partial_t\frac{\partial\mathcal{L}}{\partial(\partial_t\psi)}-
+    \partial_x\frac{\partial\mathcal{L}}{\partial(\partial_x\psi)}+
+    \partial_x^2\frac{\partial\mathcal{L}}{\partial(\partial_x^2\psi)} = 0.
+\end{equation}
