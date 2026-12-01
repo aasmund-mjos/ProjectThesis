@@ -186,30 +186,48 @@ with the matrix
 Entering a plane-wave $\bm{\tilde\pi}\propto\text{exp}\{iq-\omega t\}$ yields
 \begin{equation}
     M_m = \begin{pmatrix}
-        -S\tilde{\varepsilon}J_2+S\sum_{p=1}^{2}K_p\text{exp}\{ipk\} & -\frac{i\omega}{2}\\
-        \frac{i\omega}{2} & -S\tilde{\varepsilon}J_2+S\sum_{p=1}^{2}J_p\text{exp}\{ipk\}
+        -S\tilde{\varepsilon}J_2+S\sum_{p=1}^{2}K_p\text{exp}\{ipka\} & -\frac{i\omega}{2}\\
+        \frac{i\omega}{2} & -S\tilde{\varepsilon}J_2+S\sum_{p=1}^{2}J_p\text{exp}\{ipka\}
     \end{pmatrix},
 \end{equation}
-where $k = q+\theta m = q+Q_m$. Since the Lagrangian density in \autoref{eq:lagrangian_density_general_n} is real, we can split the sum in \autoref{eq:lagrangian_density_general_n_FT} into two, and take the hermitian conjugate of one leaving us with
+where $k = q+\theta m/a = q+Q_m$. Since the Lagrangian density in \autoref{eq:lagrangian_density_general_n} is real, we can split the sum in \autoref{eq:lagrangian_density_general_n_FT} into two, and take the hermitian conjugate of one leaving us with
 \begin{equation}
     \mathcal{L}[\bm{\tilde\pi}] = -\frac{S}{na}\sum_{m=0}^{n-1}\left\{\bm{\tilde\pi}_m^\dagger\frac{M_m+M_m^\dagger}{2}\bm{\tilde\pi}_m\right\} -\frac{S^2\tilde{\varepsilon} J_2}{a}.
 \end{equation}
 We therefore see that it is only the hermitian part that contributes. We therefore have
 \begin{equation}
     \frac{M_m+M_m^\dagger}{2} = \begin{pmatrix}
-        -S\tilde{\varepsilon}J_2+S\sum_{p=1}^{2}K_p\cos(pk) & -\frac{i\omega}{2}\\
-        \frac{i\omega}{2} & -S\tilde{\varepsilon}J_2+S\sum_{p=1}^{2}J_p\cos(pk)
+        -S\tilde{\varepsilon}J_2+S\sum_{p=1}^{2}K_p\cos(pka) & -\frac{i\omega}{2}\\
+        \frac{i\omega}{2} & -S\tilde{\varepsilon}J_2+S\sum_{p=1}^{2}J_p\cos(pka)
     \end{pmatrix}.
 \end{equation}
 Taking $\text{det}(\frac{M_m+M_m^\dagger}{2}) = 0$ yields the equations of motion
 \begin{equation}
-    \omega = 2S\sqrt{A B},
+    \omega_m(q) = 2S\sqrt{X(q+Q_m)Y(q+Q_m)},
 \end{equation}
 with
 \begin{equation}
 \begin{aligned}
-    A = S\sum_{p=1}^{2}K_p\cos(pk) - S\tilde{\varepsilon}J_2\\
-    B = S\sum_{p=1}^{2}J_p\cos(pk) -S\tilde{\varepsilon}J_2 \\
+    X(k) = \sum_{p=1}^{2}K_p\cos(pka) - \tilde{\varepsilon}J_2,\\
+    Y(k) = \sum_{p=1}^{2}J_p\cos(pka) -\tilde{\varepsilon}J_2.\\
+\end{aligned}
+\end{equation}
+This is exactly the same spectrum as we got in the last chapter, \autoref{eq:lswt_spectrum}
+\begin{equation}
+    \tilde\omega(k) = S\sqrt{A(k)^2-B(k)^2} = 2S\sqrt{\frac{A(k)+B(k)}{2}\frac{A(k)-B(k)}{2}}
+\end{equation}
+with
+\begin{equation}
+\begin{aligned}
+    A(k) &= \sum_{r=1}^2\left\{(K_r+J_r)\cos(kar)-2K_r\right\},\\
+    B(k) &= \sum_{r=1}^2(K_r-J_r)\cos(kar),
+\end{aligned}
+\end{equation}
+such that
+\begin{equation}
+\begin{aligned}
+    \frac{A(k)+B(k)}{2} &= \sum_{p=1}^{2}K_p\cos(pka)-(K_1+K_2) = X(k)\\
+    \frac{A(k)-B(k)}{2} &= \sum_{p=1}^{2}J_p\cos(pka)-(K_1+K_2) = Y(k).
 \end{aligned}
 \end{equation}
 
