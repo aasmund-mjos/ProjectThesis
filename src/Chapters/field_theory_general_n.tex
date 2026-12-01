@@ -173,6 +173,7 @@ It is clear that $\tilde\pi_m^{i*} = \tilde{\pi}_{-m}^i$, and that $\tilde{\pi}_
 \end{equation}
 for any differential operator $\mathcal{D}$. Inserting this into the Lagrangian density in \autoref{eq:lagrangian_density_general_n} yields
 \begin{equation}
+\label{eq:lagrangian_density_general_n_FT}
     \mathcal{L}[\bm{\tilde\pi}] = -\frac{S}{na}\sum_{m=0}^{n-1}\left\{\bm{\tilde\pi}_m^\dagger M_m\bm{\tilde\pi}_m\right\} -\frac{S^2\tilde{\varepsilon} J_2}{a},
 \end{equation}
 with the matrix
@@ -185,9 +186,31 @@ with the matrix
 Entering a plane-wave $\bm{\tilde\pi}\propto\text{exp}\{iq-\omega t\}$ yields
 \begin{equation}
     M_m = \begin{pmatrix}
-        -S\tilde{\varepsilon}J_2+S\sum_{p=1}^{2}K_p\mathcal{D}_p\text{exp}\{i\theta pm\} & \frac{1}{2}\partial_t\\
-        -\frac{1}{2}\partial_t & -S\tilde{\varepsilon}J_2+S\sum_{p=1}^{2}J_p\mathcal{D}_p\text{exp}\{i\theta pm\}
+        -S\tilde{\varepsilon}J_2+S\sum_{p=1}^{2}K_p\text{exp}\{ipk\} & -\frac{i\omega}{2}\\
+        \frac{i\omega}{2} & -S\tilde{\varepsilon}J_2+S\sum_{p=1}^{2}J_p\text{exp}\{ipk\}
+    \end{pmatrix},
+\end{equation}
+where $k = q+\theta m = q+Q_m$. Since the Lagrangian density in \autoref{eq:lagrangian_density_general_n} is real, we can split the sum in \autoref{eq:lagrangian_density_general_n_FT} into two, and take the hermitian conjugate of one leaving us with
+\begin{equation}
+    \mathcal{L}[\bm{\tilde\pi}] = -\frac{S}{na}\sum_{m=0}^{n-1}\left\{\bm{\tilde\pi}_m^\dagger\frac{M_m+M_m^\dagger}{2}\bm{\tilde\pi}_m\right\} -\frac{S^2\tilde{\varepsilon} J_2}{a}.
+\end{equation}
+We therefore see that it is only the hermitian part that contributes. We therefore have
+\begin{equation}
+    \frac{M_m+M_m^\dagger}{2} = \begin{pmatrix}
+        -S\tilde{\varepsilon}J_2+S\sum_{p=1}^{2}K_p\cos(pk) & -\frac{i\omega}{2}\\
+        \frac{i\omega}{2} & -S\tilde{\varepsilon}J_2+S\sum_{p=1}^{2}J_p\cos(pk)
     \end{pmatrix}.
+\end{equation}
+Taking $\text{det}(\frac{M_m+M_m^\dagger}{2}) = 0$ yields the equations of motion
+\begin{equation}
+    \omega = 2S\sqrt{A B},
+\end{equation}
+with
+\begin{equation}
+\begin{aligned}
+    A = S\sum_{p=1}^{2}K_p\cos(pk) - S\tilde{\varepsilon}J_2\\
+    B = S\sum_{p=1}^{2}J_p\cos(pk) -S\tilde{\varepsilon}J_2 \\
+\end{aligned}
 \end{equation}
 
 
