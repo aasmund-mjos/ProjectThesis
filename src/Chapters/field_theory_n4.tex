@@ -500,7 +500,7 @@ with $E_s\equiv2\kappa\omega^2(1+\lambda_sq^2)-2\rho_sq^2-2m$ for $s\in\{\parall
 
 \subsection{Small q expansion}
 
-The solution to $\text{det}(M) = 0$ has the small $q$ expansion:
+In order to get analytic expressions for the energy spectrum I used sympy, a python package for symbolic mathematics, to solve $\text{det(M)} = 0$ to second order in $q$. We find the small $q$ expansion
 \begin{equation}
     \label{eq:smallq-lswt}
     \begin{aligned}
@@ -519,6 +519,15 @@ where
         \delta &= S a^2 \frac{8J^2 - 6DJ - D^2}{2\sqrt{2}\sqrt{D(D + 2J)}}. &&
     \end{aligned}
 \end{equation}
+To zeroth order in q, the modes are
+\begin{equation}
+    \bm\psi_1 \propto \begin{pmatrix} 1 \\ -1 \\ 0 \\ 0 \end{pmatrix},\qquad
+    \bm\psi_\pm \propto \begin{pmatrix} 0 \\ 0 \\ 1 \\ \pm i \end{pmatrix},\qquad
+    \bm\psi_4 \propto \begin{pmatrix} 1 \\ 1 \\ 0 \\ 0 \end{pmatrix}
+\end{equation}
+in terms of the basis $(\pi_1, \phi_2, \pi_2, \phi_1)^T$.
+\section{Discussion}
+The energy spectrum matches to second order in $q$ the energy spectrum from the LSWT spectrum calculated in \autoref{sec:HPLSWT}. We find two in-plane fluctuations, the gapless goldstone mode $\bm{\psi}_1$, and one gapped mode $\bm{\psi}_4$. We also correctly identify the p-wave pairs $\bm{\psi}_\pm$. 
 
 % We rewrite these expressions using the inverse transformation in \autoref{eq:inv_new_comb_spins} as
 % \begin{equation}

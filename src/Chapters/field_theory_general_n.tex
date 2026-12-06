@@ -183,25 +183,25 @@ with the matrix
         -\frac{1}{2}\partial_t & -S\tilde{\varepsilon}J_2+S\sum_{p=1}^{2}J_p\mathcal{D}_p\text{exp}\{i\theta pm\}
     \end{pmatrix}.
 \end{equation}
-Entering a plane-wave $\bm{\tilde\pi}\propto\text{exp}\{iq-\omega t\}$ yields
+Entering a plane-wave $\bm{\tilde\pi}\propto\text{exp}\{i(qx-\omega t)\}$ yields
 \begin{equation}
     M_m = \begin{pmatrix}
         -S\tilde{\varepsilon}J_2+S\sum_{p=1}^{2}K_p\text{exp}\{ipka\} & -\frac{i\omega}{2}\\
         \frac{i\omega}{2} & -S\tilde{\varepsilon}J_2+S\sum_{p=1}^{2}J_p\text{exp}\{ipka\}
     \end{pmatrix},
 \end{equation}
-where $k = q+\theta m/a = q+Q_m$. Since the Lagrangian density in \autoref{eq:lagrangian_density_general_n} is real, we can split the sum in \autoref{eq:lagrangian_density_general_n_FT} into two, and take the hermitian conjugate of one leaving us with
+where $k = q+\theta m/a = q+Q_m$. Since the Lagrangian density in \autoref{eq:lagrangian_density_general_n} is real, we can split the sum in \autoref{eq:lagrangian_density_general_n_FT} into two, take the hermitian conjugate of one, leaving us with
 \begin{equation}
     \mathcal{L}[\bm{\tilde\pi}] = -\frac{S}{na}\sum_{m=0}^{n-1}\left\{\bm{\tilde\pi}_m^\dagger\frac{M_m+M_m^\dagger}{2}\bm{\tilde\pi}_m\right\} -\frac{S^2\tilde{\varepsilon} J_2}{a}.
 \end{equation}
-We therefore see that it is only the hermitian part that contributes. We therefore have
+We therefore see that it is only the hermitian part that contributes. We have
 \begin{equation}
     \frac{M_m+M_m^\dagger}{2} = \begin{pmatrix}
         -S\tilde{\varepsilon}J_2+S\sum_{p=1}^{2}K_p\cos(pka) & -\frac{i\omega}{2}\\
         \frac{i\omega}{2} & -S\tilde{\varepsilon}J_2+S\sum_{p=1}^{2}J_p\cos(pka)
     \end{pmatrix}.
 \end{equation}
-Taking $\text{det}(\frac{M_m+M_m^\dagger}{2}) = 0$ yields the equations of motion
+Taking $\text{det}(\frac{M_m+M_m^\dagger}{2}) = 0$ yields the dispersion relations
 \begin{equation}
     \omega_m(q) = 2S\sqrt{X(q+Q_m)Y(q+Q_m)},
 \end{equation}
@@ -212,7 +212,15 @@ with
     Y(k) = \sum_{p=1}^{2}J_p\cos(pka) -\tilde{\varepsilon}J_2.\\
 \end{aligned}
 \end{equation}
-This is exactly the same spectrum as we got in the last chapter, \autoref{eq:lswt_spectrum}
+The belonging modes are then
+\begin{equation}
+\bm{\tilde\pi}_m \propto 
+    \begin{pmatrix}
+        \sqrt{Y(q+Q_m)}\\ -i\sqrt{X(q+Q_m)}
+    \end{pmatrix}\text{exp}\{i(qx-\omega t)\}.
+\end{equation}
+\section{Discussion}
+This is exactly the same spectrum as we got in the previous chapter, \autoref{eq:lswt_spectrum}
 \begin{equation}
     \tilde\omega(k) = S\sqrt{A(k)^2-B(k)^2} = 2S\sqrt{\frac{A(k)+B(k)}{2}\frac{A(k)-B(k)}{2}}
 \end{equation}

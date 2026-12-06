@@ -383,33 +383,15 @@ where $|m,q\rangle = b^\dagger_{m,q}|0\rangle$, such that $\langle\chi\rangle_m(
 \end{equation}
 where
 \begin{equation}
+\label{eq:def_c(k)}
     c(k) = 2S^2\bigg[\big(\cos(2\theta)+\cos(\theta)\big)\sin(ka)-\cos(\theta)\sin(2ka)\bigg].
 \end{equation}
-\begin{table}[htbp]
-    \centering
-    \renewcommand{\arraystretch}{1.6}
-    \begin{tabular}{c c l}
-        \hline\hline
-        $n$ & $\theta$ & $c(k)$ \\
-        \hline
-        3 & $2\pi/3$ & $S^2\big[\sin(2ka) - 2\sin(ka)\big]$ \\
-        4 & $\pi/2$  & $-2S^2\sin(ka)$ \\
-        5 & $2\pi/5$ & $-S^2\Big[\sin(ka) + \frac{\sqrt{5}-1}{2}\sin(2ka)\Big]$ \\
-        6 & $\pi/3$  & $-S^2\sin(2ka)$ \\
-        7 & $2\pi/7$ & $2S^2\Big[\big(\cos\tfrac{4\pi}{7}+\cos\tfrac{2\pi}{7}\big)\sin(ka) - \cos\tfrac{2\pi}{7}\sin(2ka)\Big]$ \\
-        8 & $\pi/4$  & $\sqrt{2}\,S^2\big[\sin(ka) - \sin(2ka)\big]$ \\
-        \hline\hline
-    \end{tabular}
-    \caption{$c(k)$ for $\theta = 2\pi/n$.}
-    \label{tab:ck}
-\end{table}
-
 
 \section{Discussion}
 
-In \autoref{fig:magnon_spectrum_n6} we see the magnon spectrum, using two different kinds of labeling the magnon bands, $\omega_m(q) = \tilde{\omega}(q+\text{sgn}(q)Q_m)$ in the left panel, and $\omega(q+Q_m)$ in the right panel. There are advantages to both, with $\tilde{\omega}(q+\text{sgn}(q)Q_m)$ folding out such that each label corresponds to one Brillouin zone. This labeling orders the bands by energy as well. The ordering $\tilde{\omega}(q+\text{sgn}(q)Q_m)$ ensures that the bands that come in pairs have a definite handedness, which we can see from the chirality, as given in 
+In \autoref{fig:magnon_spectrum_n6} we see the magnon spectrum, using two different kinds of labeling the magnon bands, $\omega_m(q) = \tilde{\omega}(q+\text{sgn}(q)Q_m)$ in the left panel, and $\omega(q+Q_m)$ in the right panel. There are advantages to both, with $\tilde{\omega}(q+\text{sgn}(q)Q_m)$ folding out such that each label corresponds to one Brillouin zone. This labeling orders the bands by energy as well. The ordering $\tilde{\omega}(q+\text{sgn}(q)Q_m)$ ensures that the bands that come in pairs have a definite handedness, as for low $q$ the chirality has a definite sign, as shown in \autoref{fig:chirality}. From the expression of $c(k)$ in \autoref{eq:def_c(k)}, it is clear that for even $n$, there are two modes with $\langle\chi\rangle = 0$ at $q=0$, namely the modes corresponding to $m=0\iff k = q$ and $m = \frac{n}{2}\iff k = q+\frac{\pi}{a}$. For odd $n$, we have $\langle\chi\rangle = 0$ at $m=0\iff k = q$.
 
-\begin{figure}[b!]
+\begin{figure}[t!]
     \centering
     \begin{subfigure}[b]{0.45\textwidth}
         \centering
@@ -455,6 +437,14 @@ In \autoref{fig:magnon_spectrum_n6} we see the magnon spectrum, using two differ
     \caption{Magnon spectrum plotted with chirality.}
     \label{fig:chirality}
 \end{figure}
+
+\clearpage
+As both $A(k)$ and $B(k)$ are even in $k$, and naturally periodic over a period $k = \frac{2\pi}{a}$, $k = q+Q_m$ has the same energy at $k \to -k = -q-Q_m$, such that the mode labelled $n-m$ at momentum $-q$ has the same energy as the mode $Q_{n}$. This means that we must have $\big(\lceil\frac{n}{2}\rceil-1\big)$ p-wave pairs with a magnon energy expansion of the form
+\begin{equation}
+    \omega_\pm(q) = c_0\pm c_1 q+c_2 q^2\pm c_3 q^3+c_4q^4\pm c_5 q^5\dots.
+\end{equation}
+
+
 
 % We may therefore see that the theory is the same as for the simplified case if we let $J$ in the original theory be replaced by $K_2$, and $K_1$ replace $-D$. We also have the new $J_1$ coupling for the $\tilde{S}^y_i\tilde{S}^y_{j+1}$ term.
 % Still, we calculate it explicitly to get aquainted with the mathematics.
