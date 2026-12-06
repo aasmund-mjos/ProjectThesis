@@ -257,11 +257,7 @@ Parametrising $\bm{n}_2 = (\phi_3, \phi_1, \phi_2)$ we get in a similar manner
 \end{equation}
 We only get significant contributions from $(\phi_3, \pi_3) = (\sqrt{1-\bm{\phi}^2},\sqrt{1-\bm{\pi}^2})$, as these describe the fluctuations around the classical ground state which has $\bm{n}_1\times\bm{n}_2 = \hat{y}$. We thus get
 \begin{equation}
-    \bm{n}_1 = (\pi_1, \pi_2, \sqrt{1-\bm{\pi}^2}),\qquad\bm{n}_2 = (\sqrt{1-\bm{\phi}^2}, \phi_1, \phi_2),
-\end{equation}
-as well as an additional term in the effective action
-\begin{equation}
-    \frac{1}{8a\epsilon}\int dxd\tau\left\{\bm{\phi}^2+\bm{\pi}^2\right\}.
+    \bm{n}_1 = (\pi_1, \pi_2, \sqrt{1-\bm{\pi}^2}),\qquad\bm{n}_2 = (\sqrt{1-\bm{\phi}^2}, \phi_1, \phi_2).
 \end{equation}
 We may also rewrite the constraint $\delta(\bm{n}_1\cdot\bm{l}_1)$ as
 \begin{equation}
@@ -270,20 +266,13 @@ We may also rewrite the constraint $\delta(\bm{n}_1\cdot\bm{l}_1)$ as
 \end{equation}
 Thus $l_1^z$ is second order in the other existing fields, so it doesn't contribute to the effective action, as that would give terms third order or higher in fields, which we neglect. We thus get
 \begin{equation}
-    \bm{l}_1 = (l_1^x, l_1^y, 0),\qquad\bm{l}_2 = (0,l_2^y, l_2^z),
+    \bm{l}_1 = (l_1^x, l_1^y, 0),\qquad\bm{l}_2 = (0,l_2^y, l_2^z).
 \end{equation}
-as well as an additional term in the effective action
-\begin{equation}
-\label{eq:additional_term_canting_param}
-    \frac{1}{8a\epsilon}\int dxd\tau\left\{\bm{\phi}^2+\bm{\pi}^2\right\}.
-\end{equation}
-
 \subsection{Effective action using componentwise fields}
-
 We may then write the integrand of the effective action as $\mathcal{L} = \mathcal{L}_{nn}+\bm{l}^TM\,\bm{l} -\bm{l}\cdot\bm{\mathcal{J}}$ after defining
 \begin{equation}
 \begin{aligned}
-\mathcal{L}_{nn} &= 2aJS^2\big[(\partial_x \bm{\pi})^2 + (\partial_x \bm{\phi})^2\big] + (m+\frac{1}{4a\epsilon})(\bm{\pi}^2 + \bm{\phi}^2) + 2m\,\pi_1\phi_2\\
+\mathcal{L}_{nn} &= 2aJS^2\big[(\partial_x \bm{\pi})^2 + (\partial_x \bm{\phi})^2\big] + m(\bm{\pi}^2 + \bm{\phi}^2) + 2m\,\pi_1\phi_2\\
 &+ S^2D\,\phi_2\,\partial_x \pi_1 - 2aS^2D\,\partial_x \pi_1\,\partial_x \phi_2
 \end{aligned}
 \end{equation}
@@ -305,9 +294,7 @@ where $\tilde{A}_0 = 4J + 2D = 2(2J + D)$ and $\bm{l} = (l_{1x}, l_{2z}, l_{1y},
 
 \section{Integrating out the canting fields in momentum space}
 
-As the canting fields $\bm{l}_\alpha$ appear with derivatives in the expression, we fourier transform from position space to momentum space in order to transform $\partial_x\to iq$. 
-
-We may thus write the matrix $M$ as
+As the canting fields $\bm{l}_\alpha$ appear with derivatives in the expression, we fourier transform from position space to momentum space in order to transform $\partial_x\to iq$. We write the matrix $M$ as
 \begin{equation}
 M = \frac{S^2}{4a}
 \begin{pmatrix}
@@ -414,9 +401,7 @@ with
 \bm{h}_A &= (-2D\,\partial_x^2 \phi_2,\, 2D\,\partial_x^2 \pi_1).
 \end{aligned}
 \end{equation}
-The $\bm{t}$'s are zeroth order in spatial derivatives, the $\bm{g}$'s are first order, and the one $\bm{h}$ is second order
-
-Computing the product
+The $\bm{t}$'s are zeroth order in spatial derivatives, the $\bm{g}$'s are first order, and the one $\bm{h}$ is second order. Computing the product
 \begin{equation}
     \frac{1}{4}\bm{\mathcal{J}}^TM\bm{\mathcal{J}}
 \end{equation}
@@ -441,19 +426,19 @@ The same product in the $B$ subspace gives us
 The parts of $\bm{g}_A$ and $\bm{g}_B$ that have $J$ as a prefactor combines to in the expression $\bm{t}_A\cdot\bm{g}_A + \bm{t}_B\cdot\bm{g}_B$
 \begin{equation}
 \label{eq:topological_term_in_component_fields}
-    2J[\partial_\tau\pi_2\partial_x\pi_1-\partial_\tau\pi_1\partial_x\pi_2+\partial_\tau\phi_2\partial_x\phi_1-\partial_\tau\phi_1\partial_x\phi_2]
+    2J[\partial_\tau\pi_2\partial_x\pi_1+
+    \pi_2\partial_\tau\partial_x\pi_1+
+    \partial_\tau\phi_2\partial_x\phi_1+
+    \phi_2\partial_\tau\partial_x\phi_1],
 \end{equation}
-Expanding $\sum_\alpha\bm{n}_\alpha\cdot(\partial_\tau\bm{n}_\alpha\times\partial_x\bm{n}_\alpha)$ to second order in the fields $\pi_1,\pi_2, \phi_1, \phi_2$ according to our expression gives the expression in \autoref{eq:topological_term_in_component_fields}. This is thus where we find the topological term found in Kaspers project. Here it is a total derivative
-\begin{equation}
-    2J\sum_{\psi\in\{\pi,\phi\}}\{\partial_\tau(\partial_x\pi_1\pi_2)-\partial_x(\partial_\tau\pi_1\pi_2)\},
-\end{equation}
-and does thus not contribute. Collecting all terms we are left with the Integrand
+which is a total derivative, and does not contribute. Collecting all terms we are left with the Integrand
 \begin{equation}\label{eq:LeffE}
 \begin{aligned}
-\mathcal L^E_\text{eff}={}&\kappa\big[(\partial_\tau\bm{\pi})^2+(\partial_\tau\bm{\phi})^2\big]+\kappa\lambda_\perp\big[(\partial_\tau\partial_x\pi_2)^2+(\partial_\tau\partial_x\phi_1)^2\big]+\kappa\lambda_\parallel\big[(\partial_\tau\partial_x\pi_1)^2+(\partial_\tau\partial_x\phi_2)^2\big]\\
+\mathcal L^E_\text{eff}=
+&\kappa\big[(\partial_\tau\bm{\pi})^2+(\partial_\tau\bm{\phi})^2\big]+\kappa\lambda_\perp\big[(\partial_\tau\partial_x\pi_2)^2+(\partial_\tau\partial_x\phi_1)^2\big]+\kappa\lambda_\parallel\big[(\partial_\tau\partial_x\pi_1)^2+(\partial_\tau\partial_x\phi_2)^2\big]\\
 &+2\kappa\mu\,\partial_\tau\pi_2\,\partial_\tau\partial_x\phi_1+2\kappa\nu\,\partial_\tau\partial_x\pi_2\,\partial_\tau\partial_x\phi_1\\
 &+\rho_\perp\big[(\partial_x\pi_2)^2+(\partial_x\phi_1)^2\big]+\rho_\parallel\big[(\partial_x\pi_1)^2+(\partial_x\phi_2)^2\big]-\eta\,\partial_x\pi_1\partial_x\phi_2\\
-&+(m+\frac{1}{4a\epsilon})(\bm{\pi}^2+\bm{\phi}^2)+2m\,\pi_1\phi_2+S^2D\,\phi_2\partial_x\pi_1-i\gamma\big(\partial_\tau\phi_1\partial_x\pi_1-\partial_\tau\pi_2\partial_x\phi_2\big)\\
+&+m(\bm{\pi}^2+\bm{\phi}^2)+2m\,\pi_1\phi_2+S^2D\,\phi_2\partial_x\pi_1-i\gamma\big(\partial_\tau\phi_1\partial_x\pi_1-\partial_\tau\pi_2\partial_x\phi_2\big)\\
 &-i\zeta\big(\partial_\tau\pi_2\,\partial_x^2\phi_2+\partial_\tau\phi_1\,\partial_x^2\pi_1\big)-i\xi\big(\partial_\tau\pi_2\,\partial_x^2\pi_1+\partial_\tau\phi_1\,\partial_x^2\phi_2\big),
 \end{aligned}
 \end{equation}
@@ -476,7 +461,7 @@ Performing a Wick Rotation $\tau\to it$ which turn the exponent $-S_\text{eff}\t
 \mathcal L_\text{eff}={}&\kappa\big[(\partial_t\bm{\pi})^2+(\partial_t\bm{\phi})^2\big]+\kappa\lambda_\perp\big[(\partial_t\partial_x\pi_2)^2+(\partial_t\partial_x\phi_1)^2\big]+\kappa\lambda_\parallel\big[(\partial_t\partial_x\pi_1)^2+(\partial_t\partial_x\phi_2)^2\big]\\
 &+2\kappa\mu\,\partial_t\pi_2\,\partial_t\partial_x\phi_1+2\kappa\nu\,\partial_t\partial_x\pi_2\,\partial_t\partial_x\phi_1\\
 &-\rho_\perp\big[(\partial_x\pi_2)^2+(\partial_x\phi_1)^2\big]-\rho_\parallel\big[(\partial_x\pi_1)^2+(\partial_x\phi_2)^2\big]+\eta\,\partial_x\pi_1\partial_x\phi_2\\
-&-(m+\frac{c}{a\epsilon})(\bm{\pi}^2+\bm{\phi}^2)-2m\,\pi_1\phi_2-S^2D\,\phi_2\partial_x\pi_1+\gamma\big(\partial_t\phi_1\partial_x\pi_1-\partial_t\pi_2\partial_x\phi_2\big)\\
+&-m(\bm{\pi}^2+\bm{\phi}^2)-2m\,\pi_1\phi_2-S^2D\,\phi_2\partial_x\pi_1+\gamma\big(\partial_t\phi_1\partial_x\pi_1-\partial_t\pi_2\partial_x\phi_2\big)\\
 &+\zeta\big(\partial_t\pi_2\,\partial_x^2\phi_2+\partial_t\phi_1\,\partial_x^2\pi_1\big)+\xi\big(\partial_t\pi_2\,\partial_x^2\pi_1+\partial_t\phi_1\,\partial_x^2\phi_2\big).
 \end{aligned}
 \end{equation}
@@ -492,17 +477,17 @@ For the different fields $\psi$, we have expressions of type $\psi, \partial_t\p
 since we have had to do partial integration twice for the double derivative terms, and once for the single derivative terms. Applying this new Euler Lagrange equation to the different fields $\psi$ gives
 \begin{equation}
 \begin{aligned}
-&-2\kappa\,\partial_t^2\pi_1+2\kappa\lambda_\parallel\partial_t^2\partial_x^2\pi_1+2\rho_\parallel\partial_x^2\pi_1-2m(\pi_1+\phi_2)-\frac{2c}{a\epsilon}\pi_1-\eta\,\partial_x^2\phi_2+S^2D\,\partial_x\phi_2\\
+&-2\kappa\,\partial_t^2\pi_1+2\kappa\lambda_\parallel\partial_t^2\partial_x^2\pi_1+2\rho_\parallel\partial_x^2\pi_1-2m(\pi_1+\phi_2)-\eta\,\partial_x^2\phi_2+S^2D\,\partial_x\phi_2\\
 &\quad-\gamma\,\partial_t\partial_x\phi_1+\zeta\,\partial_t\partial_x^2\phi_1+\xi\,\partial_t\partial_x^2\pi_2=0,\label{eq:eoms}\\
-&-2\kappa\,\partial_t^2\phi_2+2\kappa\lambda_\parallel\partial_t^2\partial_x^2\phi_2+2\rho_\parallel\partial_x^2\phi_2-2m(\phi_2+\pi_1)-\frac{2c}{a\epsilon}\phi_2-\eta\,\partial_x^2\pi_1-S^2D\,\partial_x\pi_1\\
+&-2\kappa\,\partial_t^2\phi_2+2\kappa\lambda_\parallel\partial_t^2\partial_x^2\phi_2+2\rho_\parallel\partial_x^2\phi_2-2m(\phi_2+\pi_1)-\eta\,\partial_x^2\pi_1-S^2D\,\partial_x\pi_1\\
 &\quad+\gamma\,\partial_t\partial_x\pi_2+\zeta\,\partial_t\partial_x^2\pi_2+\xi\,\partial_t\partial_x^2\phi_1=0,\\
-&-2\kappa\,\partial_t^2\pi_2+2\kappa\lambda_\perp\partial_t^2\partial_x^2\pi_2+2\rho_\perp\partial_x^2\pi_2-(2m+\frac{2c}{a\epsilon})\,\pi_2-2\kappa\mu\,\partial_t^2\partial_x\phi_1+2\kappa\nu\,\partial_t^2\partial_x^2\phi_1\\
+&-2\kappa\,\partial_t^2\pi_2+2\kappa\lambda_\perp\partial_t^2\partial_x^2\pi_2+2\rho_\perp\partial_x^2\pi_2-2m\pi_2-2\kappa\mu\,\partial_t^2\partial_x\phi_1+2\kappa\nu\,\partial_t^2\partial_x^2\phi_1\\
 &\quad+\gamma\,\partial_t\partial_x\phi_2-\zeta\,\partial_t\partial_x^2\phi_2-\xi\,\partial_t\partial_x^2\pi_1=0,\\
-&-2\kappa\,\partial_t^2\phi_1+2\kappa\lambda_\perp\partial_t^2\partial_x^2\phi_1+2\rho_\perp\partial_x^2\phi_1-(2m+\frac{2c}{a\epsilon})\,\phi_1+2\kappa\mu\,\partial_t^2\partial_x\pi_2+2\kappa\nu\,\partial_t^2\partial_x^2\pi_2\\
+&-2\kappa\,\partial_t^2\phi_1+2\kappa\lambda_\perp\partial_t^2\partial_x^2\phi_1+2\rho_\perp\partial_x^2\phi_1-2m\phi_1+2\kappa\mu\,\partial_t^2\partial_x\pi_2+2\kappa\nu\,\partial_t^2\partial_x^2\pi_2\\
 &\quad-\gamma\,\partial_t\partial_x\pi_1-\zeta\,\partial_t\partial_x^2\pi_1-\xi\,\partial_t\partial_x^2\phi_2=0.
 \end{aligned}
 \end{equation}
-Removing the mass terms of the type $\frac{c}{a\epsilon}\psi^2$ gives after going to momentum and energy space the following equation $\text{det}(M) = 0$ with
+Going to momentum and energy space gives the following equation $\text{det}(M) = 0$ with
 \begin{equation}\label{eq:Mmatrix}
 M=\begin{pmatrix}
 E_\parallel & c_\parallel & i\xi\omega q^2 & -\gamma\omega q+i\zeta\omega q^2\\
