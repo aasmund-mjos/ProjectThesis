@@ -1,3 +1,5 @@
+\label{sec:effective_field_theory_n6}
+
 In this section we will construct a Nonlinear Sigma Model for the Hamiltonian with nearest and next-nearest neighbor Heisenberg coupling, and DMI nearest neighbor coupling. We restrict to looking at an $n = 6$ spin unit cell, constructing the nearest neighbour $J_1$ coupling strength such that the classical ground state has a 6 spin unit cell.
 
 \section{Effective Action for Hamiltonian System}
@@ -555,12 +557,10 @@ where we have defined the first and second order matrices
     \Lambda_s^{(2)} = \Lambda_s\mathcal{S}_s\Lambda_s - \Lambda_s\mathcal{A}_s\Lambda_s\mathcal{A}_s\Lambda_s.
 \end{equation}
 The full inverse is then
-$M^{-1} = \frac{6a}{S^2}\operatorname{diag}(M_\text{A}^{-1},M_\text{B}^{-1})$. We now go back to real space, such that we get $iq\to\partial_x$.
-
-\textcolor{red}{Remember to prove that the matrix is positive definite, so that the Gaussian integral is well defined. }
+$M^{-1} = \frac{6a}{S^2}\operatorname{diag}(M_\text{A}^{-1},M_\text{B}^{-1})$.
 
 \section{The Effective Action After Integrating out the Canting Fields}
-We now go back to real space, $iq\to\partial_x$ and $q^2\to-\partial_x^2$. The only place where we needed momentum space
+In order for the gaussian integration of the canting fields $\bm{l}$, the matrix $M(q)$ must be positive definite. In \autoref{sec:positive_definitness_n6_app}, we find that for small $|q|$, the matrix $M(q)$ indeed is positive definite, whilst for some larger $|q|$, it is not. The gaussian integration restricts the validity of the effective field theory to the long-wavelength limit. We now go back to real space, $iq\to\partial_x$ and $q^2\to-\partial_x^2$. The only place where we needed momentum space
 was to invert $M$. In real space, \autoref{eq:frustrated_q_expansion} reads
 \begin{equation}
 \label{eq:frustrated_real_space_ops}
@@ -747,35 +747,20 @@ In order to get analytic expressions I used sympy, a python package for symbolic
     \omega_0 &= c|q|,\\
     \omega_{1\pm} &= \Delta_1\pm\beta_1q+\gamma_1q^2,\\
     \omega_{2\pm} &= \Delta_2\pm\beta_2q+\gamma_2q^2,\\
-    \omega_{3} &= \Delta_3 + \gamma_3q^2,
+    \omega_{3} &= \Delta_3 + \gamma_3q^2.
 \end{aligned}
 \end{equation}
-with
-\begin{equation}
-\begin{aligned}
-    c &= SJ_2a\sqrt{(2u+1)(2u+3)},\\[4pt]
-    \Delta_1 &= \frac{SJ_2}{2}\sqrt{6u(4u+5)},\\
-    \beta_1 &= \frac{SJ_2a}{4}\,(16u+17)\sqrt{\frac{2u}{4u+5}},\\
-    7\gamma_1 &= \sqrt{6}SJ_2a^2\frac{64u^3+232u^2+421u+300}{48\sqrt{u}(4u+5)^{3/2}},\\[4pt]
-    \Delta_2 &= \frac{SJ_2}{2}\sqrt{6(4u+3)(5u+4)},\\
-    \beta_2 &= \frac{SJ_2a}{4}\,(32u^2+73u+36)\sqrt{\frac{2}{(4u+3)(5u+4)}},\\
-    \gamma_2 &= -\sqrt{6}SJ_2a^2\frac{448u^4+856u^3+1345u^2+1356u+480}{16(4u+3)^{3/2}(5u+4)^{3/2}},\\[4pt]
-    \Delta_3 &= 2\sqrt{3}SJ_2\sqrt{(2u+1)(2u+3)},\\
-    \gamma_3 &= -\sqrt{3}SJ_2a^2\frac{20u^2+64u+15}{12\sqrt{(2u+1)(2u+3)}}.
-\end{aligned}
-\end{equation}
-To zeroth order, the modes are
+The explicit values for the constants $c,\Delta_1, \beta_1,\gamma_1,\Delta_2, \beta_2,\gamma_2, \Delta_3, \gamma_3$ are given in \autoref{sec:field_theory_appendix}. To zeroth order, the modes are
 \begin{equation}
     \bm\psi_0 = \begin{pmatrix} 1 \\ 1 \\ 1 \\ 0 \\ 0 \\ 0 \end{pmatrix},\quad
     \bm\psi_{1,\pm} = \begin{pmatrix} 0 \\ 0 \\ 0 \\ 1 \\ \frac{1}{2} \pm \frac{\sqrt{3} i}{2} \\ - \frac{1}{2} \pm \frac{\sqrt{3} i}{2} \end{pmatrix},\quad
     \bm\psi_{2,\pm} = \begin{pmatrix} 1 \\ - \frac{1}{2} \pm \frac{\sqrt{3} i}{2} \\ - \frac{1}{2} \mp \frac{\sqrt{3} i}{2} \\ 0 \\ 0 \\ 0 \end{pmatrix},\quad
     \bm\psi_3 = \begin{pmatrix} 0 \\ 0 \\ 0 \\ 1 \\ -1 \\ 1 \end{pmatrix}.
 \end{equation}
-in terms of the basis $(\pi^x_1, \pi^x_2, \pi^x_3, \pi^y_1, \pi^y_2, \pi^y_3)$ and we have defined the dimensionless quantity
-\begin{equation}
-    u = \frac{D}{\sqrt{3}J_2}.
-\end{equation}
+in terms of the basis $(\pi^x_1, \pi^x_2, \pi^x_3, \pi^y_1, \pi^y_2, \pi^y_3)$.
 
 \section{Discussion}
 
 The energy spectrum matches to second order in $q$ the energy spectrum from the LSWT spectrum calculated in \autoref{sec:HPLSWT}. We find the gapless in-plane goldstone mode $\bm{\psi}_0$, and one out-of-plane gapped mode $\bm{\psi}_3$. We also correctly identify the p-wave pairs $\bm{\psi}_{1\pm}$, which are out-of-plane fluctuations, and $\bm{\psi}_{2\pm}$, which are in-plane fluctuations. 
+\\[5mm]
+As in the case for the effective field theory in \autoref{sec:effective_field_theory_n4}, the effective Lagrangian is not Lorentz invariant, due to the couplings between the antiferromagnets. 

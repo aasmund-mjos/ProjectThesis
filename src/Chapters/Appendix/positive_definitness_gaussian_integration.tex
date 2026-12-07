@@ -1,8 +1,9 @@
-\chapter{Positive Definite}
+\chapter{Explicit Calculations To The Effective Field Theories}
+\label{sec:positive_definitness_n6_app}
 
 For the Gaussian integral over $\bm{l}$ to be well defined, the Hermitian matrix $M(q)$ must be positive definite for every $q$, i.e. all its eigenvalues are positive. As $M = \frac{S^2}{6a}\operatorname{diag}(M_\text{A},M_\text{B})$ and $\frac{S^2}{6a}>0$, it is enough to show this for $M_\text{A}(q)$ and $M_\text{B}(q)$ separately.
  
-\section{$q=0$}
+\section{Zero Momentum}
 We use that $M_\text{A}^{(0)} = \tilde{A}_0 + t_\text{A}T$ and $M_\text{B}^{(0)} = \tilde{A}_0 + t_\text{B}U$, with $t_\text{A} = K_1-K_2$ and $t_\text{B} = J_1+J_2$. As $T$ and $U$ are real and symmetric they are diagonalisable with real eigenvalues, and from $T^2 = 2-T$ and $U^2 = 2+U$ every eigenvalue $\lambda$ must satisfy
 \begin{equation}
     \lambda_T^2+\lambda_T-2 = (\lambda_T-1)(\lambda_T+2) = 0,\qquad
@@ -26,7 +27,7 @@ Inserting the condition $J_1 = -(2J_2+D/\sqrt{3})$, which gives $\tilde{A}_0 = 3
 \end{equation}
 All four eigenvaluesare positive as long as $J_2>-\frac{4D}{5\sqrt{3}}$. In particular $M^{(0)}$ is positive definite for all $J_2,D>0$.
  
-\section{finite $q$}
+\section{Finite Momentum}
 
 From \autoref{eq:frustrated_q_expansion} we have $M_s(q) = M_s^{(0)}+E_s(q)$ with the Hermitian matrix $E_s(q) = 3iqa\,\mathcal{A}_s-9(qa)^2\mathcal{S}_s$. For Hermitian matrices the smallest eigenvalue satisfies Weyl's inequality \cite{fulton2000eigenvaluesinvariantfactorshighest}
 \begin{equation}
