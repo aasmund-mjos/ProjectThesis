@@ -190,10 +190,11 @@ def plot_magnon_modes_chirality(gamma, n, J2=1.0, S=1.0, a=1.0, num=150, cmap="c
 
 if __name__ == "__main__":
     gamma = 0.3
+    gamma_string = str(gamma).replace(".", "_")
     for n in [3, 4, 5, 6, 7, 8]:
-        plot_magnon_modes(gamma=gamma, n=n, signed = True, title = False, save=f"src/Figures/n{n}/magnon_modes_magnetic_signed_gamma{gamma}.svg")
-        plot_magnon_modes(gamma=gamma, n=n, signed = False, title = False, save=f"src/Figures/n{n}/magnon_modes_magnetic_unsigned_gamma{gamma}.svg")
-        plot_magnon_modes_whole(gamma=gamma, n=n, signed = True, title = False, save=f"src/Figures/n{n}/magnon_modes_signed_gamma{gamma}.svg")
-        plot_magnon_modes_whole(gamma=gamma, n=n, signed = False, title = False, save=f"src/Figures/n{n}/magnon_modes_unsigned_gamma{gamma}.svg")
-        plot_magnon_modes_chirality(gamma=gamma, n=n, title = False, save = f"src/Figures/n{n}/magnon_modes_chirality_gamma{gamma}.svg")
+        plot_magnon_modes(gamma=gamma, n=n, signed = True, title = False, save=f"src/Figures/n{n}/magnon_modes_magnetic_signed_gamma{gamma_string}.svg")
+        plot_magnon_modes(gamma=gamma, n=n, signed = False, title = False, save=f"src/Figures/n{n}/magnon_modes_magnetic_unsigned_gamma{gamma_string}.svg")
+        plot_magnon_modes_whole(gamma=gamma, n=n, signed = True, title = False, save=f"src/Figures/n{n}/magnon_modes_signed_gamma{gamma_string}.svg")
+        plot_magnon_modes_whole(gamma=gamma, n=n, signed = False, title = False, save=f"src/Figures/n{n}/magnon_modes_unsigned_gamma{gamma_string}.svg")
+        plot_magnon_modes_chirality(gamma=gamma, n=n, title = False, save = f"src/Figures/n{n}/magnon_modes_chirality_gamma{gamma_string}.svg")
     plt.show()

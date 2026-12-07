@@ -1,0 +1,51 @@
+\chapter{Positive Definite}
+
+For the Gaussian integral over $\bm{l}$ to be well defined, the Hermitian matrix $M(q)$ must be positive definite for every $q$, i.e. all its eigenvalues are positive. As $M = \frac{S^2}{6a}\operatorname{diag}(M_\text{A},M_\text{B})$ and $\frac{S^2}{6a}>0$, it is enough to show this for $M_\text{A}(q)$ and $M_\text{B}(q)$ separately.
+ 
+\section{$q=0$}
+We use that $M_\text{A}^{(0)} = \tilde{A}_0 + t_\text{A}T$ and $M_\text{B}^{(0)} = \tilde{A}_0 + t_\text{B}U$, with $t_\text{A} = K_1-K_2$ and $t_\text{B} = J_1+J_2$. As $T$ and $U$ are real and symmetric they are diagonalisable with real eigenvalues, and from $T^2 = 2-T$ and $U^2 = 2+U$ every eigenvalue $\lambda$ must satisfy
+\begin{equation}
+    \lambda_T^2+\lambda_T-2 = (\lambda_T-1)(\lambda_T+2) = 0,\qquad
+    \lambda_U^2-\lambda_U-2 = (\lambda_U+1)(\lambda_U-2) = 0.
+\end{equation}
+Since $\operatorname{tr}T = \operatorname{tr}U = 0$, the eigenvalues of $T$ are $\{1,1,-2\}$ and those of $U$ are $\{2,-1,-1\}$.
+% The non-degenerate eigenvectors are $T(1,-1,1)^T = -2(1,-1,1)^T$ and $U(1,1,1)^T = 2(1,1,1)^T$, and the degenerate eigenvalue belongs to the plane orthogonal to them.
+The eigenvalues of $M_\text{A}^{(0)}$ and $M_\text{B}^{(0)}$ are therefore
+\begin{equation}
+\label{eq:frustrated_M0_eigenvalues}
+    \tilde{A}_0+t_\text{A},\qquad \tilde{A}_0-2t_\text{A},\qquad \tilde{A}_0-t_\text{B},\qquad \tilde{A}_0+2t_\text{B},
+\end{equation}
+Inserting the condition $J_1 = -(2J_2+D/\sqrt{3})$, which gives $\tilde{A}_0 = 3J_2+4D/\sqrt{3}$, $K_1 = -J_2-2D/\sqrt{3}$ and $K_2 = -\frac{1}{2}J_2$, we find the four eigenvalues
+\begin{equation}
+\begin{aligned}
+    \tilde{A}_0+t_\text{A} &= \tfrac{5}{2}J_2+\tfrac{2}{\sqrt{3}}D, &\qquad
+    \tilde{A}_0-2t_\text{A} &= 4J_2+\tfrac{8}{\sqrt{3}}D,\\
+    \tilde{A}_0-t_\text{B} &= 4J_2+\tfrac{5}{\sqrt{3}}D, &\qquad
+    \tilde{A}_0+2t_\text{B} &= J_2+\tfrac{2}{\sqrt{3}}D.
+\end{aligned}
+\end{equation}
+All four eigenvaluesare positive as long as $J_2>-\frac{4D}{5\sqrt{3}}$. In particular $M^{(0)}$ is positive definite for all $J_2,D>0$.
+ 
+\section{finite $q$}
+
+From \autoref{eq:frustrated_q_expansion} we have $M_s(q) = M_s^{(0)}+E_s(q)$ with the Hermitian matrix $E_s(q) = 3iqa\,\mathcal{A}_s-9(qa)^2\mathcal{S}_s$. For Hermitian matrices the smallest eigenvalue satisfies Weyl's inequality \cite{fulton2000eigenvaluesinvariantfactorshighest}
+\begin{equation}
+    \lambda_\text{min}\big(M_s(q)\big) \geq \lambda_\text{min}\big(M_s^{(0)}\big) - \|E_s(q)\|
+    \geq \lambda_\text{min}\big(M_s^{(0)}\big) - 3|qa|\,\|\mathcal{A}_s\| - 9(qa)^2\|\mathcal{S}_s\|,
+\end{equation}
+where $\|\cdot\|$ refers to the largest absolute eigenvalue. It is clear that for small $q$, the right-hand side is positive, such that $M_s(q)$ is positive definite. A numerical check showed that for some $|q|<\frac{\pi}{6a}$, in the first Brillouin zone, the matrix $M(q)$ has negative eigenvalues.
+
+% The gradient expansion is therefore not only just approximate for finite $q$, but also invalid for lager $|q|$.
+
+% A real antisymmetric matrix of the form of $\mathcal{A}_s$, with entries $X_2$ next to the diagonal and $X_1$ in the corner, has eigenvalues $0,\pm i\sqrt{X_1^2+2X_2^2}$, and the corresponding symmetric matrix $\mathcal{S}_s$ has eigenvalues $-X_1$ and $\frac{1}{2}\big(X_1\pm\sqrt{X_1^2+8X_2^2}\big)$, such that
+% \begin{equation}
+%     \|\mathcal{A}_s\| = \sqrt{X_1^2+2X_2^2},\qquad
+%     \|\mathcal{S}_s\| = \tfrac{1}{2}\Big(|X_1|+\sqrt{X_1^2+8X_2^2}\Big),
+% \end{equation}
+% with $(X_1,X_2) = (K_1,K_2)$ for $s=\text{A}$ and $(X_1,X_2) = (J_1,J_2)$ for $s=\text{B}$. $M_s(q)$ is therefore positive definite for all $|qa|<q_ca$, where
+% \begin{equation}
+%     q_ca = \frac{-3\|\mathcal{A}_s\|+\sqrt{9\|\mathcal{A}_s\|^2+36\|\mathcal{S}_s\|\,\lambda_\text{min}\big(M_s^{(0)}\big)}}{18\|\mathcal{S}_s\|} > 0,
+% \end{equation}
+% which is a finite fraction of the Brillouin zone $|qa|<\frac{\pi}{6}$ (for instance $q_ca\approx0.16$ for the B block and $q_ca\approx 0.28$ for the A block at $J_2=D$). The effective field theory only describes long-wavelength fluctuations $|qa|\ll1$, which we impose through a momentum cutoff $\Lambda_q<q_c$, so that $M(q)$ is positive definite for all modes in the theory, and the Gaussian integral over $\bm{l}$ is well defined.
+ 
+% The restriction to small $q$ is a property of the gradient expansion and not of the lattice model. If we instead use the full lattice expression $t(q) = \frac{1}{2}(1+e^{6iqa})$ in \autoref{eq:frustrated_Gamma}, $M(q)$ is the canting block of the second variation of the classical energy around the spiral ground state, which is positive semi-definite for every $q$ as long as the spiral is a local minimum of the classical energy.
