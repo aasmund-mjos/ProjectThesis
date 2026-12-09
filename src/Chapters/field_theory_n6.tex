@@ -1,10 +1,10 @@
 \label{sec:effective_field_theory_n6}
 
-In this section we will construct a Nonlinear Sigma Model for the Hamiltonian with nearest and next-nearest neighbor Heisenberg coupling, and DMI nearest neighbor coupling. We restrict to looking at an $n = 6$ spin unit cell, constructing the nearest neighbour $J_1$ coupling strength such that the classical ground state has a 6 spin unit cell.
+In this chapter, we construct an NL$\sigma$M for the Hamiltonian with nearest- and next-nearest-neighbor Heisenberg couplings and a nearest-neighbor DMI. We restrict ourselves to an $n = 6$ spin unit cell, tuning the nearest-neighbor coupling strength $J_1$ such that the classical ground state has a six-spin unit cell.
 
-\section{Effective Action for Hamiltonian System}
+\section{Effective Action of the Spin Hamiltonian}
 
-In the effective action we have the Berry Phase term
+The effective action contains the Berry phase term
 \begin{equation}
     -i4\pi S\sum_{i,r}W_0[\bm{M}_{i,r}]
 \end{equation}
@@ -13,7 +13,7 @@ with
     \label{eq:Frustrated Wess-Zumino action}
     W_0[\bm{M}] = \frac{1}{8\pi} \int d\tau\, d u\, \epsilon^{\mu\nu} \bm{M} \cdot (\partial_\mu \bm{M} \times \partial_\nu \bm{M}),
 \end{equation}
-and $\bm{M}_\mu = \bm{S}_\mu/S$. In addition we have the Hamiltonian term
+and $\bm{M}_\mu = \bm{S}_\mu/S$. In addition, it contains the Hamiltonian term
 \begin{equation}
     \int d\tau H(\{\bm{M}_i\})
 \end{equation}
@@ -23,7 +23,7 @@ with the Hamiltonian
     H[\bm{M}] = S^2\sum_{i}J_1\bm{M}_i\cdot\bm{M}_{i+1}+J_2\bm{M}_i\cdot\bm{M}_{i+2}-\bm{D}\cdot(\bm{M}_i\times\bm{M}_{i+1}).
 \end{equation}
 
-\section{Parametrisation}
+\section{Parametrization}
 
 \begin{figure}[htbp]
     \centering
@@ -37,14 +37,14 @@ with the Hamiltonian
         \draw[->, black, shift={(10.2,0)}] (270:0.6) -- (90:0.6);
         \draw[->, red,   shift={(11.9,0)}] (210:0.6) -- (30:0.6);
     \end{tikzpicture}
-    \caption[Coupled Antiferromagnets n6]{The spin lattice at classical ground state divided into three coupled antiferromagnetic sublattices, one black, one red and one blue.}
+    \caption[Coupled antiferromagnetic sublattices for $n = 6$]{The spin lattice in the classical ground state, divided into three coupled antiferromagnetic sublattices, shown in black, red, and blue.}
     \label{fig:unit-cell-coupled-antiferromagnets-n-6}
 \end{figure}
-Starting from our system, described through the path integral field theory presented in the preliminaries, we wish to parametrise the 6-spin unit cell $r$
+Starting from the path integral formulation presented in \autoref{sec:preliminaries}, we parametrize the six-spin unit cell $r$
 \begin{equation}
     (\bm{S}_1, \bm{S}_2, \bm{S}_3, \bm{S}_4, \bm{S}_5, \bm{S}_6).
 \end{equation}
-Similarily as in the field theory with no nearest-neighbour Heisenberg coupling, we use uniform and staggered combinations of the spins which classically point in the opposite direction of one another. In other words, this resembles 3 antiferromagnets coupled together, whilst the last section resembled 2 antiferromagnets coupled together.
+As in the field theory without nearest-neighbor Heisenberg coupling, we use uniform and staggered combinations of spins that classically point in opposite directions. In other words, the system resembles three coupled antiferromagnets, whereas the system in \autoref{sec:effective_field_theory_n4} resembled two coupled antiferromagnets.
 \begin{equation}
 \label{eq:Frustrateddef_new_comb_spins}
 \begin{aligned}
@@ -58,7 +58,7 @@ Similarily as in the field theory with no nearest-neighbour Heisenberg coupling,
 \bm{N}_{3,r} = \frac{1}{2S}\left(\bm{S}_{3,r} - \bm{S}_{6,r}\right).
 \end{aligned}
 \end{equation}
-We invert the expressions in \autoref{eq:Frustrateddef_new_comb_spins} to get
+Inverting the expressions in \autoref{eq:Frustrateddef_new_comb_spins}, we obtain
 \begin{equation}
 \label{eq:Frustratedinv_new_comb_spins}
 \begin{aligned}
@@ -70,7 +70,7 @@ We invert the expressions in \autoref{eq:Frustrateddef_new_comb_spins} to get
 \bm{S}_{6,r} = S\left(\bm{l}_{3,r} - \bm{N}_{3,r}\right), \\[4pt]
 \end{aligned}
 \end{equation}
-Wee see that imposing the constraints $|\bm{S}_{i,r}| = S$, together with the ortogonality between $\bm{l}_{1,\alpha}$ and $\bm{N}_{1,\alpha}$ from the definitions in \autoref{eq:Frustrateddef_new_comb_spins} leaves us with
+Imposing the constraints $|\bm{S}_{i,r}| = S$, together with the orthogonality of $\bm{l}_{1,\alpha}$ and $\bm{N}_{1,\alpha}$ that follows from the definitions in \autoref{eq:Frustrateddef_new_comb_spins}, yields
 \begin{equation}
     |\bm{N}_{\alpha,r}| = \sqrt{1-\bm{l}_{\alpha,r}^2}\;,
 \end{equation}
@@ -89,35 +89,35 @@ We may now write the inverted expressions in \autoref{eq:Frustratedinv_new_comb_
     \bm{S}_{6,r} = S\left(\bm{l}_{3,r} - \sqrt{1-\bm{l}_{3,r}^2}\bm{n}_{3,r}\right).
 \end{aligned}
 \end{equation}
-It is worth noting that in the classical ground state the vectors $\bm{l}_{\alpha,r}$ are small, so they may be seen as small fluctuations.
+Note that the vectors $\bm{l}_{\alpha,r}$ are small in the classical ground state and may therefore be treated as small fluctuations.
 
 \subsection{Measure and Constraint Change}
 
-Completely analogous to the derivation of the four-spin unit cell field theory, the measure and constraints do not contribute to the action, and transform beautifully. Thus all in all we have
+Analogously to the derivation for the four-spin unit cell, the measure and the constraints transform trivially and do not contribute to the action. In total, we have
 \begin{equation}
     \prod_{\tau,i,r}d\bm{M}_{i,r}(\tau)\delta(|\bm{M}_i|^2-1) = \prod_{\tau,i,\alpha}d\bm{n}_{i,\alpha}(\tau)d\bm{l}_{i,\alpha}(\tau)\delta(\bm{n}_{i,\alpha}^2-1)\delta(\bm{n}_{i,\alpha}\cdot\bm{l}_{i,\alpha}),
 \end{equation}
-completely analogous to the four spin parametrization.
+in complete analogy with the four-spin parametrization.
 
 \section{Gradient Expansion of the Berry Phase}
 
-In a similar manner as for the four-spin unit cell, the two spins of a pair (1,4),(2,5),(3,6) contribute to the effective action via the Berry Phase in this manner
+As for the four-spin unit cell, the two spins of each pair (1,4), (2,5), and (3,6) contribute to the effective action through the Berry phase as
 \begin{equation}
     W_0[\bm{l}_\alpha + \sqrt{1-\bm{l}_\alpha^2}\bm{n}_\alpha] + 
     W_0[\bm{l}_\alpha - \sqrt{1-\bm{l}_\alpha^2}\bm{n}_\alpha]. 
 \end{equation}
-In the same manner as in the previous section, to second order in $\bm{l}_\alpha$ this expression may be approximated by
+As in the previous chapter, this expression may be approximated to second order in $\bm{l}_\alpha$ by
 \begin{equation}
     W_0[\bm{n}_\alpha]+\delta W_0[\bm{l}_\alpha,\bm{n}_\alpha]-W_0[\bm{n}_\alpha]+\delta W_0[\bm{l}_\alpha, -\bm{n}_\alpha] = 2\delta W_0[\bm{l}_\alpha, \bm{n}_\alpha],
 \end{equation}
-In total, we may then take the continuum limit $\sum_{r} = \frac{1}{6a}\int dx$ in order to get
+Taking the continuum limit $\sum_{r} = \frac{1}{6a}\int dx$, we obtain
 \begin{equation}
     -i4\pi S\sum_{i,r}W_0[\bm{M}_{i,r}]\approx\frac{-iS}{6a}\sum_{\alpha}\int d\tau \{2\bm{l}_\alpha\cdot\bm{n}_\alpha\times\partial_\tau\bm{n}_\alpha\}
 \end{equation}
 
 \section{Gradient Expansion of the Hamiltonian}
 
-In a similar manner as in the previous section, we divide the Hamiltonian into three parts, one for each of the different interactions
+As in the previous chapter, we divide the Hamiltonian into three parts, one for each interaction,
 \begin{equation}
     H[\bm{M}_i] = \sum_r H_{\text{J}_1}(r) + \sum_r H_{\text{J}_2}(r)+\sum_r H_\text{DMI}(r),
 \end{equation}
@@ -126,11 +126,11 @@ We expand the fields $\bm{S}_{\mu,r+1}$ to second order in gradients
 \begin{equation}
     \bm{S}_{\mu,r+1} \approx \bm{S}_{\mu,r} + 6a\partial_x \bm{S}_{\mu,r} + 18a^2\partial_x^2\bm{S}_{\mu,r},
 \end{equation}
-and keep terms which is second order in $\bm{l}, \partial_x\bm{l}, \partial_x\bm{n}$.
+and keep terms up to second order in $\bm{l}, \partial_x\bm{l}, \partial_x\bm{n}$.
 
 \subsection{Gradient Expansion of $H_{\text{J}_1}$}
 
-At zeroth order in gradients we have the 6 terms which it is natural to divide into three parts consisting of two couplings between two of the antiferromagnetic chains
+At zeroth order in the gradients, there are six terms, which are naturally divided into three parts, each consisting of two couplings between a pair of antiferromagnetic subchains,
 \begin{equation}
 \begin{aligned}
     \bm{S}_1\cdot\bm{S}_2+\bm{S}_4\cdot\bm{S}_5
@@ -144,27 +144,27 @@ At zeroth order in gradients we have the 6 terms which it is natural to divide i
     &=2S^2\left[\bm{l}_1\cdot\bm{l}_3-\bm{N}_1\cdot\bm{N}_3\right],
 \end{aligned}
 \end{equation}
-where we see that the pairing between the antiferromagnetic chains $\alpha = 3,1$ is different from the pairings $\alpha = 1,2$ and $\alpha = 2,3$. The $\bm{N}_\alpha\cdot\bm{N}_{\beta}$ terms will contribute with $(1 -\frac{\bm{l}_\alpha^2+\bm{l}_\beta^2}{2})\bm{n}_\alpha\cdot\bm{n}_\beta$ to second order in $\bm{l},\partial_x\bm{l},\partial_x\bm{n}$. At first order in gradients we only have one term
+where the coupling between the antiferromagnetic subchains $\alpha = 3,1$ differs from the couplings $\alpha = 1,2$ and $\alpha = 2,3$. The $\bm{N}_\alpha\cdot\bm{N}_{\beta}$ terms contribute $(1 -\frac{\bm{l}_\alpha^2+\bm{l}_\beta^2}{2})\bm{n}_\alpha\cdot\bm{n}_\beta$ to second order in $\bm{l},\partial_x\bm{l},\partial_x\bm{n}$. At first order in the gradients, there is only one term,
 \begin{equation}
     6a\bm{S}_6\cdot\partial_x\bm{S}_1 = 6aS^2\left[(\bm{l}_3-\bm{N}_3)\cdot\partial_x(\bm{l}_1+\bm{N}_1)\right]
 \end{equation}
-We first examine $\partial_x\bm{N}_\alpha$ which to second order in $l_\alpha,\partial_x l_\alpha, \partial_xn_\alpha$ is
+We first examine $\partial_x\bm{N}_\alpha$, which to second order in $l_\alpha,\partial_x l_\alpha, \partial_xn_\alpha$ reads
 \begin{equation}
     \partial_x\bm{N}_\alpha = \partial_x\bm{n}_\alpha-\frac{1}{2}\partial_x(\bm{l}_\alpha^2)\bm{n}_\alpha.
 \end{equation}
-The second term is only second order in $l_\alpha,\partial_x l_\alpha, \partial_xn_\alpha$, but when it's multiplied with a zero'th order term, we see that it is up to a total derivative actually a third order term
+The second term is of second order in $l_\alpha,\partial_x l_\alpha, \partial_xn_\alpha$. However, when it is multiplied by a zeroth-order term, it is, up to a total derivative, of third order,
 \begin{equation}
     \partial_x(\bm{l}_\alpha^2)\bm{n}_\alpha\cdot \bm{f}(\bm{n}_\beta) = \partial_x (\bm{l}_\alpha^2\;\bm{n}_\alpha\cdot\bm{f}(\bm{n}_\beta))-\bm{l}_\alpha^2\partial_x(\bm{n}_\alpha\cdot\bm{f}(\bm{n}_\beta))
 \end{equation}
-The second term is a total derivative, which we may neglect, and the third term is of third order, as the derivative of $\bm{n}_\alpha\cdot\bm{f}(\bm{n}_\nu)$ will have a $\partial_x\bm{n}_\alpha$ or a $\partial_x\bm{n}_\beta$. It is therefore sufficient to use
+The first term on the right-hand side is a total derivative, which we may neglect, and the second term is of third order, as the derivative of $\bm{n}_\alpha\cdot\bm{f}(\bm{n}_\nu)$ contains a factor $\partial_x\bm{n}_\alpha$ or $\partial_x\bm{n}_\beta$. It is therefore sufficient to use
 \begin{equation}
     \partial_x\bm{N}_\alpha = \partial_x\bm{n}_\alpha,
 \end{equation}
-leaving us with
+which yields
 \begin{equation}
     6a\bm{S}_6\cdot\partial_x\bm{S}_1 \approx 6aS^2\left[(\bm{l}_3-\bm{n}_3)\cdot\partial_x(\bm{l}_1+\bm{n}_1)\right].
 \end{equation}
-We were able to use that $\bm{N}_3 = \bm{n}_3+\mathcal{O}(\bm{l}_3^2)$ is second order in the canting fields $\bm{l}$, and as it was multiplied by derivatives of the canting or Néel fields, to second order we could switch $\bm{N}_3$ with $\bm{n}_3$. At second order in gradients, all of the same arguments apply leaving us with
+Here, we have used that $\bm{N}_3 = \bm{n}_3+\mathcal{O}(\bm{l}_3^2)$ differs from $\bm{n}_3$ only at second order in the canting fields $\bm{l}$. As it is multiplied by derivatives of the canting or Néel fields, we may replace $\bm{N}_3$ by $\bm{n}_3$ to second order. At second order in the gradients, the same arguments apply, and we obtain
 \begin{equation}
 \begin{aligned}
     18a^2(\bm{S}_6\cdot\partial_x^2\bm{S}_1) &= -18a^2\partial_x\bm{S}_6\cdot\partial_x\bm{S}_1\\
@@ -174,7 +174,7 @@ We were able to use that $\bm{N}_3 = \bm{n}_3+\mathcal{O}(\bm{l}_3^2)$ is second
 
 \subsection{Gradient Expansion of $H_{\text{J}_2}$}
 
-At zeroth order in gradients we have 6 terms, which similarly to the treatment of the $H_{\text{J}_1}$ term is natural to divide into couplings between the different pairs of the antiferromagnetic subchains. The treatment is very similar, and we write the zeroth order terms as
+At zeroth order in the gradients, there are six terms, which, as for the $H_{\text{J}_1}$ term, are naturally divided into couplings between the different pairs of antiferromagnetic subchains. Proceeding analogously, we write the zeroth-order terms as
 \begin{equation}
 \begin{aligned}
     \bm{S}_1\cdot\bm{S}_3+\bm{S}_4\cdot\bm{S}_6
@@ -188,25 +188,26 @@ At zeroth order in gradients we have 6 terms, which similarly to the treatment o
     &=2S^2\left[\bm{l}_3\cdot\bm{l}_2-\bm{N}_3\cdot\bm{N}_2\right].
 \end{aligned}
 \end{equation}
-Notice how two of the three different couplings between the antiferromagnetic chains now contain the minus sign. At first order in gradients we have two terms
+Note that two of the three couplings between the antiferromagnetic subchains now carry a minus sign. At first order in the gradients, there are two terms,
 \begin{equation}
     6a\left[\bm{S}_5\cdot\partial_x\bm{S}_1+\bm{S}_6\cdot\partial_x\bm{S}_2\right],
 \end{equation}
-which in a similar manner as in the treatment of the first order gradients for the nearest neighbour Heisenberg terms may be written as
+which, analogously to the first-order gradient terms of the nearest-neighbor Heisenberg interaction, may be written as
 \begin{equation}
     6aS^2\left['
     (\bm{l}_2-\bm{n}_2)\cdot\partial_x(\bm{l}_1+\bm{n}_1)+
     (\bm{l}_3-\bm{n}_3)\cdot\partial_x(\bm{l}_2+\bm{n}_2)\right].
 \end{equation}
-Similarily for the nearest neighbour Heisenberg terms, for the two second order terms
+Similarly to the nearest-neighbor Heisenberg terms, the two second-order terms
 \begin{equation}
     18a^2\left[\bm{S}_5\cdot\partial_x^2\bm{S}_1+\bm{S}_6\cdot\partial_x^2\bm{S}_2\right],
-\end{equation}we get
+\end{equation}
+become
 \begin{equation}
     -18a^2S^2\left[\partial_x(\bm{l}_2-\bm{n}_2)\cdot\partial_x(\bm{l}_1+\bm{n}_1)+\partial_x(\bm{l}_3-\bm{n}_3)\cdot\partial_x(\bm{l}_2+\bm{n}_2)\right].
 \end{equation}
 \subsection{Gradient Expansion of $H_\text{DMI}$}
-For the zeroth order in gradients DMI terms we again divide into the different couplings between the antiferromagnetic subchains. We have
+We again divide the zeroth-order DMI terms into the different couplings between the antiferromagnetic subchains,
 \begin{equation}
 \begin{aligned}
     \bm{S}_1\times\bm{S}_2+\bm{S}_4\times\bm{S}_5 &=
@@ -220,18 +221,18 @@ For the zeroth order in gradients DMI terms we again divide into the different c
     &=2S^2[\bm{l}_3\times\bm{l}_1-\bm{N}_3\times\bm{N}_1].
 \end{aligned}
 \end{equation}
-In a similar manner as for the Heisenberg terms, for the first order term we get
+As for the Heisenberg terms, the first-order term becomes
 \begin{equation}
     6a\bm{S}_6\times\partial_x\bm{S}_1 = 6aS^2(\bm{l}_3-\bm{n}_3)\times\partial_x(\bm{l}_1+\bm{n}_1),
 \end{equation}
-and for the second order term
+and the second-order term becomes
 \begin{equation}
     18a^2\bm{S}_6\times\partial_x^2\bm{S}_1 = -18a^2S^2\partial_x(\bm{l}_3-\bm{n}_3)\times\partial_x(\bm{l}_1+\bm{n}_1).
 \end{equation}
 
 \section{Parametrized Effective Action}
 
-Taking the continuum limit $\sum_r\to\frac{1}{6a}\int dx$ and collecting all terms we get an effective action
+Taking the continuum limit $\sum_r\to\frac{1}{6a}\int dx$ and collecting all terms, we obtain the effective action
 \begin{equation}
 \label{eq:effective_action_6spin_before_comp}
 \begin{aligned}
@@ -247,20 +248,20 @@ Taking the continuum limit $\sum_r\to\frac{1}{6a}\int dx$ and collecting all ter
     \},
 \end{aligned}
 \end{equation}
-where $\sum_{(\alpha,\beta)}$ sums over the ${3\choose 2} = 3 $ pairs $(\alpha,\beta) = (1,2),(2,3),(1,3)$. The order of the subchains in each pair is important, as $\bm{n}_\alpha\times\bm{n}_\beta$ depends on the ordering. I have also chosen to define a matrix $s_{\alpha\beta}$ which has the following values $s_{12} = s_{23} = -s_{13} = 1$. We have also defined the differential operator $\tilde\partial_x = 1-3a\partial_x$
+where $\sum_{(\alpha,\beta)}$ runs over the ${3\choose 2} = 3 $ pairs $(\alpha,\beta) = (1,2),(2,3),(1,3)$. The order of the subchains in each pair matters, as $\bm{n}_\alpha\times\bm{n}_\beta$ depends on the ordering. We have also defined the matrix $s_{\alpha\beta}$ with entries $s_{12} = s_{23} = -s_{13} = 1$, and the differential operator $\tilde\partial_x = 1-3a\partial_x$.
 
-\section{Componentwise Parametrisation}
+\section{Componentwise Parametrization}
 
-We wish to derive a nonlinear sigma model for the frustrated odd-parity magnet, which means that we wish to mainly parametrize the fields $\bm{n}_\alpha$ along two of its three directions, and integrate out the third direction via the constraints $\delta(\bm{n}_\alpha^2-1)$, replacing it with $\sqrt{1-\pi_1^2-\pi_2^2}$. In the non-frustrated case we could use the three cartesian directions, however in this case, as the three antiferromagnetic subchains are classically rotated $\frac{2\pi}{6}$ around the $y$-axis relative to each other, we can no longer simply use the cartesian components for this task.
-We use the rotation to write the fields
+To derive a nonlinear sigma model for the frustrated odd-parity magnet, we parametrize each field $\bm{n}_\alpha$ by two of its three components and integrate out the third via the constraints $\delta(\bm{n}_\alpha^2-1)$, replacing it by $\sqrt{1-\pi_1^2-\pi_2^2}$. In the non-frustrated case, we could use the Cartesian components directly. Here, however, the three antiferromagnetic subchains are classically rotated by $\frac{2\pi}{6}$ about the $y$-axis relative to each other, such that the Cartesian components are no longer suitable.
+We therefore use the rotation to write the fields as
 \begin{equation}
     \bm{n}_\alpha = R_{\hat{y}}(\theta_\alpha)\tilde{\bm{n}}_\alpha,
 \end{equation}
-where we have $\theta_\alpha = (\alpha-1)\frac{2\pi}{6}$ and $\tilde{\bm{n}}_\alpha = (\pi_\alpha^x,\pi_\alpha^y,\sigma_\alpha)$. Similarily we define
+where $\theta_\alpha = (\alpha-1)\frac{2\pi}{6}$ and $\tilde{\bm{n}}_\alpha = (\pi_\alpha^x,\pi_\alpha^y,\sigma_\alpha)$. Similarly, we define
 \begin{equation}
     \bm{l}_\alpha = R_{\hat{y}}(\theta_\alpha)\tilde{\bm{l}}_\alpha,
 \end{equation}
-with $\tilde{\bm{l}}_\alpha = (\tilde{l}_\alpha^x, \tilde{l}_\alpha^y, \tilde{l}_\alpha^z)$, which is a unitary transformation from $\{\bm{n}_\alpha,\bm{l}_\alpha\}\to\{\tilde{\bm{n}}_\alpha,\tilde{\bm{l}}_\alpha\}$, such that the measure doesn't change and the constraints keep the same form
+with $\tilde{\bm{l}}_\alpha = (\tilde{l}_\alpha^x, \tilde{l}_\alpha^y, \tilde{l}_\alpha^z)$, which constitutes a unitary transformation $\{\bm{n}_\alpha,\bm{l}_\alpha\}\to\{\tilde{\bm{n}}_\alpha,\tilde{\bm{l}}_\alpha\}$, such that the measure is unchanged and the constraints retain their form,
 \begin{equation}
     \delta(\bm{n}_\alpha^2-1) = \delta(\tilde{\bm{n}}_\alpha^2-1),\qquad\delta(\bm{n}_\alpha\cdot\bm{l}_\alpha) = \delta(\tilde{\bm{n}}_\alpha\cdot\tilde{\bm{l}}_\alpha).
 \end{equation}
@@ -270,30 +271,30 @@ We rewrite the constraints as
     \frac{\delta(\sigma_\alpha-\sqrt{1-\bm{\pi}_\alpha^2})}{2\sqrt{1-\bm{\pi}_\alpha^2}} +
     \frac{\delta(\sigma_\alpha+\sqrt{1-\bm{\pi}_\alpha^2})}{2\sqrt{1-\bm{\pi}_\alpha^2}},
 \end{equation}
-where we have introduced the vector $\bm{\pi}_\alpha = (\pi_\alpha^x,\pi_\alpha^y)$. We now integrate out the components $\sigma_\alpha$. There are two solutions $\sigma_\alpha = \pm\sqrt{1-\bm{\pi}_\alpha^2}$. The positive solution, when chosen for all $\alpha\in\{1,2,3\}$, corresponds to $\bm{\pi}$ fluctuations around the classical ground state. The negative solutions, for all $\alpha$, represents an equally possible ground state, but with every spin rotated $\pi$ relative to the first, or similarly translated half a unit cell relative to the positive solutions. We only need to consider one of them (linked to spontaneous symmetry breaking). The terms that mix the positive and negative solutions are fluctuations far away from the ground state, and may therefore be neglected. After carrying out the $\sigma_\alpha$ integrals, we may therefore write
+where we have introduced the vector $\bm{\pi}_\alpha = (\pi_\alpha^x,\pi_\alpha^y)$. We now integrate out the components $\sigma_\alpha$, for which there are two solutions, $\sigma_\alpha = \pm\sqrt{1-\bm{\pi}_\alpha^2}$. The positive solution, chosen for all $\alpha\in\{1,2,3\}$, corresponds to $\bm{\pi}$ fluctuations around the classical ground state. The negative solution, chosen for all $\alpha$, represents an equivalent ground state in which every spin is rotated by $\pi$, or equivalently translated by half a unit cell, relative to the positive solution. Owing to spontaneous symmetry breaking, we need to consider only one of them. Terms that mix positive and negative solutions correspond to fluctuations far from the ground state and may therefore be neglected. After carrying out the $\sigma_\alpha$ integrals, we may therefore write
 \begin{equation}
     \sigma_\alpha = \sqrt{1-\bm{\pi}_\alpha^2},
 \end{equation}
-where $\sigma_\alpha$ is now no longer an individual field, but an expression of the $\pi_\alpha$ fields. The constraint $\delta(\tilde{\bm{n}}_\alpha\cdot\tilde{\bm{l}}_\alpha)$ may now be written as
+where $\sigma_\alpha$ is no longer an independent field, but a function of the $\pi_\alpha$ fields. The constraint $\delta(\tilde{\bm{n}}_\alpha\cdot\tilde{\bm{l}}_\alpha)$ may now be written as
 \begin{equation}
 \label{eq:rewrite_constraint_orthogonality_canting}
     \delta(\tilde{\bm{n}}_\alpha\cdot\tilde{\bm{l}}_\alpha) = \delta(\sigma_\alpha\tilde{l}_\alpha^z+(\tilde{l}_\alpha^x,\tilde{l}_\alpha^y)\cdot\bm{\pi}) = \frac{1}{\sqrt{1-\bm{\pi}_\alpha^2}}\delta(\tilde{l}_\alpha^z+\frac{\tilde{l}_\alpha^x\pi_\alpha^x + \tilde{l}_\alpha^y\pi_\alpha^y}{\sqrt{1-\bm{\pi}_\alpha^2}}).
 \end{equation}
-We may therefore see that $\tilde{l}_\alpha^z$ is to lowest order second order in the fields $\pi_\alpha,\tilde{l}_\alpha$, and it's contribution may therefore be neglected as long as wherever the effective action contains $\tilde{l}_\alpha^z$, the $\tilde{l}_\alpha^z$. From \autoref{eq:effective_action_6spin_before_comp}, it is clear that in the zeroth order Taylor expansion terms, $\tilde{l}_\alpha^z$ is always multiplied by $\tilde{l}_{\beta}^j$, so these terms are third order or higher in the fields, which we neglect. In the derivative terms there are 3 kinds of terms which have a possibility to break this
+Hence, $\tilde{l}_\alpha^z$ is, to lowest order, of second order in the fields $\pi_\alpha,\tilde{l}_\alpha$, and its contribution may be neglected provided that, wherever the effective action contains $\tilde{l}_\alpha^z$, it is multiplied by at least one other field. From \autoref{eq:effective_action_6spin_before_comp}, we see that in the zeroth-order terms of the Taylor expansion, $\tilde{l}_\alpha^z$ is always multiplied by $\tilde{l}_{\beta}^j$, such that these terms are of third or higher order in the fields and are neglected. Among the derivative terms, there are three types of terms that could potentially violate this condition,
 \begin{equation}
     \tilde{l}_\alpha^z\partial_x\sigma_\beta,\qquad
     \partial_x\tilde{l}_\alpha^z\sigma_\beta,\qquad
     \partial_x\tilde{l}_\alpha^z\partial_x\sigma_\beta.
 \end{equation}
-The two terms with $\partial_x\sigma_\beta$ has $\tilde{l}_\alpha^z$ or $\partial_x\tilde{l}_\alpha^z$ multiplied with $\partial_x\sigma_\beta \approx-\bm{\pi}_\beta\cdot\partial_x\bm{\pi}_\beta$, so these are also multiplied with fields. The term $\partial_x\tilde{l}_\alpha^z\sigma_\beta \approx \partial_x\tilde{l}_\alpha$ after neglecting terms of higher order in fields. The only possible term involving $\tilde{l}_\alpha^z$, which isn't higher order in fields is a total derivative, which means that it doesn't contribute to the equations of motion, and may be neglected. In the process of resolving the constraint in \autoref{eq:rewrite_constraint_orthogonality_canting}, we may therefore set $\tilde{l}_\alpha^z = 0$.
+In the two terms containing $\partial_x\sigma_\beta$, the factor $\tilde{l}_\alpha^z$ or $\partial_x\tilde{l}_\alpha^z$ is multiplied by $\partial_x\sigma_\beta \approx-\bm{\pi}_\beta\cdot\partial_x\bm{\pi}_\beta$, and hence by further fields. For the remaining term, $\partial_x\tilde{l}_\alpha^z\sigma_\beta \approx \partial_x\tilde{l}_\alpha$ after neglecting terms of higher order in the fields. The only term involving $\tilde{l}_\alpha^z$ that is not of higher order in the fields is thus a total derivative, which does not contribute to the equations of motion and may be neglected. When resolving the constraint in \autoref{eq:rewrite_constraint_orthogonality_canting}, we may therefore set $\tilde{l}_\alpha^z = 0$.
 
-\subsection{Canting - Canting Interactions}
+\subsection{Canting--Canting Interactions}
 
-We now calculate some of the terms in the effective action using the new rotated fields.
+We now express some of the terms in the effective action in terms of the rotated fields,
 \begin{equation}
     \bm{l}_\alpha\cdot\bm{l}_\beta = \tilde{\bm{l}}_\alpha\cdot R_{\hat{y}}(\theta_{\beta}-\theta_{\alpha})\tilde{l}_\beta = \cos(\theta_\beta - \theta_\alpha)\tilde{l}_\alpha^x\tilde{l}_\beta^x + \tilde{l}_\alpha^y\tilde{l}_\beta^y,
 \end{equation}
-as we may neglect the effect from the $z$ components of the canting fields. Moving on to the cross product
+as we may neglect the $z$ components of the canting fields. For the cross product, we obtain
 \begin{equation}
 \begin{aligned}
     \hat{y}\cdot\bm{l}_\alpha\times\bm{l}_\beta &= 
@@ -302,14 +303,14 @@ as we may neglect the effect from the $z$ components of the canting fields. Movi
     &=\sin(\theta_\beta-\theta_\alpha)\tilde{l}_\alpha^x\tilde{l}_\beta^x,
 \end{aligned}
 \end{equation}
-where we used that rotations around the $y$ axis commute and don't change the $y$ component. From this we easily see the generalizations when including derivatives
+where we have used that rotations about the $y$ axis commute and leave the $y$ component unchanged. The generalizations to terms including derivatives follow directly,
 \begin{equation}
 \begin{aligned}
     \bm{l}_\alpha\cdot\partial_x^n\bm{l}_\beta &= \cos(\theta_\beta - \theta_\alpha)\tilde{l}_\alpha^x\partial_x^n\tilde{l}_\beta^x + \tilde{l}_\alpha^y\partial_x^n\tilde{l}_\beta^y.\\
     \hat{y}\cdot\bm{l}_\alpha\times\partial_x^n\bm{l}_\beta&=\sin(\theta_\beta-\theta_\alpha)\tilde{l}_\alpha^x\partial_x^n\tilde{l}_\beta^x.
 \end{aligned}
 \end{equation}
-\subsection{Néel - Néel Interactions}
+\subsection{Néel--Néel Interactions}
 \begin{equation}
 \begin{aligned}
     \bm{n}_\alpha\cdot\bm{n}_\beta &= \tilde{\bm{\pi}}_\alpha\cdot R_{\hat{y}}(\theta_\beta-\theta_\alpha)\tilde{\bm{\pi}}_\beta\\
@@ -317,7 +318,7 @@ where we used that rotations around the $y$ axis commute and don't change the $y
     &\approx \pi_\alpha^y\pi_\beta^y + \cos(\theta_\beta-\theta_\alpha)[\pi_\alpha^x\pi_\beta^x+1-\frac{1}{2}(\bm{\pi}_\alpha^2+\bm{\pi}_\beta^2)]+\sin(\theta_\beta-\theta_\alpha)][\pi_\alpha^x-\pi_\beta^x].
 \end{aligned}
 \end{equation}
-As $\sin(\frac{\pi}{3}) = \sin(\frac{2\pi}{3}) = \frac{\sqrt{3}}{2}$ the last term which is linear in the fields will cancel, when summed over all $(\alpha,\beta)$ pairs, as expected.
+As $\sin(\frac{\pi}{3}) = \sin(\frac{2\pi}{3}) = \frac{\sqrt{3}}{2}$ the last term, which is linear in the fields, cancels when summed over all $(\alpha,\beta)$ pairs, as expected.
 \begin{equation}
 \begin{aligned}
     \hat{y}\cdot\bm{n}_\alpha\times\bm{n}_\beta &= 
@@ -327,17 +328,17 @@ As $\sin(\frac{\pi}{3}) = \sin(\frac{2\pi}{3}) = \frac{\sqrt{3}}{2}$ the last te
     &\approx\cos(\theta_\beta-\theta_\alpha)[\pi_\beta^x-\pi_\alpha^x]+\sin(\theta_\beta-\theta_\alpha)[\pi_\alpha^x\pi_\beta^x+1-\frac{1}{2}(\bm{\pi}_\alpha^2+\bm{\pi}_\beta^2)].
 \end{aligned}
 \end{equation}
-As $\cos(\frac{2\pi}{3}) = -\cos(\frac{\pi}{3}) = -\frac{1}{2}$, the first term which is linear will cancel when summed over all $(\alpha,\beta)$ pairs. We may also write down the generalizations when including derivatives
+As $\cos(\frac{2\pi}{3}) = -\cos(\frac{\pi}{3}) = -\frac{1}{2}$, the first term, which is linear in the fields, cancels when summed over all $(\alpha,\beta)$ pairs. The generalizations to terms including derivatives are
 \begin{equation}
 \begin{aligned}
         \bm{n}_\alpha\cdot\partial_x^n\bm{n}_\beta &\approx \pi_\alpha^y\partial_x^n\pi_\beta^y + \cos(\theta_\beta-\theta_\alpha)\pi_\alpha^x\partial_x^n\pi_\beta^x,\\
         \hat{y}\cdot\bm{n}_\alpha\times\partial_x^n\bm{n}_\beta &\approx\sin(\theta_\beta-\theta_\alpha)\pi_\alpha^x\partial_x^n\pi_\beta^x.
 \end{aligned}
 \end{equation}
-after removing terms which are total derivatives, which we may do as the derivative terms come with pre-factors that don't depend on the fields.
+after removing total derivatives, which is permitted since the derivative terms come with prefactors that do not depend on the fields.
 
-\subsection{Néel - Canting Interactions}
-For the Néel - Canting interactions we have
+\subsection{Néel--Canting Interactions}
+For the Néel--canting interactions, we have
 \begin{equation}
 \begin{aligned}
     \bm{l}_\alpha\cdot\partial_x^n\bm{n}_\beta &= \tilde{\bm{l}}_\alpha\cdot R_{\hat{y}}(\theta_\beta-\theta_\alpha)\partial_x^n\tilde{\bm{n}}_\beta \\
@@ -345,21 +346,21 @@ For the Néel - Canting interactions we have
     &\approx\cos(\theta_\beta-\theta_\alpha)\tilde{l}_\alpha^x\partial_x^n\pi_\alpha^x+\tilde{l}_\alpha^y\partial_x^n\pi_\alpha^y.
 \end{aligned}
 \end{equation}
-Performing a partial integration also leaves us with
+Integrating by parts, we also obtain
 \begin{equation}
     \bm{n}_\beta\cdot\partial_x^n\bm{l}_\alpha = (-1)^n\bm{l}_\alpha\cdot\partial_x^n\bm{n}_\beta \approx (-1)^n[\cos(\theta_\beta-\theta_\alpha)\tilde{l}_\alpha^x\partial_x^n\pi_\alpha^x+\tilde{l}_\alpha^y\partial_x^n\pi_\alpha^y].
 \end{equation}
-For the DMI terms we have
+For the DMI terms, we have
 \begin{equation}
     \hat{y}\cdot\bm{l}_\alpha\times\partial_x^n\bm{n}_\beta = -\tilde{l}_\alpha^x[R_{\hat{y}}(\theta_\beta-\theta_\alpha)\partial_x^n\bm{n}_\beta]_z \approx\sin(\theta_\beta-\theta_\alpha)\tilde{l}_\alpha^x\partial_x^n\pi_\beta^x.
 \end{equation}
-Switching the order of the cross product and doing partial integration leaves us with
+Reversing the order of the cross product and integrating by parts, we obtain
 \begin{equation}
     \hat{y}\cdot\bm{n}_\beta\times\partial_x^n\bm{l}_\alpha = (-1)^{n+1}\hat{y}\cdot\bm{l}_\alpha\times\partial_x^n\bm{n}_\beta\approx(-1)^{n+1}\sin(\theta_\beta-\theta_\alpha)\tilde{l}_\alpha^x\partial_x^n\pi_\beta^x
 \end{equation}
 
-\section{Effective Action Before Integrating out Canting Fields}
-After having integrated out the constraints, and inserting the nonlinear sigma model parameterizations, we are left with the effective action
+\section{Effective Action Before Integrating Out the Canting Fields}
+Having integrated out the constraints and inserted the nonlinear sigma model parametrizations, we obtain the effective action
 \begin{equation}
 \begin{aligned}
     S[\bm{n},\bm{l}] &= \int d\tau dx\bigg\{
@@ -381,12 +382,12 @@ where we have also introduced the constants
     K_1 = J_1\cos(\tfrac{\pi}{3})-D\sin(\tfrac{\pi}{3}),\qquad
     K_2 = J_2\cos(\tfrac{2\pi}{3}) = -\tfrac{1}{2}J_2,
 \end{equation}
-which are the coefficients in \autoref{eq:def_coeff_KL} evaluated at $\theta = \frac{\pi}{3}$. From this we may write down the effective action in the following form
+which are the coefficients in \autoref{eq:def_coeff_KL} evaluated at $\theta = \frac{\pi}{3}$. The effective action may then be written in the form
 \begin{equation}
 \label{eq:frustrated_action_matrix_form}
     S[\bm{\pi},\bm{l}] = \int d\tau dx\left\{\mathcal{L}_{nn} + \bm{l}^TM\bm{l}-\bm{l}\cdot\bm{\mathcal{J}}\right\},
 \end{equation}
-such that we may use Gaussian integration to integrate out the canting fields. Here we have collected the canting and Néel components into the six-component vectors
+which allows us to integrate out the canting fields by Gaussian integration. Here, we have collected the canting and Néel components into the six-component vectors
 \begin{equation}
     \bm{l} = \begin{pmatrix}\bm{l}^x\\ \bm{l}^y\end{pmatrix},\qquad
     \bm{\pi} = \begin{pmatrix}\bm{\pi}^x\\ \bm{\pi}^y\end{pmatrix},\qquad\text{with}\qquad
@@ -398,17 +399,17 @@ with $s\in\{x,y\}$, such that the three in-plane components come first and the t
     \mathcal{T} = 1+3a\partial_x+9a^2\partial_x^2,\qquad
     \mathcal{T}^\dagger = 1-3a\partial_x+9a^2\partial_x^2,
 \end{equation}
-where $\mathcal{T}^\dagger$ is the adjoint of $\mathcal{T}$, in the sense as the adjoint of $\partial_x$ is $-\partial_x$, which one can clearly see by going to Fourier space. We do this such that we may collect all of the terms coming from the interactions between two unit cells, into one operator which takes into account the zeroth, first and second order terms in the Taylor expansion.
+where $\mathcal{T}^\dagger$ is the adjoint of $\mathcal{T}$, in the sense that the adjoint of $\partial_x$ is $-\partial_x$, as is readily seen in Fourier space. This operator collects all terms arising from the interactions between neighboring unit cells, including the zeroth-, first-, and second-order terms of the Taylor expansion.
 We also define the constant
 \begin{equation}
     \tilde{A}_0 = -2(K_1+K_2) = J_2-J_1+\sqrt{3}D,
 \end{equation}
-Inserting the condition for $\theta = \frac{2\pi}{6}$ to minimise the classical energy in \autoref{eq:classical_energy_complex}, gives $\tilde{A}_0 = 3J_2+4D/\sqrt{3}>0$. In terms of these constants, the prefactors of the zeroth order terms in the effective action are
+Inserting the condition that $\theta = \frac{2\pi}{6}$ minimizes the classical energy in \autoref{eq:classical_energy_complex} gives $\tilde{A}_0 = 3J_2+4D/\sqrt{3}>0$. In terms of these constants, the prefactors of the zeroth-order terms in the effective action are
 \begin{equation}
     D\sin(\tfrac{\pi}{3})-(J_1-J_2)\cos(\tfrac{\pi}{3}) = \tfrac{1}{2}\tilde{A}_0,\qquad
     (J_1+J_2)\cos(\tfrac{\pi}{3})-D\sin(\tfrac{\pi}{3}) = K_1-K_2.
 \end{equation}
-We now write the effective action in the form of \autoref{eq:frustrated_action_matrix_form}, having defined the following terms
+We now write the effective action in the form of \autoref{eq:frustrated_action_matrix_form}, with
 \begin{equation}
 \begin{aligned}
     \mathcal{L}_{nn} &= \frac{S^2}{6a}\left[(\bm{\pi}^x)^T\mathcal{N}_\text{A}\,\bm{\pi}^x+(\bm{\pi}^y)^T\mathcal{N}_\text{B}\,\bm{\pi}^y\right],\\
@@ -420,7 +421,7 @@ We now write the effective action in the form of \autoref{eq:frustrated_action_m
     \end{pmatrix},
 \end{aligned}
 \end{equation}
-where we see that $M$ is block diagonal in the in-plane and out-of-plane components. Here we have defined the four $3\times3$ matrices
+where $M$ is block diagonal in the in-plane and out-of-plane components. Here, we have defined the four $3\times3$ matrices
 \begin{equation}
 \begin{aligned}
     M_\text{A} &= \Gamma_-[K_1,K_2],\qquad &
@@ -429,7 +430,7 @@ where we see that $M$ is block diagonal in the in-plane and out-of-plane compone
     \mathcal{N}_\text{B} &= \Gamma_-[J_1,J_2],
 \end{aligned}
 \end{equation}
-that follow the same structure with
+which share the same structure, with
 \begin{equation}
 \label{eq:frustrated_Gamma}
     \Gamma_\pm[X_1,X_2] = \begin{pmatrix}
@@ -453,20 +454,20 @@ We have also defined the matrices
     \end{pmatrix},
 \end{aligned}
 \end{equation}
-which are the source terms coming from the Néel - Canting interactions. 
+which are the source terms arising from the Néel--canting interactions. 
 
-\section{Integrating out the canting fields}
+\section{Integrating Out the Canting Fields}
 
-As the matrix $M$ contains derivative expressions, we go to Fourier space in order to integrate out the canting fields. In Fourier space, the operators become
+As the matrix $M$ contains derivatives, we transform to Fourier space in order to integrate out the canting fields. In Fourier space, the operators become
 \begin{equation}
     \mathcal{T}\to t(q) := 1+3iqa-9(qa)^2,\qquad \mathcal{T}^\dagger\to t(q)^*,
 \end{equation}
-such that $M(q)$, $\mathcal{N}_\text{A}(q)$ and $\mathcal{N}_\text{B}(q)$ are Hermitian matrices, while $C_\text{A}(q)$ and $C_\text{B}(q)$ are anti-Hermitian. Note that $t(q)$ is the second order expansion of $\frac{1}{2}(1+e^{6iqa})$, which is the average of an intra-cell bond and a bond to the neighbouring unit cell. Completing the square, and performing the gaussian integral over $\bm{l}$, we see that the matrix $M$ doesn't depend on the fields, which means that we don't have to take the determinant of the eigenvalues into account. 
+such that $M(q)$, $\mathcal{N}_\text{A}(q)$ and $\mathcal{N}_\text{B}(q)$ are Hermitian matrices, while $C_\text{A}(q)$ and $C_\text{B}(q)$ are anti-Hermitian. Note that $t(q)$ is the second-order expansion of $\frac{1}{2}(1+e^{6iqa})$, which is the average of an intra-cell bond and a bond to the neighboring unit cell. We complete the square and perform the Gaussian integral over $\bm{l}$. Since the matrix $M$ does not depend on the fields, the resulting determinant does not contribute to the effective action. 
 
 \subsection{Inverting $M(q)$}
 
-In order to invert $M(q)$ we split every matrix into a $q$-independent part, a part
-linear in $q$ and a part quadratic in $q$. Since
+To invert $M(q)$, we split every matrix into a $q$-independent part, a part
+linear in $q$, and a part quadratic in $q$. Since
 $1-t(q)^* = 3iqa+9(qa)^2$ and $1-t(q) = -3iqa+9(qa)^2$, we see from
 \autoref{eq:frustrated_Gamma} that for both blocks $s\in\{\text{A},\text{B}\}$
 \begin{equation}
@@ -486,7 +487,7 @@ with the real antisymmetric and symmetric matrices
     \mathcal{S}_\text{B} &= \begin{pmatrix} 0 & J_2 & J_1\\ J_2 & 0 & J_2\\ J_1 & J_2 & 0\end{pmatrix}.
 \end{aligned}
 \end{equation}
-At $q=0$ we have $t=t^*=1$, so \autoref{eq:frustrated_Gamma} becomes
+At $q=0$, we have $t=t^*=1$, such that \autoref{eq:frustrated_Gamma} becomes
 \begin{equation}
     \Gamma_\pm[X_1,X_2]\big|_{q=0} = \begin{pmatrix}
         \tilde{A}_0 & X_1\pm X_2 & X_2\pm X_1\\
@@ -508,7 +509,7 @@ which gives
     \mathcal{N}_\text{B}^{(0)} &= \tilde{A}_0 + (J_1-J_2)\,T.
 \end{aligned}
 \end{equation}
-The Matrices $T$ and $U$, together with the identiry matrix, close under multiplication,
+The matrices $T$ and $U$, together with the identity matrix, close under multiplication,
 \begin{equation}
     T^2 = 2-T,\qquad U^2 = 2+U,
 \end{equation}
@@ -520,24 +521,24 @@ which means that the inverse of $\tilde{A}_0+(K_1-K_2)T$ must be of the form $\a
     [\alpha\tilde{A}_0 + 2\beta(K_1-K_2)] + [\beta\tilde{A}_0+(\alpha-\beta)(K_1-K_2)]T &= 1,
 \end{aligned}
 \end{equation}
-such that we have the two equations
+which yields the two equations
 \begin{equation}
 \begin{aligned}
     \alpha\tilde{A}_0 + 2\beta(K_1-K_2) &= 1,\\
     \beta\tilde{A}_0+(\alpha-\beta)(K_1-K_2) &= 0.
 \end{aligned}
 \end{equation}
-These equations are easily solved for $\alpha$ and $\beta$, leaving us with
+Solving these equations for $\alpha$ and $\beta$ gives
 \begin{equation}
     \Lambda_\text{A}\equiv \big(M_\text{A}^{(0)}\big)^{-1}
     = \frac{(\tilde{A}_0-t_\text{A}) - t_\text{A}\,T}{(\tilde{A}_0+t_\text{A})(\tilde{A}_0-2t_\text{A})}
 \end{equation}
-with $t_\text{A} = K_1-K_2$. A similar calcultion for the B block gives
+with $t_\text{A} = K_1-K_2$. A similar calculation for the B block gives
 \begin{equation}
     \Lambda_\text{B}\equiv \big(M_\text{B}^{(0)}\big)^{-1}
     = \frac{(\tilde{A}_0+t_\text{B}) - t_\text{B}\,U}{(\tilde{A}_0+2t_\text{B})(\tilde{A}_0-t_\text{B})},
 \end{equation}
-with $t_\text{B}=J_1+J_2$. We now solve for the inverse of $M_s(q)$ to second order in $q$
+with $t_\text{B}=J_1+J_2$. We now compute the inverse of $M_s(q)$ to second order in $q$,
 \begin{equation}
 \begin{aligned}
     M_s(q)^{-1} &= (M_s^{(0)}+E_s(q))^{-1}\\
@@ -547,11 +548,11 @@ with $t_\text{B}=J_1+J_2$. We now solve for the inverse of $M_s(q)$ to second or
     &= \Lambda_s - \Lambda_sE_s(q)\Lambda_s + \Lambda_sE_s(q)\Lambda_sE_s(q)\Lambda_s,
 \end{aligned}
 \end{equation}
-such that to second order in $q$ we have
+such that, to second order in $q$,
 \begin{equation}
     M_s(q)^{-1} = \Lambda_s - 3iqa\,\Lambda_s^{(1)} + 9(qa)^2\,\Lambda_s^{(2)},
 \end{equation}
-where we have defined the first and second order matrices
+where we have defined the first- and second-order matrices
 \begin{equation}
     \Lambda_s^{(1)} = \Lambda_s\mathcal{A}_s\Lambda_s,\qquad
     \Lambda_s^{(2)} = \Lambda_s\mathcal{S}_s\Lambda_s - \Lambda_s\mathcal{A}_s\Lambda_s\mathcal{A}_s\Lambda_s.
@@ -559,9 +560,9 @@ where we have defined the first and second order matrices
 The full inverse is then
 $M^{-1} = \frac{6a}{S^2}\operatorname{diag}(M_\text{A}^{-1},M_\text{B}^{-1})$.
 
-\section{The Effective Action After Integrating out the Canting Fields}
-In order for the gaussian integration of the canting fields $\bm{l}$, the matrix $M(q)$ must be positive definite. In \autoref{sec:positive_definitness_n6_app}, we find that for small $|q|$, the matrix $M(q)$ indeed is positive definite, whilst for some larger $|q|$, it is not. The gaussian integration restricts the validity of the effective field theory to the long-wavelength limit. We now go back to real space, $iq\to\partial_x$ and $q^2\to-\partial_x^2$. The only place where we needed momentum space
-was to invert $M$. In real space, \autoref{eq:frustrated_q_expansion} reads
+\section{Effective Action After Integrating Out the Canting Fields}
+For the Gaussian integration over the canting fields $\bm{l}$ to be well defined, the matrix $M(q)$ must be positive definite. In \autoref{sec:positive_definitness_n6_app}, we find that $M(q)$ is indeed positive definite for small $|q|$, while it is not for some larger $|q|$. The Gaussian integration thus restricts the validity of the effective field theory to the long-wavelength limit. We now return to real space via $iq\to\partial_x$ and $q^2\to-\partial_x^2$, as momentum space was only needed
+to invert $M$. In real space, \autoref{eq:frustrated_q_expansion} reads
 \begin{equation}
 \label{eq:frustrated_real_space_ops}
 \begin{aligned}
@@ -575,14 +576,14 @@ The inverse of $M_s$ is the differential operator
 \label{eq:frustrated_Minv_real}
     M_s^{-1} = \Lambda_s - 3a\,\Lambda_s^{(1)}\partial_x - 9a^2\,\Lambda_s^{(2)}\partial_x^2 ,
 \end{equation}
-After performing the Gaussian integration as in the preliminaries we are left with
+Performing the Gaussian integration as in \autoref{sec:preliminaries}, we obtain
 \begin{equation}
     \mathcal{L}_{nn} - \frac{1}{4}\bm{\mathcal{J}}^TM^{-1}\bm{\mathcal{J}}
     = \mathcal{L}_{nn} - \frac{3a}{2S^2}\Big[\bm{\mathcal{J}}^{xT}M_\text{A}^{-1}\bm{\mathcal{J}}^x + \bm{\mathcal{J}}^{yT}M_\text{B}^{-1}\bm{\mathcal{J}}^y\Big],
 \end{equation}
 We keep terms up to second order in spatial derivatives.
-\subsection{A Block Calculation}
-For the A block we insert
+\subsection{Calculation of the A Block}
+For the A block, we insert
 $\bm{\mathcal{J}}^x = -\frac{iS}{3a}\partial_\tau\bm{\pi}^y+\frac{S^2}{3a}C_\text{A}\bm{\pi}^x$, which gives three types of terms,
 \begin{equation}
 \begin{aligned}
@@ -592,14 +593,14 @@ $\bm{\mathcal{J}}^x = -\frac{iS}{3a}\partial_\tau\bm{\pi}^y+\frac{S^2}{3a}C_\tex
     &\quad-\frac{S^2}{6a}\,(C_\text{A}\bm{\pi}^x)^T M_\text{A}^{-1}(C_\text{A}\bm{\pi}^x).
 \end{aligned}
 \end{equation}
-Inserting \autoref{eq:frustrated_Minv_real} into the first term, and partially integrating the $\partial_x^2$ term once,
+Inserting \autoref{eq:frustrated_Minv_real} into the first term and integrating the $\partial_x^2$ term by parts once, we obtain
 \begin{equation}
     \frac{1}{6a}\,\partial_\tau\bm{\pi}^{yT} M_\text{A}^{-1}\,\partial_\tau\bm{\pi}^y
     = \frac{1}{6a}\Big[\partial_\tau\bm{\pi}^{yT}\Lambda_\text{A}\,\partial_\tau\bm{\pi}^y
     -3a\,\partial_\tau\bm{\pi}^{yT}\Lambda_\text{A}^{(1)}\partial_x\partial_\tau\bm{\pi}^y
     +9a^2\,\partial_x\partial_\tau\bm{\pi}^{yT}\Lambda_\text{A}^{(2)}\partial_x\partial_\tau\bm{\pi}^y\Big].
 \end{equation}
-For the second term, both terms in the bracket are eual as $M_A^{-1}$ is self-adjoint. We first calculate the matrix product
+For the second term, both terms in the bracket are equal, as $M_A^{-1}$ is self-adjoint. We first calculate the matrix product
 \begin{equation}
 \begin{aligned}
     M_\text{A}^{-1}C_\text{A}
@@ -607,34 +608,34 @@ For the second term, both terms in the bracket are eual as $M_A^{-1}$ is self-ad
     &= -3a\,\Lambda_\text{A}\mathcal{S}_\text{A}\partial_x - 9a^2\big(\Lambda_\text{A}\mathcal{A}_\text{A}-\Lambda_\text{A}\mathcal{A}_\text{A}\Lambda_\text{A}\mathcal{S}_\text{A}\big)\partial_x^2,
 \end{aligned}
 \end{equation}
-where we included at most second-order terms in $\partial_x$, such that
+where we have kept terms up to second order in $\partial_x$, such that
 \begin{equation}
     \frac{iS}{3a}\partial_\tau\bm{\pi}^{yT}M_\text{A}^{-1}C_\text{A}\bm{\pi}^x
     = -iS\,\partial_\tau\bm{\pi}^{yT}\big[G_\text{A}\partial_x + H_\text{A}\partial_x^2\big]\bm{\pi}^x .
 \end{equation}
-For the last term with $C_\text{A}\bm{\pi}^x$ twice, which already is second order in $\partial_x$, to second order we only need
+For the last term, which contains $C_\text{A}\bm{\pi}^x$ twice and is already of second order in $\partial_x$, we only need
 $C_\text{A}\bm{\pi}^x\approx-3a\,\mathcal{S}_\text{A}\partial_x\bm{\pi}^x$ and $M_\text{A}^{-1}\approx\Lambda_\text{A}$,
 \begin{equation}
     -\frac{S^2}{6a}\,(C_\text{A}\bm{\pi}^x)^T M_\text{A}^{-1}(C_\text{A}\bm{\pi}^x)
     = -\frac{3aS^2}{2}\,\partial_x\bm{\pi}^{xT}\mathcal{S}_\text{A}\Lambda_\text{A}\mathcal{S}_\text{A}\,\partial_x\bm{\pi}^x .
 \end{equation}
 
-\subsection{B Block Calculation}
-The B block calculation is similar to the A block, but with $x\leftrightarrow y$ and A$\to$B, as well as having the opposite
-sign on the cross term, since $\bm{\mathcal{J}}^y$ has $+\frac{iS}{3a}\partial_\tau\bm{\pi}^x$ instead of $+\frac{iS}{3a}\partial_\tau\bm{\pi}^y$ which $\bm{\mathcal{J}}^x$ has. Finally, inserting \autoref{eq:frustrated_real_space_ops}
-into $\mathcal{L}_{nn}$ and partially integrating the $\partial_x^2$ term,
+\subsection{Calculation of the B Block}
+The calculation for the B block is analogous to that for the A block, with $x\leftrightarrow y$ and A$\to$B, and with the opposite
+sign on the cross term, since $\bm{\mathcal{J}}^y$ contains $+\frac{iS}{3a}\partial_\tau\bm{\pi}^x$ instead of the term $+\frac{iS}{3a}\partial_\tau\bm{\pi}^y$ contained in $\bm{\mathcal{J}}^x$. Finally, inserting \autoref{eq:frustrated_real_space_ops}
+into $\mathcal{L}_{nn}$ and integrating the $\partial_x^2$ term by parts, we obtain
 \begin{equation}
     \frac{S^2}{6a}\bm{\pi}^{xT}\mathcal{N}_\text{A}\bm{\pi}^x
     = \frac{S^2}{6a}\,\bm{\pi}^{xT}\mathcal{N}_\text{A}^{(0)}\bm{\pi}^x
     -\frac{S^2}{2}\,\bm{\pi}^{xT}\mathcal{A}_\text{A}\,\partial_x\bm{\pi}^x
     +\frac{3aS^2}{2}\,\partial_x\bm{\pi}^{xT}\mathcal{S}_\text{A}\,\partial_x\bm{\pi}^x ,
 \end{equation}
-and the same for $\bm{\pi}^y$ with $\mathcal{N}_\text{B}$. The last term combines with the source--source term into the stiffness
+and analogously for $\bm{\pi}^y$ with $\mathcal{N}_\text{B}$. The last term combines with the source--source term into the stiffness
 $\mathcal{R}_s=\mathcal{S}_s-\mathcal{S}_s\Lambda_s\mathcal{S}_s$.
 
 \subsection{Effective Lagrangian Density}
 
-Collecting everything, we are left with
+Collecting all terms, we obtain
 \begin{equation}
 \begin{aligned}
     \mathcal{L}^E_\text{eff} &= \frac{1}{6a}\Big[\partial_\tau\bm{\pi}^{yT}\Lambda_\text{A}\,\partial_\tau\bm{\pi}^y
@@ -660,8 +661,8 @@ where we have defined
     H_s = 3a\big(\Lambda_s\mathcal{A}_s-\Lambda_s\mathcal{A}_s\Lambda_s\mathcal{S}_s\big).
 \end{equation}
 
-\section{Wick rotation}
-Performing the Wick rotation $\tau\to it$, a term with $n$ time derivatives picks up a factor $-(-i)^n$, such that we have the real-time Lagrangian density
+\section{Wick Rotation}
+Performing the Wick rotation $\tau\to it$, a term with $n$ time derivatives acquires a factor $-(-i)^n$, which yields the real-time Lagrangian density
 \begin{equation}
 \begin{aligned}
     \mathcal{L}_\text{eff} &= \frac{1}{6a}\Big[\partial_t\bm{\pi}^{yT}\Lambda_\text{A}\,\partial_t\bm{\pi}^y
@@ -680,9 +681,9 @@ Performing the Wick rotation $\tau\to it$, a term with $n$ time derivatives pick
     -S\,\partial_t\bm{\pi}^{xT}\big[G_\text{B}\partial_x+H_\text{B}\partial_x^2\big]\bm{\pi}^y .
 \end{aligned}
 \end{equation}
-\section{Equations of motion}
-As in Section 4, the principle of least action $\delta S=0$ gives the
-Euler-Lagrange equation
+\section{Equations of Motion}
+As in \autoref{sec:effective_field_theory_n4}, the principle of stationary action, $\delta S=0$, gives the
+Euler--Lagrange equation
 \begin{equation}
     \frac{\partial\mathcal{L}}{\partial\psi}
     -\partial_t\frac{\partial\mathcal{L}}{\partial(\partial_t\psi)}
@@ -690,8 +691,8 @@ Euler-Lagrange equation
     +\partial_x^2\frac{\partial\mathcal{L}}{\partial(\partial_x^2\psi)}
     +\partial_t\partial_x\frac{\partial\mathcal{L}}{\partial(\partial_t\partial_x\psi)} = 0,
 \end{equation}
-for each of the six fields $\psi\in\{\pi^x_\alpha,\pi^y_\alpha\}$. Because everything is written with $3\times3$
-matrices, we can do all three $\alpha$ at once. The equations of motion for the $\bm{\pi}^x$ fields are
+for each of the six fields $\psi\in\{\pi^x_\alpha,\pi^y_\alpha\}$. As everything is written in terms of $3\times3$
+matrices, we may treat all three values of $\alpha$ simultaneously. The equations of motion for the $\bm{\pi}^x$ fields are
 \begin{equation}
 \label{eq:frustrated_EOMx}
 \begin{aligned}
@@ -719,10 +720,10 @@ where the two mixed terms in $\mathcal{L}_\text{eff}$ have combined into
 \begin{equation}
     \mathcal{G} = G_\text{B}-G_\text{A}^T,\qquad \mathcal{H} = H_\text{B}+H_\text{A}^T .
 \end{equation}
-\section{Magnon spectrum}
-Going to momentum and energy space by setting $\bm{\pi}^s = \bm{\pi}^s_0\,e^{i(qx-\omega t)}$, such that
+\section{Magnon Spectrum}
+We transform to momentum and frequency space by setting $\bm{\pi}^s = \bm{\pi}^s_0\,e^{i(qx-\omega t)}$, such that
 $\partial_x\to iq$ and $\partial_t\to -i\omega$. The first line of \autoref{eq:frustrated_EOMx} then becomes
-$\frac{\omega^2}{3a}\big[\Lambda_\text{B}-3iqa\Lambda_\text{B}^{(1)}+9(qa)^2\Lambda_\text{B}^{(2)}\big] = \frac{\omega^2}{3a}M_\text{B}(q)^{-1}$,
+$\frac{\omega^2}{3a}\big[\Lambda_\text{B}-3iqa\Lambda_\text{B}^{(1)}+9(qa)^2\Lambda_\text{B}^{(2)}\big] = \frac{\omega^2}{3a}M_\text{B}(q)^{-1}$.
 The second line becomes $-\frac{S^2}{3a}\tilde{\mathcal{N}}_\text{A}(q)$, with
 \begin{equation}
     \tilde{\mathcal{N}}_s(q) = \mathcal{N}_s^{(0)} - 3iqa\,\mathcal{A}_s + 9(qa)^2\mathcal{R}_s
@@ -736,12 +737,12 @@ The six equations of motion may then be written as
         3aS\omega\,\big(q\,\mathcal{G}^T-iq^2\mathcal{H}^T\big) & \omega^2M_\text{A}(q)^{-1}-S^2\tilde{\mathcal{N}}_\text{B}(q)
     \end{pmatrix},
 \end{equation}
-where $\mathbb{K}$ is Hermitian. Non-trivial solutions require
+where $\mathbb{K}$ is Hermitian. Nontrivial solutions require
 \begin{equation}
 \label{eq:frustrated_determinant_problem}
     \det\mathbb{K}(q,\omega) = 0.
 \end{equation}
-In order to get analytic expressions I used sympy, a python package for symbolic mathematics, to solve \autoref{eq:frustrated_determinant_problem} to second order in $q$, obatining the 6 magnon dispersion relations
+To obtain analytic expressions, we used SymPy, a Python package for symbolic mathematics, to solve \autoref{eq:frustrated_determinant_problem} to second order in $q$, obtaining the six magnon dispersion relations
 \begin{equation}
 \begin{aligned}
     \omega_0 &= c|q|,\\
@@ -750,7 +751,7 @@ In order to get analytic expressions I used sympy, a python package for symbolic
     \omega_{3} &= \Delta_3 + \gamma_3q^2.
 \end{aligned}
 \end{equation}
-The explicit values for the constants $c,\Delta_1, \beta_1,\gamma_1,\Delta_2, \beta_2,\gamma_2, \Delta_3, \gamma_3$ are given in \autoref{sec:field_theory_appendix}. To zeroth order, the modes are
+The explicit expressions for the constants $c,\Delta_1, \beta_1,\gamma_1,\Delta_2, \beta_2,\gamma_2, \Delta_3, \gamma_3$ are given in \autoref{sec:field_theory_appendix}. To zeroth order in $q$, the modes are
 \begin{equation}
     \bm\psi_0 = \begin{pmatrix} 1 \\ 1 \\ 1 \\ 0 \\ 0 \\ 0 \end{pmatrix},\quad
     \bm\psi_{1,\pm} = \begin{pmatrix} 0 \\ 0 \\ 0 \\ 1 \\ \frac{1}{2} \pm \frac{\sqrt{3} i}{2} \\ - \frac{1}{2} \pm \frac{\sqrt{3} i}{2} \end{pmatrix},\quad
@@ -761,6 +762,7 @@ in terms of the basis $(\pi^x_1, \pi^x_2, \pi^x_3, \pi^y_1, \pi^y_2, \pi^y_3)$.
 
 \section{Discussion}
 
-The energy spectrum matches to second order in $q$ the energy spectrum from the LSWT spectrum calculated in \autoref{sec:HPLSWT}. We find the gapless in-plane goldstone mode $\bm{\psi}_0$, and one out-of-plane gapped mode $\bm{\psi}_3$. We also correctly identify the p-wave pairs $\bm{\psi}_{1\pm}$, which are out-of-plane fluctuations, and $\bm{\psi}_{2\pm}$, which are in-plane fluctuations. 
+To second order in $q$, the energy spectrum agrees with the LSWT spectrum calculated in \autoref{sec:HPLSWT}. We find the gapless in-plane Goldstone mode $\bm{\psi}_0$ and one gapped out-of-plane mode $\bm{\psi}_3$. We also correctly identify the $p$-wave pairs $\bm{\psi}_{1\pm}$, which are out-of-plane fluctuations, and $\bm{\psi}_{2\pm}$, which are in-plane fluctuations. 
 \\[5mm]
-As in the case for the effective field theory in \autoref{sec:effective_field_theory_n4}, the effective Lagrangian is not Lorentz invariant, due to the couplings between the antiferromagnets. 
+As for the effective field theory in \autoref{sec:effective_field_theory_n4}, the effective Lagrangian is not Lorentz invariant due to the couplings between the antiferromagnetic subchains.
+ 

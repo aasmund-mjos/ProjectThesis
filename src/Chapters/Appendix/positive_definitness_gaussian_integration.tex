@@ -1,13 +1,13 @@
-\chapter{Explicit Calculations To The Effective Field Theories}
+\chapter{Explicit Calculations for the Effective Field Theories}
 
-\section{Gaussian Integration of Canting Fields in Simplified Field Theory}
+\section{Gaussian Integration of the Canting Fields in the Simplified Field Theory}
 \label{sec:positive_definitness_n4_app}
 
-For the Gaussian integral over $\bm{l}$ to be well defined, $M(q)$ must be positive definite for every $q$. As $M$ is diagonal, it is enough to look at $M_\text{A}(q)$ and $M_\text{B}(q)$ seperately. $M_\text{A}(q)$ has the two eigenvalues
+For the Gaussian integral over $\bm{l}$ to be well defined, $M(q)$ must be positive definite for every $q$. As $M$ is block diagonal, it suffices to consider $M_\text{A}(q)$ and $M_\text{B}(q)$ separately. The matrix $M_\text{A}(q)$ has the two eigenvalues
 \begin{equation}
     \tilde{A}(q)\pm|c(q)|,
 \end{equation}
-whilst $M_\text{B}(q)$ has the eigenvalues
+while $M_\text{B}(q)$ has the twofold-degenerate eigenvalue
 \begin{equation}
     \tilde{A}(q),
 \end{equation}
@@ -15,15 +15,15 @@ where $\tilde{A}(q) = \tilde{A}_0-8J(qa)^2$, $c(q) = 2iDqa+4D(qa)^2$ and $\tilde
 \begin{equation}
     \lambda_\text{min}(q) = \tilde{A}(q)-|c(q)| = 2(2J+D)-8J(qa)^2-2D|qa|\sqrt{1+4(qa)^2}.
 \end{equation}
-At $q=0$ all eigenvalues are equal to $\tilde{A}_0 = 2(2J+D)$, which is positive for $J,D>0$. It is clear that for small $q$, the matrix is positive definite, but not for all $q$. For example, for $J = D$, near the edge of the first Brillouin zone, $\lambda_\text{min}(q)$ is negative.
+At $q=0$, all eigenvalues are equal to $\tilde{A}_0 = 2(2J+D)$, which is positive for $J,D>0$. Hence, the matrix is positive definite for small $q$, but not for all $q$. For example, for $J = D$, $\lambda_\text{min}(q)$ is negative near the edge of the first Brillouin zone.
 
-\section{Gaussian Integration of Canting Fields in Frustrated Field Theory}
+\section{Gaussian Integration of the Canting Fields in the Frustrated Field Theory}
 \label{sec:positive_definitness_n6_app}
 
-For the Gaussian integral over $\bm{l}$ to be well defined, the Hermitian matrix $M(q)$ must be positive definite for every $q$, i.e. all its eigenvalues are positive. As $M = \frac{S^2}{6a}\operatorname{diag}(M_\text{A},M_\text{B})$ and $\frac{S^2}{6a}>0$, it is enough to show this for $M_\text{A}(q)$ and $M_\text{B}(q)$ separately.
+For the Gaussian integral over $\bm{l}$ to be well defined, the Hermitian matrix $M(q)$ must be positive definite for every $q$, i.e., all its eigenvalues must be positive. As $M = \frac{S^2}{6a}\operatorname{diag}(M_\text{A},M_\text{B})$ and $\frac{S^2}{6a}>0$, it suffices to show this for $M_\text{A}(q)$ and $M_\text{B}(q)$ separately.
  
 \subsection{Zero Momentum}
-We use that $M_\text{A}^{(0)} = \tilde{A}_0 + t_\text{A}T$ and $M_\text{B}^{(0)} = \tilde{A}_0 + t_\text{B}U$, with $t_\text{A} = K_1-K_2$ and $t_\text{B} = J_1+J_2$. As $T$ and $U$ are real and symmetric they are diagonalisable with real eigenvalues, and from $T^2 = 2-T$ and $U^2 = 2+U$ every eigenvalue $\lambda$ must satisfy
+We use that $M_\text{A}^{(0)} = \tilde{A}_0 + t_\text{A}T$ and $M_\text{B}^{(0)} = \tilde{A}_0 + t_\text{B}U$, with $t_\text{A} = K_1-K_2$ and $t_\text{B} = J_1+J_2$. As $T$ and $U$ are real and symmetric, they are diagonalizable with real eigenvalues, and from $T^2 = 2-T$ and $U^2 = 2+U$, every eigenvalue $\lambda$ must satisfy
 \begin{equation}
     \lambda_T^2+\lambda_T-2 = (\lambda_T-1)(\lambda_T+2) = 0,\qquad
     \lambda_U^2-\lambda_U-2 = (\lambda_U+1)(\lambda_U-2) = 0.
@@ -42,16 +42,17 @@ Inserting the condition $J_1 = -(2J_2+D/\sqrt{3})$, which gives $\tilde{A}_0 = 3
     \tilde{A}_0+2t_\text{B} &= J_2+\tfrac{2}{\sqrt{3}}D.
 \end{aligned}
 \end{equation}
-All four eigenvaluesare positive as long as $J_2>-\frac{4D}{5\sqrt{3}}$. In particular $M^{(0)}$ is positive definite for all $J_2,D>0$.
+All four eigenvalues are positive as long as $J_2>-\frac{4D}{5\sqrt{3}}$. In particular, $M^{(0)}$ is positive definite for all $J_2,D>0$.
  
 \subsection{Finite Momentum}
 
-From \autoref{eq:frustrated_q_expansion} we have $M_s(q) = M_s^{(0)}+E_s(q)$ with the Hermitian matrix $E_s(q) = 3iqa\,\mathcal{A}_s-9(qa)^2\mathcal{S}_s$. For Hermitian matrices the smallest eigenvalue satisfies Weyl's inequality \cite{fulton2000eigenvaluesinvariantfactorshighest}
+From \autoref{eq:frustrated_q_expansion}, we have $M_s(q) = M_s^{(0)}+E_s(q)$ with the Hermitian matrix $E_s(q) = 3iqa\,\mathcal{A}_s-9(qa)^2\mathcal{S}_s$. For Hermitian matrices, the smallest eigenvalue satisfies Weyl's inequality~\cite{fulton2000eigenvaluesinvariantfactorshighest},
 \begin{equation}
     \lambda_\text{min}\big(M_s(q)\big) \geq \lambda_\text{min}\big(M_s^{(0)}\big) - \|E_s(q)\|
     \geq \lambda_\text{min}\big(M_s^{(0)}\big) - 3|qa|\,\|\mathcal{A}_s\| - 9(qa)^2\|\mathcal{S}_s\|,
 \end{equation}
-where $\|\cdot\|$ refers to the largest absolute eigenvalue. It is clear that for small $q$, the right-hand side is positive, such that $M_s(q)$ is positive definite. A numerical check showed that for some $|q|<\frac{\pi}{6a}$, in the first Brillouin zone, the matrix $M(q)$ has negative eigenvalues.
+where $\|\cdot\|$ denotes the largest absolute eigenvalue. For small $q$, the right-hand side is positive, such that $M_s(q)$ is positive definite. A numerical check shows, however, that the matrix $M(q)$ has negative eigenvalues for some $|q|<\frac{\pi}{6a}$ within the first Brillouin zone.
+
 
 % The gradient expansion is therefore not only just approximate for finite $q$, but also invalid for lager $|q|$.
 

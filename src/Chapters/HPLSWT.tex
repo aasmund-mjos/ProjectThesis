@@ -1,7 +1,7 @@
 \label{sec:HPLSWT}
-In this chapter, we investigate the magnon spectrum of a one-dimensional odd-parity magnet within linear spin wave theory, LSWT. We use a spin-lattice model with nearest- and next-nearest-neighbor Heisenberg interactions and a nearest-neighbor Dzyaloshinskii–Moriya interaction. 
-\section{The Spin Unit Cell and the Hamiltonian}
-The Hamiltonian we consider in this section is
+In this chapter, we investigate the magnon spectrum of a one-dimensional odd-parity magnet within linear spin-wave theory (LSWT). We consider a spin-lattice model with nearest- and next-nearest-neighbor Heisenberg interactions and a nearest-neighbor Dzyaloshinskii--Moriya interaction (DMI). 
+\section{The Magnetic Unit Cell and the Hamiltonian}
+The Hamiltonian we consider in this chapter is
 \begin{equation}
 \label{eq:Hamiltonian_frustrated}
     H = \sum_{j}\left\{
@@ -10,12 +10,12 @@ The Hamiltonian we consider in this section is
     \bm{D}\cdot(\bm{S}_j\times\bm{S}_{j+1})
     \right\},
 \end{equation}
-where $J_2 > 0,\;\bm{D} = D\hat{y}$ with $D>0$. The Dzyaloshinskii–Moriya interaction reduces the global spin rotation symmetry, and favors a spiraling spin configuration where the spins lie in the $xz$ plane, rotating along the $y$ direction. The classical energy for this spiral spin system with angle $\theta$ between neighboring spins has the following form
+where $J_2 > 0,\;\bm{D} = D\hat{y}$ with $D>0$. The DMI reduces the global spin-rotation symmetry and favors a spiral spin configuration in which the spins lie in the $xz$ plane and rotate about the $y$ axis. The classical energy of this spin spiral, with angle $\theta$ between neighboring spins, takes the form
 \begin{equation}
 \label{eq:classical_energy_complex}
     \varepsilon(\theta) = J_1S^2\cos(\theta)+J_2S^2\cos(2\theta) - DS^2\sin(\theta).
 \end{equation}
-For the Hamiltonian in \autoref{eq:Hamiltonian_frustrated} to describe a system with an $n$ spin unit cell, we need the classical energy in \autoref{eq:classical_energy_complex} to be minimized for the angle $\theta = \frac{2\pi}{n}$. This ensures that each spin is classically rotated $\frac{2\pi}{n}$ relative each other, such that after $n$ lattice sites, the spin is classically oriented in the same direction. \autoref{fig:unit-cell} shows the classical ground state for a unit cell consisting of 4 and 6 spin sites. For an even number $n$, the ground state has the required $\mathcal{T}\bm{\tau}$-symmetry of an odd-parity magnet.
+For the Hamiltonian in \autoref{eq:Hamiltonian_frustrated} to describe a system with an $n$-spin unit cell, the classical energy in \autoref{eq:classical_energy_complex} must be minimized by the angle $\theta = \frac{2\pi}{n}$. This ensures that neighboring spins are classically rotated by $\frac{2\pi}{n}$ relative to each other, such that after $n$ lattice sites the spin is classically oriented in the same direction. \autoref{fig:unit-cell} shows the classical ground state for unit cells consisting of four and six spin sites. For even $n$, the ground state has the $\mathcal{T}\bm{\tau}$-symmetry required for an odd-parity magnet.
 \begin{figure}[b!]
     \centering
     \begin{subfigure}{0.48\textwidth}
@@ -26,7 +26,7 @@ For the Hamiltonian in \autoref{eq:Hamiltonian_frustrated} to describe a system 
             \draw[->] (3.4,0.6) -- (3.4,-0.6);
             \draw[->] (5.7,0) -- (4.5,0);
         \end{tikzpicture}
-        \caption[Magnetic unit cell n = 4]{The magnetic unit cell for a 4 spin unit cell}
+        \caption[Magnetic unit cell for $n = 4$]{The magnetic unit cell for $n = 4$.}
         \label{fig:unit-cell-n-4}
     \end{subfigure}
     \hfill
@@ -37,7 +37,7 @@ For the Hamiltonian in \autoref{eq:Hamiltonian_frustrated} to describe a system 
                 \draw[->] (1.4*\i,0) ++(\a+180:0.6) -- ++(\a:1.2);
             }
         \end{tikzpicture}
-        \caption[Magnetic unit cell n = 6]{The magnetic unit cell for a 6 spin unit cell}
+        \caption[Magnetic unit cell for $n = 6$]{The magnetic unit cell for $n = 6$.}
         \label{fig:unit-cell-n-6}
     \end{subfigure}
     \caption[Magnetic unit cell]{The magnetic unit cell of the ground state of
@@ -47,21 +47,21 @@ For the Hamiltonian in \autoref{eq:Hamiltonian_frustrated} to describe a system 
 
 \section{Exact Minima of the Classical Energy}
 
-In order to make the calculations simpler, we define a dimensionless energy $\tilde{\varepsilon}$, and the dimensionless coupling constant ratios $\gamma$ and $\eta$ as such
+To simplify the calculations, we define the dimensionless energy $\tilde{\varepsilon}$ and the dimensionless coupling-constant ratios $\gamma$ and $\eta$ as
 \begin{equation}
     \tilde{\varepsilon} = \frac{\varepsilon}{J_2S^2},\qquad \gamma = D/J_2, \qquad\eta = J_1/J_2.
 \end{equation}
-We start with the classical energy
+The dimensionless classical energy then reads
 \begin{equation}
 \label{eq:classical_energy_complex_dimensionless}
     \tilde{\varepsilon}(\theta) = \eta\cos(\theta)+\cos(2\theta) - \gamma\sin(\theta),
 \end{equation}
-which we require to be minimised for $\theta = \frac{2\pi}{n}$. We find the minima of the classical energy by differentiating and setting equal to 0, which gives us the relation
+which we require to be minimized at $\theta = \frac{2\pi}{n}$. Setting the derivative of the classical energy to zero gives the condition
 \begin{equation}
 \label{eq:condition_classical_energy_minimised}
     \eta\sin(\theta_0)+2\sin(2\theta_0) + \gamma\cos(\theta_0) = 0.
 \end{equation}
-We now insert $\theta_0 = \frac{2\pi}{n}$, and determine $\eta$ as a function of $\gamma$ for a given $n$. We thus tune the nearest-neighbor Heisenberg coupling constant, such that the classical ground state indeed is an $n$ spin unit cell. Equivalently we could have tuned the DMI coupling constant or the next-nearest-neighbor Heisenberg coupling constant, as long as the relation in \autoref{eq:condition_classical_energy_minimised} holds. Using $\sin(2\theta) = 2\cos(\theta)\sin(2\theta)$, we get
+We now insert $\theta_0 = \frac{2\pi}{n}$ and determine $\eta$ as a function of $\gamma$ for a given $n$. In other words, we tune the nearest-neighbor Heisenberg coupling constant such that the classical ground state indeed has an $n$-spin unit cell. Equivalently, we could have tuned the DMI coupling constant or the next-nearest-neighbor Heisenberg coupling constant, as long as the relation in \autoref{eq:condition_classical_energy_minimised} holds. Using $\sin(2\theta) = 2\cos(\theta)\sin(2\theta)$, we obtain
 \begin{equation}
     \eta s_0+4s_0c_0+\gamma c_0 = 0\qquad\implies\eta = -c_0(4+\frac{\gamma}{s_0}),
 \end{equation}
@@ -69,7 +69,7 @@ such that
 \begin{equation}
     \tilde{\varepsilon}(\theta) = 2\cos^2(\theta)-1-c_0(4+\frac{\gamma}{s_0})\cos(\theta)-\gamma\sin(\theta)
 \end{equation}
-Here we have defined $c_0 := \cos(\theta_0),\;s_0 := \sin(\theta_0)$. We restrict our calculations to $n\geq 3$, which means that $s_0 > 0$. In order for the configuration to be the classical ground state, we require $\theta_0 = \frac{2\pi}{n}$ to be the global minima of the classical energy in \autoref{eq:classical_energy_complex_dimensionless}. We see that the energy difference $\tilde{\varepsilon}(\theta) - \tilde{\varepsilon}(\theta_0)$ may be rewritten as
+Here, we have defined $c_0 := \cos(\theta_0),\;s_0 := \sin(\theta_0)$. We restrict our calculations to $n\geq 3$, which ensures that $s_0 > 0$. For the configuration to be the classical ground state, we require $\theta_0 = \frac{2\pi}{n}$ to be the global minimum of the classical energy in \autoref{eq:classical_energy_complex_dimensionless}. The energy difference $\tilde{\varepsilon}(\theta) - \tilde{\varepsilon}(\theta_0)$ may be rewritten as
 \begin{equation}
 \begin{aligned}
     \tilde{\varepsilon}(\theta) - \tilde{\varepsilon}(\theta_0) &= 2(\cos^2(\theta)-c_0^2)-\gamma(\sin(\theta)-s_0)-c_0(4+\frac{\gamma}{s_0})(\cos(\theta)-c_0)\\
@@ -77,12 +77,12 @@ Here we have defined $c_0 := \cos(\theta_0),\;s_0 := \sin(\theta_0)$. We restric
     &=2(\cos(\theta)-c_0)^2+\frac{\gamma}{s_0}(1-\cos(\theta-\theta_0)). 
 \end{aligned}
 \end{equation}
-As both terms are always greater than or equal to 0, and the right term is only 0 at $\theta = \theta_0$, we have shown that $\varepsilon(\theta) - \varepsilon(\theta_0) > 0$ for all $\theta\neq\theta_0$, and thus that $\theta_0$ is the global minima of the classical energy. 
+As both terms are non-negative, and the second term vanishes only at $\theta = \theta_0$, we have shown that $\varepsilon(\theta) - \varepsilon(\theta_0) > 0$ for all $\theta\neq\theta_0$, and thus that $\theta_0$ is the global minimum of the classical energy. 
 % This proof only real assumption is that $s_0 = \sin(\theta_0)$ is larger than 0, so if determine $\eta$ from a different $\theta'$ with $\sin(\theta')>0$, $\theta'$ will still be the global minima. Notice how $n=4$, gives $\eta = 0$ and thus no nearest-neighbour Heisenberg interaction.
 
-\section{Holstein-Primakoff Transformation}
+\section{Holstein--Primakoff Transformation}
 
-For each site $j$ we define a local coordinate system rotated in such a way that the classical spin configuration is pointed in the $z$-direction in the local coordinate system. In other words, the vector $\bm{\tilde{S}}_j = R_{\hat{y}}^{-1} (j\theta)\bm{S}_j$ classically points in the $z$-direction. For any function $f(\bm{S}_j,\bm{S}_{j+n})$ that solely depends on the relative direction between the spins $\bm{S}_j$ we have
+For each site $j$, we define a local coordinate system, rotated such that the classical spin points along the local $z$-direction. In other words, the vector $\bm{\tilde{S}}_j = R_{\hat{y}}^{-1} (j\theta)\bm{S}_j$ classically points in the $z$-direction. For any function $f(\bm{S}_j,\bm{S}_{j+n})$ that depends only on the relative orientation of the spins $\bm{S}_j$, we have
 \begin{equation}
     f(\bm{S}_j,\bm{S}_{j+n}) = f(\bm{\tilde{S}}_j, R_{\hat{y}} (n\theta)\bm{\tilde{S}}_{j+n})
 \end{equation}
@@ -90,7 +90,7 @@ The two Heisenberg terms in the Hamiltonian may then be written as
 \begin{equation}
     J_{n}\bm{S}_j\cdot\bm{S}_{j+n} = J_n\tilde{\bm{S}}_j\cdot R_{\hat{y}}(n\theta)\tilde{\bm{S}}_{j+n},
 \end{equation}
-or if we collect the different terms based on thetrigonometric functions we may write the expression as
+or, collecting the terms according to the trigonometric functions, as
 \begin{equation}
     J_{n}\left[
         \cos(n\theta)(\tilde{S}_{j}^x\tilde{S}_{j+n}^x+\tilde{S}_{j}^z\tilde{S}_{j+n}^z)+
@@ -98,13 +98,13 @@ or if we collect the different terms based on thetrigonometric functions we may 
         \tilde{S}_{j}^y\tilde{S}_{j+n}^y
     \right].
 \end{equation}
-For the DMI term we have
+For the DMI term, we have
 \begin{equation}
     \bm{D}\cdot(\bm{S}_j\times\bm{S}_{j+n}) = D\left[
         S_{j}^zS_{j+1}^x-S_{j}^xS_{j+1}^z
     \right],
 \end{equation}
-which collecting in terms of the trigonometric functions simplifies to
+which, after collecting terms according to the trigonometric functions, simplifies to
 \begin{equation}
     D\left[
         \sin(n\theta)(\tilde{S}_{j}^x\tilde{S}_{j+1}^x+\tilde{S}_{j}^z\tilde{S}_{j+1}^z)-
@@ -129,12 +129,12 @@ where we have defined the coefficients
     L_2 &= J_2\sin(2\theta).
 \end{aligned}
 \end{equation}
-We now use a linear spin wave Holstein Primakoff transformation for the spins $\tilde{S}$, around the classical solution which points in the $z$ direction. We may then write
+We now apply the linearized Holstein--Primakoff transformation to the spins $\tilde{S}$ about the classical solution, which points in the $z$ direction, and write
 \begin{equation}
 \label{eq:HP_around_z_local_spin_frame}
     \tilde{\bm{S}}_{j} = \left(\frac{\sqrt{2S}}{2}(a^\dagger_{j}+a_{j}), \frac{\sqrt{2S}}{2i}(a_{j}-a_{j}^\dagger), S-a_{j}^\dagger a_{j}\right).
 \end{equation}
-For two general spins $\tilde{\bm{S}}_{i}$ and $\tilde{\bm{S}}_{j}$ we have
+For two arbitrary spins $\tilde{\bm{S}}_{i}$ and $\tilde{\bm{S}}_{j}$, we have
 \begin{equation}
 \label{eq:spin_to_magnon_HP_specific}
 \begin{aligned}
@@ -144,12 +144,12 @@ For two general spins $\tilde{\bm{S}}_{i}$ and $\tilde{\bm{S}}_{j}$ we have
     \tilde{S}_i^y\tilde{S}_{j}^y &= \frac{S}{2}(a_{i}^\dagger a_{j}+a_{j}^\dagger a_{j} - a_{i}^\dagger a_{j}^\dagger - a_{i} a_{j}).
 \end{aligned}
 \end{equation}
-The coupling that connects the $x$ and  $z$ components of the spins contribute to second order in the creation/annihilation operators in the follwing way
+To second order in the creation and annihilation operators, the coupling between the $x$ and $z$ components of the spins contributes
 \begin{equation}
     \tilde{S}_{i}^x\tilde{S}_{j}^z - \tilde{S}_{i}^z\tilde{S}_{j}^x =
     \frac{S^3/2}{\sqrt{2}}(a_{i}^\dagger - a_{i} - a_{j}^\dagger + a_{j}),
 \end{equation}
-which means that when summed over all sites $j$ the plus and minus terms cancel each other. Thus, we only have terms of second order in the creation/annihilation operators, as expected. In other words, only the $K$'s and the $J$'s contribute.
+which means that the positive and negative terms cancel when summed over all sites $j$. Thus, only terms of second order in the creation and annihilation operators remain, as expected. In other words, only the terms proportional to $K$ and $J$ contribute.
 We may then write the Hamiltonian as
 \begin{equation}
 \label{eq:H_ready_to_insert_HP}
@@ -158,43 +158,43 @@ We may then write the Hamiltonian as
     K_{n}\left(\tilde{S}_{j}^{x}\tilde{S}_{j+n}^{x}+\tilde{S}_{j}^{z}\tilde{S}_{j+n}^{z}\right)
     \right\}.
 \end{equation}
-The $S^2$ term from $\tilde{S}_i^z\tilde{S}_j^z$ is the classical energy contribution. We are then able to see that the remaining Hamiltonian only consists of terms of second order in creation/annihilation operators. This is important, as it is what allows us to write the Hamiltonian, if we neglect the classical energy, as
+The $S^2$ term from $\tilde{S}_i^z\tilde{S}_j^z$ is the classical energy contribution. The remaining Hamiltonian consists only of terms of second order in the creation and annihilation operators. This is essential, as it allows us to write the Hamiltonian, neglecting the classical energy, as
 \begin{equation}
     H = \sum_{q>0}\bm{\alpha}_q^\dagger \Lambda(q) \bm{\alpha}_q,
 \end{equation}
-as described in the Preliminaries. Equivalently we could have written it as
+as described in \autoref{sec:preliminaries}. Equivalently, we may write it as
 \begin{equation}
 \label{eq:general_quadratic_system}
     H = \frac{1}{2}\sum_{q}\bm{\alpha}_q^\dagger \Lambda(q) \bm{\alpha}_q,
 \end{equation}
-summing over the whole Brillouin zone, with an extra factor of $1/2$ to account for overcounting.
+summing over the entire Brillouin zone, with an additional factor of $1/2$ to account for double counting.
 \section{Magnon Eigenvalue Relation}
-Now we introduce a $n$ spin unit cell, by relabeling
+We now introduce an $n$-spin unit cell by relabeling
 \begin{equation}
     j = rn+\mu,
 \end{equation}
-where $r$ denotes which unit cell the spin $j$ is in, and $\mu\in\{0,1,2,...,n-1\}$ denotes which spin in a unit cell. In order to diagonalize the Hamiltonian, we introduce the Fourier transforms
+where $r$ labels the unit cell containing spin $j$, and $\mu\in\{0,1,2,...,n-1\}$ labels the spin within the unit cell. To diagonalize the Hamiltonian, we introduce the Fourier transform
 \begin{equation}
     \tilde{a}_{q,\mu} = \frac{1}{\sqrt{N_\mu}}\sum_{r}a_{r,\mu}\text{exp}\{-iqrna\},
 \end{equation}
-and it's inverse
+and its inverse
 \begin{equation}
     \tilde{a}_{r,\mu} = \frac{1}{\sqrt{N_\mu}}\sum_{q}a_{q,\mu}\text{exp}\{iqrna\},
 \end{equation}
-where $q\in[-\frac{\pi}{na},\frac{\pi}{na})$ lies in the first Brillouin zone of $\mu$ sublattice with distance $\Delta = na$. $N_\mu = \frac{N}{n}$ is the number of spin sites in each sublattice $\mu$. The labeling $\mu$ in each unit cell is what gives us $n$ magnon modes, and if we rewrite the Hamiltonian to the form in \autoref{eq:general_quadratic_system}, gives us a $\Lambda$ matrix which has the shape $2n\times 2n$. This means that we have to find the eigenvalues of a $2n\times 2n$ matrix in order to find the magnon energies. However, the magnon frequencies $\omega_m$ for $m\in\{0,1,2,....,n-1\}$ follow this relation
+where $q\in[-\frac{\pi}{na},\frac{\pi}{na})$ lies in the first Brillouin zone of the sublattice $\mu$, which has lattice spacing $\Delta = na$, and $N_\mu = \frac{N}{n}$ is the number of spin sites in each sublattice $\mu$. The sublattice index $\mu$ gives rise to $n$ magnon modes, and rewriting the Hamiltonian in the form of \autoref{eq:general_quadratic_system} yields a $\Lambda$ matrix of dimension $2n\times 2n$. Hence, finding the magnon energies in principle requires the eigenvalues of a $2n\times 2n$ matrix. However, the magnon frequencies $\omega_m$ for $m\in\{0,1,2,....,n-1\}$ satisfy the relation
 \begin{equation}
 \label{eq:magnon_defolding}
     \omega_m(q) = \tilde{\omega}(q+Q_m),
 \end{equation}
-where $Q_m = \frac{2\pi m}{na}$, and $\tilde\omega(q)$ is the 1-magnon energy, i.e if we had used the Bravais lattice Fourier transform
+where $Q_m = \frac{2\pi m}{na}$, and $\tilde\omega(q)$ is the one-magnon energy, i.e., the energy obtained using the Bravais-lattice Fourier transform
 \begin{equation}
 \label{eq:full_fourier_transform}
     \tilde{a}_{k} = \frac{1}{\sqrt{N}}\sum_{j}a_{j}\text{exp}\{-ikr_j\},
 \end{equation}
-instead of the $n$ spin unit cell ones. The proof for this relation lies in \autoref{sec:app_folding_relation}
+instead of the $n$-spin unit-cell transform. The proof of this relation is given in \autoref{sec:app_folding_relation}.
 \section{Magnon Spectrum}
 
-Inserting the spin magnon operators relations in \autoref{eq:spin_to_magnon_HP_specific}  into the Hamiltonian in \autoref{eq:H_ready_to_insert_HP}, we get the following Hamiltonian
+Inserting the relations between the spin and magnon operators in \autoref{eq:spin_to_magnon_HP_specific} into the Hamiltonian in \autoref{eq:H_ready_to_insert_HP}, we obtain
 \begin{equation}
 \begin{aligned}
     H &= S\sum_{j}\sum_{r = 1}^2\left\{\bigg(\frac{K_r+J_r}{2}\bigg)(a_j^\dagger a_{j+r}+ \text{h.c})+\bigg(\frac{K_r-J_r}{2}\bigg)(a_ja_{j+r}+ \text{h.c})\right\}\\
@@ -205,23 +205,23 @@ Introducing the Fourier transform
 \begin{equation}
     \tilde{a}_{k} = \frac{1}{\sqrt{N}}\sum_{j}a_{j}\text{exp}\{-ikr_j\},
 \end{equation}
-we get
+we obtain
 \begin{equation}
     \sum_{j}a^\dagger_{j}a_{j+r} = \sum_{k}\tilde a_k^\dagger \tilde a_k\text{exp}\{ikra\},
 \end{equation}
-and it's hermitian conjugate relation
+and its Hermitian conjugate
 \begin{equation}
     \sum_{j}a^\dagger_{j+r}a_{j} = \sum_{k}\tilde a_k^\dagger \tilde a_k\text{exp}\{-ikra\}.
 \end{equation}
-In a similar manner we get
+Similarly, we obtain
 \begin{equation}
     \sum_{j}a_j a_{j+r} = \sum_k\tilde a_k\tilde a_{-k}\text{exp}\{-ikra\},
 \end{equation}
-together with it's hermitian conjugate relation
+together with its Hermitian conjugate
 \begin{equation}
     \sum_{j}a_{j+r}^\dagger a_{j}^\dagger = \sum_k\tilde a^\dagger_k\tilde a^\dagger_{-k}\text{exp}\{-ikra\}.
 \end{equation}
-All in all we insert these results into the Hamiltonian, leaving us with
+Inserting these results into the Hamiltonian, we obtain
 \begin{equation}
 \begin{aligned}
     H &= S\sum_{k}\left\{\left[\sum_{r=1}^2(K_r+J_r)\cos(kar)-2K_r\right]\tilde{a}_k^\dagger\tilde a_k\right\}\\
@@ -249,12 +249,12 @@ with
     B(k) &= \sum_{r=1}^2(K_r-J_r)\cos(kar)
 \end{aligned}
 \end{equation}
-The magnon dispersion relation is found when taking the positive eigenvalue of $I_-\Lambda(q)$, which gives the positive eigenvalue
+The magnon dispersion relation is obtained from the positive eigenvalue of $I_-\Lambda(q)$, which reads
 \begin{equation}
 \label{eq:lswt_spectrum}
     \tilde\omega(k) = S\sqrt{A(k)^2-B(k)^2},
 \end{equation}
-where we have, using the definitions of $K_r$ in \autoref{eq:def_coeff_KL}, $A(k)$ and $B(k)$ given by
+where, using the definitions of $K_r$ in \autoref{eq:def_coeff_KL}, $A(k)$ and $B(k)$ are given by
 \begin{equation}
 \begin{aligned}
 \label{eq:lswt_spectrum_A_B}
@@ -264,7 +264,7 @@ where we have, using the definitions of $K_r$ in \autoref{eq:def_coeff_KL}, $A(k
     &+J_2\bigg[\big(\cos(2\theta)-1\big)\cos(2ka)\bigg].
 \end{aligned}
 \end{equation}
-For each possible $q$, we have $n$ modes, and the labeling doesn't matter to the physics. There are two natural choices for labeling that ensures the energy bands to be continuous, namely $\omega_m(q) = \tilde\omega(q+\text{sign}(q)Q_m)$ and $\omega_m(q) = \tilde\omega(q+Q_m)$. From here on and out, we choose the labeling $\omega_m(q) = \tilde\omega(q+Q_m)$, unless explicitly stated.
+For each $q$, there are $n$ modes, and the choice of labeling does not affect the physics. Two natural labelings that ensure continuous energy bands are $\omega_m(q) = \tilde\omega(q+\text{sign}(q)Q_m)$ and $\omega_m(q) = \tilde\omega(q+Q_m)$. Henceforth, we use the labeling $\omega_m(q) = \tilde\omega(q+Q_m)$, unless explicitly stated otherwise.
 
 \section{Chirality}
 
@@ -272,13 +272,13 @@ The total spin chirality is given by
 \begin{equation}
     \chi = \sum_j\chi_j = \sum_j\bm{S}_j\cdot\bm{S}_{j+1}\times\bm{S}_{j+2}.
 \end{equation}
-In appendix \ref{sec:diag_appendix}, we compute the expectation value
+In \autoref{sec:diag_appendix}, we compute the expectation value
 \begin{equation}
 \label{eq:chirality_expectation_value}
     \langle\chi\rangle_m(q) = \langle m,q|\chi|m,q\rangle,
 \end{equation}
 where $|m,q\rangle = b^\dagger_{m,q}|0\rangle$, such that $\langle\chi\rangle_m(q)$ represents the chirality of the magnon mode $m$ at momentum $q$. We find that the expectation value in
-\autoref{eq:chirality_expectation_value} follows the relation
+\autoref{eq:chirality_expectation_value} satisfies the relation
 \begin{equation}
     \langle\chi\rangle_m(q) = c(q+Q_m),
 \end{equation}
@@ -290,17 +290,17 @@ where
 
 \section{Discussion}
 
-As both $A(k)$ and $B(k)$ are even in $k$, and naturally periodic over a period $k = \frac{2\pi}{a}$, the configuration with $k = q+Q_m$ has the same energy as the configuration with $k' = -k = -q-Q_m$. This means that the mode labeled $-m$ at momentum $-q$ must have the same energy as the mode with momentum $q$ and label $m$. Thus, we must have $\big(\lceil\frac{n}{2}\rceil-1\big)$ pairs with a magnon energy expansion of the form
+As both $A(k)$ and $B(k)$ are even in $k$ and periodic with period $k = \frac{2\pi}{a}$, the magnon with $k = q+Q_m$ has the same energy as the magnon with $k' = -k = -q-Q_m$. Hence, the mode labeled $-m$ at momentum $-q$ has the same energy as the mode labeled $m$ at momentum $q$. Consequently, there are $\big(\lceil\frac{n}{2}\rceil-1\big)$ pairs of modes with magnon energy expansions of the form
 \begin{equation}
 \label{eq:pair_dispersion}
     \omega_\pm(q) = c_0\pm c_1 q+c_2 q^2\pm c_3 q^3+c_4q^4\pm c_5 q^5+\dots
 \end{equation}
-For even $n$, we must also then have two modes with the expansion
+For even $n$, there are, in addition, two modes with the expansion
 \begin{equation}
 \label{eq:non_pair_dispersion}
     \omega(q) = c_0+c_1|q|+c_2|q|^2+c_3|q|^3+\dots,
 \end{equation}
-whilst for odd $n$, we have only one mode of that form. As the expression for $c(k)$ in \autoref{eq:def_c(k)} is odd in $k$, it is clear that one gets the opposite chirality by taking $k\to -k$, or equivalently $q\to-q$ and $m\to -m$. We therefore see the characteristics of the proposed odd-parity p-waves, as $\omega_m(q) = \omega_{-m}(-q)$, such that the energy is the same under under $q\to-q$ and $m\to-m$. which gives $\chi\to-\chi$, such that the handedness changes. It is clear that the modes with energy expansion as given in \autoref{eq:non_pair_dispersion} has $\langle\chi\rangle = 0$ at $q=0$, showing that they don't have a definite handedness. 
+while for odd $n$, there is only one mode of this form. As $c(k)$ in \autoref{eq:def_c(k)} is odd in $k$, the chirality changes sign under $k\to -k$, or equivalently under $q\to-q$ and $m\to -m$. We therefore recover the characteristics of odd-parity $p$-wave magnetism: since $\omega_m(q) = \omega_{-m}(-q)$, the energy is invariant under $q\to-q$ and $m\to-m$, while $\chi\to-\chi$, such that the handedness is reversed. Furthermore, the modes with the energy expansion in \autoref{eq:non_pair_dispersion} have $\langle\chi\rangle = 0$ at $q=0$, showing that they do not have a definite handedness. 
 \begin{figure}[b!]
     \centering
     \begin{subfigure}[b]{0.45\textwidth}
@@ -315,37 +315,38 @@ whilst for odd $n$, we have only one mode of that form. As the expression for $c
     \begin{subfigure}[b]{0.45\textwidth}
         \centering
         \includesvg[width=\textwidth]{Figures/n6/magnon_modes_magnetic_signed_gamma0_3.svg}
-        \caption{Magnon spectrum with the labeling $\omega_m(q) = \tilde\omega(q+\text{sign}(q)Q_m)$}
+        \caption{Magnon spectrum with the labeling $\omega_m(q) = \tilde\omega(q+\text{sign}(q)Q_m)$.}
         \label{fig:n6_signed}
     \end{subfigure}
     \hfill
     \begin{subfigure}[b]{0.45\textwidth}
         \centering
         \includesvg[width=\textwidth]{Figures/n6/magnon_modes_magnetic_unsigned_gamma0_3.svg}
-        \caption{Magnon spectrum with the labeling $\omega_m(q) = \tilde\omega(q+Q_m)$}
+        \caption{Magnon spectrum with the labeling $\omega_m(q) = \tilde\omega(q+Q_m)$.}
         \label{fig:n6_unsigned}
     \end{subfigure}
-    \caption{Magnon spectrum calculated for a $n=6$ spin unit cell, with $\gamma = 0.3$. The top panels show the magnon spectrum in the first magnetic Brillouin zone. The bottom panels shows $\tilde\omega(k)$ over the $n=6$ first Brillouin zones in such a way that the colors of the dispersion relation coincide with the different magnon modes in the top panels.}
+    \caption{Magnon spectrum for an $n=6$ spin unit cell with $\gamma = 0.3$. The top panels show the magnon spectrum in the first magnetic Brillouin zone. The bottom panels show $\tilde\omega(k)$ over the first $n=6$ Brillouin zones, colored such that the branches of the dispersion relation coincide with the corresponding magnon modes in the top panels.}
     \label{fig:magnon_spectrum_n6}
 \end{figure}
 \\[5mm]
-In \autoref{fig:magnon_spectrum_n6} we see the magnon spectrum, using two different kinds of labeling the magnon bands, $\omega_m(q) = \tilde{\omega}(q+\text{sign}(q)Q_m)$ in the left panel, and $\omega(q+Q_m)$ in the right panel. There are advantages to both, with $\tilde{\omega}(q+\text{sign}(q)Q_m)$ folding out such that each label corresponds to one Brillouin zone. This labeling orders the bands by energy as well. In addition, we see that $k = q+\text{sign(q)}Q_m$ is such that $k\to-k$ means $q\to-q$, but now we also have $m\to m$. The ordering $\tilde{\omega}(q+Q_m)$ ensures that the bands that come in pairs have a definite handedness, as for low $q$ the chirality has a definite sign, as shown for $n=4$ and $n = 6$ in \autoref{fig:chirality}.
+\autoref{fig:magnon_spectrum_n6} shows the magnon spectrum for the two labelings of the magnon bands, $\omega_m(q) = \tilde{\omega}(q+\text{sign}(q)Q_m)$ in the left panels and $\omega(q+Q_m)$ in the right panels. Both labelings have advantages. The labeling $\tilde{\omega}(q+\text{sign}(q)Q_m)$ unfolds such that each label corresponds to one Brillouin zone, and it also orders the bands by energy. Moreover, for $k = q+\text{sign(q)}Q_m$, the transformation $k\to-k$ corresponds to $q\to-q$, but now with $m\to m$. The labeling $\tilde{\omega}(q+Q_m)$, on the other hand, ensures that the paired bands have a definite handedness, as the chirality has a definite sign at small $q$, as shown for $n=4$ and $n = 6$ in \autoref{fig:chirality}.
 \begin{figure}[t!]
     \centering
     \begin{subfigure}[b]{0.48\textwidth}
         \centering
         \includesvg[width=\textwidth]{Figures/n6/magnon_modes_chirality_gamma0_3.svg}
-        \caption{n = 6}
+        \caption{$n = 6$.}
         \label{fig:chirality_n6}
     \end{subfigure}
     \hfill
     \begin{subfigure}[b]{0.48\textwidth}
         \centering
         \includesvg[width=\textwidth]{Figures/n4/magnon_modes_chirality_gamma0_3.svg}
-        \caption{n = 4}
+        \caption{$n = 4$.}
         \label{fig:chirality_n4}
     \end{subfigure}
-    \caption{Magnon spectrum plotted with chirality.}
+    \caption{Magnon spectrum shown together with the chirality of the magnon modes.}
+
     \label{fig:chirality}
 \end{figure}
 

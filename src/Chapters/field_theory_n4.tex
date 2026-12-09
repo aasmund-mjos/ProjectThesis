@@ -1,10 +1,10 @@
 \label{sec:effective_field_theory_n4}
 
-In this section we derive a Nonlinear Sigma Model for the odd-parity magnet presented in section \ref{sec:HPLSWT} in the case of a $4$ spin unit cell, and no nearest-neighbor Heisenberg interaction. We start from the path integral formulation for the Schwinger Boson representation of spin as presented in section \ref{sec:schwinger_bosons}. 
+In this chapter, we derive an NL$\sigma$M for the odd-parity magnet presented in \autoref{sec:HPLSWT} for the case of a four-spin unit cell without nearest-neighbor Heisenberg interaction. We start from the path integral formulation of the Schwinger boson representation of spin presented in \autoref{sec:schwinger_bosons}. 
 
-\section{Effective Action for Hamiltonian System}
+\section{Effective Action of the Spin Hamiltonian}
 
-In the effective action we have the Berry Phase term
+The effective action contains the Berry phase term
 \begin{equation}
     -i4\pi S\sum_{i,r}W_0[\bm{M}_{i,r}]
 \end{equation}
@@ -13,7 +13,7 @@ with
     \label{eq: Wess-Zumino action}
     W_0[\bm{M}] = \frac{1}{8\pi} \int d\tau\, d u\, \epsilon^{\mu\nu} \bm{M} \cdot (\partial_\mu \bm{M} \times \partial_\nu \bm{M}),
 \end{equation}
-and $\bm{M}_\mu = \bm{S}_\mu/S$. In addition we have the Hamiltonian term
+and $\bm{M}_\mu = \bm{S}_\mu/S$. In addition, it contains the Hamiltonian term
 \begin{equation}
     \int d\tau H(\{\bm{M}_i\})
 \end{equation}
@@ -23,7 +23,7 @@ with the Hamiltonian
     H[\bm{M}] = S^2\sum_{i}J\bm{M}_i\cdot\bm{M}_{i+2}-\bm{D}\cdot(\bm{M}_i\times\bm{M}_{i+1}).
 \end{equation}
 
-\subsection{Parametrisation}
+\subsection{Parametrization}
 \begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[>=stealth, line width=4pt]
@@ -36,14 +36,14 @@ with the Hamiltonian
         \draw[->, black] (10.2,0.6) -- (10.2,-0.6);
         \draw[->, red]   (12.5,0) -- (11.3,0);
     \end{tikzpicture}
-    \caption[Coupled Antiferromagnets n4]{The spin lattice at classical ground state divided into 2 coupled antiferromagnetic sublattices, one black and one red.}
+    \caption[Coupled antiferromagnetic sublattices for $n = 4$]{The spin lattice in the classical ground state, divided into two coupled antiferromagnetic sublattices, shown in black and red.}
     \label{fig:coupled-antiferromagnets-n-4}
 \end{figure}
 The spin chain may be viewed as two coupled antiferromagnetic subchains, as illustrated in \autoref{fig:coupled-antiferromagnets-n-4}. For the four-spin unit cell
 \begin{equation}
     (\bm{S}_{1,r}, \bm{S}_{2,r}, \bm{S}_{3,r}, \bm{S}_{3,r}),
 \end{equation}
-we parametrize the two sub-chains using the standard Néel and canting vectors \cite{PhysRevLett.106.107206} as such
+we parametrize the two subchains using the standard Néel and canting vectors~\cite{PhysRevLett.106.107206},
 \begin{equation}
 \label{eq:def_new_comb_spins}
 \begin{aligned}
@@ -54,7 +54,7 @@ we parametrize the two sub-chains using the standard Néel and canting vectors \
 \bm{N}_{2,r} = \frac{1}{2S}\left(\bm{S}_{2,r} - \bm{S}_{4,r}\right).
 \end{aligned}
 \end{equation}
-We invert the expressions in \autoref{eq:def_new_comb_spins} to get
+Inverting the expressions in \autoref{eq:def_new_comb_spins}, we obtain
 \begin{equation}
 \label{eq:inv_new_comb_spins}
 \begin{aligned}
@@ -64,11 +64,11 @@ We invert the expressions in \autoref{eq:def_new_comb_spins} to get
 \bm{S}_{4,r} = S\left(\bm{l}_{2,r} - \bm{N}_{2,r}\right).
 \end{aligned}
 \end{equation}
-Wee see that imposing the constraints $|\bm{S}_{i,r}| = S$, together with the ortogonality between $\bm{l}_{1,\alpha}$ and $\bm{N}_{1,\alpha}$ from the definitions in \autoref{eq:def_new_comb_spins} leaves us with
+Imposing the constraints $|\bm{S}_{i,r}| = S$, together with the orthogonality of $\bm{l}_{1,\alpha}$ and $\bm{N}_{1,\alpha}$ that follows from the definitions in \autoref{eq:def_new_comb_spins}, yields
 \begin{equation}
     |\bm{N}_{\alpha,r}| = \sqrt{1-\bm{l}_{\alpha,r}^2}\;,
 \end{equation}
-which makes it natural to define the unit length vector
+which makes it natural to define the unit vector
 \begin{equation}
     \bm{n}_{\alpha,r} = \frac{\bm{N}_{\alpha,r}}{\sqrt{1-\bm{l}_{\alpha,r}^2}}.
 \end{equation}
@@ -81,36 +81,36 @@ We may now write the inverted expressions in \autoref{eq:inv_new_comb_spins} as
     \bm{S}_{4,r} = S\left(\bm{l}_{2,r} - \sqrt{1-\bm{l}_{2,r}^2}\bm{n}_{2,r}\right).
 \end{aligned}
 \end{equation}
-It is worth noting that in the classical ground state the vectors $\bm{l}_{\alpha,r}$ are small, so they may be seen as small fluctuations.
+Note that the vectors $\bm{l}_{\alpha,r}$ are small in the classical ground state and may therefore be treated as small fluctuations.
 
 \subsection{Measure and Constraint Change}
 
-It's easy to see that the measure going from the spin unit vectors to the fields $\bm{l}_\alpha$ and $\bm{N}_\alpha$ changes trivially, and thus doesn't contribute to the action. However, the rescaling of $\bm{N}$ does, as $d\bm{N}_\alpha = (1-\bm{l}_\alpha^2)^{3/2}d\bm{n}_\alpha$ as there are 3 components to the field. We may also see that the constraints may be written using the new parametrisation as
+The change of the measure from the spin unit vectors to the fields $\bm{l}_\alpha$ and $\bm{N}_\alpha$ is trivial and therefore does not contribute to the action. The rescaling of $\bm{N}$, however, does contribute, as $d\bm{N}_\alpha = (1-\bm{l}_\alpha^2)^{3/2}d\bm{n}_\alpha$ for the three components of the field. Using the new parametrization, the constraints may be written as
 \begin{equation}
     \delta(|\bm{M}_1|^2-1)\delta(|\bm{M}_3|^2-1) = (1-\bm{l}_1^2)^{-3/2}\delta(\bm{n}_1^2-1)\delta(\bm{n}_1\cdot\bm{l}_1).
 \end{equation}
-Here we have used $\delta(a+b)\delta(a-b) = 2\delta(a)\delta(b)$ with
+Here, we have used $\delta(a+b)\delta(a-b) = 2\delta(a)\delta(b)$ with
 \begin{equation}
     a = \bm{l_1}^2+\bm{N}_1^2-1,\qquad
     b = 2\bm{N}_1\cdot\bm{l}_1,
 \end{equation}
-and then $\delta(cx) = \frac{1}{c}\delta(x)$ for the rescaling of $\bm{N}_1$. The calculation for the constraints connected to the second and the fourth spin vector in the basis is very similar. Thus all in all we have
+followed by $\delta(cx) = \frac{1}{c}\delta(x)$ for the rescaling of $\bm{N}_1$. The calculation for the constraints on the second and fourth spin vectors is analogous. In total, we have
 \begin{equation}
     \prod_{\tau,i,r}d\bm{M}_{i,r}(\tau)\delta(|\bm{M}_i|^2-1) = \prod_{\tau,i,\alpha}d\bm{n}_{i,\alpha}(\tau)d\bm{l}_{i,\alpha}(\tau)\delta(\bm{n}_{i,\alpha}^2-1)\delta(\bm{n}_{i,\alpha}\cdot\bm{l}_{i,\alpha}),
 \end{equation}
-where we see that the parametrisation changes in the delta function cancel the parametrisation changes in the measure.
+where the factors arising from the reparametrization of the delta functions cancel those arising from the measure.
 
 \subsection{Gradient Expansion of the Berry Phase}
 
-Inserting the parametrisations into the Wess-Zummino action
+Inserting the parametrizations into the Wess--Zumino action
 \begin{equation}
     W_0[\bm{M}] = \frac{1}{8\pi} \int d\tau\, d u\, \epsilon^{\mu\nu} \bm{M} \cdot (\partial_\mu \bm{M} \times \partial_\nu \bm{M}),
 \end{equation}
-We see that both $W_0[\bm{M}_{1}] + W_0[\bm{M}_{3}]$ and $W_0[\bm{M}_{2}] + W_0[\bm{M}_{4}]$ have the form
+we see that both $W_0[\bm{M}_{1}] + W_0[\bm{M}_{3}]$ and $W_0[\bm{M}_{2}] + W_0[\bm{M}_{4}]$ have the form
 \begin{equation}
     W_0\left[\bm{l}_\alpha+\sqrt{1-\bm{l_\alpha^2}}\bm{n}_\alpha\right] + W_0\left[\bm{l}_\alpha-\sqrt{1-\bm{l_\alpha^2}}\bm{n}_\alpha\right].
 \end{equation}
-We may now notice that to second order in $\bm{l}_\alpha$, this expression may be approximated by
+To second order in $\bm{l}_\alpha$, this expression may be approximated by
 \begin{equation}
     W_0[\bm{n}_\alpha]+\delta W_0[\bm{l}_\alpha,\bm{n}_\alpha]-W_0[\bm{n}_\alpha]+\delta W_0[\bm{l}_\alpha, -\bm{n}_\alpha] = 2\delta W_0[\bm{l}_\alpha, \bm{n}_\alpha],
 \end{equation}
@@ -118,14 +118,14 @@ with
 \begin{equation}
     \delta W_0[\bm{\delta M}, \bm{M}] = \frac{1}{4\pi}\int d\tau\{\bm{\delta M}\cdot(\bm{M}\times\partial_\tau\bm{M})\},
 \end{equation}
-which is the variation in the Wezz-Summino action, which we calculated in the preliminaries. We here used that $W_0[-\bm{M}] = -W_0[\bm{M}]$, and treated $\bm{l}_\alpha$ as a small orthogonal variance to $\pm\bm{n}_\alpha$. In total, we may then take the continuum limit $\sum_{r} = \frac{1}{4a}\int dx$ in order to get
+which is the variation of the Wess--Zumino action calculated in \autoref{sec:preliminaries}. Here, we have used that $W_0[-\bm{M}] = -W_0[\bm{M}]$ and treated $\bm{l}_\alpha$ as a small variation orthogonal to $\pm\bm{n}_\alpha$. Taking the continuum limit $\sum_{r} = \frac{1}{4a}\int dx$, we obtain
 \begin{equation}
     -i4\pi S\sum_{i,r}W_0[\bm{M}_{i,r}]\approx\frac{-iS}{4a}\sum_{\alpha}\int d\tau \{2\bm{l}_\alpha\cdot\bm{n}_\alpha\times\partial_\tau\bm{n}_\alpha\}
 \end{equation}
 
 \subsection{Gradient Expansion of the Hamiltonian}
 
-We rewrite the Hamiltonian in \autoref{eq:ham_one_spin_basis} with the four spin basis into Heisenberg interaction terms and DMI terms as such
+Using the four-spin basis, we divide the Hamiltonian in \autoref{eq:ham_one_spin_basis} into Heisenberg and DMI terms,
 \begin{equation}
     H[\bm{M}_i] = \sum_r H_\text{H}(r)+\sum_r H_\text{DMI}(r),
 \end{equation}
@@ -146,7 +146,7 @@ with
     \right].
 \end{aligned}
 \end{equation}
-We taylor expand $\bm{M}_{i,r+1}$ around $\bm{M}_{i,r}$ for $i\in\{1,2,3,4\}$ to second order. We will keep terms to second order in $\bm{l}, \partial_x\bm{l}$ and $\bm{\partial_x}\bm{n}$. We first look at the zeroth order expansion in the gradients. For the Heisenberg interaction $H_\text{H}$, the zero'th order terms are 
+We Taylor expand $\bm{M}_{i,r+1}$ around $\bm{M}_{i,r}$ for $i\in\{1,2,3,4\}$ to second order, keeping terms up to second order in $\bm{l}, \partial_x\bm{l}$ and $\bm{\partial_x}\bm{n}$. We first consider the zeroth order in the gradients. For the Heisenberg interaction $H_\text{H}$, the zeroth-order terms are 
 \begin{equation}
 J(
     \bm{S}_{1}\cdot\bm{S}_{3}+
@@ -155,11 +155,11 @@ J(
     \bm{S}_{4}\cdot\bm{S}_{2}
 ),
 \end{equation}
-which when we insert the parametrisation becomes
+which, upon inserting the parametrization, becomes
 \begin{equation}
     2JS^2\sum_{\alpha}\left\{\bm{l}_\alpha^2-\bm{N}_\alpha^2\right\} = 4JS^2\sum_\alpha\bm{l}_\alpha^2 + C.
 \end{equation}
-For the DMI interaction $H_\text{DMI}$, the zero'th order terms are
+For the DMI term $H_\text{DMI}$, the zeroth-order terms are
 \begin{equation}
 \bm{D}\cdot(
     \bm{S}_1\times \bm{S}_2+
@@ -172,7 +172,7 @@ which becomes
 \begin{equation}
     4S^2\bm{D}\cdot\bm{N}_1\times\bm{N}_2 \approx 4S^2\bm{D}\cdot\left(1-1/2\sum_\alpha\bm{l}_\alpha^2\right)\bm{n}_1\times\bm{n}_2.
 \end{equation}
-Here, we stopped the expansion in $\bm{l}_\alpha$ to second order. For the first order in gradients we get the Heisenberg terms
+Here, we have truncated the expansion in $\bm{l}_\alpha$ at second order. To first order in the gradients, the Heisenberg terms are
 \begin{equation}
     4aJ(\bm{S}_3\cdot\partial_x\bm{S}_1+\bm{S}_4\cdot\partial_x\bm{S}_2)
 \end{equation}
@@ -187,7 +187,7 @@ which becomes
     \right\}\\&\approx8aJS^2\sum_\alpha\left\{\partial_x\bm{n}_\alpha\cdot\bm{l}_\alpha\right\},
 \end{aligned}
 \end{equation}
-where I've dropped terms that are total derivatives, which means that one may write $A\partial_xB = -B\partial_xA$. We may do this as we take the continuum limit which converts the sum $\sum_{r}$ to the integral $\frac{1}{4a}\int dx$, which let's us see that total derivatives do not contribute. For the DMI first order terms we get
+where we have dropped total derivatives, such that we may write $A\partial_xB = -B\partial_xA$. This is justified, as the continuum limit converts the sum $\sum_{r}$ into the integral $\frac{1}{4a}\int dx$, to which total derivatives do not contribute. The first-order DMI terms are
 \begin{equation}
     4a\bm{D}\cdot(\bm{S}_4\times\partial_x\bm{S}_1),
 \end{equation}
@@ -206,7 +206,7 @@ which becomes
     ).
 \end{aligned}
 \end{equation}
-For the Heisenberg second order terms, we get
+The second-order Heisenberg terms are
 \begin{equation}
     8a^2J(\bm{S}_3\cdot\partial_x^2\bm{S}_1+\bm{S}_4\cdot\partial_x^2\bm{S}_2),
 \end{equation}
@@ -218,16 +218,16 @@ which becomes
     &\approx8a^2J\sum_\alpha(\partial_x\bm{n}_\alpha)^2-(\partial_x\bm{l}_\alpha)^2
 \end{aligned}
 \end{equation}
-to second order in gradient/fluctuations, as the cross terms in the first expression don't contribute due to $\bm{n}_\alpha\partial_x\bm{n}_\alpha = \frac{1}{2}\partial_x\bm{n}_\alpha^2 = 0$. The DMI second order term
+to second order in gradients and fluctuations, as the cross terms in the first expression vanish due to $\bm{n}_\alpha\partial_x\bm{n}_\alpha = \frac{1}{2}\partial_x\bm{n}_\alpha^2 = 0$. The second-order DMI term
 \begin{equation}
     8a^2\bm{D}\cdot\bm{S}_4\times\partial_x^2\bm{S}_1,
 \end{equation}
-becomes to quadratic order
+becomes, to quadratic order,
 \begin{equation}
     8a^2\bm{D}\cdot(\partial_x\bm{n}_2\times\partial_x\bm{n}_1+\partial_x\bm{n}_2\times\partial_x\bm{l}_1-\partial_x\bm{l}_2\times\partial_x\bm{N}_1-\partial_x\bm{l}_2\times\partial_x\bm{l}_1).
 \end{equation}
-\subsection{Effective action using the Gradient Expansion}
-Taking the continuum limit $\sum_r\to\frac{1}{4a}\int dx$ then leaves us with the effective action
+\subsection{Effective Action from the Gradient Expansion}
+Taking the continuum limit $\sum_r\to\frac{1}{4a}\int dx$, we obtain the effective action
 \begin{equation}
 \begin{aligned}
 S[\bm{n},\bm{l}]=\int d\tau\,dx\,\bigg\{&\sum_\alpha\Big[\frac{JS^2}{a}\bm{l}_\alpha^2+2JS^2\,\bm{l}_\alpha\cdot\partial_x\bm{n}_\alpha+2aJS^2(\partial_x\bm{n}_\alpha)^2-2aJS^2(\partial_x\bm{l}_\alpha)^2\Big]\\
@@ -238,25 +238,25 @@ S[\bm{n},\bm{l}]=\int d\tau\,dx\,\bigg\{&\sum_\alpha\Big[\frac{JS^2}{a}\bm{l}_\a
 \end{aligned}
 \end{equation}
 
-\section{Componentwise Parametrisation}
+\section{Componentwise Parametrization}
 
-We write the field $\bm{n}_1$ as $(\pi_1, \pi_2, \pi_3) = (\bm{\pi}, \pi_3)$ , with the intention of integrating out the $\pi_3$ field, in the standard NL$\sigma$-model way. We write the constraint
+We write the field $\bm{n}_1$ as $(\pi_1, \pi_2, \pi_3) = (\bm{\pi}, \pi_3)$, with the intention of integrating out the $\pi_3$ field following the standard NL$\sigma$M procedure. The constraint
 \begin{equation}
     \delta(\bm{n}_1^2-1)
 \end{equation}
-as
+may be written as
 \begin{equation}
     \delta(1 - \bm\pi^2-\pi_3^2) =
     \frac{\delta(\pi_3-\sqrt{1-\bm{\pi}^2})}{2\sqrt{1-\bm{\pi}^2}} -
     \frac{\delta(\pi_3+\sqrt{1-\bm{\pi}^2})}{2\sqrt{1-\bm{\pi}^2}}.
 \end{equation}
-Parametrising $\bm{n}_2 = (\phi_3, \phi_1, \phi_2)$ we get in a similar manner
+Parametrizing $\bm{n}_2 = (\phi_3, \phi_1, \phi_2)$, we similarly obtain
 \begin{equation}
     \delta(\bm{n}_2^2-1) = 
     \frac{\delta(\phi_3-\sqrt{1-\bm{\phi}^2})}{2\sqrt{1-\bm{\phi}^2}} -
     \frac{\delta(\phi_3+\sqrt{1-\bm{\phi}^2})}{2\sqrt{1-\bm{\phi}^2}}.
 \end{equation}
-We only get significant contributions from $(\phi_3, \pi_3) = (\sqrt{1-\bm{\phi}^2},\sqrt{1-\bm{\pi}^2})$, as these describe the fluctuations around the classical ground state which has $\bm{n}_1\times\bm{n}_2 = \hat{y}$. We thus get
+Only the branch $(\phi_3, \pi_3) = (\sqrt{1-\bm{\phi}^2},\sqrt{1-\bm{\pi}^2})$ contributes significantly, as it describes fluctuations around the classical ground state, which has $\bm{n}_1\times\bm{n}_2 = \hat{y}$. We thus obtain
 \begin{equation}
     \bm{n}_1 = (\pi_1, \pi_2, \sqrt{1-\bm{\pi}^2}),\qquad\bm{n}_2 = (\sqrt{1-\bm{\phi}^2}, \phi_1, \phi_2).
 \end{equation}
@@ -265,12 +265,12 @@ We may also rewrite the constraint $\delta(\bm{n}_1\cdot\bm{l}_1)$ as
 \label{eq:constraint_problem}
     \frac{1}{\sqrt{1-\bm{\pi}^2}}\delta(l_1^z+\frac{l_1^x\pi_1+l_1^y\pi_2}{\sqrt{1-\bm{\pi}^2}}).
 \end{equation}
-Thus $l_1^z$ is second order in the other existing fields, so it doesn't contribute to the effective action, as that would give terms third order or higher in fields, which we neglect. We thus get
+Thus, $l_1^z$ is of second order in the remaining fields and does not contribute to the effective action, as it would only give rise to terms of third or higher order in the fields, which we neglect. We thus obtain
 \begin{equation}
     \bm{l}_1 = (l_1^x, l_1^y, 0),\qquad\bm{l}_2 = (0,l_2^y, l_2^z).
 \end{equation}
-\subsection{Effective action using componentwise fields}
-We may then write the integrand of the effective action as $\mathcal{L} = \mathcal{L}_{nn}+\bm{l}^TM\,\bm{l} -\bm{l}\cdot\bm{\mathcal{J}}$ after defining
+\subsection{Effective Action in Terms of Componentwise Fields}
+The integrand of the effective action may then be written as $\mathcal{L} = \mathcal{L}_{nn}+\bm{l}^TM\,\bm{l} -\bm{l}\cdot\bm{\mathcal{J}}$, where we have defined
 \begin{equation}
 \begin{aligned}
 \mathcal{L}_{nn} &= 2aJS^2\big[(\partial_x \bm{\pi})^2 + (\partial_x \bm{\phi})^2\big] + m(\bm{\pi}^2 + \bm{\phi}^2) + 2m\,\pi_1\phi_2\\
@@ -293,9 +293,9 @@ where $\tilde{A}_0 = 4J + 2D = 2(2J + D)$ and $\bm{l} = (l_{1x}, l_{2z}, l_{1y},
 \end{aligned}
 \end{equation}
 
-\section{Integrating out the canting fields in momentum space}
+\section{Integrating Out the Canting Fields in Momentum Space}
 
-As the canting fields $\bm{l}_\alpha$ appear with derivatives in the expression, we fourier transform from position space to momentum space in order to transform $\partial_x\to iq$. We write the matrix $M$ as
+As the canting fields $\bm{l}_\alpha$ appear with derivatives, we Fourier transform from position space to momentum space, such that $\partial_x\to iq$. We write the matrix $M$ as
 \begin{equation}
 M = \frac{S^2}{4a}
 \begin{pmatrix}
@@ -317,7 +317,7 @@ and
 \begin{equation}
 M_\text{B} := (\tilde{A_0}+8Ja^2\partial_x^2)I_2.
 \end{equation}
-We now insert the fourier transform $f_q$ of a function $f$ through the inverse definition $f(x,\tau) = \sum_q f_q(\tau)\text{exp}\{iqx\}$. We do this for all fields $\pi_i, \phi_j$ and $l_{\alpha,k}$, such that we get in momentum space
+We now insert the Fourier transform $f_q$ of a function $f$ through the inverse relation $f(x,\tau) = \sum_q f_q(\tau)\text{exp}\{iqx\}$ for all fields $\pi_i, \phi_j$ and $l_{\alpha,k}$, which yields, in momentum space,
 \begin{equation}
     \mathcal{L}_{nn}+\bm{l}^TM(q)\bm{l}-\bm{l}\cdot\bm{\mathcal{J}},
 \end{equation}
@@ -336,15 +336,15 @@ having defined
     \end{pmatrix},\qquad
     M_\text{B}(q) = \tilde{A}(q)I_2,
 \end{equation}
-where we have defined the following helper function
+where we have introduced the auxiliary functions
 \begin{equation}
     \tilde{A}(q) = \tilde{A}_0-8J(qa)^2,\qquad c(q) = 2iDqa+4D(qa)^2.
 \end{equation}
-Completing the square, and performing the gaussian integral over $\bm{l}$, we see that the matrix $M$ doesn't depend on the fields, which means that we don't have to take the determinant of the eigenvalues into account, leaving us with
+We complete the square and perform the Gaussian integral over $\bm{l}$. Since the matrix $M$ does not depend on the fields, the resulting determinant does not contribute to the effective action, and we are left with
 \begin{equation}
     \mathcal{L}_{nn}-\frac{1}{4}\bm{\mathcal{J}}^TM(q)^{-1}\bm{\mathcal{J}},
 \end{equation}
-after integrating out the canting fields. In \autoref{sec:positive_definitness_n4_app}, we show that $M(q)$ is positive definite for most $q$, but not all $q$ in the first Brillouin zone. The gaussian integration thus restrict the validity of the effective field theory to the long-wavelentgh limit. We may express the inverse of $M(q)$ explicitly as
+after integrating out the canting fields. In \autoref{sec:positive_definitness_n4_app}, we show that $M(q)$ is positive definite for most, but not all, $q$ in the first Brillouin zone. The Gaussian integration thus restricts the validity of the effective field theory to the long-wavelength limit. The inverse of $M(q)$ may be expressed explicitly as
 \begin{equation}
     M^{-1}(q) = \begin{pmatrix}
         M^{-1}_\text{A}(q) & 0\\
@@ -358,7 +358,7 @@ where we have
         -c(q)^* & \tilde{A}(q)
     \end{pmatrix},\qquad M^{-1}_\text{B}(q) = \frac{4a}{S^2\tilde{A}(q)}I_2.
 \end{equation}
-Expanding to second order in $q$ gives us
+Expanding to second order in $q$ gives
 \begin{equation}
 \begin{aligned}
 M_A(q)^{-1} &= \frac{4a}{S^2\tilde{A}_0}\Big[(1 + \lambda_\perp q^2)\,I - i\mu q\,\epsilon - \nu q^2 \sigma_x\Big] + \mathcal{O}(q^3),\\
@@ -372,7 +372,7 @@ with $\epsilon = \big(\begin{smallmatrix}0 & 1\\ -1 & 0\end{smallmatrix}\big)$, 
 \mu = \frac{2Da}{\tilde{A}_0}, \qquad
 \nu = \frac{4Da^2}{\tilde{A}_0}.
 \end{equation}
-Going back to real space we obatin the integrand of the effective action
+Transforming back to real space, we obtain the integrand of the effective action
 \begin{equation}
     \mathcal{L}_{nn} - \frac{1}{4}\bm{\mathcal{J}}^TM^{-1}\bm{\mathcal{J}}
 \end{equation}
@@ -383,14 +383,14 @@ M_A^{-1} &= \frac{4a}{S^2\tilde{A}_0}\Big[(1 - \lambda_\perp \partial_x^2)\,I - 
 M_B^{-1} &= \frac{4a}{S^2\tilde{A}_0}(1 - \lambda_\parallel\partial_x^2)\,I,
 \end{aligned}
 \end{equation}
-and the standard
+with the block-diagonal structure
 \begin{equation}
     M^{-1} = \begin{pmatrix}
         M^{-1}_A & 0\\
         0 & M^{-1}_B
     \end{pmatrix}.
 \end{equation}
-To simplify the calculation, we separate the field vectors $\bm{\mathcal{J}}$ into terms of different $x$ derivative orders, zeroth, first and second. Thus we write
+To simplify the calculation, we separate the source vectors $\bm{\mathcal{J}}$ into terms of zeroth, first, and second order in the spatial derivatives, writing
 \begin{equation}
     (\mathcal{J}_{1x}, \mathcal{J}_{2z}) = \tfrac{iS}{2a}\bm t_A+S^2\bm g_A+aS^2\bm h_A,\qquad (\mathcal{J}_{1y}, \mathcal{J}_{2y})=\tfrac{iS}{2a}\bm t_B+S^2\bm g_B,
 \end{equation}
@@ -402,11 +402,11 @@ with
 \bm{h}_A &= (-2D\,\partial_x^2 \phi_2,\, 2D\,\partial_x^2 \pi_1).
 \end{aligned}
 \end{equation}
-The $\bm{t}$'s are zeroth order in spatial derivatives, the $\bm{g}$'s are first order, and the one $\bm{h}$ is second order. Computing the product
+The vectors $\bm{t}$ are of zeroth order in spatial derivatives, the vectors $\bm{g}$ are of first order, and $\bm{h}$ is of second order. Computing the product
 \begin{equation}
     \frac{1}{4}\bm{\mathcal{J}}^TM\bm{\mathcal{J}}
 \end{equation}
-first in the $A$ "subspace" gives us
+first in the $A$ subspace gives
 \begin{equation}
 \begin{aligned}
     \frac{1}{4}(\mathcal{J}_{1x}, \mathcal{J}_{2z})M_A^{-1}(\mathcal{J}_{1x}, \mathcal{J}_{2z}) &\approx
@@ -418,13 +418,13 @@ first in the $A$ "subspace" gives us
     \right]+\frac{iaS}{\tilde{A}_0}\bm{t}_A\cdot\bm{h}_A+\frac{aS^2}{\tilde{A}_0}\bm{g}_A^2.
 \end{aligned}
 \end{equation}
-The same product in the $B$ subspace gives us
+The same product in the $B$ subspace gives
 \begin{equation}
 \begin{aligned}
     \frac{1}{4}(\mathcal{J}_{1y}, \mathcal{J}_{2y})M_A^{-1}(\mathcal{J}_{1y}, \mathcal{J}_{2y})^T = -\kappa[\bm{t}_B^2+\lambda_\parallel(\partial_x\bm{t}_B)^2] + \frac{iS}{\tilde{A}_0}\bm{t}_B\cdot\bm{g_B}+\frac{aS^2}{\tilde{A}_0}\bm{g}_B^2.
 \end{aligned}
 \end{equation}
-The parts of $\bm{g}_A$ and $\bm{g}_B$ that have $J$ as a prefactor combines to in the expression $\bm{t}_A\cdot\bm{g}_A + \bm{t}_B\cdot\bm{g}_B$
+In the expression $\bm{t}_A\cdot\bm{g}_A + \bm{t}_B\cdot\bm{g}_B$, the parts of $\bm{g}_A$ and $\bm{g}_B$ proportional to $J$ combine into
 \begin{equation}
 \label{eq:topological_term_in_component_fields}
     2J[\partial_\tau\pi_2\partial_x\pi_1+
@@ -432,7 +432,7 @@ The parts of $\bm{g}_A$ and $\bm{g}_B$ that have $J$ as a prefactor combines to 
     \partial_\tau\phi_2\partial_x\phi_1+
     \phi_2\partial_\tau\partial_x\phi_1],
 \end{equation}
-which is a total derivative, and does not contribute. Collecting all terms we are left with the Integrand
+which is a total derivative and does not contribute. Collecting all terms, we obtain the integrand
 \begin{equation}\label{eq:LeffE}
 \begin{aligned}
 \mathcal L^E_\text{eff}=
@@ -455,7 +455,7 @@ with $\lambda_{\perp,\parallel}$, $\mu$, $\nu$ defined in \autoref{eq:lamdefs} a
 \end{equation}
 \subsection{Wick Rotation}
 
-Performing a Wick Rotation $\tau\to it$ which turn the exponent $-S_\text{eff}\to iS_\text{eff}$, we see that terms with $n$ time derivatives aquire a factor of $-(-i)^n$ leaving us with
+Performing a Wick rotation $\tau\to it$, which turns the exponent $-S_\text{eff}\to iS_\text{eff}$, terms with $n$ time derivatives acquire a factor of $-(-i)^n$, and we obtain
 
 \begin{equation}\label{eq:Leff}
 \begin{aligned}
@@ -466,8 +466,8 @@ Performing a Wick Rotation $\tau\to it$ which turn the exponent $-S_\text{eff}\t
 &+\zeta\big(\partial_t\pi_2\,\partial_x^2\phi_2+\partial_t\phi_1\,\partial_x^2\pi_1\big)+\xi\big(\partial_t\pi_2\,\partial_x^2\pi_1+\partial_t\phi_1\,\partial_x^2\phi_2\big).
 \end{aligned}
 \end{equation}
-\section{Equations of motion}
-For the different fields $\psi$, we have expressions of type $\psi, \partial_t\psi, \partial_x\psi, \partial_\tau\partial_x\psi$ and $\partial_x^2\psi$ in the effective Lagrangian. Employing the principle of least action, we then get the following equations of motion for a field $\psi$
+\section{Equations of Motion}
+For the different fields $\psi$, the effective Lagrangian contains terms of the type $\psi, \partial_t\psi, \partial_x\psi, \partial_\tau\partial_x\psi$ and $\partial_x^2\psi$. Employing the principle of stationary action, we obtain the following equations of motion for a field $\psi$,
 \begin{equation}
     \frac{\partial\mathcal{L}}{\partial\psi}-
     \partial_t\frac{\partial\mathcal{L}}{\partial(\partial_t\psi)}-
@@ -475,7 +475,7 @@ For the different fields $\psi$, we have expressions of type $\psi, \partial_t\p
     \partial_t\partial_x\frac{\partial\mathcal{L}}{\partial(\partial_x\partial_t\psi)}+
     \partial_x^2\frac{\partial\mathcal{L}}{\partial(\partial_x^2\psi)} = 0,
 \end{equation}
-since we have had to do partial integration twice for the double derivative terms, and once for the single derivative terms. Applying this new Euler Lagrange equation to the different fields $\psi$ gives
+where the signs follow from integrating by parts twice for the second-derivative terms and once for the first-derivative terms. Applying this Euler--Lagrange equation to the different fields $\psi$ gives
 \begin{equation}
 \begin{aligned}
 &-2\kappa\,\partial_t^2\pi_1+2\kappa\lambda_\parallel\partial_t^2\partial_x^2\pi_1+2\rho_\parallel\partial_x^2\pi_1-2m(\pi_1+\phi_2)-\eta\,\partial_x^2\phi_2+S^2D\,\partial_x\phi_2\\
@@ -488,7 +488,7 @@ since we have had to do partial integration twice for the double derivative term
 &\quad-\gamma\,\partial_t\partial_x\pi_1-\zeta\,\partial_t\partial_x^2\pi_1-\xi\,\partial_t\partial_x^2\phi_2=0.
 \end{aligned}
 \end{equation}
-Going to momentum and energy space gives the following equation $\text{det}(M) = 0$ with
+Transforming to momentum and frequency space, nontrivial solutions require $\text{det}(M) = 0$, with
 \begin{equation}\label{eq:Mmatrix}
 M=\begin{pmatrix}
 E_\parallel & c_\parallel & i\xi\omega q^2 & -\gamma\omega q+i\zeta\omega q^2\\
@@ -499,9 +499,9 @@ c_\parallel^\ast & E_\parallel & \gamma\omega q+i\zeta\omega q^2 & i\xi\omega q^
 \end{equation}
 with $E_s\equiv2\kappa\omega^2(1+\lambda_sq^2)-2\rho_sq^2-2m$ for $s\in\{\parallel,\perp\}$, and $c_\parallel = -2m+\eta q^2+iS^2Dq$.
 
-\subsection{Small q expansion}
+\subsection{Small-$q$ Expansion}
 
-In order to get analytic expressions for the energy spectrum I used sympy, a python package for symbolic mathematics, to solve $\text{det(M)} = 0$ to second order in $q$. We find the small $q$ expansion
+To obtain analytic expressions for the energy spectrum, we used SymPy, a Python package for symbolic mathematics, to solve $\text{det(M)} = 0$ to second order in $q$. We find the small-$q$ expansion
 \begin{equation}
     \label{eq:smallq-lswt}
     \begin{aligned}
@@ -520,7 +520,7 @@ where
         \delta &= S a^2 \frac{8J^2 - 6DJ - D^2}{2\sqrt{2}\sqrt{D(D + 2J)}}. &&
     \end{aligned}
 \end{equation}
-To zeroth order in q, the modes are
+To zeroth order in $q$, the modes are
 \begin{equation}
     \bm\psi_1 \propto \begin{pmatrix} 1 \\ -1 \\ 0 \\ 0 \end{pmatrix},\qquad
     \bm\psi_\pm \propto \begin{pmatrix} 0 \\ 0 \\ 1 \\ \pm i \end{pmatrix},\qquad
@@ -528,13 +528,14 @@ To zeroth order in q, the modes are
 \end{equation}
 in terms of the basis $(\pi_1, \phi_2, \pi_2, \phi_1)^T$.
 \section{Discussion}
-The energy spectrum matches to second order in $q$ the energy spectrum from the LSWT spectrum calculated in \autoref{sec:HPLSWT}. We thus regard the effective field theory as valid. We find two in-plane fluctuations, the gapless goldstone mode $\bm{\psi}_1$, and one gapped mode $\bm{\psi}_4$. We also correctly identify the p-wave pairs $\bm{\psi}_\pm$. 
+To second order in $q$, the energy spectrum agrees with the LSWT spectrum calculated in \autoref{sec:HPLSWT}, which supports the validity of the effective field theory. We find two in-plane modes, the gapless Goldstone mode $\bm{\psi}_1$ and the gapped mode $\bm{\psi}_4$. We also correctly identify the $p$-wave pairs $\bm{\psi}_\pm$. 
 \\[5mm]
-From Haldane's original continuum theory for 1D antiferromagnets \cite{HALDANE1983a}, we know that the effective Lagrangian is
+In Haldane's original continuum theory of one-dimensional antiferromagnets~\cite{HALDANE1983a}, the effective Lagrangian is
 \begin{equation}
     \mathcal{L}^\text{AF}_\text{eff} = \frac{1}{2q}\left[\frac{\partial \bm{N}}{\partial x^\mu} \frac{\partial \bm{N}}{\partial x_\mu}\right],
 \end{equation}
-with the metric $\eta = \text{diag(1,-1)}$ and the space-time vector $x^\mu (ct,x)$, such that the 1D antiferromagnet is naturally Lorentz invariant. As our model consists of multiple coupled antiferromagnets, the interactions between the antiferromagnetic subchains breaks the lorentz invariance, such that the effective Lagrangian as presented in \autoref{eq:Leff} isn't Lorentz invariant. 
+with the metric $\eta = \text{diag(1,-1)}$ and the spacetime vector $x^\mu (ct,x)$, such that the one-dimensional antiferromagnet is naturally Lorentz invariant. As our model consists of multiple coupled antiferromagnets, the interactions between the antiferromagnetic subchains break Lorentz invariance, such that the effective Lagrangian in \autoref{eq:Leff} is not Lorentz invariant. 
+
 
 % We rewrite these expressions using the inverse transformation in \autoref{eq:inv_new_comb_spins} as
 % \begin{equation}
