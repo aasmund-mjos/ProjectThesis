@@ -82,7 +82,7 @@ As both terms are non-negative, and the second term vanishes only at $\theta = \
 
 \section{Holstein--Primakoff Transformation}
 
-For each site $j$, we define a local coordinate system, rotated such that the classical spin points along the local $z$-direction. In other words, the vector $\bm{\tilde{S}}_j = R_{\hat{y}}^{-1} (j\theta)\bm{S}_j$ classically points in the $z$-direction. For any function $f(\bm{S}_j,\bm{S}_{j+n})$ that depends only on the relative orientation of the spins $\bm{S}_j$, we have
+For each site $j$, we define a local coordinate system, rotated such that the classical spin points along the local $z$-direction, as described in \cite{Toth_2015}. In other words, the vector $\bm{\tilde{S}}_j = R_{\hat{y}}^{-1} (j\theta)\bm{S}_j$ classically points in the $z$-direction. For any function $f(\bm{S}_j,\bm{S}_{j+n})$ that depends only on the relative orientation of the spins $\bm{S}_j$, we have
 \begin{equation}
     f(\bm{S}_j,\bm{S}_{j+n}) = f(\bm{\tilde{S}}_j, R_{\hat{y}} (n\theta)\bm{\tilde{S}}_{j+n})
 \end{equation}
@@ -300,7 +300,8 @@ For even $n$, there are, in addition, two modes with the expansion
 \label{eq:non_pair_dispersion}
     \omega(q) = c_0+c_1|q|+c_2|q|^2+c_3|q|^3+\dots,
 \end{equation}
-while for odd $n$, there is only one mode of this form. As $c(k)$ in \autoref{eq:def_c(k)} is odd in $k$, the chirality changes sign under $k\to -k$, or equivalently under $q\to-q$ and $m\to -m$. We therefore recover the characteristics of odd-parity $p$-wave magnetism: since $\omega_m(q) = \omega_{-m}(-q)$, the energy is invariant under $q\to-q$ and $m\to-m$, while $\chi\to-\chi$, such that the handedness is reversed. Furthermore, the modes with the energy expansion in \autoref{eq:non_pair_dispersion} have $\langle\chi\rangle = 0$ at $q=0$, showing that they do not have a definite handedness. 
+while for odd $n$, there is only one mode of this form. As $c(k)$ in \autoref{eq:def_c(k)} is odd in $k$, the chirality changes sign under $k\to -k$, or equivalently under $q\to-q$ and $m\to -m$. The magnon spectrum, in light of the chirality calculation, therefore shows features of odd-parity spin splitting. Since $\omega_m(q) = \omega_{-m}(-q)$, the energy is invariant under $q\to-q$ and $m\to-m$, where $\langle\chi\rangle\to-\langle\chi\rangle$. 
+% Furthermore, the modes with the energy expansion in \autoref{eq:non_pair_dispersion} have $\langle\chi\rangle = 0$ at $q=0$, showing that they do not have a definite handedness. 
 \begin{figure}[b!]
     \centering
     \begin{subfigure}[b]{0.45\textwidth}
@@ -325,7 +326,7 @@ while for odd $n$, there is only one mode of this form. As $c(k)$ in \autoref{eq
         \caption{Magnon spectrum with the labeling $\omega_m(q) = \tilde\omega(q+Q_m)$.}
         \label{fig:n6_unsigned}
     \end{subfigure}
-    \caption{Magnon spectrum for an $n=6$ spin unit cell with $\gamma = 0.3$. The top panels show the magnon spectrum in the first magnetic Brillouin zone. The bottom panels show $\tilde\omega(k)$ over the first $n=6$ Brillouin zones, colored such that the branches of the dispersion relation coincide with the corresponding magnon modes in the top panels.}
+    \caption{Magnon spectrum for an $n=6$ spin unit cell with $\gamma = 0.3$. The top panels show $\tilde\omega(k)$ over the first $n=6$ magnetic Brillouin zones. The bottom panels show the magnon spectrum $\omega_m(q)$ in the first magnetic Brillouin zone. The branches are colored such that they coincide between the top and bottom panels.}
     \label{fig:magnon_spectrum_n6}
 \end{figure}
 \\[5mm]
@@ -346,10 +347,13 @@ while for odd $n$, there is only one mode of this form. As $c(k)$ in \autoref{eq
         \label{fig:chirality_n4}
     \end{subfigure}
     \caption{Magnon spectrum shown together with the chirality of the magnon modes.}
-
     \label{fig:chirality}
 \end{figure}
-
+\\[5mm]
+The LSWT treatment in this chapter truncates the Hamiltonian at quadratic order, and thus describes noninteracting magnons. This is accurate for low magnon densities, or equivalently, for an ordered state. The famous Hohenberg--Mermin--Wagner theorem states that in systems with sufficiently short-range interactions, no continuous symmetry may be spontaneously broken at finite temperature in dimensions $d\leq2$~\cite{MerminWagner1966, Nachtergaele2006MW}.\footnote{
+Ref.~\cite{MerminWagner1966}, authored by \citeauthor{MerminWagner1966}, proves the theorem for the isotropic Heisenberg model, ruling out ferromagnetic or antiferromagnetic order. The model considered here is strictly speaking not covered by the original proof by \citeauthor{MerminWagner1966} due to the presence of the DMI term. Lecture notes~\cite{Nachtergaele2006MW} by \citeauthor{Nachtergaele2006MW} proves the Hohenberg--Mermin--Wagner theorem for a general spin lattice system with U(1) symmetry. To our knowledge, the proof in the lecture notes holds for the model considered in this thesis.
+}
+Since the Hamiltonian retains a continuous $U(1)$ symmetry about the axis of $\bm{D}$, which the ordered ground state breaks, the assumption of long-range order does not hold in light of the Hohenberg--Mermin--Wagner theorem in a strictly one-dimensional chain. We therefore regard the spin-chain as part of a larger array of weakly coupled chains in 3 dimensions. 
 
 % We may therefore see that the theory is the same as for the simplified case if we let $J$ in the original theory be replaced by $K_2$, and $K_1$ replace $-D$. We also have the new $J_1$ coupling for the $\tilde{S}^y_i\tilde{S}^y_{j+1}$ term.
 % Still, we calculate it explicitly to get aquainted with the mathematics.
