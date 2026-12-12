@@ -5,6 +5,21 @@ In this chapter, we briefly introduce the main techniques used in the subsequent
 
 Spin waves are the collective low-energy excitations of ordered magnets. Linear spin-wave theory (LSWT) describes these small excitations by expanding the spin operators in the Hamiltonian about the classical ground state using the Holstein--Primakoff transformation. 
 
+\subsection{Bilinear Spin Hamiltonian}
+A natural starting point for modeling interacting spins on a lattice is the most general bilinear spin Hamiltonian
+\begin{equation}
+    H = \frac{1}{2}\sum_{ij}C_{ij}^{ab}S_i^aS_j^b,
+\end{equation}
+where $\sum_{ij}$ sums over all lattice positions, and $a,b$ runs over the cartesian directions $\{x,y,z\}$. The coupling constant $C_{ij}^{ab}$ represents the interaction strength between different spin components on different lattice sites. We write
+\begin{equation}
+    C_{ij}^{ab} = J_{ij}\delta^{ab}+\epsilon^{abc} D_{ij}^c+\Gamma_{ij}^{ab},
+\end{equation}
+dividing the general exchange into three parts as such
+\begin{equation}
+    C_{ij}^{ab}S_i^aS_j^b = J_{ij}\bm{S}_i\cdot\bm{S}_j +\bm{D}_{ij}\cdot\bm{S}_i\times\bm{S}_j +\Gamma_{ij}^{ab}S_i^aS_j^b.
+\end{equation}
+The first term represents an isotropic Heisenberg interaction, the second term a Dzyaloshinsky--Moriya interaction (DMI) with $\bm{D}_{ij} = (D_{ij}^x,D_{ij}^y, D_{ij}^z)^T$ being antisymmetric. The last term represents an anisotropic exchange with the symmetric tensor $\Gamma_{ij}^{ab}$. 
+
 \subsection{Holstein--Primakoff Transformation}
 
 The Holstein--Primakoff transformation
@@ -15,16 +30,16 @@ The Holstein--Primakoff transformation
     S^z &= S-a^\dagger a
 \end{aligned}
 \end{equation}
-introduced by Holstein and Primakoff in 1940~\cite{HolsteinPrimakoffTransformation} maps the spin operators onto creation and annihilation operators of bosonic quasiparticles. These quasiparticles are called magnons and are the quanta of spin waves. Here, the coordinate system is chosen such that $\hat{z}$ points along the classical ground state. In LSWT, we expand the Holstein--Primakoff transformation to lowest order in $\frac{a^\dagger a}{S}$, which yields the linearized Holstein--Primakoff transformation
+introduced by Holstein and Primakoff in 1940~\cite{HolsteinPrimakoffTransformation} maps the spin operators onto creation and annihilation operators of bosonic quasiparticles. These quasiparticles are called magnons and are the quanta of spin waves. Here, the coordinate system is chosen such that $\hat{z}$ points along the classical ground state. In LSWT, we expand the Holstein--Primakoff transformation to lowest order in $\frac{a^\dagger a}{S}$. As both spin operators and bosonic creation/annihilation operators on different sites commute, the transformation generalizes trivially to lattice systems. We therefore get the linearized Holstein--Primakoff transformation for spins on a lattice
 \begin{equation}
 \begin{aligned}
-    S^+ &= \sqrt{2S}\;a\\
-    S^- &= \sqrt{2S}a^\dagger\\
-    S^z &= S-a^\dagger a
+    S_i^+ &= \sqrt{2S}\;a_i\\
+    S_i^- &= \sqrt{2S}a_i^\dagger\\
+    S_i^z &= S-a_i^\dagger a_i.
 \end{aligned}
 \end{equation}
 \subsection{Fourier Transform}
-For translationally invariant systems, we Fourier transform the bosonic operators as 
+For translationally invariant systems, we define the Fourier transform of the lattice annihilation operator
 \begin{equation}
     {a}_{k} = \frac{1}{\sqrt{N}}\sum_{j}a_{j}\text{exp}\{-ikr_j\},
 \end{equation}
@@ -462,7 +477,7 @@ Transforming back from Fourier space to real space, we obtain
 \end{equation}
 in the action. Note that this derivation assumed $\bm{\mathcal{J}}$ to be real. By analytic continuation, the result also holds for complex sources $\bm{\mathcal{J}}$.
 
-\section{Nonlinear $\sigma$ Model}
+\section{Nonlinear Sigma Model}
 Consider a path integral representation of the partition function of the form
 \begin{equation}
 \label{eq:partition_function_general_nlsm}
