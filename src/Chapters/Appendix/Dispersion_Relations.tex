@@ -1,0 +1,52 @@
+\chapter{Magnon Spectra for Different Unit Cells}
+\label{sec:dispersion_appendix}
+
+In this appendix, we show the magnon spectrum in \autoref{eq:lswt_spectrum} and the chirality in \autoref{eq:chirality_expectation_value} for magnetic unit cells with $n = 3,4,\dots,8$ spins. We use $\gamma = 0.3$ throughout, and $\eta$ is determined for each $n$ by the condition in \autoref{eq:condition_classical_energy_minimised}. The two labelings of the magnon bands are discussed in \autoref{sec:LSWT_discussion}.
+
+% \dispersionpage{n} makes one page with all the plots in Figures/n<n>.
+% The size of the chirality plot is set by the 0.85\textwidth below.
+\newcommand{\dispersionpage}[1]{%
+    \clearpage
+    \section{\texorpdfstring{$n = #1$}{n = #1}}
+    \begin{figure}[H]
+        \centering
+        \begin{subfigure}[b]{0.45\textwidth}
+            \centering
+            \includesvg[width=\textwidth]{Figures/n#1/magnon_modes_signed_gamma0_3.svg}
+        \end{subfigure}
+        \hfill
+        \begin{subfigure}[b]{0.45\textwidth}
+            \centering
+            \includesvg[width=\textwidth]{Figures/n#1/magnon_modes_unsigned_gamma0_3.svg}
+        \end{subfigure}
+        \begin{subfigure}[b]{0.45\textwidth}
+            \centering
+            \includesvg[width=\textwidth]{Figures/n#1/magnon_modes_magnetic_signed_gamma0_3.svg}
+            \caption{Magnon spectrum with the labeling $\omega_m(q) = \tilde\omega(q+\text{sign}(q)Q_m)$.}
+            \label{fig:app_n#1_signed}
+        \end{subfigure}
+        \hfill
+        \begin{subfigure}[b]{0.45\textwidth}
+            \centering
+            \includesvg[width=\textwidth]{Figures/n#1/magnon_modes_magnetic_unsigned_gamma0_3.svg}
+            \caption{Magnon spectrum with the labeling $\omega_m(q) = \tilde\omega(q+Q_m)$.}
+            \label{fig:app_n#1_unsigned}
+        \end{subfigure}
+        \par\bigskip
+        \begin{subfigure}[b]{0.85\textwidth}
+            \centering
+            \includesvg[width=\textwidth]{Figures/n#1/magnon_modes_chirality_gamma0_3.svg}
+            \caption{Chirality $\langle\chi\rangle_m(q)$ with the labeling $\omega_m(q) = \tilde\omega(q+Q_m)$.}
+            \label{fig:app_n#1_chirality}
+        \end{subfigure}
+        \caption[Magnon spectrum and chirality for an $n=#1$ spin unit cell with $\gamma = 0.3$.]{Magnon spectrum for an $n=#1$ spin unit cell with $\gamma = 0.3$. The top panels show $\tilde\omega(k)$ over the first $n=#1$ magnetic Brillouin zones. The middle panels show the magnon spectrum $\omega_m(q)$ in the first magnetic Brillouin zone. The branches are colored such that they coincide between the top and middle panels. The bottom panel shows the magnon spectrum together with the chirality of the magnon modes.}
+        \label{fig:magnon_spectrum_app_n#1}
+    \end{figure}
+}
+
+\dispersionpage{3}
+\dispersionpage{4}
+\dispersionpage{5}
+\dispersionpage{6}
+\dispersionpage{7}
+\dispersionpage{8}
