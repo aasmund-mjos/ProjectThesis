@@ -184,25 +184,35 @@ with the matrix
         -\frac{1}{2}\partial_t & -S\tilde{\varepsilon}J_2+S\sum_{p=1}^{2}J_p\mathcal{D}_p\text{exp}\{i\theta_0 pm\}
     \end{pmatrix}.
 \end{equation}
-Inserting a plane wave $\bm{\tilde\pi}\propto\text{exp}\{i(qx-\omega t)\}$ yields
+\section{Magnon spectrum}
+Instead of going through the Euler-Lagrange equations of motion, we employ Hamilton's principle directly to the action
+\begin{equation}
+    0\overset{!}{=}\delta S = -\frac{S}{na}\int dt dx\sum_{m = 0}^{n-1}\left\{\bm{\delta\tilde\pi}_m^\dagger M_m\bm{\tilde\pi}_m +\bm{\tilde\pi}_m^\dagger M_m\bm{\delta\tilde\pi}_m\right\}
+\end{equation}
+For the second term, we do integration by parts to let the derivatives act on the fields, not the variation of the fields. We then take the transpose, leaving us with
+\begin{equation}
+    0 = \int dt dx \sum_{m = 0}^{n-1}\left\{\bm{\delta\tilde\pi}_m^\dagger M_m\bm{\tilde\pi}_m +\bm{\delta\tilde\pi}_m^T \tilde{M}_m^T\bm{\tilde\pi}_m^*\right\},
+\end{equation}
+where $\tilde{M}_m$ is $M_m$ with $\partial_t\to-\partial_t$ and $\partial_x\to -\partial_x$. As $\bm{\tilde\pi}^*_m = \bm{\tilde\pi}_{-m}$ we have $\bm{\delta\tilde\pi}^*_m = \bm{\delta\tilde\pi}_{-m}$, such that Hamilton's principle yields
+\begin{equation}
+    0 = \int dt dx \sum_{m = 0}^{n-1}\left\{\bm{\delta\tilde\pi}_m^\dagger M_m\bm{\tilde\pi}_m +\bm{\delta\tilde\pi}_{-m}^\dagger \tilde M_m^T\bm{\tilde\pi}_{-m}\right\}.
+\end{equation}
+For the second term, we let $m\to-m$ leaving us with
+\begin{equation}
+    0 = \int dt dx \sum_{m = 0}^{n-1}\left\{\bm{\delta\tilde\pi}_m^\dagger (M_m+\tilde M_{-m}^T)\bm{\tilde\pi}_m\right\}.
+\end{equation}
+In order for this to be true for any variation in the fields, we get the following equation
+\begin{equation}
+    (M_m+\tilde M_{-m}^T)\bm{\tilde\pi}_m = 0,
+\end{equation}
+for all $m\in\{0,1,\dots,n-1\}$. Inserting a plane wave $\bm{\tilde\pi}_m\propto\text{exp}\{i(qx-\omega_m t)\}$ yields $\tilde M_{-m}^T = M_m^\dagger$ and the solution $\text{det}(M_m+M_m^\dagger) = 0$ with
 \begin{equation}
     M_m = \begin{pmatrix}
-        -S\tilde{\varepsilon}J_2+S\sum_{p=1}^{2}K_p\text{exp}\{ipka\} & -\frac{i\omega}{2}\\
-        \frac{i\omega}{2} & -S\tilde{\varepsilon}J_2+S\sum_{p=1}^{2}J_p\text{exp}\{ipka\}
+        -S\tilde{\varepsilon}J_2+S\sum_{p=1}^{2}K_p\text{exp}\{ipka\} & -\frac{i\omega_m}{2}\\
+        \frac{i\omega_m}{2} & -S\tilde{\varepsilon}J_2+S\sum_{p=1}^{2}J_p\text{exp}\{ipka\}
     \end{pmatrix},
 \end{equation}
-where $k = q+\theta_0 m/a = q+Q_m$. Since the Lagrangian density in \autoref{eq:lagrangian_density_general_n} is real, we may split the sum in \autoref{eq:lagrangian_density_general_n_FT} into two halves and take the Hermitian conjugate of one of them, which gives
-\begin{equation}
-    \mathcal{L}[\bm{\tilde\pi}] = -\frac{S}{na}\sum_{m=0}^{n-1}\left\{\bm{\tilde\pi}_m^\dagger\frac{M_m+M_m^\dagger}{2}\bm{\tilde\pi}_m\right\} -\frac{S^2\tilde{\varepsilon} J_2}{a}.
-\end{equation}
-Hence, only the Hermitian part contributes. It is given by
-\begin{equation}
-    \frac{M_m+M_m^\dagger}{2} = \begin{pmatrix}
-        -S\tilde{\varepsilon}J_2+S\sum_{p=1}^{2}K_p\cos(pka) & -\frac{i\omega}{2}\\
-        \frac{i\omega}{2} & -S\tilde{\varepsilon}J_2+S\sum_{p=1}^{2}J_p\cos(pka)
-    \end{pmatrix}.
-\end{equation}
-Taking $\text{det}(\frac{M_m+M_m^\dagger}{2}) = 0$ yields the dispersion relations
+where $k = q+\theta_0 m/a = q+Q_m$. We therefore find that it is only the hermitian part of $M$ that contributes, as expected. Solving for $\omega_m$ yields the dispersion relations
 \begin{equation}
     \omega_m(q) = 2S\sqrt{X(q+Q_m)Y(q+Q_m)},
 \end{equation}
