@@ -10,7 +10,7 @@ The effective action contains the Berry phase term
 \end{equation}
 with
 \begin{equation}
-    \label{eq: Wess-Zumino action}
+    \label{eq:wess_zumino_action_n4}
     W_0[\bm{M}] = \frac{1}{8\pi} \int d\tau\, d u\, \epsilon^{\mu\nu} \bm{M} \cdot (\partial_\mu \bm{M} \times \partial_\nu \bm{M}),
 \end{equation}
 and $\bm{M}_\mu = \bm{S}_\mu/S$. In addition, it contains the Hamiltonian term
@@ -41,7 +41,7 @@ with the Hamiltonian
 \end{figure}
 The spin chain may be viewed as two coupled antiferromagnetic subchains, as illustrated in \autoref{fig:coupled-antiferromagnets-n-4}. For the four-spin unit cell
 \begin{equation}
-    (\bm{S}_{1,r}, \bm{S}_{2,r}, \bm{S}_{3,r}, \bm{S}_{3,r}),
+    (\bm{S}_{1,r}, \bm{S}_{2,r}, \bm{S}_{3,r}, \bm{S}_{4,r}),
 \end{equation}
 we parametrize the two subchains using the standard Néel and canting vectors~\cite{PhysRevLett.106.107206},
 \begin{equation}
@@ -64,7 +64,7 @@ Inverting the expressions in \autoref{eq:def_new_comb_spins}, we obtain
 \bm{S}_{4,r} = S\left(\bm{l}_{2,r} - \bm{N}_{2,r}\right).
 \end{aligned}
 \end{equation}
-Imposing the constraints $|\bm{S}_{i,r}| = S$, together with the orthogonality of $\bm{l}_{1,\alpha}$ and $\bm{N}_{1,\alpha}$ that follows from the definitions in \autoref{eq:def_new_comb_spins}, yields
+Imposing the constraints $|\bm{S}_{i,r}| = S$, together with the orthogonality of $\bm{l}_{\alpha,r}$ and $\bm{N}_{\alpha,r}$ that follows from the definitions in \autoref{eq:def_new_comb_spins}, yields
 \begin{equation}
     |\bm{N}_{\alpha,r}| = \sqrt{1-\bm{l}_{\alpha,r}^2}\;,
 \end{equation}
@@ -87,18 +87,18 @@ Note that the vectors $\bm{l}_{\alpha,r}$ are small in the classical ground stat
 
 The change of the measure from the spin unit vectors to the fields $\bm{l}_\alpha$ and $\bm{N}_\alpha$ is trivial and therefore does not contribute to the action. The rescaling of $\bm{N}$, however, does contribute, as $d\bm{N}_\alpha = (1-\bm{l}_\alpha^2)^{3/2}d\bm{n}_\alpha$ for the three components of the field. Using the new parametrization, the constraints may be written as
 \begin{equation}
-    \delta(|\bm{M}_1|^2-1)\delta(|\bm{M}_3|^2-1) = (1-\bm{l}_1^2)^{-3/2}\delta(\bm{n}_1^2-1)\delta(\bm{n}_1\cdot\bm{l}_1).
+    \delta(|\bm{M}_1|^2-1)\delta(|\bm{M}_3|^2-1) = \frac{1}{4}(1-\bm{l}_1^2)^{-3/2}\delta(\bm{n}_1^2-1)\delta(\bm{n}_1\cdot\bm{l}_1).
 \end{equation}
-Here, we have used $\delta(a+b)\delta(a-b) = 2\delta(a)\delta(b)$ with
+Here, we have used $\delta(a+b)\delta(a-b) = \frac{1}{2}\delta(a)\delta(b)$ with
 \begin{equation}
-    a = \bm{l_1}^2+\bm{N}_1^2-1,\qquad
+    a = \bm{l}_1^2+\bm{N}_1^2-1,\qquad
     b = 2\bm{N}_1\cdot\bm{l}_1,
 \end{equation}
-followed by $\delta(cx) = \frac{1}{c}\delta(x)$ for the rescaling of $\bm{N}_1$. The calculation for the constraints on the second and fourth spin vectors is analogous. In total, we have
+followed by $\delta(cx) = \frac{1}{|c|}\delta(x)$ for the factor of 2 in $b$ and the rescaling of $\bm{N}_1$. The calculation for the constraints on the second and fourth spin vectors is analogous. In total, we have
 \begin{equation}
-    \prod_{\tau,i,r}d\bm{M}_{i,r}(\tau)\delta(|\bm{M}_i|^2-1) = \prod_{\tau,i,\alpha}d\bm{n}_{i,\alpha}(\tau)d\bm{l}_{i,\alpha}(\tau)\delta(\bm{n}_{i,\alpha}^2-1)\delta(\bm{n}_{i,\alpha}\cdot\bm{l}_{i,\alpha}),
+    \prod_{\tau,i,r}d\bm{M}_{i,r}(\tau)\delta(|\bm{M}_{i,r}|^2-1) \propto \prod_{\tau,r,\alpha}d\bm{n}_{\alpha,r}(\tau)d\bm{l}_{\alpha,r}(\tau)\delta(\bm{n}_{\alpha,r}^2-1)\delta(\bm{n}_{\alpha,r}\cdot\bm{l}_{\alpha,r}),
 \end{equation}
-where the factors arising from the reparametrization of the delta functions cancel those arising from the measure.
+where the field-dependent factors arising from the reparametrization of the delta functions cancel those arising from the measure.
 
 \subsection{Gradient Expansion of the Berry Phase}
 
@@ -108,19 +108,19 @@ Inserting the parametrizations into the Wess--Zumino action
 \end{equation}
 we see that both $W_0[\bm{M}_{1}] + W_0[\bm{M}_{3}]$ and $W_0[\bm{M}_{2}] + W_0[\bm{M}_{4}]$ have the form
 \begin{equation}
-    W_0\left[\bm{l}_\alpha+\sqrt{1-\bm{l_\alpha^2}}\bm{n}_\alpha\right] + W_0\left[\bm{l}_\alpha-\sqrt{1-\bm{l_\alpha^2}}\bm{n}_\alpha\right].
+    W_0\left[\bm{l}_\alpha+\sqrt{1-\bm{l}_\alpha^2}\bm{n}_\alpha\right] + W_0\left[\bm{l}_\alpha-\sqrt{1-\bm{l}_\alpha^2}\bm{n}_\alpha\right].
 \end{equation}
 To second order in $\bm{l}_\alpha$, this expression may be approximated by
 \begin{equation}
-    W_0[\bm{n}_\alpha]+\delta W_0[\bm{l}_\alpha,\bm{n}_\alpha]-W_0[\bm{n}_\alpha]+\delta W_0[\bm{l}_\alpha, -\bm{n}_\alpha] = 2\delta W_0[\bm{l}_\alpha, \bm{n}_\alpha],
+    W_0[\bm{n}_\alpha]+\delta W_0[\bm{n}_\alpha,\bm{l}_\alpha]-W_0[\bm{n}_\alpha]+\delta W_0[-\bm{n}_\alpha,\bm{l}_\alpha] = 2\delta W_0[\bm{n}_\alpha,\bm{l}_\alpha],
 \end{equation}
 with
 \begin{equation}
-    \delta W_0[\bm{\delta M}, \bm{M}] = \frac{1}{4\pi}\int d\tau\{\bm{\delta M}\cdot(\bm{M}\times\partial_\tau\bm{M})\},
+    \delta W_0[\bm{M},\bm{\delta M}] = \frac{1}{4\pi}\int d\tau\{\bm{\delta M}\cdot(\bm{M}\times\partial_\tau\bm{M})\},
 \end{equation}
-which is the variation of the Wess--Zumino action calculated in \autoref{sec:preliminaries}. Here, we have used that $W_0[-\bm{M}] = -W_0[\bm{M}]$ and treated $\bm{l}_\alpha$ as a small variation orthogonal to $\pm\bm{n}_\alpha$. Taking the continuum limit $\sum_{r} = \frac{1}{4a}\int dx$, we obtain
+which is the variation of the Wess--Zumino action calculated in \autoref{sec:preliminaries}. Here, we have used that $W_0[-\bm{M}] = -W_0[\bm{M}]$ and treated $\bm{l}_\alpha$ as a small variation orthogonal to $\pm\bm{n}_\alpha$. Taking the continuum limit $\sum_{r} \to \frac{1}{4a}\int dx$, we obtain
 \begin{equation}
-    -i4\pi S\sum_{i,r}W_0[\bm{M}_{i,r}]\approx\frac{-iS}{4a}\sum_{\alpha}\int d\tau \{2\bm{l}_\alpha\cdot\bm{n}_\alpha\times\partial_\tau\bm{n}_\alpha\}
+    -i4\pi S\sum_{i,r}W_0[\bm{M}_{i,r}]\approx\frac{-iS}{4a}\sum_{\alpha}\int d\tau\,dx \{2\bm{l}_\alpha\cdot\bm{n}_\alpha\times\partial_\tau\bm{n}_\alpha\}
 \end{equation}
 
 \subsection{Gradient Expansion of the Hamiltonian}
@@ -146,7 +146,7 @@ with
     \right].
 \end{aligned}
 \end{equation}
-We Taylor expand $\bm{M}_{i,r+1}$ around $\bm{M}_{i,r}$ for $i\in\{1,2,3,4\}$ to second order, keeping terms up to second order in $\bm{l}, \partial_x\bm{l}$ and $\bm{\partial_x}\bm{n}$. We first consider the zeroth order in the gradients. For the Heisenberg interaction $H_\text{H}$, the zeroth-order terms are 
+We Taylor expand $\bm{M}_{i,r+1}$ around $\bm{M}_{i,r}$ for $i\in\{1,2,3,4\}$ to second order, keeping terms up to second order in $\bm{l}, \partial_x\bm{l}$ and $\partial_x\bm{n}$. We first consider the zeroth order in the gradients. For the Heisenberg interaction $H_\text{H}$, the zeroth-order terms are 
 \begin{equation}
 J(
     \bm{S}_{1}\cdot\bm{S}_{3}+
@@ -213,9 +213,9 @@ The second-order Heisenberg terms are
 which becomes
 \begin{equation}
 \begin{aligned}
-    8a^2J\sum_\alpha(\partial_x\bm{N}_\alpha)^2-(\partial_x\bm{l}_\alpha)^2&=
-    8a^2J\sum_\alpha\left(\partial_x\bm{n}_\alpha\sqrt{1-\bm{l}_\alpha^2}+\bm{n}_\alpha\partial_x\sqrt{1-\bm{l}_\alpha^2}\right)^2-(\partial_x\bm{l}_\alpha)^2\\
-    &\approx8a^2J\sum_\alpha(\partial_x\bm{n}_\alpha)^2-(\partial_x\bm{l}_\alpha)^2
+    8a^2JS^2\sum_\alpha\left[(\partial_x\bm{N}_\alpha)^2-(\partial_x\bm{l}_\alpha)^2\right]&=
+    8a^2JS^2\sum_\alpha\left[\left(\partial_x\bm{n}_\alpha\sqrt{1-\bm{l}_\alpha^2}+\bm{n}_\alpha\partial_x\sqrt{1-\bm{l}_\alpha^2}\right)^2-(\partial_x\bm{l}_\alpha)^2\right]\\
+    &\approx8a^2JS^2\sum_\alpha\left[(\partial_x\bm{n}_\alpha)^2-(\partial_x\bm{l}_\alpha)^2\right]
 \end{aligned}
 \end{equation}
 to second order in gradients and fluctuations, as the cross terms in the first expression vanish due to $\bm{n}_\alpha\partial_x\bm{n}_\alpha = \frac{1}{2}\partial_x\bm{n}_\alpha^2 = 0$. The second-order DMI term
@@ -224,7 +224,7 @@ to second order in gradients and fluctuations, as the cross terms in the first e
 \end{equation}
 becomes, to quadratic order,
 \begin{equation}
-    8a^2\bm{D}\cdot(\partial_x\bm{n}_2\times\partial_x\bm{n}_1+\partial_x\bm{n}_2\times\partial_x\bm{l}_1-\partial_x\bm{l}_2\times\partial_x\bm{N}_1-\partial_x\bm{l}_2\times\partial_x\bm{l}_1).
+    8a^2S^2\bm{D}\cdot(\partial_x\bm{n}_2\times\partial_x\bm{n}_1+\partial_x\bm{n}_2\times\partial_x\bm{l}_1-\partial_x\bm{l}_2\times\partial_x\bm{n}_1-\partial_x\bm{l}_2\times\partial_x\bm{l}_1).
 \end{equation}
 \subsection{Effective Action from the Gradient Expansion}
 Taking the continuum limit $\sum_r\to\frac{1}{4a}\int dx$, we obtain the effective action
@@ -240,30 +240,30 @@ S[\bm{n},\bm{l}]=\int d\tau\,dx\,\bigg\{&\sum_\alpha\Big[\frac{JS^2}{a}\bm{l}_\a
 
 \section{Componentwise Parametrization}
 
-We write the field $\bm{n}_1$ as $(\pi_1, \pi_2, \pi_3) = (\bm{\pi}, \pi_3)$, with the intention of integrating out the $\pi_3$ field following the standard NL$\sigma$M procedure. The constraint
+We write the field $\bm{n}_1$ as $(\pi^x, \pi^y, \sigma_\pi) = (\bm{\pi}, \sigma_\pi)$, with the intention of integrating out the $\sigma_\pi$ field following the standard NL$\sigma$M procedure. The constraint
 \begin{equation}
     \delta(\bm{n}_1^2-1)
 \end{equation}
 may be written as
 \begin{equation}
-    \delta(1 - \bm\pi^2-\pi_3^2) =
-    \frac{\delta(\pi_3-\sqrt{1-\bm{\pi}^2})}{2\sqrt{1-\bm{\pi}^2}} -
-    \frac{\delta(\pi_3+\sqrt{1-\bm{\pi}^2})}{2\sqrt{1-\bm{\pi}^2}}.
+    \delta(1 - \bm\pi^2-\sigma_\pi^2) =
+    \frac{\delta(\sigma_\pi-\sqrt{1-\bm{\pi}^2})}{2\sqrt{1-\bm{\pi}^2}} +
+    \frac{\delta(\sigma_\pi+\sqrt{1-\bm{\pi}^2})}{2\sqrt{1-\bm{\pi}^2}}.
 \end{equation}
-Parametrizing $\bm{n}_2 = (\phi_3, \phi_1, \phi_2)$, we similarly obtain
+Parametrizing $\bm{n}_2 = (\sigma_\phi, \phi^y, \phi^z) = (\sigma_\phi, \bm{\phi})$, we similarly obtain
 \begin{equation}
     \delta(\bm{n}_2^2-1) = 
-    \frac{\delta(\phi_3-\sqrt{1-\bm{\phi}^2})}{2\sqrt{1-\bm{\phi}^2}} -
-    \frac{\delta(\phi_3+\sqrt{1-\bm{\phi}^2})}{2\sqrt{1-\bm{\phi}^2}}.
+    \frac{\delta(\sigma_\phi-\sqrt{1-\bm{\phi}^2})}{2\sqrt{1-\bm{\phi}^2}} +
+    \frac{\delta(\sigma_\phi+\sqrt{1-\bm{\phi}^2})}{2\sqrt{1-\bm{\phi}^2}}.
 \end{equation}
-Only the branch $(\phi_3, \pi_3) = (\sqrt{1-\bm{\phi}^2},\sqrt{1-\bm{\pi}^2})$ contributes significantly, as it describes fluctuations around the classical ground state, which has $\bm{n}_1\times\bm{n}_2 = \hat{y}$. We thus obtain
+Only the branch $(\sigma_\phi, \sigma_\pi) = (\sqrt{1-\bm{\phi}^2},\sqrt{1-\bm{\pi}^2})$ contributes significantly, as it describes fluctuations around the classical ground state, which has $\bm{n}_1\times\bm{n}_2 = \hat{y}$. We thus obtain
 \begin{equation}
-    \bm{n}_1 = (\pi_1, \pi_2, \sqrt{1-\bm{\pi}^2}),\qquad\bm{n}_2 = (\sqrt{1-\bm{\phi}^2}, \phi_1, \phi_2).
+    \bm{n}_1 = (\pi^x, \pi^y, \sqrt{1-\bm{\pi}^2}),\qquad\bm{n}_2 = (\sqrt{1-\bm{\phi}^2}, \phi^y, \phi^z).
 \end{equation}
 We may also rewrite the constraint $\delta(\bm{n}_1\cdot\bm{l}_1)$ as
 \begin{equation}
 \label{eq:constraint_problem}
-    \frac{1}{\sqrt{1-\bm{\pi}^2}}\delta(l_1^z+\frac{l_1^x\pi_1+l_1^y\pi_2}{\sqrt{1-\bm{\pi}^2}}).
+    \frac{1}{\sqrt{1-\bm{\pi}^2}}\delta(l_1^z+\frac{l_1^x\pi^x+l_1^y\pi^y}{\sqrt{1-\bm{\pi}^2}}).
 \end{equation}
 Thus, $l_1^z$ is of second order in the remaining fields and does not contribute to the effective action, as it would only give rise to terms of third or higher order in the fields, which we neglect. We thus obtain
 \begin{equation}
@@ -273,8 +273,8 @@ Thus, $l_1^z$ is of second order in the remaining fields and does not contribute
 The integrand of the effective action may then be written as $\mathcal{L} = \mathcal{L}_{nn}+\bm{l}^TM\,\bm{l} -\bm{l}\cdot\bm{\mathcal{J}}$, where we have defined
 \begin{equation}
 \begin{aligned}
-\mathcal{L}_{nn} &= 2aJS^2\big[(\partial_x \bm{\pi})^2 + (\partial_x \bm{\phi})^2\big] + m(\bm{\pi}^2 + \bm{\phi}^2) + 2m\,\pi_1\phi_2\\
-&+ S^2D\,\phi_2\,\partial_x \pi_1 - 2aS^2D\,\partial_x \pi_1\,\partial_x \phi_2
+\mathcal{L}_{nn} &= 2aJS^2\big[(\partial_x \bm{\pi})^2 + (\partial_x \bm{\phi})^2\big] + m(\bm{\pi}^2 + \bm{\phi}^2) + 2m\,\pi^x\phi^z\\
+&+ S^2D\,\phi^z\,\partial_x \pi^x - 2aS^2D\,\partial_x \pi^x\,\partial_x \phi^z
 \end{aligned}
 \end{equation}
 where $m = \frac{S^2D}{2a}$,
@@ -283,13 +283,13 @@ where $m = \frac{S^2D}{2a}$,
 \bm{l}^TM\,\bm{l} &= \frac{S^2\tilde{A}_0}{4a}\,\bm{l}^2 - 2aJS^2(\partial_x \bm{l})^2 - S^2D\,l_2^z\,\partial_x l_1^x + 2aS^2D\,\partial_x l_2^z\,\partial_x l_1^x,
 \end{aligned}
 \end{equation}
-where $\tilde{A}_0 = 4J + 2D = 2(2J + D)$ and $\bm{l} = (l_{1x}, l_{2z}, l_{1y}, l_{2y})^T$, 
+where $\tilde{A}_0 = 4J + 2D = 2(2J + D)$ and $\bm{l} = (l_1^x, l_2^z, l_1^y, l_2^y)^T$, 
 \begin{equation}\label{eq:sources}
 \begin{aligned}
-\mathcal{J}_{1x} &= -\frac{iS}{2a}\partial_\tau \pi_2 - S^2\big(2J\,\partial_x \pi_1 - D\,\partial_x \phi_2\big) - 2aS^2D\,\partial_x^2 \phi_2,\\
-\mathcal{J}_{1y} &= \frac{iS}{2a}\partial_\tau \pi_1 - 2JS^2\,\partial_x \pi_2,\\
-\mathcal{J}_{2z} &= \frac{iS}{2a}\partial_\tau \phi_1 - S^2\big(2J\,\partial_x \phi_2 - D\,\partial_x \pi_1\big) + 2aS^2D\,\partial_x^2 \pi_1, \\
-\mathcal{J}_{2y} &= -\frac{iS}{2a}\partial_\tau \phi_2 - 2JS^2\,\partial_x \phi_1 .
+\mathcal{J}_1^x &= -\frac{iS}{2a}\partial_\tau \pi^y - S^2\big(2J\,\partial_x \pi^x - D\,\partial_x \phi^z\big) - 2aS^2D\,\partial_x^2 \phi^z,\\
+\mathcal{J}_1^y &= \frac{iS}{2a}\partial_\tau \pi^x - 2JS^2\,\partial_x \pi^y,\\
+\mathcal{J}_2^z &= \frac{iS}{2a}\partial_\tau \phi^y - S^2\big(2J\,\partial_x \phi^z - D\,\partial_x \pi^x\big) + 2aS^2D\,\partial_x^2 \pi^x, \\
+\mathcal{J}_2^y &= -\frac{iS}{2a}\partial_\tau \phi^z - 2JS^2\,\partial_x \phi^y .
 \end{aligned}
 \end{equation}
 
@@ -317,7 +317,7 @@ and
 \begin{equation}
 M_\text{B} := (\tilde{A_0}+8Ja^2\partial_x^2)I_2.
 \end{equation}
-We now insert the Fourier transform $f_q$ of a function $f$ through the inverse relation $f(x,\tau) = \sum_q f_q(\tau)\text{exp}\{iqx\}$ for all fields $\pi_i, \phi_j$ and $l_{\alpha,k}$, which yields, in momentum space,
+We now insert the Fourier transform $f_q$ of a function $f$ through the inverse relation $f(x,\tau) = \sum_q f_q(\tau)\text{exp}\{iqx\}$ for all fields $\pi^a, \phi^a$ and $l_\alpha^a$, which yields, in momentum space,
 \begin{equation}
     \mathcal{L}_{nn}+\bm{l}^TM(q)\bm{l}-\bm{l}\cdot\bm{\mathcal{J}},
 \end{equation}
@@ -346,26 +346,26 @@ We complete the square and perform the Gaussian integral over $\bm{l}$. Since th
 \end{equation}
 after integrating out the canting fields. In \autoref{sec:positive_definitness_n4_app}, we show that $M(q)$ is positive definite for most, but not all, $q$ in the first Brillouin zone. The Gaussian integration thus restricts the validity of the effective field theory to the long-wavelength limit. The inverse of $M(q)$ may be expressed explicitly as
 \begin{equation}
-    M^{-1}(q) = \begin{pmatrix}
+    M^{-1}(q) = \frac{4a}{S^2}\begin{pmatrix}
         M^{-1}_\text{A}(q) & 0\\
         0 & M^{-1}_\text{B}(q)
     \end{pmatrix},
 \end{equation}
 where we have
 \begin{equation}
-    M^{-1}_\text{A}(q) = \frac{4a}{S^2}\frac{1}{\tilde{A}(q)^2-|c(q)|^2}\begin{pmatrix}
+    M^{-1}_\text{A}(q) = \frac{1}{\tilde{A}(q)^2-|c(q)|^2}\begin{pmatrix}
         \tilde{A}(q) & -c(q)\\
         -c(q)^* & \tilde{A}(q)
-    \end{pmatrix},\qquad M^{-1}_\text{B}(q) = \frac{4a}{S^2\tilde{A}(q)}I_2.
+    \end{pmatrix},\qquad M^{-1}_\text{B}(q) = \frac{1}{\tilde{A}(q)}I_2.
 \end{equation}
 Expanding to second order in $q$ gives
 \begin{equation}
 \begin{aligned}
-M_A(q)^{-1} &= \frac{4a}{S^2\tilde{A}_0}\Big[(1 + \lambda_\perp q^2)\,I - i\mu q\,\epsilon - \nu q^2 \sigma_x\Big] + \mathcal{O}(q^3),\\
-M_B(q)^{-1} &= \frac{4a}{S^2\tilde{A}_0}(1 + \lambda_\parallel q^2)\,I + \mathcal{O}(q^4),
+M_A(q)^{-1} &= \frac{1}{\tilde{A}_0}\Big[(1 + \lambda_\perp q^2)\,I - i\mu q\,\epsilon - \nu q^2 \sigma^x\Big] + \mathcal{O}(q^3),\\
+M_B(q)^{-1} &= \frac{1}{\tilde{A}_0}(1 + \lambda_\parallel q^2)\,I + \mathcal{O}(q^4),
 \end{aligned}
 \end{equation}
-with $\epsilon = \big(\begin{smallmatrix}0 & 1\\ -1 & 0\end{smallmatrix}\big)$, $\sigma_x = \big(\begin{smallmatrix}0 & 1\\ 1 & 0\end{smallmatrix}\big)$ and
+with $\epsilon = \big(\begin{smallmatrix}0 & 1\\ -1 & 0\end{smallmatrix}\big)$, $\sigma^x = \big(\begin{smallmatrix}0 & 1\\ 1 & 0\end{smallmatrix}\big)$ and
 \begin{equation}\label{eq:lamdefs}
 \lambda_\parallel = \frac{8Ja^2}{\tilde{A}_0}, \qquad
 \lambda_\perp = \frac{8Ja^2}{\tilde{A}_0} + \frac{4D^2a^2}{\tilde{A}_0^2}, \qquad
@@ -379,39 +379,39 @@ Transforming back to real space, we obtain the integrand of the effective action
 where we have
 \begin{equation}
 \begin{aligned}
-M_A^{-1} &= \frac{4a}{S^2\tilde{A}_0}\Big[(1 - \lambda_\perp \partial_x^2)\,I - \mu\epsilon\partial_x + \nu\sigma_x\partial_x^2\Big],\\
-M_B^{-1} &= \frac{4a}{S^2\tilde{A}_0}(1 - \lambda_\parallel\partial_x^2)\,I,
+M_A^{-1} &= \frac{1}{\tilde{A}_0}\Big[(1 - \lambda_\perp \partial_x^2)\,I - \mu\epsilon\partial_x + \nu\sigma^x\partial_x^2\Big],\\
+M_B^{-1} &= \frac{1}{\tilde{A}_0}(1 - \lambda_\parallel\partial_x^2)\,I,
 \end{aligned}
 \end{equation}
 with the block-diagonal structure
 \begin{equation}
-    M^{-1} = \begin{pmatrix}
+    M^{-1} = \frac{4a}{S^2}\begin{pmatrix}
         M^{-1}_A & 0\\
         0 & M^{-1}_B
     \end{pmatrix}.
 \end{equation}
 To simplify the calculation, we separate the source vectors $\bm{\mathcal{J}}$ into terms of zeroth, first, and second order in the spatial derivatives, writing
 \begin{equation}
-    (\mathcal{J}_{1x}, \mathcal{J}_{2z}) = \tfrac{iS}{2a}\bm t_A+S^2\bm g_A+aS^2\bm h_A,\qquad (\mathcal{J}_{1y}, \mathcal{J}_{2y})=\tfrac{iS}{2a}\bm t_B+S^2\bm g_B,
+    (\mathcal{J}_1^x, \mathcal{J}_2^z) = \tfrac{iS}{2a}\bm t_A+S^2\bm g_A+aS^2\bm h_A,\qquad (\mathcal{J}_1^y, \mathcal{J}_2^y)=\tfrac{iS}{2a}\bm t_B+S^2\bm g_B,
 \end{equation}
 with
 \begin{equation}
 \begin{aligned}
-\bm{t}_A &= (-\partial_\tau \pi_2,\, \partial_\tau \phi_1), & \bm{g}_A &= (-2J\,\partial_x \pi_1 + D\,\partial_x \phi_2,\, -2J\,\partial_x \phi_2 + D\,\partial_x \pi_1),\\
-\bm{t}_B &= (\partial_\tau \pi_1,\, -\partial_\tau \phi_2), & \bm{g}_B &= (-2J\,\partial_x \pi_2,\, -2J\,\partial_x \phi_1),\\[2mm]
-\bm{h}_A &= (-2D\,\partial_x^2 \phi_2,\, 2D\,\partial_x^2 \pi_1).
+\bm{t}_A &= (-\partial_\tau \pi^y,\, \partial_\tau \phi^y), & \bm{g}_A &= (-2J\,\partial_x \pi^x + D\,\partial_x \phi^z,\, -2J\,\partial_x \phi^z + D\,\partial_x \pi^x),\\
+\bm{t}_B &= (\partial_\tau \pi^x,\, -\partial_\tau \phi^z), & \bm{g}_B &= (-2J\,\partial_x \pi^y,\, -2J\,\partial_x \phi^y),\\[2mm]
+\bm{h}_A &= (-2D\,\partial_x^2 \phi^z,\, 2D\,\partial_x^2 \pi^x).
 \end{aligned}
 \end{equation}
 The vectors $\bm{t}$ are of zeroth order in spatial derivatives, the vectors $\bm{g}$ are of first order, and $\bm{h}$ is of second order. Computing the product
 \begin{equation}
-    \frac{1}{4}\bm{\mathcal{J}}^TM\bm{\mathcal{J}}
+    \frac{1}{4}\bm{\mathcal{J}}^TM^{-1}\bm{\mathcal{J}}
 \end{equation}
 first in the $A$ subspace gives
 \begin{equation}
 \begin{aligned}
-    \frac{1}{4}(\mathcal{J}_{1x}, \mathcal{J}_{2z})M_A^{-1}(\mathcal{J}_{1x}, \mathcal{J}_{2z}) &\approx
+    \frac{a}{S^2}(\mathcal{J}_1^x, \mathcal{J}_2^z)M_A^{-1}(\mathcal{J}_1^x, \mathcal{J}_2^z)^T &\approx
     -\kappa\left[
-    \bm{t}_A^2+\lambda_\perp(\partial_x\bm{t}_A)^2 -\mu\bm{t}_A^T\epsilon\partial_x\bm{t}_A-\nu(\partial_x\bm{t}_A)^T\sigma_x(\partial_x\bm{t}_A)
+    \bm{t}_A^2+\lambda_\perp(\partial_x\bm{t}_A)^2 -\mu\bm{t}_A^T\epsilon\partial_x\bm{t}_A-\nu(\partial_x\bm{t}_A)^T\sigma^x(\partial_x\bm{t}_A)
     \right]\\
     &+\frac{iS}{\tilde{A}_0}\left[
     \bm{t}_A\cdot\bm{g}_A-\mu\bm{t}_A^T\epsilon\partial_x\bm{g}_A
@@ -421,26 +421,26 @@ first in the $A$ subspace gives
 The same product in the $B$ subspace gives
 \begin{equation}
 \begin{aligned}
-    \frac{1}{4}(\mathcal{J}_{1y}, \mathcal{J}_{2y})M_A^{-1}(\mathcal{J}_{1y}, \mathcal{J}_{2y})^T = -\kappa[\bm{t}_B^2+\lambda_\parallel(\partial_x\bm{t}_B)^2] + \frac{iS}{\tilde{A}_0}\bm{t}_B\cdot\bm{g_B}+\frac{aS^2}{\tilde{A}_0}\bm{g}_B^2.
+    \frac{a}{S^2}(\mathcal{J}_1^y, \mathcal{J}_2^y)M_B^{-1}(\mathcal{J}_1^y, \mathcal{J}_2^y)^T \approx -\kappa[\bm{t}_B^2+\lambda_\parallel(\partial_x\bm{t}_B)^2] + \frac{iS}{\tilde{A}_0}\bm{t}_B\cdot\bm{g}_B+\frac{aS^2}{\tilde{A}_0}\bm{g}_B^2.
 \end{aligned}
 \end{equation}
 In the expression $\bm{t}_A\cdot\bm{g}_A + \bm{t}_B\cdot\bm{g}_B$, the parts of $\bm{g}_A$ and $\bm{g}_B$ proportional to $J$ combine into
 \begin{equation}
 \label{eq:topological_term_in_component_fields}
-    2J[\partial_\tau\pi_2\partial_x\pi_1+
-    \pi_2\partial_\tau\partial_x\pi_1+
-    \partial_\tau\phi_2\partial_x\phi_1+
-    \phi_2\partial_\tau\partial_x\phi_1],
+    2J[\partial_\tau\pi^y\partial_x\pi^x+
+    \pi^y\partial_\tau\partial_x\pi^x+
+    \partial_\tau\phi^z\partial_x\phi^y+
+    \phi^z\partial_\tau\partial_x\phi^y],
 \end{equation}
 which is a total derivative and does not contribute. Collecting all terms, we obtain the integrand
 \begin{equation}\label{eq:LeffE}
 \begin{aligned}
 \mathcal L^E_\text{eff}=
-&\kappa\big[(\partial_\tau\bm{\pi})^2+(\partial_\tau\bm{\phi})^2\big]+\kappa\lambda_\perp\big[(\partial_\tau\partial_x\pi_2)^2+(\partial_\tau\partial_x\phi_1)^2\big]+\kappa\lambda_\parallel\big[(\partial_\tau\partial_x\pi_1)^2+(\partial_\tau\partial_x\phi_2)^2\big]\\
-&+2\kappa\mu\,\partial_\tau\pi_2\,\partial_\tau\partial_x\phi_1+2\kappa\nu\,\partial_\tau\partial_x\pi_2\,\partial_\tau\partial_x\phi_1\\
-&+\rho_\perp\big[(\partial_x\pi_2)^2+(\partial_x\phi_1)^2\big]+\rho_\parallel\big[(\partial_x\pi_1)^2+(\partial_x\phi_2)^2\big]-\eta\,\partial_x\pi_1\partial_x\phi_2\\
-&+m(\bm{\pi}^2+\bm{\phi}^2)+2m\,\pi_1\phi_2+S^2D\,\phi_2\partial_x\pi_1-i\gamma\big(\partial_\tau\phi_1\partial_x\pi_1-\partial_\tau\pi_2\partial_x\phi_2\big)\\
-&-i\zeta\big(\partial_\tau\pi_2\,\partial_x^2\phi_2+\partial_\tau\phi_1\,\partial_x^2\pi_1\big)-i\xi\big(\partial_\tau\pi_2\,\partial_x^2\pi_1+\partial_\tau\phi_1\,\partial_x^2\phi_2\big),
+&\kappa\big[(\partial_\tau\bm{\pi})^2+(\partial_\tau\bm{\phi})^2\big]+\kappa\lambda_\perp\big[(\partial_\tau\partial_x\pi^y)^2+(\partial_\tau\partial_x\phi^y)^2\big]+\kappa\lambda_\parallel\big[(\partial_\tau\partial_x\pi^x)^2+(\partial_\tau\partial_x\phi^z)^2\big]\\
+&+2\kappa\mu\,\partial_\tau\pi^y\,\partial_\tau\partial_x\phi^y+2\kappa\nu\,\partial_\tau\partial_x\pi^y\,\partial_\tau\partial_x\phi^y\\
+&+\rho_\perp\big[(\partial_x\pi^y)^2+(\partial_x\phi^y)^2\big]+\rho_\parallel\big[(\partial_x\pi^x)^2+(\partial_x\phi^z)^2\big]-\eta\,\partial_x\pi^x\partial_x\phi^z\\
+&+m(\bm{\pi}^2+\bm{\phi}^2)+2m\,\pi^x\phi^z+S^2D\,\phi^z\partial_x\pi^x-i\gamma\big(\partial_\tau\phi^y\partial_x\pi^x-\partial_\tau\pi^y\partial_x\phi^z\big)\\
+&-i\zeta\big(\partial_\tau\pi^y\,\partial_x^2\phi^z+\partial_\tau\phi^y\,\partial_x^2\pi^x\big)-i\xi\big(\partial_\tau\pi^y\,\partial_x^2\pi^x+\partial_\tau\phi^y\,\partial_x^2\phi^z\big),
 \end{aligned}
 \end{equation}
 with $\lambda_{\perp,\parallel}$, $\mu$, $\nu$ defined in \autoref{eq:lamdefs} and
@@ -455,19 +455,19 @@ with $\lambda_{\perp,\parallel}$, $\mu$, $\nu$ defined in \autoref{eq:lamdefs} a
 \end{equation}
 \subsection{Wick Rotation}
 
-Performing a Wick rotation $\tau\to it$, which turns the exponent $-S_\text{eff}\to iS_\text{eff}$, terms with $n$ time derivatives acquire a factor of $-(-i)^n$, and we obtain
+Performing a Wick rotation $\tau\to it$, which turns the exponent $-S_\text{eff}\to iS_\text{eff}$, terms with $k$ time derivatives acquire a factor of $-(-i)^k$, and we obtain
 
 \begin{equation}\label{eq:Leff}
 \begin{aligned}
-\mathcal L_\text{eff}={}&\kappa\big[(\partial_t\bm{\pi})^2+(\partial_t\bm{\phi})^2\big]+\kappa\lambda_\perp\big[(\partial_t\partial_x\pi_2)^2+(\partial_t\partial_x\phi_1)^2\big]+\kappa\lambda_\parallel\big[(\partial_t\partial_x\pi_1)^2+(\partial_t\partial_x\phi_2)^2\big]\\
-&+2\kappa\mu\,\partial_t\pi_2\,\partial_t\partial_x\phi_1+2\kappa\nu\,\partial_t\partial_x\pi_2\,\partial_t\partial_x\phi_1\\
-&-\rho_\perp\big[(\partial_x\pi_2)^2+(\partial_x\phi_1)^2\big]-\rho_\parallel\big[(\partial_x\pi_1)^2+(\partial_x\phi_2)^2\big]+\eta\,\partial_x\pi_1\partial_x\phi_2\\
-&-m(\bm{\pi}^2+\bm{\phi}^2)-2m\,\pi_1\phi_2-S^2D\,\phi_2\partial_x\pi_1+\gamma\big(\partial_t\phi_1\partial_x\pi_1-\partial_t\pi_2\partial_x\phi_2\big)\\
-&+\zeta\big(\partial_t\pi_2\,\partial_x^2\phi_2+\partial_t\phi_1\,\partial_x^2\pi_1\big)+\xi\big(\partial_t\pi_2\,\partial_x^2\pi_1+\partial_t\phi_1\,\partial_x^2\phi_2\big).
+\mathcal L_\text{eff}={}&\kappa\big[(\partial_t\bm{\pi})^2+(\partial_t\bm{\phi})^2\big]+\kappa\lambda_\perp\big[(\partial_t\partial_x\pi^y)^2+(\partial_t\partial_x\phi^y)^2\big]+\kappa\lambda_\parallel\big[(\partial_t\partial_x\pi^x)^2+(\partial_t\partial_x\phi^z)^2\big]\\
+&+2\kappa\mu\,\partial_t\pi^y\,\partial_t\partial_x\phi^y+2\kappa\nu\,\partial_t\partial_x\pi^y\,\partial_t\partial_x\phi^y\\
+&-\rho_\perp\big[(\partial_x\pi^y)^2+(\partial_x\phi^y)^2\big]-\rho_\parallel\big[(\partial_x\pi^x)^2+(\partial_x\phi^z)^2\big]+\eta\,\partial_x\pi^x\partial_x\phi^z\\
+&-m(\bm{\pi}^2+\bm{\phi}^2)-2m\,\pi^x\phi^z-S^2D\,\phi^z\partial_x\pi^x+\gamma\big(\partial_t\phi^y\partial_x\pi^x-\partial_t\pi^y\partial_x\phi^z\big)\\
+&+\zeta\big(\partial_t\pi^y\,\partial_x^2\phi^z+\partial_t\phi^y\,\partial_x^2\pi^x\big)+\xi\big(\partial_t\pi^y\,\partial_x^2\pi^x+\partial_t\phi^y\,\partial_x^2\phi^z\big).
 \end{aligned}
 \end{equation}
 \section{Equations of Motion}
-For the different fields $\psi$, the effective Lagrangian contains terms of the type $\psi, \partial_t\psi, \partial_x\psi, \partial_\tau\partial_x\psi$ and $\partial_x^2\psi$. Employing the principle of stationary action, we obtain the following equations of motion for a field $\psi$,
+For the different fields $\psi$, the effective Lagrangian contains terms of the type $\psi, \partial_t\psi, \partial_x\psi, \partial_t\partial_x\psi$ and $\partial_x^2\psi$. Employing the principle of stationary action, we obtain the following equations of motion for a field $\psi$,
 \begin{equation}
     \frac{\partial\mathcal{L}}{\partial\psi}-
     \partial_t\frac{\partial\mathcal{L}}{\partial(\partial_t\psi)}-
@@ -478,14 +478,14 @@ For the different fields $\psi$, the effective Lagrangian contains terms of the 
 where the signs follow from integrating by parts twice for the second-derivative terms and once for the first-derivative terms. Applying this Euler--Lagrange equation to the different fields $\psi$ gives
 \begin{equation}
 \begin{aligned}
-&-2\kappa\,\partial_t^2\pi_1+2\kappa\lambda_\parallel\partial_t^2\partial_x^2\pi_1+2\rho_\parallel\partial_x^2\pi_1-2m(\pi_1+\phi_2)-\eta\,\partial_x^2\phi_2+S^2D\,\partial_x\phi_2\\
-&\quad-\gamma\,\partial_t\partial_x\phi_1+\zeta\,\partial_t\partial_x^2\phi_1+\xi\,\partial_t\partial_x^2\pi_2=0,\label{eq:eoms}\\
-&-2\kappa\,\partial_t^2\phi_2+2\kappa\lambda_\parallel\partial_t^2\partial_x^2\phi_2+2\rho_\parallel\partial_x^2\phi_2-2m(\phi_2+\pi_1)-\eta\,\partial_x^2\pi_1-S^2D\,\partial_x\pi_1\\
-&\quad+\gamma\,\partial_t\partial_x\pi_2+\zeta\,\partial_t\partial_x^2\pi_2+\xi\,\partial_t\partial_x^2\phi_1=0,\\
-&-2\kappa\,\partial_t^2\pi_2+2\kappa\lambda_\perp\partial_t^2\partial_x^2\pi_2+2\rho_\perp\partial_x^2\pi_2-2m\pi_2-2\kappa\mu\,\partial_t^2\partial_x\phi_1+2\kappa\nu\,\partial_t^2\partial_x^2\phi_1\\
-&\quad+\gamma\,\partial_t\partial_x\phi_2-\zeta\,\partial_t\partial_x^2\phi_2-\xi\,\partial_t\partial_x^2\pi_1=0,\\
-&-2\kappa\,\partial_t^2\phi_1+2\kappa\lambda_\perp\partial_t^2\partial_x^2\phi_1+2\rho_\perp\partial_x^2\phi_1-2m\phi_1+2\kappa\mu\,\partial_t^2\partial_x\pi_2+2\kappa\nu\,\partial_t^2\partial_x^2\pi_2\\
-&\quad-\gamma\,\partial_t\partial_x\pi_1-\zeta\,\partial_t\partial_x^2\pi_1-\xi\,\partial_t\partial_x^2\phi_2=0.
+&-2\kappa\,\partial_t^2\pi^x+2\kappa\lambda_\parallel\partial_t^2\partial_x^2\pi^x+2\rho_\parallel\partial_x^2\pi^x-2m(\pi^x+\phi^z)-\eta\,\partial_x^2\phi^z+S^2D\,\partial_x\phi^z\\
+&\quad-\gamma\,\partial_t\partial_x\phi^y+\zeta\,\partial_t\partial_x^2\phi^y+\xi\,\partial_t\partial_x^2\pi^y=0,\label{eq:eoms}\\
+&-2\kappa\,\partial_t^2\phi^z+2\kappa\lambda_\parallel\partial_t^2\partial_x^2\phi^z+2\rho_\parallel\partial_x^2\phi^z-2m(\phi^z+\pi^x)-\eta\,\partial_x^2\pi^x-S^2D\,\partial_x\pi^x\\
+&\quad+\gamma\,\partial_t\partial_x\pi^y+\zeta\,\partial_t\partial_x^2\pi^y+\xi\,\partial_t\partial_x^2\phi^y=0,\\
+&-2\kappa\,\partial_t^2\pi^y+2\kappa\lambda_\perp\partial_t^2\partial_x^2\pi^y+2\rho_\perp\partial_x^2\pi^y-2m\pi^y-2\kappa\mu\,\partial_t^2\partial_x\phi^y+2\kappa\nu\,\partial_t^2\partial_x^2\phi^y\\
+&\quad+\gamma\,\partial_t\partial_x\phi^z-\zeta\,\partial_t\partial_x^2\phi^z-\xi\,\partial_t\partial_x^2\pi^x=0,\\
+&-2\kappa\,\partial_t^2\phi^y+2\kappa\lambda_\perp\partial_t^2\partial_x^2\phi^y+2\rho_\perp\partial_x^2\phi^y-2m\phi^y+2\kappa\mu\,\partial_t^2\partial_x\pi^y+2\kappa\nu\,\partial_t^2\partial_x^2\pi^y\\
+&\quad-\gamma\,\partial_t\partial_x\pi^x-\zeta\,\partial_t\partial_x^2\pi^x-\xi\,\partial_t\partial_x^2\phi^z=0.
 \end{aligned}
 \end{equation}
 Transforming to momentum and frequency space, nontrivial solutions require $\text{det}(M) = 0$, with
@@ -501,7 +501,7 @@ with $E_s\equiv2\kappa\omega^2(1+\lambda_sq^2)-2\rho_sq^2-2m$ for $s\in\{\parall
 
 \subsection{Small-$q$ Expansion}
 
-To obtain analytic expressions for the energy spectrum, we used SymPy, a Python package for symbolic mathematics, to solve $\text{det(M)} = 0$ to second order in $q$. We find the small-$q$ expansion
+To obtain analytic expressions for the energy spectrum, we used SymPy, a Python package for symbolic mathematics, to solve $\text{det}(M) = 0$ to second order in $q$. We find the small-$q$ expansion
 \begin{equation}
     \label{eq:smallq-lswt}
     \begin{aligned}
@@ -526,15 +526,15 @@ To zeroth order in $q$, the modes are
     \bm\psi_\pm \propto \begin{pmatrix} 0 \\ 0 \\ 1 \\ \pm i \end{pmatrix},\qquad
     \bm\psi_4 \propto \begin{pmatrix} 1 \\ 1 \\ 0 \\ 0 \end{pmatrix}
 \end{equation}
-in terms of the basis $(\pi_1, \phi_2, \pi_2, \phi_1)^T$.
+in terms of the basis $(\pi^x, \phi^z, \pi^y, \phi^y)^T$.
 \section{Discussion}
 To second order in $q$, the energy spectrum agrees with the LSWT spectrum calculated in \autoref{sec:HPLSWT}, which supports the validity of the effective field theory. We find two in-plane modes, the gapless Goldstone mode $\bm{\psi}_1$ and the gapped mode $\bm{\psi}_4$. We also correctly identify the $p$-wave pairs $\bm{\psi}_\pm$. 
 \\[5mm]
 In Haldane's original continuum theory of one-dimensional antiferromagnets~\cite{HALDANE1983a}, the effective Lagrangian is
 \begin{equation}
-    \mathcal{L}^\text{AF}_\text{eff} = \frac{1}{2q}\left[\frac{\partial \bm{N}}{\partial x^\mu} \frac{\partial \bm{N}}{\partial x_\mu}\right],
+    \mathcal{L}^\text{AF}_\text{eff} = \frac{1}{2g}\left[\frac{\partial \bm{N}}{\partial x^\mu}\cdot\frac{\partial \bm{N}}{\partial x_\mu}\right],
 \end{equation}
-with the metric $\eta = \text{diag(1,-1)}$ and the spacetime vector $x^\mu (ct,x)$, such that the one-dimensional antiferromagnet is naturally Lorentz invariant. As our model consists of multiple coupled antiferromagnets, the interactions between the antiferromagnetic subchains break Lorentz invariance, such that the effective Lagrangian in \autoref{eq:Leff} is not Lorentz invariant. 
+with the coupling constant $g$, the metric $\eta = \text{diag}(1,-1)$ and the spacetime vector $x^\mu = (ct,x)$, such that the one-dimensional antiferromagnet is naturally Lorentz invariant. As our model consists of multiple coupled antiferromagnets, the interactions between the antiferromagnetic subchains break Lorentz invariance, such that the effective Lagrangian in \autoref{eq:Leff} is not Lorentz invariant. 
 
 
 % We rewrite these expressions using the inverse transformation in \autoref{eq:inv_new_comb_spins} as

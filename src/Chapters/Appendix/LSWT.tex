@@ -7,12 +7,12 @@ Here, we prove the relation in \autoref{eq:magnon_defolding},
 \begin{equation}
     \omega_m(q) = \tilde{\omega}(q+Q_m).    
 \end{equation}
-In the following, we use $q$ for momenta in the first Brillouin zone of the magnetic lattice and $k$ for momenta in the first Brillouin zone of the Bravais lattice. We first relate these momenta $g$ and $k$. As $k\in[-\frac{\pi}{a},\frac{\pi}{a})$ and $q\in[-\frac{\pi}{na},\frac{\pi}{na})$, we have the relation
+In the following, we use $q$ for momenta in the first Brillouin zone of the magnetic lattice and $k$ for momenta in the first Brillouin zone of the Bravais lattice. We first relate these momenta $q$ and $k$. As $k\in[-\frac{\pi}{a},\frac{\pi}{a})$ and $q\in[-\frac{\pi}{na},\frac{\pi}{na})$, we have the relation
 \begin{equation}
 \label{eq:connection_between_brillouin_zones}
     k = q+Q_{m},
 \end{equation}
-for some $m\in\{0,1,2,....,n-1\}$\footnote{Strictly, this holds only if $k$ is identified with $k + 2\pi n/a$, as is the case for the Fourier transform. In other words, if $k = q+Q_m$ lies outside the first Brillouin zone, we add or subtract $2\pi/a$ such that it lies within the first Brillouin zone.}. We now relate the two Fourier transforms
+for some $m\in\{0,1,2,....,n-1\}$\footnote{Strictly, this holds only if $k$ is identified with $k + 2\pi/a$, as is the case for the Fourier transform. In other words, if $k = q+Q_m$ lies outside the first Brillouin zone, we add or subtract $2\pi/a$ such that it lies within the first Brillouin zone.}. We now relate the two Fourier transforms
 \begin{equation}
     \tilde{a}_k = \tilde{a}_{q+Q_m} =\frac{1}{\sqrt{N}}\sum_{j}a_{j}\text{exp}\{-i(q+Q_m)ja\}.
 \end{equation}
@@ -40,22 +40,22 @@ which means that we may write
 \end{equation}
 Using the full Fourier transform in \autoref{eq:full_fourier_transform}, we obtain a Hamiltonian of the form
 \begin{equation}
-    H = \sum_{k>0}\bm{\alpha}_k^\dagger \Lambda_1(k) \bm{\alpha}_k,
+    H = \sum_{k>0}\bm{\tilde\alpha}_k^\dagger \Lambda_1(k) \bm{\tilde\alpha}_k,
 \end{equation}
 which may equivalently be represented as
 \begin{equation}
 \label{eq:Hamiltonian_one_magnon}
-    H = \frac{1}{2}\sum_k \bm{\alpha}_k^\dagger \Lambda_1(k) \bm{\alpha}_k,
+    H = \frac{1}{2}\sum_k \bm{\tilde\alpha}_k^\dagger \Lambda_1(k) \bm{\tilde\alpha}_k,
 \end{equation}
 summing over the entire first Brillouin zone and including a factor of $1/2$ to account for double counting. Here, $\Lambda_1$ is a $2\times 2$ matrix of the form
 \begin{equation}
-    \Lambda_1(k) = \begin{pmatrix}
+    \Lambda_1(k) = S\begin{pmatrix}
         A(k) & B(k)\\B^*(k) & A(-k)
     \end{pmatrix}.
 \end{equation}
 Using the relation between $k$ and $q,\mu$ in \autoref{eq:connection_between_brillouin_zones}, we may write the Hamiltonian in \autoref{eq:Hamiltonian_one_magnon} as
 \begin{equation}
-    H = \frac{1}{2}\sum_{q}\sum_{m = 0}^{n-1}(a^\dagger_{q+Q_m},a_{-q-Q_m})\Lambda_1(q+Q_m)(a_{q+Q_m},a^\dagger_{-q-Q_m})^T,
+    H = \frac{1}{2}\sum_{q}\sum_{m = 0}^{n-1}(\tilde a^\dagger_{q+Q_m},\tilde a_{-q-Q_m})\Lambda_1(q+Q_m)(\tilde a_{q+Q_m},\tilde a^\dagger_{-q-Q_m})^T,
 \end{equation}
 which may be written as
 \begin{equation}
@@ -64,7 +64,7 @@ which may be written as
 where we have
 \begin{equation}
 \label{eq:relation_between_tilde_lambda_and_one_magnon_lambda}
-    \tilde\Lambda_q = \begin{pmatrix}
+    \tilde\Lambda(q) = S\begin{pmatrix}
         \tilde{A}_+(q) & \tilde{B}(q)\\
         \tilde{B}^*(q) & \tilde{A}_-(q)
     \end{pmatrix},
@@ -89,7 +89,7 @@ and thus $W(q)$ and $I_-$ commute. We may therefore write
 \begin{equation}
     I_-\Lambda(q) = I_-W^\dagger(q)\tilde\Lambda(q) W(q) = W^\dagger(q)I_-\tilde\Lambda(q) W(q),
 \end{equation}
-which means that $I_-\Lambda(q)$ and $I_-\tilde\Lambda(q)$ have the same eigenvalues. To find the eigenvalues of $I_-\tilde\Lambda(q)$, we reorder the $2n$ indices, which is a unitary transformation. We reorder $(1,....n,n+1,....,2n) \to (1,n+1,2, n+2,....,n,2n)$ such that $I_-$ becomes a diagonal matrix with alternating $\pm1$ elements, and $\tilde{\Lambda}(q)$ becomes the block-diagonal matrix $\text{diag}_m(\Lambda(q+Q_m))$. It then follows directly that the eigenvalues of $I_-\tilde\Lambda(q)$ are equal to the eigenvalues of $I_-\Lambda_1(q)$, showing that the $n$ magnon frequencies are obtained from the relation
+which means that $I_-\Lambda(q)$ and $I_-\tilde\Lambda(q)$ have the same eigenvalues. To find the eigenvalues of $I_-\tilde\Lambda(q)$, we reorder the $2n$ indices, which is a unitary transformation. We reorder $(1,....n,n+1,....,2n) \to (1,n+1,2, n+2,....,n,2n)$ such that $I_-$ becomes a diagonal matrix with alternating $\pm1$ elements, and $\tilde{\Lambda}(q)$ becomes the block-diagonal matrix $\text{diag}_m(\Lambda_1(q+Q_m))$. It then follows directly that the eigenvalues of $I_-\tilde\Lambda(q)$ are the eigenvalues of the $n$ matrices $I_-\Lambda_1(q+Q_m)$ for $m\in\{0,1,\dots,n-1\}$, showing that the $n$ magnon frequencies are obtained from the relation
 \begin{equation}
     \omega_m(q)=\tilde\omega(q+Q_m).
 \end{equation}
@@ -206,7 +206,7 @@ Using that the Bogoliubov coefficients are real, we find that the inverse of $V$
 We write the diagonalized boson operators $b_{m}(q)$ in terms of the original boson operators
 \begin{equation}
     \begin{aligned}
-        b_{q.m} &= [\bm{\beta}_q]_m\\
+        b_{q,m} &= [\bm{\beta}_q]_m\\
         &= \sum_{\mu=0}^{2n-1}\sum_{\nu=0}^{2n-1}\bigg[
         [V^{-1}(q)]_{m\mu}[W(q)]_{\mu\nu}\bm{\alpha}_{\nu,q}
         \bigg]\\
@@ -233,7 +233,7 @@ such that the adjoint satisfies the relation
         \bigg],\\
         &=\sum_{\mu=0}^{n-1}\sum_{\nu=0}^{n-1}\bigg[
         [V_{22}(-q)]_{(n-m)\mu}[U(-q)]_{\mu\nu}a_{\nu}^\dagger(q)-
-        [V_{12}(-q)]_{(n-m)\mu}[U(-q)]_{\mu\nu}a_{\nu}^\dagger(-q)
+        [V_{12}(-q)]_{(n-m)\mu}[U(-q)]_{\mu\nu}a_{\nu}(-q)
         \bigg]\\
         &= \sum_{\mu=0}^{2n-1}\sum_{\nu=0}^{2n-1}\bigg[
         [V^{-1}(-q)]_{(2n-m)\mu}[W(-q)]_{\mu\nu}\bm{\alpha}_{\nu,-q}
@@ -259,15 +259,15 @@ with
 \end{equation}
 which we express in terms of the rotated spin frames using the Holstein--Primakoff transformation, expand to second order in the bosonic operators, and transform to reciprocal space using the full Fourier transform, which gives
 \begin{equation}
-    \chi = \frac{1}{2}\sum_k \bm{\alpha}_k^\dagger \chi_1(k) \bm{\alpha}_k.
+    \chi = \frac{1}{2}\sum_k \bm{\tilde\alpha}_k^\dagger \chi_1(k) \bm{\tilde\alpha}_k.
 \end{equation}
 Expressing the momentum $k$ through the relation in \autoref{eq:connection_between_brillouin_zones}, we may write
 \begin{equation}
-    \chi = \frac{1}{2}\sum_{q}\sum_{m = 0}^{n-1}(a^\dagger_{q+Q_m},a_{-q-Q_m})\chi_1(q+Q_m)(a_{q+Q_m},a^\dagger_{-q-Q_m})^T,
+    \chi = \frac{1}{2}\sum_{q}\sum_{m = 0}^{n-1}(\tilde a^\dagger_{q+Q_m},\tilde a_{-q-Q_m})\chi_1(q+Q_m)(\tilde a_{q+Q_m},\tilde a^\dagger_{-q-Q_m})^T,
 \end{equation}
 which we may write as
 \begin{equation}
-    \chi = \frac{1}{2}\sum_{q}\bm{\alpha}_{q}^\dagger W_{g}^\dagger\tilde\chi(q) W_q\bm{\alpha}_q,
+    \chi = \frac{1}{2}\sum_{q}\bm{\alpha}_{q}^\dagger W_{q}^\dagger\tilde\chi(q) W_q\bm{\alpha}_q,
 \end{equation}
 where we have
 \begin{equation}
@@ -278,7 +278,7 @@ where we have
 \end{equation}
 where we have defined the matrices $\tilde \chi_{ij}(q) = \text{diag}_m({\chi_1}_{ij}(q+Q_m))$. Expressing the chirality in terms of the diagonalized magnon modes $\bm{\beta}_q = T\bm{\alpha}_q$, we obtain
 \begin{equation}
-    \chi = \frac{1}{2}\sum_{q}\bm{\beta}_{q}^\dagger(T^{-1})^\dagger(q)W_{g}^\dagger\tilde\chi(q) W_qT^{-1}(q)\bm{\beta}_q.
+    \chi = \frac{1}{2}\sum_{q}\bm{\beta}_{q}^\dagger(T^{-1})^\dagger(q)W_{q}^\dagger\tilde\chi(q) W_qT^{-1}(q)\bm{\beta}_q.
 \end{equation}
 Inserting the relation between the matrices $T(q)$ and $V(q)$ in \autoref{eq:T_inverse_as_unitary_with_bogolibov}, we may then write the chirality as
 \begin{equation}
@@ -296,72 +296,72 @@ To find the expectation value of the chirality, we first express $\chi_j$ in ter
 \begin{equation}
 \begin{aligned}
     \chi_j &= \bm{S}_j\cdot(\bm{S}_{j+1}\times\bm{S}_{j+2})\\
-    &=\tilde{\bm{S}}_j\cdot(R(\theta)\tilde{\bm{S}}_{j+1})\times(R(2\theta)\tilde{\bm{S}}_{j+2})\\
-    &=\tilde{\bm{S}}_j\cdot R(\theta)\{\tilde{\bm{S}}_{j+1}\times (R(\theta)\tilde{\bm{S}}_{j+2})\}.
+    &=\tilde{\bm{S}}_j\cdot(R(\theta_0)\tilde{\bm{S}}_{j+1})\times(R(2\theta_0)\tilde{\bm{S}}_{j+2})\\
+    &=\tilde{\bm{S}}_j\cdot R(\theta_0)\{\tilde{\bm{S}}_{j+1}\times (R(\theta_0)\tilde{\bm{S}}_{j+2})\}.
 \end{aligned}
 \end{equation}
 We first calculate
 \begin{equation}
-    \tilde{\bm{S}}_{j+1}\times (R(\theta)\tilde{\bm{S}}_{j+2}),
+    \tilde{\bm{S}}_{j+1}\times (R(\theta_0)\tilde{\bm{S}}_{j+2}),
 \end{equation}
 which, written in terms of components, becomes
 \begin{equation}
     \begin{pmatrix}
-        \cos(\theta)\tilde{S}_{j+1}^y\tilde{S}_{j+2}^z-\sin(\theta)\tilde{S}_{j+1}^y\tilde{S}_{j+2}^x-\tilde{S}_{j+1}^z\tilde{S}_{j+2}^y\\
-        \cos(\theta)[\tilde{S}_{j+1}^z\tilde{S}_{j+2}^x-\tilde{S}_{j+1}^x\tilde{S}_{j+2}^z]+\sin(\theta)[\tilde{S}_{j+1}^z\tilde{S}_{j+2}^z+\tilde{S}_{j+1}^x\tilde{S}_{j+2}^x]\\
-        \tilde{S}_{j+1}^x\tilde{S}_{j+2}^y-\cos(\theta)\tilde{S}_{j+1}^y\tilde{S}_{j+2}^x-\sin(\theta)\tilde{S}_{j+1}^y\tilde{S}_{j+2}^z.
+        \cos(\theta_0)\tilde{S}_{j+1}^y\tilde{S}_{j+2}^z-\sin(\theta_0)\tilde{S}_{j+1}^y\tilde{S}_{j+2}^x-\tilde{S}_{j+1}^z\tilde{S}_{j+2}^y\\
+        \cos(\theta_0)[\tilde{S}_{j+1}^z\tilde{S}_{j+2}^x-\tilde{S}_{j+1}^x\tilde{S}_{j+2}^z]+\sin(\theta_0)[\tilde{S}_{j+1}^z\tilde{S}_{j+2}^z+\tilde{S}_{j+1}^x\tilde{S}_{j+2}^x]\\
+        \tilde{S}_{j+1}^x\tilde{S}_{j+2}^y-\cos(\theta_0)\tilde{S}_{j+1}^y\tilde{S}_{j+2}^x-\sin(\theta_0)\tilde{S}_{j+1}^y\tilde{S}_{j+2}^z.
     \end{pmatrix}
 \end{equation}
 Inserting this into the full expression and evaluating the remaining scalar product yields
 \begin{equation}
 \begin{aligned}
-    \chi_j &=\bigg\{\cos^2(\theta)\tilde{S}_{j}^x\tilde{S}_{j+1}^y\tilde{S}_{j+2}^z
-    -\cos(\theta)\sin(\theta)\tilde{S}_{j}^x\tilde{S}_{j+1}^y\tilde{S}_{j+2}^x
-    -\cos(\theta)\tilde{S}_{j}^x\tilde{S}_{j+1}^z\tilde{S}_{j+2}^y\\
-    &+\sin(\theta)\tilde{S}_{j}^x\tilde{S}_{j+1}^x\tilde{S}_{j+2}^y
-    -\sin(\theta)\cos(\theta)\tilde{S}_{j}^x\tilde{S}_{j+1}^y\tilde{S}_{j+2}^x
-    -\sin^2(\theta)\tilde{S}_{j}^x\tilde{S}_{j+1}^y\tilde{S}_{j+2}^z\\
-    &+\cos(\theta)\tilde{S}_{j}^y\tilde{S}_{j+1}^z\tilde{S}_{j+2}^x
-    -\cos(\theta)\tilde{S}_{j}^y\tilde{S}_{j+1}^x\tilde{S}_{j+2}^z
-    +\sin(\theta)\tilde{S}_{j}^y\tilde{S}_{j+1}^z\tilde{S}_{j+2}^z
-    +\sin(\theta)\tilde{S}_{j}^y\tilde{S}_{j+1}^x\tilde{S}_{j+2}^x\\
-    &-\sin(\theta)\cos(\theta)\tilde{S}_{j}^z\tilde{S}_{j+1}^y\tilde{S}_{j+2}^z
-    +\sin^2(\theta)\tilde{S}_{j}^z\tilde{S}_{j+1}^y\tilde{S}_{j+2}^x
-    +\sin(\theta)\tilde{S}_{j}^z\tilde{S}_{j+1}^z\tilde{S}_{j+2}^y\\
-    &+\cos(\theta)\tilde{S}_{j}^z\tilde{S}_{j+1}^x\tilde{S}_{j+2}^y
-    -\cos^2(\theta)\tilde{S}_{j}^z\tilde{S}_{j+1}^y\tilde{S}_{j+2}^x
-    -\cos(\theta)\sin(\theta)\tilde{S}_{j}^z\tilde{S}_{j+1}^y\tilde{S}_{j+2}^z\bigg\}.
+    \chi_j &=\bigg\{\cos^2(\theta_0)\tilde{S}_{j}^x\tilde{S}_{j+1}^y\tilde{S}_{j+2}^z
+    -\cos(\theta_0)\sin(\theta_0)\tilde{S}_{j}^x\tilde{S}_{j+1}^y\tilde{S}_{j+2}^x
+    -\cos(\theta_0)\tilde{S}_{j}^x\tilde{S}_{j+1}^z\tilde{S}_{j+2}^y\\
+    &+\sin(\theta_0)\tilde{S}_{j}^x\tilde{S}_{j+1}^x\tilde{S}_{j+2}^y
+    -\sin(\theta_0)\cos(\theta_0)\tilde{S}_{j}^x\tilde{S}_{j+1}^y\tilde{S}_{j+2}^x
+    -\sin^2(\theta_0)\tilde{S}_{j}^x\tilde{S}_{j+1}^y\tilde{S}_{j+2}^z\\
+    &+\cos(\theta_0)\tilde{S}_{j}^y\tilde{S}_{j+1}^z\tilde{S}_{j+2}^x
+    -\cos(\theta_0)\tilde{S}_{j}^y\tilde{S}_{j+1}^x\tilde{S}_{j+2}^z
+    +\sin(\theta_0)\tilde{S}_{j}^y\tilde{S}_{j+1}^z\tilde{S}_{j+2}^z
+    +\sin(\theta_0)\tilde{S}_{j}^y\tilde{S}_{j+1}^x\tilde{S}_{j+2}^x\\
+    &-\sin(\theta_0)\cos(\theta_0)\tilde{S}_{j}^z\tilde{S}_{j+1}^y\tilde{S}_{j+2}^z
+    +\sin^2(\theta_0)\tilde{S}_{j}^z\tilde{S}_{j+1}^y\tilde{S}_{j+2}^x
+    +\sin(\theta_0)\tilde{S}_{j}^z\tilde{S}_{j+1}^z\tilde{S}_{j+2}^y\\
+    &+\cos(\theta_0)\tilde{S}_{j}^z\tilde{S}_{j+1}^x\tilde{S}_{j+2}^y
+    -\cos^2(\theta_0)\tilde{S}_{j}^z\tilde{S}_{j+1}^y\tilde{S}_{j+2}^x
+    -\cos(\theta_0)\sin(\theta_0)\tilde{S}_{j}^z\tilde{S}_{j+1}^y\tilde{S}_{j+2}^z\bigg\}.
 \end{aligned}
 \end{equation}
-As every term contains exactly one $y$ spin component, which is linear in the creation and annihilation operators, we may set $\tilde{S}_{n}^z \to S$ to second order in these operators, as higher-order contributions give terms of third or higher order in the bosonic operators. Terms without a $z$ component are of third order in the bosonic operators, and their effect may be neglected. Terms with two $z$ spin operators may also be neglected, as they are linear in the creation and annihilation operators and therefore do not contribute to the expectation value in the vacuum or in a one-magnon state. In total, the expression simplifies to
+As every term contains exactly one $y$ spin component, which is linear in the creation and annihilation operators, we may set $\tilde{S}_{j}^z \to S$ to second order in these operators, as higher-order contributions give terms of third or higher order in the bosonic operators. Terms without a $z$ component are of third order in the bosonic operators, and their effect may be neglected. Terms with two $z$ spin operators may also be neglected, as they are linear in the creation and annihilation operators and therefore do not contribute to the expectation value in the vacuum or in a one-magnon state. In total, the expression simplifies to
 \begin{equation}
 \begin{aligned}
     \chi_j &=S\bigg\{
-    \cos^2(\theta)\tilde{S}_{j}^x\tilde{S}_{j+1}^y
-    -\cos(\theta)\tilde{S}_{j}^x\tilde{S}_{j+2}^y
-    -\sin^2(\theta)\tilde{S}_{j}^x\tilde{S}_{j+1}^y
-    +\cos(\theta)\tilde{S}_{j}^y\tilde{S}_{j+2}^x\\
-    &-\cos(\theta)\tilde{S}_{j}^y\tilde{S}_{j+1}^x
-    +\sin^2(\theta)\tilde{S}_{j+1}^y\tilde{S}_{j+2}^x
-    +\cos(\theta)\tilde{S}_{j+1}^x\tilde{S}_{j+2}^y
-    -\cos^2(\theta)\tilde{S}_{j+1}^y\tilde{S}_{j+2}^x\bigg\}.
+    \cos^2(\theta_0)\tilde{S}_{j}^x\tilde{S}_{j+1}^y
+    -\cos(\theta_0)\tilde{S}_{j}^x\tilde{S}_{j+2}^y
+    -\sin^2(\theta_0)\tilde{S}_{j}^x\tilde{S}_{j+1}^y
+    +\cos(\theta_0)\tilde{S}_{j}^y\tilde{S}_{j+2}^x\\
+    &-\cos(\theta_0)\tilde{S}_{j}^y\tilde{S}_{j+1}^x
+    +\sin^2(\theta_0)\tilde{S}_{j+1}^y\tilde{S}_{j+2}^x
+    +\cos(\theta_0)\tilde{S}_{j+1}^x\tilde{S}_{j+2}^y
+    -\cos^2(\theta_0)\tilde{S}_{j+1}^y\tilde{S}_{j+2}^x\bigg\}.
 \end{aligned}
 \end{equation}
-As we sum over all $\chi_j$, only the relative positions of the operators matter. Hence, terms of the type $\tilde{S}_{j+1}^i\tilde{S}_{j+2}^j$ have the same effect as terms of the type $\tilde{S}_{j}^i\tilde{S}_{j+1}^j$, and we may collect them, which yields
+As we sum over all $\chi_j$, only the relative positions of the operators matter. Hence, terms of the type $\tilde{S}_{j+1}^a\tilde{S}_{j+2}^b$ have the same effect as terms of the type $\tilde{S}_{j}^a\tilde{S}_{j+1}^b$, and we may collect them, which yields
 \begin{equation}
 \begin{aligned}
     \sum_j\chi_j &=S\sum_j\bigg\{
-    (\cos^2(\theta)+\cos(\theta)-\sin^2(\theta))\tilde{S}_{j}^x\tilde{S}_{j+1}^y
-    -\cos(\theta)\tilde{S}_{j}^x\tilde{S}_{j+2}^y\\
-    &+\cos(\theta)\tilde{S}_{j}^y\tilde{S}_{j+2}^x
-    +(\sin^2(\theta)-\cos^2(\theta)-\cos(\theta))\tilde{S}_{j+1}^y\tilde{S}_{j+2}^x\bigg\}\\
+    (\cos^2(\theta_0)+\cos(\theta_0)-\sin^2(\theta_0))\tilde{S}_{j}^x\tilde{S}_{j+1}^y
+    -\cos(\theta_0)\tilde{S}_{j}^x\tilde{S}_{j+2}^y\\
+    &+\cos(\theta_0)\tilde{S}_{j}^y\tilde{S}_{j+2}^x
+    +(\sin^2(\theta_0)-\cos^2(\theta_0)-\cos(\theta_0))\tilde{S}_{j+1}^y\tilde{S}_{j+2}^x\bigg\}\\
     &=S\sum_j\sum_{i=1}^{2}\bigg\{
-    K_i[\tilde{S}_{j}^x\tilde{S}_{j+i}^y-\tilde{S}_{j+i}^y\tilde{S}_{j+i}^x]\bigg\},
+    \mathcal{C}_i[\tilde{S}_{j}^x\tilde{S}_{j+i}^y-\tilde{S}_{j}^y\tilde{S}_{j+i}^x]\bigg\},
 \end{aligned}
 \end{equation}
 with
 \begin{equation}
-    K_1 = \cos(2\theta)+\cos(\theta),\quad K_2 = -\cos(\theta).
+    \mathcal{C}_1 = \cos(2\theta_0)+\cos(\theta_0),\quad \mathcal{C}_2 = -\cos(\theta_0).
 \end{equation}
 We now insert the HP transformation in \autoref{eq:HP_around_z_local_spin_frame} into the expression
 \begin{equation}
@@ -370,30 +370,30 @@ We now insert the HP transformation in \autoref{eq:HP_around_z_local_spin_frame}
 which yields
 \begin{equation}
 \begin{aligned}
-    \tilde{S}_{j}^x\tilde{S}_{j+i}^y-\tilde{S}_{j}^y\tilde{S}_{j+i}^x &= \frac{S}{2i}\left[(a_j^\dagger+a_j)(a_{j+i}-a_{j+i}^\dagger)-(a_i-a_i^\dagger)(a_{j+i}^\dagger+a_{j+i})\right]\\
+    \tilde{S}_{j}^x\tilde{S}_{j+i}^y-\tilde{S}_{j}^y\tilde{S}_{j+i}^x &= \frac{S}{2i}\left[(a_j^\dagger+a_j)(a_{j+i}-a_{j+i}^\dagger)-(a_j-a_j^\dagger)(a_{j+i}^\dagger+a_{j+i})\right]\\
     &=-iS(a_j^\dagger a_{j+i}-a_{j+i}^\dagger a_{j}).
 \end{aligned}
 \end{equation}
 Transforming to reciprocal space, we obtain
 \begin{equation}
-    \sum_{\chi_j}\{a_{j}^\dagger a_{j+n}-a_{j+n}^\dagger a_{j}\} = \sum_{k}\tilde{a}_k^\dagger \tilde{a}_k\left(e^{ikna}-e^{ikna}\right),
+    \sum_{j}\{a_{j}^\dagger a_{j+i}-a_{j+i}^\dagger a_{j}\} = \sum_{k}\tilde{a}_k^\dagger \tilde{a}_k\left(\text{exp}\{ikia\}-\text{exp}\{-ikia\}\right),
 \end{equation}
 such that
 \begin{equation}
 \label{eq:chirality_in_terms_of_full_fourier_transform}
-    \sum_{j}\chi_j = 2S^2\sum_{k}\tilde{a}_k^\dagger\tilde{a}_k\left[K_1\sin(ka)+K_2\sin(2ka)\right].
+    \sum_{j}\chi_j = 2S^2\sum_{k}\tilde{a}_k^\dagger\tilde{a}_k\left[\mathcal{C}_1\sin(ka)+\mathcal{C}_2\sin(2ka)\right].
 \end{equation}
 Splitting the $k$ summation into two halves, we obtain
 \begin{equation}
-    \chi = \frac{1}{2}\sum_kc(k)\tilde{a}_k^\dagger\tilde{a}_k -\frac{1}{2}\sum_kc(k)\tilde{a}_{-k}\tilde{a}_{-k}^\dagger-\frac{1}{2}\sum_kc(k),
+    \chi = \frac{1}{2}\sum_kc(k)\tilde{a}_k^\dagger\tilde{a}_k -\frac{1}{2}\sum_kc(k)\tilde{a}_{-k}\tilde{a}_{-k}^\dagger+\frac{1}{2}\sum_kc(k),
 \end{equation}
 with
 \begin{equation}
-    c(k) := 2S^2[K_1\sin(ka)+K_2\sin(2ka)].
+    c(k) := 2S^2[\mathcal{C}_1\sin(ka)+\mathcal{C}_2\sin(2ka)].
 \end{equation}
 As $c(k)$ is odd in $k$, the last sum vanishes, leaving
 \begin{equation}
-    \chi = \frac{1}{2}\sum_{k}\bm{\alpha}_k^\dagger\chi_1(k)\bm{\alpha}_k,
+    \chi = \frac{1}{2}\sum_{k}\bm{\tilde\alpha}_k^\dagger\chi_1(k)\bm{\tilde\alpha}_k,
 \end{equation}
 where
 \begin{equation}
@@ -429,7 +429,7 @@ which turn out to be identical, such that
     \renewcommand{\arraystretch}{1.6}
     \begin{tabular}{c c l}
         \hline\hline
-        $n$ & $\theta$ & $c(k)$ \\
+        $n$ & $\theta_0$ & $c(k)$ \\
         \hline
         3 & $2\pi/3$ & $S^2\big[\sin(2ka) - 2\sin(ka)\big]$ \\
         4 & $\pi/2$  & $-2S^2\sin(ka)$ \\
@@ -439,7 +439,7 @@ which turn out to be identical, such that
         8 & $\pi/4$  & $\sqrt{2}\,S^2\big[\sin(ka) - \sin(2ka)\big]$ \\
         \hline\hline
     \end{tabular}
-    \caption{The function $c(k)$ for $\theta = 2\pi/n$.}
+    \caption{The function $c(k)$ for $\theta_0 = 2\pi/n$.}
     \label{tab:ck}
 \end{table}
 
@@ -448,5 +448,5 @@ which turn out to be identical, such that
 This procedure applies to any operator $A$ that is a combination of spin operators summed over the lattice, such that we have the relation
 
 \begin{equation}
-    \langle A\rangle_m(q) = \frac{\big[V^\dagger\tilde A(q)V(q)\big]_{mm}+\big[V^\dagger(-q)\tilde A(-q)V(-q)]_{2n-m,2n-m}}{2} + \langle 0|\chi|0\rangle.
+    \langle A\rangle_m(q) = \frac{\big[V^\dagger(q)\tilde A(q)V(q)\big]_{mm}+\big[V^\dagger(-q)\tilde A(-q)V(-q)]_{2n-m,2n-m}}{2} + \langle 0|A|0\rangle.
 \end{equation}

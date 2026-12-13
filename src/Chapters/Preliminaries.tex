@@ -66,7 +66,7 @@ where
 \begin{equation}
     \label{eq:alpha}
     \bm{\alpha} = \begin{pmatrix} \mathbf{a}_q \\ (\mathbf{a}_{-q}^\dagger)^T \end{pmatrix}, \quad
-    \mathbf{a}_q = (a_{q,1}, \dots, a_{q,m})^T
+    \mathbf{a}_q = (a_{q,1}, \dots, a_{q,n})^T
 \end{equation}
 and
 \begin{equation}
@@ -115,7 +115,7 @@ which, using the definition of $\bm{\beta}$ in \autoref{eq:beta}, may be written
     T\bm{\alpha}\bm{\alpha}^\dagger T^\dagger - 
     \left(T^*\bm{\alpha}^*\bm{\alpha}^T T^T\right)^T
     &= I_-\\
-    T\bm{\alpha}\bm{\alpha}^\dagger T^\dagger - T((\bm{\alpha}^\dagger)^T\bm{a}^T)^T T^\dagger &= I_-\\
+    T\bm{\alpha}\bm{\alpha}^\dagger T^\dagger - T((\bm{\alpha}^\dagger)^T\bm{\alpha}^T)^T T^\dagger &= I_-\\
     T\left(\bm{\alpha}\bm{\alpha}^\dagger - \left( (\bm{\alpha}^\dagger)^T \bm{\alpha}^T \right)^T\right)T^\dagger &= I_-\\
 \end{aligned}
 \end{equation}
@@ -141,7 +141,7 @@ and the inverse of \autoref{eq:T-condition-final} yields the ``normalization'' c
     |\bm{u}_m|^2-|\bm{v}_m|^2 = 1, \qquad
     |\overline{\bm{u}}_m|^2-|\overline{\bm{v}}_m|^2 = -1.
 \end{equation}
-Introducing a unitary transformation $U$ that acts on the eigenvectors $(\bm{u}_m^T, \bm{v}_n^T)^T$ and commutes with $I_-$, we see that the new matrix $V = UT^{-1}$ preserves this ``normalization'' condition,
+Introducing a unitary transformation $U$ that acts on the eigenvectors $(\bm{u}_m^T, \bm{v}_m^T)^T$ and commutes with $I_-$, we see that the new matrix $V = UT^{-1}$ preserves this ``normalization'' condition,
 \begin{equation}
     I_- = (T^{-1})^\dagger I_- T^{-1} = V^\dagger UI_-U^\dagger V = V^\dagger I_- V,
 \end{equation}
@@ -206,7 +206,7 @@ which when inserted into \autoref{eq:path_integral_mid_calculation} gives
 Writing the sum $\epsilon\sum_{k}$ as $\int d\tau$ and identifying $\partial_\tau\phi = \frac{\phi^k - \phi^{k-1}}{\epsilon}$, we finally obtain
 \begin{equation}
 \label{eq:partition_function_coherent}
-    Z = \int \prod_{\mu, k}\frac{d\phi_{\mu}^k d\phi^{k*}_{\mu}}{2\pi i}\text{exp}\left\{-\int d\tau\sum_{\mu}\phi^{*}_{\mu}\partial_\tau\phi_{\mu}-H[\phi^*, \phi]\right\}.
+    Z = \int \prod_{\mu, k}\frac{d\phi_{\mu}^k d\phi^{k*}_{\mu}}{2\pi i}\text{exp}\left\{-\int d\tau\left(\sum_{\mu}\phi^{*}_{\mu}\partial_\tau\phi_{\mu}+H[\phi^*, \phi]\right)\right\}.
 \end{equation}
 % It's worth explicitly noting that since we in the starting expression in \autoref{eq:partition_function_coherent_start} for the partition function take the trace, we have the periodicity condition $\phi(\tau = \beta) = \phi(\tau = 0)$
 \section{Schwinger Bosons}\label{sec:schwinger_bosons}
@@ -220,7 +220,7 @@ which can be shown to satisfy the spin commutation relations. Imposing the const
 \begin{equation}
     N = b^\dagger_\alpha b_\alpha = 2S,
 \end{equation}
-further ensures that $S_\alpha^2 = S(S+1)$.
+further ensures that $\bm{S}^2 = S(S+1)$.
 % satisfies the spin commutation relations, as such...
 % \begin{align}
 %     [S^a, S^b] &= \frac{1}{4}\sigma^a_{\alpha\beta}\sigma^b_{\alpha'\beta'}[b_\alpha^\dagger b_\beta, b_{\alpha'}^\dagger b_{\beta'}]\\
@@ -235,7 +235,7 @@ Combining the path integral formulation with the Schwinger boson representation,
 
 \begin{equation}
 \label{eq:partition_function_coherent_schwinger}
-    Z = \int \prod_{i\alpha, k}\frac{dz_{i\alpha}^k dz^{k*}_{i\alpha}}{2\pi i}\delta(|z_{i\alpha}|^2-2S)\text{exp}\left\{-\int d\tau\sum_{i\alpha}z^{*}_{i\alpha}\partial_\tau z_{i\alpha}-H[z^*,z]\right\}.
+    Z = \int \prod_{i\alpha, k}\frac{dz_{i\alpha}^k dz^{k*}_{i\alpha}}{2\pi i}\prod_{i,k}\delta\Big(\sum_{\alpha}|z_{i\alpha}^k|^2-2S\Big)\text{exp}\left\{-\int d\tau\left(\sum_{i\alpha}z^{*}_{i\alpha}\partial_\tau z_{i\alpha}+H[z^*,z]\right)\right\}.
 \end{equation}
 Having replaced the bosonic operators $b_{i\alpha}$ by complex fields $z_{i\alpha}$, it is convenient to parametrize the fields using Euler angles $\{\theta,\psi,\phi\}$, as this gives the spins a transparent classical interpretation. The parametrization
 \begin{align}
@@ -245,7 +245,7 @@ Having replaced the bosonic operators $b_{i\alpha}$ by complex fields $z_{i\alph
 enforces the constraint explicitly, and the spin vector becomes
 \begin{equation}
     \label{eq:spin-vector}
-    \bm{S_i} = \frac{1}{2} z_{i\alpha}^\dagger \bm{\sigma}_{\alpha\beta} z_{i\alpha}
+    \bm{S}_i = \frac{1}{2} z_{i\alpha}^* \bm{\sigma}_{\alpha\beta} z_{i\beta}
         = S(\sin\theta_i \cos\phi_i, \sin\theta_i \sin\phi_i, \cos\theta_i)^T = S\bm{M}_i
 \end{equation}
 % Notice how $S_i^2 = S^2$ now, not $S(S+1)$, which shows how the coherent state path integral has turned our theory semi-classical.
@@ -275,7 +275,7 @@ When this is inserted into the Berry phase expression in \autoref{eq: Berry Phas
 \end{equation}
 As neither the Hamiltonian term nor the Berry phase term depends on $\psi$, we may integrate out $\psi$ trivially. It can then be shown that the measure and the constraint transform as
 \begin{equation}
-    \prod_{\alpha}\frac{dz_\alpha dz_\alpha^*}{2\pi i}\delta(|z_\uparrow|^2+|z_\downarrow|^2-1)\rightarrow d\bm{M}\delta(\bm{M}^2-1),
+    \prod_{\alpha}\frac{dz_\alpha dz_\alpha^*}{2\pi i}\delta(|z_\uparrow|^2+|z_\downarrow|^2-2S)\rightarrow d\bm{M}\delta(\bm{M}^2-1),
 \end{equation}
 where one degree of freedom is lost, corresponding to integrating out the $\psi$ field.
 
@@ -295,7 +295,7 @@ We integrate the first term by parts in $\tau$, which yields
    \int d\tau\, \cos\theta_i \partial_\tau \phi_i
         = \int d\tau\, du\, \sin\theta_i (\partial_\tau \theta_i \partial_u \phi_i - \partial_u \theta_i \partial_\tau \phi_i).
 \end{equation}
-We recognize the expression $\sin\phi_i(\partial_\tau \theta_i \partial_u \phi_i - \partial_u \theta_i \partial_\tau \phi_i)$ as $\bm{M}_i\cdot(\partial_\tau\bm{M}_i\times\partial_u\bm{M}_i)$, which allows us to write the Berry phase term as
+We recognize the expression $\sin\theta_i(\partial_\tau \theta_i \partial_u \phi_i - \partial_u \theta_i \partial_\tau \phi_i)$ as $\bm{M}_i\cdot(\partial_\tau\bm{M}_i\times\partial_u\bm{M}_i)$, which allows us to write the Berry phase term as
 \begin{equation}
     -i4\pi S\sum_{i}W_0[\bm{M}_i]
 \end{equation}
@@ -328,9 +328,9 @@ We consider only the component of $\bm{\delta M}$ that is orthogonal to $\bm{M}$
     \partial_\tau\bm{\delta M}\cdot(\partial_u \bm{M}\times\bm{M})+\partial_u \bm{\delta M}\cdot(\bm{M}\times\partial_\tau\bm{M})
     \}\\
     &=\frac{1}{4\pi}\int d\tau d u\{
-    -\bm{\delta M}\cdot\partial_\tau(\partial_u \bm{M}\times\bm{M})+\partial_u \bm{\delta M}\cdot(\bm{M}\times\partial_\tau\bm{M})\\
+    -\bm{\delta M}\cdot\partial_\tau(\partial_u \bm{M}\times\bm{M})+\partial_u \bm{\delta M}\cdot(\bm{M}\times\partial_\tau\bm{M})\}\\
     &=\frac{1}{4\pi}\int d\tau d u\{
-    \bm{\delta M}\cdot(\bm{M}\times\partial_\tau\partial_u \bm{M})+\partial_u \bm{\delta M}\cdot(\bm{M}\times\partial_\tau\bm{M})\\
+    \bm{\delta M}\cdot(\bm{M}\times\partial_\tau\partial_u \bm{M})+\partial_u \bm{\delta M}\cdot(\bm{M}\times\partial_\tau\bm{M})\}\\
     &=\frac{1}{4\pi}\int d\tau du\partial_u\{\bm{\delta M}\cdot(\bm{M}\times\partial_\tau\bm{M})\}\\
     &=\frac{1}{4\pi}\int d\tau\{\bm{\delta M}\cdot(\bm{M}\times\partial_\tau\bm{M})\},
 \end{aligned}
@@ -378,15 +378,15 @@ where $\bm{\tilde{M}}$ is the map that sends a point $\bm{p}$ to $\bm{M}(\bm{p})
     &\frac{1}{4\pi}\int_{A}d^2x\bm{\tilde{M}}\cdot(\partial_\tau\bm{\tilde{M}}\times\partial_u\bm{\tilde{M}})=\\
     &\frac{1}{4\pi}\int_{B}d^2x'\left|\frac{\partial(u,\tau)}{\partial (u',\tau')}\right|\bm{\tilde{M}}\cdot(\partial_\tau\bm{\tilde{M}}\times\partial_u\bm{\tilde{M}})=\\
     &\frac{1}{4\pi}\int_{B}d^2x'\left|\frac{\partial(u,\tau)}{\partial (u',\tau')}\right|\left(\frac{\partial\tau'}{\partial \tau}\frac{\partial u'}{\partial u}-\frac{\partial u'}{\partial \tau}\frac{\partial\tau'}{\partial u }\right)\bm{\tilde{M}}\cdot\left(\partial_{\tau'}\bm{\tilde{M}}\times\partial_{u'}\bm{\tilde{M}}\right)=\\
-    &\frac{1}{4\pi}\int_{B}d^2x\bm{\tilde{M}}\cdot(\partial_\tau\bm{\tilde{M}}\times\partial_u\bm{\tilde{M}}),
+    &\frac{1}{4\pi}\int_{B}d^2x'\bm{\tilde{M}}\cdot(\partial_{\tau'}\bm{\tilde{M}}\times\partial_{u'}\bm{\tilde{M}}),
 \end{aligned}
 \end{equation}
-for $A$ homeomorphic to $B$, such that we may evaluate the integral over $S^2$ instead of over $D\cup D'$. The integral
+for $A$ homeomorphic to $B$ and an orientation-preserving change of coordinates, for which the Jacobian determinant is positive, such that we may evaluate the integral over $S^2$ instead of over $D\cup D'$. The integral
 \begin{equation}
 \label{eq:winding_number_s2}
     \int_{S^2}d^2x\frac{1}{4\pi}\bm{\tilde{M}}\cdot(\partial_\tau\bm{\tilde{M}}\times\partial_u\bm{\tilde{M}}) = \int_{S^2}d^2x\frac{1}{8\pi}\epsilon^{\mu\nu}\bm{\tilde{M}}\cdot(\partial_\mu\bm{\tilde{M}}\times\partial_\nu\bm{\tilde{M}}),
 \end{equation}
-may be recognized as the winding number of the map $\bm{\tilde{M}}$, which must be an integer $m$. For integer or half-integer $S = \frac{n}{2}$, the phase difference between the two parametrizations is thus $2\pi nm$, which does not contribute to the action or the partition function as expected.
+may be recognized as the winding number of the map $\bm{\tilde{M}}$, which must be an integer $m$. Since $2S$ is an integer, the phase difference between the two parametrizations, $4\pi Sm$, is thus an integer multiple of $2\pi$, which does not contribute to the action or the partition function as expected.
 
 \subsection{Partition Function}
 
@@ -418,7 +418,7 @@ with the inverse relation
 \end{equation}
 gives the transformation Jacobian
 \begin{equation}
-    U_{ki} = \frac{1}{\sqrt{k}}\text{exp}\{ikx_i\}.
+    U_{ki} = \frac{1}{\sqrt{N}}\text{exp}\{ikx_i\}.
 \end{equation}
 Calculating the matrix product
 \begin{equation}
@@ -438,7 +438,7 @@ where $A$ and $\bm{\mathcal{J}}$ are real, and the components of $\bm{\mathcal{J
 \end{equation}
 The differential operator in $x$ now acts on the exponential. Returning from the continuum limit to an explicit sum over the lattice, we obtain
 \begin{equation}
-\frac{a}{N}\sum_{k,k'}\bm{\phi}_{k'}^T\bm{\phi}_{k}A(-ik)\sum_i\text{exp}\{-ix_i(k+k')\} = a\sum_{k}\bm{\phi}_{-k}^TA(-ik)\bm{\phi}_k,
+\frac{a}{N}\sum_{k,k'}\bm{\phi}_{k'}^TA(-ik)\bm{\phi}_{k}\sum_i\text{exp}\{-ix_i(k+k')\} = a\sum_{k}\bm{\phi}_{-k}^TA(-ik)\bm{\phi}_k,
 \end{equation}
 where $a$ is the lattice spacing. We define
 \begin{equation}
@@ -458,7 +458,7 @@ Taking the transpose of the second term gives
 \end{equation}
 Inserting the Fourier transform into the second term of the action yields
 \begin{equation}
-    a\sum_{k>0}\bm{\phi}_{-k}^T\bm{\mathcal{J}}(\psi_k,-ik\psi_k,-k^2\psi_k) + \bm{\phi}_k^T\bm{\mathcal{J}}(\psi_{-k}, ik\psi_{-k}, -k^2\psi_{-k}).
+    a\sum_{k>0}\left\{\bm{\phi}_{-k}^T\bm{\mathcal{J}}(\psi_k,-ik\psi_k,-k^2\psi_k) + \bm{\phi}_k^T\bm{\mathcal{J}}(\psi_{-k}, ik\psi_{-k}, -k^2\psi_{-k})\right\}.
 \end{equation}
 Completing the square gives
 \begin{equation}
@@ -492,7 +492,7 @@ with the action $S[\bm{N}]$, where we have written out the $\hbar$ dependence ex
 % where $S_B[\bm{N}]$ is the berry phase term.
 We choose the coordinate system such that the classical ground state of the Hamiltonian points along the $z$-axis, and write the vector field $\bm{N}$ in terms of its components as
 \begin{equation}
-    \bm{N} = (\pi^1, \pi^2, \sigma)^T.
+    \bm{N} = (\pi^x, \pi^y, \sigma)^T.
 \end{equation}
 The constraint
 \begin{equation}
@@ -505,7 +505,7 @@ may be written as
     \frac{\delta(\sigma-\sqrt{1-\bm{\pi}^2})}{2\sqrt{1-\bm{\pi}^2}} +
     \frac{\delta(\sigma+\sqrt{1-\bm{\pi}^2})}{2\sqrt{1-\bm{\pi}^2}}.
 \end{equation}
-Here, we have introduced the shorthand notation $\bm{\pi} = (\pi^1,\pi^2)^T$. Integrating out the $\sigma$ component sets $\sigma\to\sqrt{1-\bm{\pi}^2}$, as the contribution from the $\sigma = -\sqrt{1-\bm{\pi}^2}$ branch is negligible compared to that of the $\sigma = \sqrt{1-\bm{\pi}^2}$ branch. Since the delta functions in \autoref{eq:nlsm_rewritten_constraint} come with a $\frac{1}{\sqrt{1-\bm{\pi}^2}}$ factor, we obtain an additional factor
+Here, we have introduced the shorthand notation $\bm{\pi} = (\pi^x,\pi^y)^T$. Integrating out the $\sigma$ component sets $\sigma\to\sqrt{1-\bm{\pi}^2}$, as the contribution from the $\sigma = -\sqrt{1-\bm{\pi}^2}$ branch is negligible compared to that of the $\sigma = \sqrt{1-\bm{\pi}^2}$ branch. Since the delta functions in \autoref{eq:nlsm_rewritten_constraint} come with a $\frac{1}{\sqrt{1-\bm{\pi}^2}}$ factor, we obtain an additional factor
 \begin{equation}
     \text{exp}\{-1/2\ln(1-\bm{\pi}^2)\},
 \end{equation}
@@ -521,20 +521,20 @@ Consider the action
 \begin{equation}
     S[\bm{\psi}] = \int dt dx \mathcal{L}[\bm{\psi}],
 \end{equation}
-where the Lagrangian density $\mathcal{L}[\bm{\psi}]$ is a function of the fields $\psi$, their spatial derivatives $\partial_x^n\psi$, their time derivatives $\partial_t^n\psi$, and mixed derivatives $\partial_x^n\partial_t^m\psi$. We obtain the equations of motion from Hamilton's principle of stationary action~\cite{goldstein2002classical},
+where the Lagrangian density $\mathcal{L}[\bm{\psi}]$ is a function of the fields $\psi$, their spatial derivatives $\partial_x^k\psi$, their time derivatives $\partial_t^m\psi$, and mixed derivatives $\partial_x^k\partial_t^m\psi$. We obtain the equations of motion from Hamilton's principle of stationary action~\cite{goldstein2002classical},
 \begin{equation}
 \begin{aligned}
-    0 = \delta S &= \int dt dx\left\{\sum_{\psi}\sum_{nm}\frac{\partial\mathcal{L}}{\partial(\partial_x^n\partial_t^m\psi)}\delta(\partial_x^n\partial_t^m\psi)\right\}\\
-    &=\int dt dx\sum_{\psi}\left\{\sum_{nm}(-1)^{n+m}\partial_x^n\partial_t^m\left\{
-    \frac{\partial\mathcal{L}}{\partial(\partial_x^n\partial_t^m\psi)}
+    0 = \delta S &= \int dt dx\left\{\sum_{\psi}\sum_{km}\frac{\partial\mathcal{L}}{\partial(\partial_x^k\partial_t^m\psi)}\delta(\partial_x^k\partial_t^m\psi)\right\}\\
+    &=\int dt dx\sum_{\psi}\left\{\sum_{km}(-1)^{k+m}\partial_x^k\partial_t^m\left\{
+    \frac{\partial\mathcal{L}}{\partial(\partial_x^k\partial_t^m\psi)}
     \right\}\delta\psi\right\},
 \end{aligned}
 \end{equation}
-where $\sum_\psi$ runs over the different fields $\psi$ and $\sum_{nm}$ runs over all integers $n,m \ge 0$, such that we obtain the Euler--Lagrange equations
+where $\sum_\psi$ runs over the different fields $\psi$ and $\sum_{km}$ runs over all integers $k,m \ge 0$, such that we obtain the Euler--Lagrange equations
 
 \begin{equation}
-    \sum_{nm}(-1)^{n+m}\partial_x^n\partial_t^m\left\{
-    \frac{\partial\mathcal{L}}{\partial(\partial_x^n\partial_t^m\psi)}
+    \sum_{km}(-1)^{k+m}\partial_x^k\partial_t^m\left\{
+    \frac{\partial\mathcal{L}}{\partial(\partial_x^k\partial_t^m\psi)}
     \right\} = 0.
 \end{equation}
 

@@ -12,9 +12,9 @@ We start from the Hamiltonian in \autoref{eq:Hamiltonian_frustrated},
 for a general unit cell consisting of $n$ spins. Written in terms of the local spin frames where each spin classically points in the $z$-direction, the Hamiltonian reads
 \begin{equation}
     H = \sum_{j}\left\{
-    J_1\tilde{\bm{S}}_j\cdot R_{\hat{y}}(\theta)\tilde{\bm{S}}_{j+1}
-    +J_2\tilde{\bm{S}}_j\cdot R_{\hat{y}}(2\theta)\tilde{\bm{S}}_{j+2}-
-    \bm{D}\cdot(\tilde{\bm{S}}_j\times R_{\hat{y}}(\theta)\tilde{\bm{S}}_{j+1})
+    J_1\tilde{\bm{S}}_j\cdot R_{\hat{y}}(\theta_0)\tilde{\bm{S}}_{j+1}
+    +J_2\tilde{\bm{S}}_j\cdot R_{\hat{y}}(2\theta_0)\tilde{\bm{S}}_{j+2}-
+    \bm{D}\cdot(\tilde{\bm{S}}_j\times R_{\hat{y}}(\theta_0)\tilde{\bm{S}}_{j+1})
     \right\}.
 \end{equation}
 \section{Coherent-State Path Integral Representation}
@@ -24,16 +24,16 @@ Starting from the Schwinger boson coherent-state path integral representation pr
 \end{equation}
 expressed in terms of polar and azimuthal angles. We parametrize the field vector $\bm{M}_i$ as
 \begin{equation}
-    \bm{M}_i = (\pi_i^1, \pi_i^2,\sigma_i),    
+    \bm{M}_i = (\pi_i^x, \pi_i^y,\sigma_i),    
 \end{equation}
 such that
 \begin{equation}
 \label{eq:trig_def_pi_fields}
-    \pi_i^1 = \sin\theta_i \cos\phi_i,\qquad\pi_i^2 = \sin\theta_i \sin\phi_i.
+    \pi_i^x = \sin\theta_i \cos\phi_i,\qquad\pi_i^y = \sin\theta_i \sin\phi_i.
 \end{equation}
 The partition function is then given by
 \begin{equation}
-    Z = \int \prod_{j}\Big\{d\bm{M}_i\;\delta(\bm{M}_i^2-1)\Big\}\;\text{exp}\{-S[\bm{M}]\},
+    Z = \int \prod_{i,\tau}\Big\{d\bm{M}_i\;\delta(\bm{M}_i^2-1)\Big\}\;\text{exp}\{-S[\bm{M}]\},
 \end{equation}
 with
 \begin{equation}
@@ -52,24 +52,24 @@ and add a total derivative in $\tau$, which does not contribute to the action, t
 \end{equation}
 We note that the expression
 \begin{equation}
-    \pi_i^1\partial_\tau\pi_i^2-\pi_i^2\partial_\tau\pi_i^1,
+    \pi_i^x\partial_\tau\pi_i^y-\pi_i^y\partial_\tau\pi_i^x,
 \end{equation}
 may be written as
 \begin{equation}
     \sin^2\theta_i\partial_\tau\phi_i,
 \end{equation}
-using the trigonometric definitions of $\pi_i^1$ and $\pi_i^2$ in \autoref{eq:trig_def_pi_fields}. Using $1-\cos(\theta) = \sin^2(\theta)/(1+\cos(\theta))$, we see that the Berry phase term in \autoref{eq:berry_phase_added_total_derivative} may be expressed as
+using the trigonometric definitions of $\pi_i^x$ and $\pi_i^y$ in \autoref{eq:trig_def_pi_fields}. Using $1-\cos(\theta) = \sin^2(\theta)/(1+\cos(\theta))$, we see that the Berry phase term in \autoref{eq:berry_phase_added_total_derivative} may be expressed as
 \begin{equation}
-    S_B[\bm{M}] = iS\sum_i\int d\tau\frac{\pi_i^1\partial_\tau\pi_i^2-\pi_i^2\partial_\tau\pi_i^1}{1+\sigma_i}.
+    S_B[\bm{M}] = iS\sum_i\int d\tau\frac{\pi_i^x\partial_\tau\pi_i^y-\pi_i^y\partial_\tau\pi_i^x}{1+\sigma_i}.
 \end{equation}
 \subsection{Hamiltonian Parametrization}
-The Heisenberg terms $\bm{M}_j\cdot R_{\hat{y}}(\theta_n)\bm{M}_{j+n}$, written in terms of the $\pi$ and $\sigma$ fields, are
+The Heisenberg terms $\bm{M}_j\cdot R_{\hat{y}}(p\theta_0)\bm{M}_{j+p}$, written in terms of the $\pi$ and $\sigma$ fields, are
 \begin{equation}
-    \cos(n\theta)[\pi_j^1\pi_{j+n}^1+\sigma_j\sigma_{j+n}]+\sin(n\theta)[\pi_j^1\sigma_{j+n}-\sigma_j\pi_{j+n}^1] + \pi_{j}^2\pi_{j+n}^2.
+    \cos(p\theta_0)[\pi_j^x\pi_{j+p}^x+\sigma_j\sigma_{j+p}]+\sin(p\theta_0)[\pi_j^x\sigma_{j+p}-\sigma_j\pi_{j+p}^x] + \pi_{j}^y\pi_{j+p}^y.
 \end{equation}
-The DMI terms $\bm{D}\cdot \bm{M}_{j}\times (R_{\hat{y}}(\theta)\bm{M}_{j+1})$, written in terms of the $\pi$ and $\sigma$ fields, are
+The DMI terms $\bm{D}\cdot \bm{M}_{j}\times (R_{\hat{y}}(\theta_0)\bm{M}_{j+1})$, written in terms of the $\pi$ and $\sigma$ fields, are
 \begin{equation}
-    \cos(\theta)[\sigma_j\pi_{j+1}^1-\pi_j^1\sigma_{j+1}]+\sin(\theta)[\sigma_j\sigma_{j+1}+\pi_j^1\pi_{j+1}^1].
+    \cos(\theta_0)[\sigma_j\pi_{j+1}^x-\pi_j^x\sigma_{j+1}]+\sin(\theta_0)[\sigma_j\sigma_{j+1}+\pi_j^x\pi_{j+1}^x].
 \end{equation}
 \section{Nonlinear $\sigma$ Model}
 We integrate out the constraints
@@ -82,60 +82,60 @@ following the standard NL$\sigma$M procedure, such that $\sigma_j\to\sqrt{1-\bm{
 \end{equation}
 where the Berry phase term is
 \begin{equation}
-    S_B[\bm{\pi}] = \frac{iS}{2}\sum_i\int d\tau\pi_i^1\partial_\tau\pi_i^2-\pi_i^2\partial_\tau\pi_i^1+\mathcal{O}(\pi^4),
+    S_B[\bm{\pi}] = \frac{iS}{2}\sum_i\int d\tau\left\{\pi_i^x\partial_\tau\pi_i^y-\pi_i^y\partial_\tau\pi_i^x\right\}+\mathcal{O}(\pi^4),
 \end{equation}
 and the Hamiltonian is
 \begin{equation}
 \begin{aligned}
     H[\bm{\pi}] &= S^2\sum_j\bigg\{
     J_1\left[
-    \cos(\theta)[\pi_j^1\pi_{j+1}^1+1-\frac{\bm{\pi}_j^2+\bm{\pi}_{j+1}^2}{2}]+\sin(\theta)[\pi_j^1-\pi_{j+1}^1] + \pi_{j}^2\pi_{j+1}^2
+    \cos(\theta_0)[\pi_j^x\pi_{j+1}^x+1-\frac{\bm{\pi}_j^2+\bm{\pi}_{j+1}^2}{2}]+\sin(\theta_0)[\pi_j^x-\pi_{j+1}^x] + \pi_{j}^y\pi_{j+1}^y
     \right]\\
     &+J_2\left[
-    \cos(2\theta)[\pi_j^1\pi_{j+2}^1+1-\frac{\bm{\pi}_j^2+\bm{\pi}_{j+2}^2}{2}]+\sin(2\theta)[\pi_j^1-\pi_{j+2}^1] + \pi_{j}^2\pi_{j+2}^2
+    \cos(2\theta_0)[\pi_j^x\pi_{j+2}^x+1-\frac{\bm{\pi}_j^2+\bm{\pi}_{j+2}^2}{2}]+\sin(2\theta_0)[\pi_j^x-\pi_{j+2}^x] + \pi_{j}^y\pi_{j+2}^y
     \right]\\
     &-D\left[
-    \cos(\theta)[\pi_{j+1}^1-\pi_j^1]+\sin(\theta)[1-\frac{\bm{\pi}_j^2+\bm{\pi}_{j+1}^2}{2}+\pi_j^1\pi_{j+1}^1]
+    \cos(\theta_0)[\pi_{j+1}^x-\pi_j^x]+\sin(\theta_0)[1-\frac{\bm{\pi}_j^2+\bm{\pi}_{j+1}^2}{2}+\pi_j^x\pi_{j+1}^x]
     \right]
     \bigg\}+\mathcal{O}(\pi^3).
 \end{aligned}
 \end{equation}
 In the Hamiltonian term $H[\bm{\pi}]$, the linear terms cancel upon summation over all lattice sites $j$, leaving
 \begin{equation}
-    H[\bm{\pi}] =S^2\sum_{j}\bigg\{J_2\tilde{\varepsilon}+\sum_{p=1}^{2}\{K_p\pi_j^1\pi_{j+p}^1+J_p\pi_j^2\pi_{j+p}^2\}-\tilde{\varepsilon}J_2\bm{\pi}_j^2\bigg\},
+    H[\bm{\pi}] =S^2\sum_{j}\bigg\{J_2\tilde{\varepsilon}+\sum_{p=1}^{2}\{K_p\pi_j^x\pi_{j+p}^x+J_p\pi_j^y\pi_{j+p}^y\}-\tilde{\varepsilon}J_2\bm{\pi}_j^2\bigg\},
 \end{equation}
 with
 \begin{equation}
-    K_1 := J_1\cos(\theta)-D\sin(\theta),\qquad K_2 = J_2\cos(2\theta).
+    K_1 := J_1\cos(\theta_0)-D\sin(\theta_0),\qquad K_2 = J_2\cos(2\theta_0).
 \end{equation}
 \section{Gradient Expansion of the Action}
 We take the continuum limit, such that
 \begin{equation}
     \bm{\pi}_{j+p}\to\bm{\pi}_{j+p}(ja+pa),
 \end{equation}
-and $\pi^i_{nr+\mu}(x)=\pi^i_{\mu}(x)$, such that we have $n$ fields for each $i\in(1,2)$.
+and $\pi^a_{nr+\mu}(x)=\pi^a_{\mu}(x)$, such that we have $n$ fields for each $a\in\{x,y\}$.
 \subsection{Hamiltonian}
 We then perform the Taylor expansion
 \begin{equation}
     \bm{\pi}_{j+p}(x+pa) = \text{exp}\{pa\partial_x\}\bm{\pi}_{j+p}(x) :=\mathcal{D}_p\bm{\pi}_{j+p}(x),
 \end{equation}
-for the $\pi_{j+p}^i$ fields in the $K_p\pi_{j}^{1}\pi_{j+p}^{1}$ and $J_p \pi_{j}^{2}\pi_{j+p}^{2}$ interaction terms. We divide the sum over spin sites $j$ into a sum over unit cells $r$ and a sum over the spin sites within a unit cell $\mu$,
+for the $\pi_{j+p}^a$ fields in the $K_p\pi_{j}^x\pi_{j+p}^x$ and $J_p \pi_{j}^y\pi_{j+p}^y$ interaction terms. We divide the sum over spin sites $j$ into a sum over unit cells $r$ and a sum over the spin sites within a unit cell $\mu$,
 \begin{equation}
     \sum_{j} = \sum_{r}\sum_{\mu = 0}^{n-1}.
 \end{equation}
 In the continuum limit, $\sum_r\to\int\frac{dx}{na}$, and we obtain
 \begin{equation}
-    H[\bm{\pi}] =S^2\int\frac{dx}{na}\bigg\{nJ_2\tilde{\varepsilon}+\sum_{\mu=0}^{n-1}\left\{\sum_{p=1}^{2}\{K_p\pi_\mu^1\mathcal{D}_p\pi_{\mu+p}^1+J_p\pi_\mu^2\mathcal{D}_p\pi_{\mu+p}^2\}-\tilde{\varepsilon}J_2\bm{\pi}_{\mu}^2\right\}
+    H[\bm{\pi}] =S^2\int\frac{dx}{na}\bigg\{nJ_2\tilde{\varepsilon}+\sum_{\mu=0}^{n-1}\left\{\sum_{p=1}^{2}\{K_p\pi_\mu^x\mathcal{D}_p\pi_{\mu+p}^x+J_p\pi_\mu^y\mathcal{D}_p\pi_{\mu+p}^y\}-\tilde{\varepsilon}J_2\bm{\pi}_{\mu}^2\right\}
     \bigg\}.
 \end{equation}
-Here, $\pi_{\nu}^i := \pi_{\nu-n}^i$ if $\nu\ge n$.
+Here, $\pi_{\nu}^a := \pi_{\nu-n}^a$ if $\nu\ge n$.
 \subsection{Berry Phase}
 Taking the continuum limit, we obtain the Berry phase term
 \begin{equation}
-    S_B[\bm{\pi}] = \frac{iS}{2na}\int dxd\tau\sum_{\mu=0}^{n-1}\{\pi_\mu^1\partial_\tau\pi_\mu^2-\pi_\mu^2\partial_\tau\pi_\mu^1\}.
+    S_B[\bm{\pi}] = \frac{iS}{2na}\int dxd\tau\sum_{\mu=0}^{n-1}\{\pi_\mu^x\partial_\tau\pi_\mu^y-\pi_\mu^y\partial_\tau\pi_\mu^x\}.
 \end{equation}
 \section{Wick Rotation}
-Performing a Wick rotation $\tau\to it$, which turns the exponent $-S_\text{eff}\to iS_\text{eff}$, terms with $n$ time derivatives acquire a factor of $-(-i)^n$, and we obtain
+Performing a Wick rotation $\tau\to it$, which turns the exponent $-S_\text{eff}\to iS_\text{eff}$, terms with $k$ time derivatives acquire a factor of $-(-i)^k$, and we obtain
 \begin{equation}
     S[\bm{\pi}] = \int dxdt\mathcal{L}[\bm{\pi}],
 \end{equation}
@@ -143,8 +143,8 @@ with the Lagrangian density
 \begin{equation}
 \begin{aligned}
 \label{eq:lagrangian_density_general_n}
-    \mathcal{L}[\bm{\pi}]&=-\frac{S}{2na}\sum_{\mu=0}^{n-1}\{\pi_\mu^1\partial_t\pi_\mu^2-\pi_\mu^2\partial_t\pi_\mu^1\}\\
-    &-\frac{S^2}{na}\bigg\{nJ_2\tilde{\varepsilon}+\sum_{\mu=0}^{n-1}\left\{\sum_{p=1}^{2}\{K_p\pi_\mu^1\mathcal{D}_p\pi_{\mu+p}^1+J_p\pi_\mu^2\mathcal{D}_p\pi_{\mu+p}^2\}-\tilde{\varepsilon}J_2\bm{\pi}_{\mu}^2\right\}
+    \mathcal{L}[\bm{\pi}]&=-\frac{S}{2na}\sum_{\mu=0}^{n-1}\{\pi_\mu^x\partial_t\pi_\mu^y-\pi_\mu^y\partial_t\pi_\mu^x\}\\
+    &-\frac{S^2}{na}\bigg\{nJ_2\tilde{\varepsilon}+\sum_{\mu=0}^{n-1}\left\{\sum_{p=1}^{2}\{K_p\pi_\mu^x\mathcal{D}_p\pi_{\mu+p}^x+J_p\pi_\mu^y\mathcal{D}_p\pi_{\mu+p}^y\}-\tilde{\varepsilon}J_2\bm{\pi}_{\mu}^2\right\}
     \bigg\}
 \end{aligned}
 \end{equation}
@@ -152,24 +152,24 @@ with the Lagrangian density
 We introduce the Fourier transform over the sites of the unit cell,
 \begin{equation}
 \label{eq:FT_unit_cell}
-    \tilde\pi^i_m = \frac{1}{\sqrt{n}}\sum_{\mu=0}^{n-1}\text{exp}\{-i\theta m\mu\}\pi_{\mu}^i :=\sum_{\mu = 0}^{n-1}\tilde U_{m\mu}\pi^i_\mu,
+    \tilde\pi^a_m = \frac{1}{\sqrt{n}}\sum_{\mu=0}^{n-1}\text{exp}\{-i\theta_0 m\mu\}\pi_{\mu}^a :=\sum_{\mu = 0}^{n-1}\tilde U_{m\mu}\pi^a_\mu,
 \end{equation}
 The matrix $\tilde{U}$ is unitary, such that the inverse relation reads
 \begin{equation}
 \label{eq:FT_inverse_unit_cell}
-    \pi_\mu^i = \sum_{m = 0}\tilde{U}_{\mu m}^*\tilde{\pi}^i_m = \frac{1}{\sqrt{n}}\sum_{m=0}^{n-1}\text{exp}\{i\theta m\mu\}\tilde\pi^i_m,
+    \pi_\mu^a = \sum_{m = 0}^{n-1}\tilde{U}_{\mu m}^*\tilde{\pi}^a_m = \frac{1}{\sqrt{n}}\sum_{m=0}^{n-1}\text{exp}\{i\theta_0 m\mu\}\tilde\pi^a_m,
 \end{equation}
 since inserting \autoref{eq:FT_unit_cell} into the right-hand side of \autoref{eq:FT_inverse_unit_cell} gives
 \begin{equation}
-    \frac{1}{n}\sum_{\nu = 0}^{n-1}\pi_\nu^i\sum_{m=0}^{n-1}\text{exp}\{i\theta m(\mu-\nu)\}=\sum_{\nu = 0}^{n-1}\pi_\nu^i\delta_{\mu\nu} = \pi_\mu^i.
+    \frac{1}{n}\sum_{\nu = 0}^{n-1}\pi_\nu^a\sum_{m=0}^{n-1}\text{exp}\{i\theta_0 m(\mu-\nu)\}=\sum_{\nu = 0}^{n-1}\pi_\nu^a\delta_{\mu\nu} = \pi_\mu^a.
 \end{equation}
-Furthermore, $\tilde\pi_m^{i*} = \tilde{\pi}_{-m}^i$ and $\tilde{\pi}_{n+m}^i = \tilde{\pi}_{n}$, as $\text{exp}\{i\theta\mu n\} = 1$ for all $\mu\in \mathbb{Z}$. We find that
+Furthermore, $\tilde\pi_m^{a*} = \tilde{\pi}_{-m}^a$ and $\tilde{\pi}_{n+m}^a = \tilde{\pi}_{m}^a$, as $\text{exp}\{i\theta_0\mu n\} = 1$ for all $\mu\in \mathbb{Z}$. We find that
 \begin{equation}
 \begin{aligned}
-    \sum_{\mu = 0}^{n-1}\pi^i_\mu\mathcal{D}\pi^j_{\mu+p} &=
-    \sum_{m=0}^{n-1}\sum_{m'=0}^{n-1}\frac{1}{n}\sum_{\mu = 0}^{n-1}\tilde{\pi}_{m'}^i\mathcal{D}\tilde{\pi}_{m}^j\text{exp}\{i\theta\mu(m+m')\}\text{exp}\{i\theta pm\}\\
-    &=\sum_{m=0}^{n-1}\sum_{m'=0}^{n-1}\tilde{\pi}_{m'}^i\mathcal{D}\tilde{\pi}_m^{j}\delta_{m,-m'}\text{exp}\{i\theta pm\}\\
-    &=\sum_{m=0}^{n-1}\tilde{\pi}_{m}^{i*}\mathcal{D}\tilde{\pi}_m^{j}\text{exp}\{i\theta pm\},
+    \sum_{\mu = 0}^{n-1}\pi^a_\mu\mathcal{D}\pi^b_{\mu+p} &=
+    \sum_{m=0}^{n-1}\sum_{m'=0}^{n-1}\frac{1}{n}\sum_{\mu = 0}^{n-1}\tilde{\pi}_{m'}^a\mathcal{D}\tilde{\pi}_{m}^b\text{exp}\{i\theta_0\mu(m+m')\}\text{exp}\{i\theta_0 pm\}\\
+    &=\sum_{m=0}^{n-1}\sum_{m'=0}^{n-1}\tilde{\pi}_{m'}^a\mathcal{D}\tilde{\pi}_m^b\delta_{m,-m'}\text{exp}\{i\theta_0 pm\}\\
+    &=\sum_{m=0}^{n-1}\tilde{\pi}_{m}^{a*}\mathcal{D}\tilde{\pi}_m^b\text{exp}\{i\theta_0 pm\},
 \end{aligned}
 \end{equation}
 for any differential operator $\mathcal{D}$. Inserting this into the Lagrangian density in \autoref{eq:lagrangian_density_general_n} yields
@@ -180,8 +180,8 @@ for any differential operator $\mathcal{D}$. Inserting this into the Lagrangian 
 with the matrix
 \begin{equation}
     M_m = \begin{pmatrix}
-        -S\tilde{\varepsilon}J_2+S\sum_{p=1}^{2}K_p\mathcal{D}_p\text{exp}\{i\theta pm\} & \frac{1}{2}\partial_t\\
-        -\frac{1}{2}\partial_t & -S\tilde{\varepsilon}J_2+S\sum_{p=1}^{2}J_p\mathcal{D}_p\text{exp}\{i\theta pm\}
+        -S\tilde{\varepsilon}J_2+S\sum_{p=1}^{2}K_p\mathcal{D}_p\text{exp}\{i\theta_0 pm\} & \frac{1}{2}\partial_t\\
+        -\frac{1}{2}\partial_t & -S\tilde{\varepsilon}J_2+S\sum_{p=1}^{2}J_p\mathcal{D}_p\text{exp}\{i\theta_0 pm\}
     \end{pmatrix}.
 \end{equation}
 Inserting a plane wave $\bm{\tilde\pi}\propto\text{exp}\{i(qx-\omega t)\}$ yields
@@ -191,7 +191,7 @@ Inserting a plane wave $\bm{\tilde\pi}\propto\text{exp}\{i(qx-\omega t)\}$ yield
         \frac{i\omega}{2} & -S\tilde{\varepsilon}J_2+S\sum_{p=1}^{2}J_p\text{exp}\{ipka\}
     \end{pmatrix},
 \end{equation}
-where $k = q+\theta m/a = q+Q_m$. Since the Lagrangian density in \autoref{eq:lagrangian_density_general_n} is real, we may split the sum in \autoref{eq:lagrangian_density_general_n_FT} into two halves and take the Hermitian conjugate of one of them, which gives
+where $k = q+\theta_0 m/a = q+Q_m$. Since the Lagrangian density in \autoref{eq:lagrangian_density_general_n} is real, we may split the sum in \autoref{eq:lagrangian_density_general_n_FT} into two halves and take the Hermitian conjugate of one of them, which gives
 \begin{equation}
     \mathcal{L}[\bm{\tilde\pi}] = -\frac{S}{na}\sum_{m=0}^{n-1}\left\{\bm{\tilde\pi}_m^\dagger\frac{M_m+M_m^\dagger}{2}\bm{\tilde\pi}_m\right\} -\frac{S^2\tilde{\varepsilon} J_2}{a}.
 \end{equation}
@@ -229,8 +229,8 @@ This is exactly the spectrum obtained using LSWT in the previous chapter, given 
 with
 \begin{equation}
 \begin{aligned}
-    A(k) &= \sum_{r=1}^2\left\{(K_r+J_r)\cos(kar)-2K_r\right\},\\
-    B(k) &= \sum_{r=1}^2(K_r-J_r)\cos(kar),
+    A(k) &= \sum_{p=1}^2\left\{(K_p+J_p)\cos(pka)-2K_p\right\},\\
+    B(k) &= \sum_{p=1}^2(K_p-J_p)\cos(pka),
 \end{aligned}
 \end{equation}
 such that

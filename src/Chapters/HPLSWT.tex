@@ -15,7 +15,7 @@ where $J_2 > 0,\;\bm{D} = D\hat{y}$ with $D>0$. The DMI reduces the global spin-
 \label{eq:classical_energy_complex}
     \varepsilon(\theta) = J_1S^2\cos(\theta)+J_2S^2\cos(2\theta) - DS^2\sin(\theta).
 \end{equation}
-For the Hamiltonian in \autoref{eq:Hamiltonian_frustrated} to describe a system with an $n$-spin unit cell, the classical energy in \autoref{eq:classical_energy_complex} must be minimized by the angle $\theta = \frac{2\pi}{n}$. This ensures that neighboring spins are classically rotated by $\frac{2\pi}{n}$ relative to each other, such that after $n$ lattice sites the spin is classically oriented in the same direction. \autoref{fig:unit-cell} shows the classical ground state for unit cells consisting of four and six spin sites. For even $n$, the ground state has the $\mathcal{T}\bm{\tau}$-symmetry required for an odd-parity magnet.
+For the Hamiltonian in \autoref{eq:Hamiltonian_frustrated} to describe a system with an $n$-spin unit cell, the classical energy in \autoref{eq:classical_energy_complex} must be minimized by the angle $\theta_0 := \frac{2\pi}{n}$. This ensures that neighboring spins are classically rotated by $\frac{2\pi}{n}$ relative to each other, such that after $n$ lattice sites the spin is classically oriented in the same direction. \autoref{fig:unit-cell} shows the classical ground state for unit cells consisting of four and six spin sites. For even $n$, the ground state has the $\mathcal{T}\bm{\tau}$-symmetry required for an odd-parity magnet.
 \begin{figure}[b!]
     \centering
     \begin{subfigure}{0.48\textwidth}
@@ -56,12 +56,12 @@ The dimensionless classical energy then reads
 \label{eq:classical_energy_complex_dimensionless}
     \tilde{\varepsilon}(\theta) = \eta\cos(\theta)+\cos(2\theta) - \gamma\sin(\theta),
 \end{equation}
-which we require to be minimized at $\theta = \theta_0 := \frac{2\pi}{n}$. Setting the derivative of the classical energy to zero gives the condition
+which we require to be minimized at $\theta = \theta_0 = \frac{2\pi}{n}$. Setting the derivative of the classical energy to zero gives the condition
 \begin{equation}
 \label{eq:condition_classical_energy_minimised}
     \eta\sin(\theta_0)+2\sin(2\theta_0) + \gamma\cos(\theta_0) = 0.
 \end{equation}
-We use this condition to determine $\eta$ as a function of $\gamma$ for a given $n$. In other words, we tune the nearest-neighbor Heisenberg coupling constant such that the classical ground state has an $n$-spin magnetic unit cell. Equivalently, we could have tuned the DMI coupling constant or the next-nearest-neighbor Heisenberg coupling constant, as long as the relation in \autoref{eq:condition_classical_energy_minimised} holds. Using $\sin(2\theta) = 2\cos(\theta)\sin(2\theta)$, we obtain
+We use this condition to determine $\eta$ as a function of $\gamma$ for a given $n$. In other words, we tune the nearest-neighbor Heisenberg coupling constant such that the classical ground state has an $n$-spin magnetic unit cell. Equivalently, we could have tuned the DMI coupling constant or the next-nearest-neighbor Heisenberg coupling constant, as long as the relation in \autoref{eq:condition_classical_energy_minimised} holds. Using $\sin(2\theta) = 2\cos(\theta)\sin(\theta)$, we obtain
 \begin{equation}
     \eta s_0+4s_0c_0+\gamma c_0 = 0\qquad\implies\quad\eta = -c_0(4+\frac{\gamma}{s_0}),
 \end{equation}
@@ -82,51 +82,51 @@ As both terms are non-negative, and the second term vanishes only at $\theta = \
 
 \section{Holstein--Primakoff Transformation}
 
-For each site $j$, we define a local coordinate system, rotated such that the classical spin points along the local $z$-direction, as described in \cite{Toth_2015}. In other words, the vector $\bm{\tilde{S}}_j = R_{\hat{y}}^{-1} (j\theta)\bm{S}_j$ classically points in the $z$-direction. For any function $f(\bm{S}_j,\bm{S}_{j+n})$ that depends only on the relative orientation of the spins $\bm{S}_j$, we have
+For each site $j$, we define a local coordinate system, rotated such that the classical spin points along the local $z$-direction, as described in \cite{Toth_2015}. In other words, the vector $\bm{\tilde{S}}_j = R_{\hat{y}}^{-1} (j\theta_0)\bm{S}_j$ classically points in the $z$-direction. For any function $f(\bm{S}_j,\bm{S}_{j+p})$ that depends only on the relative orientation of the spins $\bm{S}_j$, we have
 \begin{equation}
-    f(\bm{S}_j,\bm{S}_{j+n}) = f(\bm{\tilde{S}}_j, R_{\hat{y}} (n\theta)\bm{\tilde{S}}_{j+n})
+    f(\bm{S}_j,\bm{S}_{j+p}) = f(\bm{\tilde{S}}_j, R_{\hat{y}} (p\theta_0)\bm{\tilde{S}}_{j+p})
 \end{equation}
 The two Heisenberg terms in the Hamiltonian may then be written as
 \begin{equation}
-    J_{n}\bm{S}_j\cdot\bm{S}_{j+n} = J_n\tilde{\bm{S}}_j\cdot R_{\hat{y}}(n\theta)\tilde{\bm{S}}_{j+n},
+    J_p\bm{S}_j\cdot\bm{S}_{j+p} = J_p\tilde{\bm{S}}_j\cdot R_{\hat{y}}(p\theta_0)\tilde{\bm{S}}_{j+p},
 \end{equation}
 or, written in terms of the cartesian components, as
 \begin{equation}
-    J_{n}\left[
-        \cos(n\theta)(\tilde{S}_{j}^x\tilde{S}_{j+n}^x+\tilde{S}_{j}^z\tilde{S}_{j+n}^z)+
-        \sin(n\theta)(\tilde{S}_{j}^x\tilde{S}_{j+n}^z-\tilde{S}_{j}^z\tilde{S}_{j+n}^x)+
-        \tilde{S}_{j}^y\tilde{S}_{j+n}^y
+    J_p\left[
+        \cos(p\theta_0)(\tilde{S}_{j}^x\tilde{S}_{j+p}^x+\tilde{S}_{j}^z\tilde{S}_{j+p}^z)+
+        \sin(p\theta_0)(\tilde{S}_{j}^x\tilde{S}_{j+p}^z-\tilde{S}_{j}^z\tilde{S}_{j+p}^x)+
+        \tilde{S}_{j}^y\tilde{S}_{j+p}^y
     \right].
 \end{equation}
 For the DMI term, we have
 \begin{equation}
-    \bm{D}\cdot(\bm{S}_j\times\bm{S}_{j+n}) = D\left[
+    \bm{D}\cdot(\bm{S}_j\times\bm{S}_{j+1}) = D\left[
         S_{j}^zS_{j+1}^x-S_{j}^xS_{j+1}^z
     \right],
 \end{equation}
 which, written in terms of the local spin operators, simplifies to
 \begin{equation}
     D\left[
-        \sin(n\theta)(\tilde{S}_{j}^x\tilde{S}_{j+1}^x+\tilde{S}_{j}^z\tilde{S}_{j+1}^z)-
-        \cos(n\theta)(\tilde{S}_{j}^x\tilde{S}_{j+1}^z-\tilde{S}_{j}^z\tilde{S}_{j+1}^x)
+        \sin(\theta_0)(\tilde{S}_{j}^x\tilde{S}_{j+1}^x+\tilde{S}_{j}^z\tilde{S}_{j+1}^z)-
+        \cos(\theta_0)(\tilde{S}_{j}^x\tilde{S}_{j+1}^z-\tilde{S}_{j}^z\tilde{S}_{j+1}^x)
     \right].
 \end{equation}
 Thus, the Hamiltonian may be written as
 \begin{equation}
-    H = \sum_{j}\sum_{n=1}^{2}\left\{
-    J_{n}\tilde{S}_{j}^{y}\tilde{S}_{j+n}^{y}+
-    K_{n}\left(\tilde{S}_{j}^{x}\tilde{S}_{j+n}^{x}+\tilde{S}_{j}^{z}\tilde{S}_{j+n}^{z}\right)+
-    L_{n}\left(\tilde{S}_{j}^{x}\tilde{S}_{j+n}^{z}-\tilde{S}_{j}^{z}\tilde{S}_{j+n}^{x}\right)
+    H = \sum_{j}\sum_{p=1}^{2}\left\{
+    J_p\tilde{S}_{j}^{y}\tilde{S}_{j+p}^{y}+
+    K_p\left(\tilde{S}_{j}^{x}\tilde{S}_{j+p}^{x}+\tilde{S}_{j}^{z}\tilde{S}_{j+p}^{z}\right)+
+    L_p\left(\tilde{S}_{j}^{x}\tilde{S}_{j+p}^{z}-\tilde{S}_{j}^{z}\tilde{S}_{j+p}^{x}\right)
     \right\},
 \end{equation}
 where we have defined the coefficients
 \begin{equation}
 \label{eq:def_coeff_KL}
 \begin{aligned}
-    K_1 &= J_1\cos(\theta) - D\sin(\theta),\\
-    K_2 &= J_2\cos(2\theta),\\
-    L_1 &= J_1\sin(\theta) + D\cos(\theta),\\
-    L_2 &= J_2\sin(2\theta).
+    K_1 &= J_1\cos(\theta_0) - D\sin(\theta_0),\\
+    K_2 &= J_2\cos(2\theta_0),\\
+    L_1 &= J_1\sin(\theta_0) + D\cos(\theta_0),\\
+    L_2 &= J_2\sin(2\theta_0).
 \end{aligned}
 \end{equation}
 We now apply the linearized Holstein--Primakoff transformation to the spins $\tilde{S}$ about the classical solution, which points in the $z$ direction, and write
@@ -141,21 +141,21 @@ For two arbitrary spins $\tilde{\bm{S}}_{i}$ and $\tilde{\bm{S}}_{j}$, we have
     \tilde{S}_i^z\tilde{S}_{j}^z + \tilde{S}_{i}^x\tilde{S}_{j}^x &=
     S^2-S(a_{i}^\dagger a_{i} + a_{j}^\dagger a_{j}) +
     \frac{S}{2}(a_{i}^\dagger a_{j}^\dagger + a_{i}^\dagger a_{j} + a_{j}^\dagger a_{i} + a_{i} a_{j}),\\
-    \tilde{S}_i^y\tilde{S}_{j}^y &= \frac{S}{2}(a_{i}^\dagger a_{j}+a_{j}^\dagger a_{j} - a_{i}^\dagger a_{j}^\dagger - a_{i} a_{j}).
+    \tilde{S}_i^y\tilde{S}_{j}^y &= \frac{S}{2}(a_{i}^\dagger a_{j}+a_{j}^\dagger a_{i} - a_{i}^\dagger a_{j}^\dagger - a_{i} a_{j}).
 \end{aligned}
 \end{equation}
 To second order in the creation and annihilation operators, the coupling between the $x$ and $z$ components of the spins contributes
 \begin{equation}
     \tilde{S}_{i}^x\tilde{S}_{j}^z - \tilde{S}_{i}^z\tilde{S}_{j}^x =
-    \frac{S^3/2}{\sqrt{2}}(a_{i}^\dagger - a_{i} - a_{j}^\dagger + a_{j}),
+    \frac{S^{3/2}}{\sqrt{2}}(a_{i}^\dagger + a_{i} - a_{j}^\dagger - a_{j}),
 \end{equation}
-which doesn't contribute as when summed over all sites the positive and negative terms cancel. Thus, only the terms proportional to $K_n$ and $J_n$ contribute.
+which doesn't contribute as when summed over all sites the positive and negative terms cancel. Thus, only the terms proportional to $K_p$ and $J_p$ contribute.
 We may then write the Hamiltonian as
 \begin{equation}
 \label{eq:H_ready_to_insert_HP}
-    H = \sum_{j}\sum_{n=1}^{2}\left\{
-    J_{n}\tilde{S}_{j}^{y}\tilde{S}_{j+n}^{y}+
-    K_{n}\left(\tilde{S}_{j}^{x}\tilde{S}_{j+n}^{x}+\tilde{S}_{j}^{z}\tilde{S}_{j+n}^{z}\right)
+    H = \sum_{j}\sum_{p=1}^{2}\left\{
+    J_p\tilde{S}_{j}^{y}\tilde{S}_{j+p}^{y}+
+    K_p\left(\tilde{S}_{j}^{x}\tilde{S}_{j+p}^{x}+\tilde{S}_{j}^{z}\tilde{S}_{j+p}^{z}\right)
     \right\}.
 \end{equation}
 The $S^2$ term from $\tilde{S}_i^z\tilde{S}_j^z$ is the classical energy contribution. The remaining Hamiltonian consists only of terms of second order in the creation and annihilation operators. This is essential, as it allows us to write the Hamiltonian, neglecting the classical energy, as
@@ -197,7 +197,7 @@ instead of the magnetic Fourier transform. The proof of this relation is given i
 Inserting the relations between the spin and magnon operators in \autoref{eq:spin_to_magnon_HP_specific} into the Hamiltonian in \autoref{eq:H_ready_to_insert_HP}, we obtain
 \begin{equation}
 \begin{aligned}
-    H &= S\sum_{j}\sum_{r = 1}^2\left\{\bigg(\frac{K_r+J_r}{2}\bigg)(a_j^\dagger a_{j+r}+ \text{h.c})+\bigg(\frac{K_r-J_r}{2}\bigg)(a_ja_{j+r}+ \text{h.c})\right\}\\
+    H &= S\sum_{j}\sum_{p=1}^2\left\{\bigg(\frac{K_p+J_p}{2}\bigg)(a_j^\dagger a_{j+p}+ \text{h.c})+\bigg(\frac{K_p-J_p}{2}\bigg)(a_ja_{j+p}+ \text{h.c})\right\}\\
     &-2S(K_1+K_2)\sum_{j}a_j^\dagger a_j.
 \end{aligned}
 \end{equation}
@@ -207,25 +207,25 @@ Introducing the Bravais-lattice Fourier transform
 \end{equation}
 we obtain
 \begin{equation}
-    \sum_{j}a^\dagger_{j}a_{j+r} = \sum_{k}\tilde a_k^\dagger \tilde a_k\text{exp}\{ikra\},
+    \sum_{j}a^\dagger_{j}a_{j+p} = \sum_{k}\tilde a_k^\dagger \tilde a_k\text{exp}\{ipka\},
 \end{equation}
 and its Hermitian conjugate
 \begin{equation}
-    \sum_{j}a^\dagger_{j+r}a_{j} = \sum_{k}\tilde a_k^\dagger \tilde a_k\text{exp}\{-ikra\}.
+    \sum_{j}a^\dagger_{j+p}a_{j} = \sum_{k}\tilde a_k^\dagger \tilde a_k\text{exp}\{-ipka\}.
 \end{equation}
 Similarly, we obtain
 \begin{equation}
-    \sum_{j}a_j a_{j+r} = \sum_k\tilde a_k\tilde a_{-k}\text{exp}\{-ikra\},
+    \sum_{j}a_j a_{j+p} = \sum_k\tilde a_k\tilde a_{-k}\text{exp}\{-ipka\},
 \end{equation}
 together with its Hermitian conjugate
 \begin{equation}
-    \sum_{j}a_{j+r}^\dagger a_{j}^\dagger = \sum_k\tilde a^\dagger_k\tilde a^\dagger_{-k}\text{exp}\{-ikra\}.
+    \sum_{j}a_{j+p}^\dagger a_{j}^\dagger = \sum_k\tilde a^\dagger_k\tilde a^\dagger_{-k}\text{exp}\{-ipka\}.
 \end{equation}
 Inserting these results into the Hamiltonian, we obtain
 \begin{equation}
 \begin{aligned}
-    H &= S\sum_{k}\left\{\left[\sum_{r=1}^2(K_r+J_r)\cos(kar)-2K_r\right]\tilde{a}_k^\dagger\tilde a_k\right\}\\
-    &+S\sum_{k}\left\{\left[\sum_{r=1}^2\frac{K_r-J_r}{2}\text{exp}\{-ikra\}\right]\big(\tilde a_k\tilde a_{-k}+\tilde a_{k}^\dagger\tilde a_{-k}^\dagger\big)\right\}.
+    H &= S\sum_{k}\left\{\left[\sum_{p=1}^2(K_p+J_p)\cos(pka)-2K_p\right]\tilde{a}_k^\dagger\tilde a_k\right\}\\
+    &+S\sum_{k}\left\{\left[\sum_{p=1}^2\frac{K_p-J_p}{2}\text{exp}\{-ipka\}\right]\big(\tilde a_k\tilde a_{-k}+\tilde a_{k}^\dagger\tilde a_{-k}^\dagger\big)\right\}.
 \end{aligned}
 \end{equation}
 Neglecting constants, this may be written as
@@ -245,23 +245,23 @@ with
 with
 \begin{equation}
 \begin{aligned}
-    A(k) &= \sum_{r=1}^2\left\{(K_r+J_r)\cos(kar)-2K_r\right\},\\
-    B(k) &= \sum_{r=1}^2(K_r-J_r)\cos(kar)
+    A(k) &= \sum_{p=1}^2\left\{(K_p+J_p)\cos(pka)-2K_p\right\},\\
+    B(k) &= \sum_{p=1}^2(K_p-J_p)\cos(pka)
 \end{aligned}
 \end{equation}
-The magnon dispersion relation is obtained from the positive eigenvalue of $I_-\Lambda(q)$, which reads
+The magnon dispersion relation is obtained from the positive eigenvalue of $I_-\tilde\Lambda(k)$, which reads
 \begin{equation}
 \label{eq:lswt_spectrum}
     \tilde\omega(k) = S\sqrt{A(k)^2-B(k)^2},
 \end{equation}
-where, using the definitions of $K_r$ in \autoref{eq:def_coeff_KL}, $A(k)$ and $B(k)$ are given by
+where, using the definitions of $K_p$ in \autoref{eq:def_coeff_KL}, $A(k)$ and $B(k)$ are given by
 \begin{equation}
 \begin{aligned}
 \label{eq:lswt_spectrum_A_B}
-    A(k) &= J_2\bigg[\big(\eta\cos(\theta)+\eta-\gamma\sin(\theta)\big)\cos(ka)-2\big(\eta\cos(\theta)-\gamma\sin(\theta)\big)\bigg]\\
-    &+J_2\bigg[\big(\cos(2\theta)+1 \big)\cos(2ka)-2\cos(2\theta)\bigg],\\[2mm]
-    B(k) &= J_2\bigg[\big(\eta\cos(\theta)-\eta-\gamma\sin(\theta)\big)\cos(ka)\bigg]\\
-    &+J_2\bigg[\big(\cos(2\theta)-1\big)\cos(2ka)\bigg].
+    A(k) &= J_2\bigg[\big(\eta\cos(\theta_0)+\eta-\gamma\sin(\theta_0)\big)\cos(ka)-2\big(\eta\cos(\theta_0)-\gamma\sin(\theta_0)\big)\bigg]\\
+    &+J_2\bigg[\big(\cos(2\theta_0)+1 \big)\cos(2ka)-2\cos(2\theta_0)\bigg],\\[2mm]
+    B(k) &= J_2\bigg[\big(\eta\cos(\theta_0)-\eta-\gamma\sin(\theta_0)\big)\cos(ka)\bigg]\\
+    &+J_2\bigg[\big(\cos(2\theta_0)-1\big)\cos(2ka)\bigg].
 \end{aligned}
 \end{equation}
 For each $q$, there are $n$ modes, and the choice of labeling does not affect the physics. Two natural labelings that ensure continuous energy bands are $\omega_m(q) = \tilde\omega(q+\text{sign}(q)Q_m)$ and $\omega_m(q) = \tilde\omega(q+Q_m)$. We use the labeling $\omega_m(q) = \tilde\omega(q+Q_m)$, unless explicitly stated otherwise.
@@ -285,7 +285,7 @@ where $|m,q\rangle = b^\dagger_{m,q}|0\rangle$, such that $\langle\chi\rangle_m(
 where
 \begin{equation}
 \label{eq:def_c(k)}
-    c(k) = 2S^2\bigg[\big(\cos(2\theta)+\cos(\theta)\big)\sin(ka)-\cos(\theta)\sin(2ka)\bigg].
+    c(k) = 2S^2\bigg[\big(\cos(2\theta_0)+\cos(\theta_0)\big)\sin(ka)-\cos(\theta_0)\sin(2ka)\bigg].
 \end{equation}
 
 \section{Discussion}

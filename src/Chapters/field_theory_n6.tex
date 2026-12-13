@@ -70,7 +70,7 @@ Inverting the expressions in \autoref{eq:Frustrateddef_new_comb_spins}, we obtai
 \bm{S}_{6,r} = S\left(\bm{l}_{3,r} - \bm{N}_{3,r}\right), \\[4pt]
 \end{aligned}
 \end{equation}
-Imposing the constraints $|\bm{S}_{i,r}| = S$, together with the orthogonality of $\bm{l}_{1,\alpha}$ and $\bm{N}_{1,\alpha}$ that follows from the definitions in \autoref{eq:Frustrateddef_new_comb_spins}, yields
+Imposing the constraints $|\bm{S}_{i,r}| = S$, together with the orthogonality of $\bm{l}_{\alpha,r}$ and $\bm{N}_{\alpha,r}$ that follows from the definitions in \autoref{eq:Frustrateddef_new_comb_spins}, yields
 \begin{equation}
     |\bm{N}_{\alpha,r}| = \sqrt{1-\bm{l}_{\alpha,r}^2}\;,
 \end{equation}
@@ -95,7 +95,7 @@ Note that the vectors $\bm{l}_{\alpha,r}$ are small in the classical ground stat
 
 Analogously to the derivation for the four-spin unit cell, the measure and the constraints transform trivially and do not contribute to the action. In total, we have
 \begin{equation}
-    \prod_{\tau,i,r}d\bm{M}_{i,r}(\tau)\delta(|\bm{M}_i|^2-1) = \prod_{\tau,i,\alpha}d\bm{n}_{i,\alpha}(\tau)d\bm{l}_{i,\alpha}(\tau)\delta(\bm{n}_{i,\alpha}^2-1)\delta(\bm{n}_{i,\alpha}\cdot\bm{l}_{i,\alpha}),
+    \prod_{\tau,i,r}d\bm{M}_{i,r}(\tau)\delta(|\bm{M}_{i,r}|^2-1) \propto \prod_{\tau,r,\alpha}d\bm{n}_{\alpha,r}(\tau)d\bm{l}_{\alpha,r}(\tau)\delta(\bm{n}_{\alpha,r}^2-1)\delta(\bm{n}_{\alpha,r}\cdot\bm{l}_{\alpha,r}),
 \end{equation}
 in complete analogy with the four-spin parametrization.
 
@@ -108,11 +108,11 @@ As for the four-spin unit cell, the two spins of each pair (1,4), (2,5), and (3,
 \end{equation}
 As in the previous chapter, this expression may be approximated to second order in $\bm{l}_\alpha$ by
 \begin{equation}
-    W_0[\bm{n}_\alpha]+\delta W_0[\bm{l}_\alpha,\bm{n}_\alpha]-W_0[\bm{n}_\alpha]+\delta W_0[\bm{l}_\alpha, -\bm{n}_\alpha] = 2\delta W_0[\bm{l}_\alpha, \bm{n}_\alpha],
+    W_0[\bm{n}_\alpha]+\delta W_0[\bm{n}_\alpha,\bm{l}_\alpha]-W_0[\bm{n}_\alpha]+\delta W_0[-\bm{n}_\alpha,\bm{l}_\alpha] = 2\delta W_0[\bm{n}_\alpha,\bm{l}_\alpha],
 \end{equation}
-Taking the continuum limit $\sum_{r} = \frac{1}{6a}\int dx$, we obtain
+Taking the continuum limit $\sum_{r} \to \frac{1}{6a}\int dx$, we obtain
 \begin{equation}
-    -i4\pi S\sum_{i,r}W_0[\bm{M}_{i,r}]\approx\frac{-iS}{6a}\sum_{\alpha}\int d\tau \{2\bm{l}_\alpha\cdot\bm{n}_\alpha\times\partial_\tau\bm{n}_\alpha\}
+    -i4\pi S\sum_{i,r}W_0[\bm{M}_{i,r}]\approx\frac{-iS}{6a}\sum_{\alpha}\int d\tau\,dx \{2\bm{l}_\alpha\cdot\bm{n}_\alpha\times\partial_\tau\bm{n}_\alpha\}
 \end{equation}
 
 \section{Gradient Expansion of the Hamiltonian}
@@ -156,7 +156,7 @@ The second term is of second order in $l_\alpha,\partial_x l_\alpha, \partial_xn
 \begin{equation}
     \partial_x(\bm{l}_\alpha^2)\bm{n}_\alpha\cdot \bm{f}(\bm{n}_\beta) = \partial_x (\bm{l}_\alpha^2\;\bm{n}_\alpha\cdot\bm{f}(\bm{n}_\beta))-\bm{l}_\alpha^2\partial_x(\bm{n}_\alpha\cdot\bm{f}(\bm{n}_\beta))
 \end{equation}
-The first term on the right-hand side is a total derivative, which we may neglect, and the second term is of third order, as the derivative of $\bm{n}_\alpha\cdot\bm{f}(\bm{n}_\nu)$ contains a factor $\partial_x\bm{n}_\alpha$ or $\partial_x\bm{n}_\beta$. It is therefore sufficient to use
+The first term on the right-hand side is a total derivative, which we may neglect, and the second term is of third order, as the derivative of $\bm{n}_\alpha\cdot\bm{f}(\bm{n}_\beta)$ contains a factor $\partial_x\bm{n}_\alpha$ or $\partial_x\bm{n}_\beta$. It is therefore sufficient to use
 \begin{equation}
     \partial_x\bm{N}_\alpha = \partial_x\bm{n}_\alpha,
 \end{equation}
@@ -194,7 +194,7 @@ Note that two of the three couplings between the antiferromagnetic subchains now
 \end{equation}
 which, analogously to the first-order gradient terms of the nearest-neighbor Heisenberg interaction, may be written as
 \begin{equation}
-    6aS^2\left['
+    6aS^2\left[
     (\bm{l}_2-\bm{n}_2)\cdot\partial_x(\bm{l}_1+\bm{n}_1)+
     (\bm{l}_3-\bm{n}_3)\cdot\partial_x(\bm{l}_2+\bm{n}_2)\right].
 \end{equation}
@@ -252,7 +252,7 @@ where $\sum_{(\alpha,\beta)}$ runs over the ${3\choose 2} = 3 $ pairs $(\alpha,\
 
 \section{Componentwise Parametrization}
 
-To derive a nonlinear sigma model for the frustrated odd-parity magnet, we parametrize each field $\bm{n}_\alpha$ by two of its three components and integrate out the third via the constraints $\delta(\bm{n}_\alpha^2-1)$, replacing it by $\sqrt{1-\pi_1^2-\pi_2^2}$. In the non-frustrated case, we could use the Cartesian components directly. Here, however, the three antiferromagnetic subchains are classically rotated by $\frac{2\pi}{6}$ about the $y$-axis relative to each other, such that the Cartesian components are no longer suitable.
+To derive a nonlinear sigma model for the frustrated odd-parity magnet, we parametrize each field $\bm{n}_\alpha$ by two of its three components and integrate out the third via the constraints $\delta(\bm{n}_\alpha^2-1)$, replacing it by $\sqrt{1-(\pi_\alpha^x)^2-(\pi_\alpha^y)^2}$. In the non-frustrated case, we could use the Cartesian components directly. Here, however, the three antiferromagnetic subchains are classically rotated by $\frac{2\pi}{6}$ about the $y$-axis relative to each other, such that the Cartesian components are no longer suitable.
 We therefore use the rotation to write the fields as
 \begin{equation}
     \bm{n}_\alpha = R_{\hat{y}}(\theta_\alpha)\tilde{\bm{n}}_\alpha,
@@ -278,44 +278,44 @@ where we have introduced the vector $\bm{\pi}_\alpha = (\pi_\alpha^x,\pi_\alpha^
 where $\sigma_\alpha$ is no longer an independent field, but a function of the $\pi_\alpha$ fields. The constraint $\delta(\tilde{\bm{n}}_\alpha\cdot\tilde{\bm{l}}_\alpha)$ may now be written as
 \begin{equation}
 \label{eq:rewrite_constraint_orthogonality_canting}
-    \delta(\tilde{\bm{n}}_\alpha\cdot\tilde{\bm{l}}_\alpha) = \delta(\sigma_\alpha\tilde{l}_\alpha^z+(\tilde{l}_\alpha^x,\tilde{l}_\alpha^y)\cdot\bm{\pi}) = \frac{1}{\sqrt{1-\bm{\pi}_\alpha^2}}\delta(\tilde{l}_\alpha^z+\frac{\tilde{l}_\alpha^x\pi_\alpha^x + \tilde{l}_\alpha^y\pi_\alpha^y}{\sqrt{1-\bm{\pi}_\alpha^2}}).
+    \delta(\tilde{\bm{n}}_\alpha\cdot\tilde{\bm{l}}_\alpha) = \delta(\sigma_\alpha\tilde{l}_\alpha^z+(\tilde{l}_\alpha^x,\tilde{l}_\alpha^y)\cdot\bm{\pi}_\alpha) = \frac{1}{\sqrt{1-\bm{\pi}_\alpha^2}}\delta(\tilde{l}_\alpha^z+\frac{\tilde{l}_\alpha^x\pi_\alpha^x + \tilde{l}_\alpha^y\pi_\alpha^y}{\sqrt{1-\bm{\pi}_\alpha^2}}).
 \end{equation}
-Hence, $\tilde{l}_\alpha^z$ is, to lowest order, of second order in the fields $\pi_\alpha,\tilde{l}_\alpha$, and its contribution may be neglected provided that, wherever the effective action contains $\tilde{l}_\alpha^z$, it is multiplied by at least one other field. From \autoref{eq:effective_action_6spin_before_comp}, we see that in the zeroth-order terms of the Taylor expansion, $\tilde{l}_\alpha^z$ is always multiplied by $\tilde{l}_{\beta}^j$, such that these terms are of third or higher order in the fields and are neglected. Among the derivative terms, there are three types of terms that could potentially violate this condition,
+Hence, $\tilde{l}_\alpha^z$ is, to lowest order, of second order in the fields $\pi_\alpha,\tilde{l}_\alpha$, and its contribution may be neglected provided that, wherever the effective action contains $\tilde{l}_\alpha^z$, it is multiplied by at least one other field. From \autoref{eq:effective_action_6spin_before_comp}, we see that in the zeroth-order terms of the Taylor expansion, $\tilde{l}_\alpha^z$ is always multiplied by $\tilde{l}_{\beta}^a$, such that these terms are of third or higher order in the fields and are neglected. Among the derivative terms, there are three types of terms that could potentially violate this condition,
 \begin{equation}
     \tilde{l}_\alpha^z\partial_x\sigma_\beta,\qquad
     \partial_x\tilde{l}_\alpha^z\sigma_\beta,\qquad
     \partial_x\tilde{l}_\alpha^z\partial_x\sigma_\beta.
 \end{equation}
-In the two terms containing $\partial_x\sigma_\beta$, the factor $\tilde{l}_\alpha^z$ or $\partial_x\tilde{l}_\alpha^z$ is multiplied by $\partial_x\sigma_\beta \approx-\bm{\pi}_\beta\cdot\partial_x\bm{\pi}_\beta$, and hence by further fields. For the remaining term, $\partial_x\tilde{l}_\alpha^z\sigma_\beta \approx \partial_x\tilde{l}_\alpha$ after neglecting terms of higher order in the fields. The only term involving $\tilde{l}_\alpha^z$ that is not of higher order in the fields is thus a total derivative, which does not contribute to the equations of motion and may be neglected. When resolving the constraint in \autoref{eq:rewrite_constraint_orthogonality_canting}, we may therefore set $\tilde{l}_\alpha^z = 0$.
+In the two terms containing $\partial_x\sigma_\beta$, the factor $\tilde{l}_\alpha^z$ or $\partial_x\tilde{l}_\alpha^z$ is multiplied by $\partial_x\sigma_\beta \approx-\bm{\pi}_\beta\cdot\partial_x\bm{\pi}_\beta$, and hence by further fields. For the remaining term, $\partial_x\tilde{l}_\alpha^z\sigma_\beta \approx \partial_x\tilde{l}_\alpha^z$ after neglecting terms of higher order in the fields. The only term involving $\tilde{l}_\alpha^z$ that is not of higher order in the fields is thus a total derivative, which does not contribute to the equations of motion and may be neglected. When resolving the constraint in \autoref{eq:rewrite_constraint_orthogonality_canting}, we may therefore set $\tilde{l}_\alpha^z = 0$.
 
 \subsection{Canting--Canting Interactions}
 
 We now express some of the terms in the effective action in terms of the rotated fields,
 \begin{equation}
-    \bm{l}_\alpha\cdot\bm{l}_\beta = \tilde{\bm{l}}_\alpha\cdot R_{\hat{y}}(\theta_{\beta}-\theta_{\alpha})\tilde{l}_\beta = \cos(\theta_\beta - \theta_\alpha)\tilde{l}_\alpha^x\tilde{l}_\beta^x + \tilde{l}_\alpha^y\tilde{l}_\beta^y,
+    \bm{l}_\alpha\cdot\bm{l}_\beta = \tilde{\bm{l}}_\alpha\cdot R_{\hat{y}}(\theta_{\beta}-\theta_{\alpha})\tilde{\bm{l}}_\beta = \cos(\theta_\beta - \theta_\alpha)\tilde{l}_\alpha^x\tilde{l}_\beta^x + \tilde{l}_\alpha^y\tilde{l}_\beta^y,
 \end{equation}
 as we may neglect the $z$ components of the canting fields. For the cross product, we obtain
 \begin{equation}
 \begin{aligned}
     \hat{y}\cdot\bm{l}_\alpha\times\bm{l}_\beta &= 
     \hat{y}\cdot R_{\hat{y}}(\theta_\alpha)\left[\tilde{\bm{l}}_\alpha\times R_{\hat{y}}(\theta_\beta-\theta_\alpha)\tilde{\bm{l}}_\beta\right]\\
-    &=\left[\tilde{\bm{l}}_\alpha\times R_{\hat{y}}(\theta_\beta-\theta_\alpha)\tilde{\bm{l}}_\beta\right]_y\\
+    &=\left[\tilde{\bm{l}}_\alpha\times R_{\hat{y}}(\theta_\beta-\theta_\alpha)\tilde{\bm{l}}_\beta\right]^y\\
     &=\sin(\theta_\beta-\theta_\alpha)\tilde{l}_\alpha^x\tilde{l}_\beta^x,
 \end{aligned}
 \end{equation}
 where we have used that rotations about the $y$ axis commute and leave the $y$ component unchanged. The generalizations to terms including derivatives follow directly,
 \begin{equation}
 \begin{aligned}
-    \bm{l}_\alpha\cdot\partial_x^n\bm{l}_\beta &= \cos(\theta_\beta - \theta_\alpha)\tilde{l}_\alpha^x\partial_x^n\tilde{l}_\beta^x + \tilde{l}_\alpha^y\partial_x^n\tilde{l}_\beta^y.\\
-    \hat{y}\cdot\bm{l}_\alpha\times\partial_x^n\bm{l}_\beta&=\sin(\theta_\beta-\theta_\alpha)\tilde{l}_\alpha^x\partial_x^n\tilde{l}_\beta^x.
+    \bm{l}_\alpha\cdot\partial_x^k\bm{l}_\beta &= \cos(\theta_\beta - \theta_\alpha)\tilde{l}_\alpha^x\partial_x^k\tilde{l}_\beta^x + \tilde{l}_\alpha^y\partial_x^k\tilde{l}_\beta^y.\\
+    \hat{y}\cdot\bm{l}_\alpha\times\partial_x^k\bm{l}_\beta&=\sin(\theta_\beta-\theta_\alpha)\tilde{l}_\alpha^x\partial_x^k\tilde{l}_\beta^x.
 \end{aligned}
 \end{equation}
 \subsection{Néel--Néel Interactions}
 \begin{equation}
 \begin{aligned}
-    \bm{n}_\alpha\cdot\bm{n}_\beta &= \tilde{\bm{\pi}}_\alpha\cdot R_{\hat{y}}(\theta_\beta-\theta_\alpha)\tilde{\bm{\pi}}_\beta\\
-    &=\pi_\alpha^y\pi_\beta^y + \cos(\theta_\beta-\theta_\alpha)[\pi_\alpha^x\pi_\beta^x+\sigma_\alpha\sigma_\beta]+\sin(\theta_\beta-\theta_\alpha)][\pi_\alpha^x\sigma_\beta-\sigma_\alpha\pi_\beta^x]\\
-    &\approx \pi_\alpha^y\pi_\beta^y + \cos(\theta_\beta-\theta_\alpha)[\pi_\alpha^x\pi_\beta^x+1-\frac{1}{2}(\bm{\pi}_\alpha^2+\bm{\pi}_\beta^2)]+\sin(\theta_\beta-\theta_\alpha)][\pi_\alpha^x-\pi_\beta^x].
+    \bm{n}_\alpha\cdot\bm{n}_\beta &= \tilde{\bm{n}}_\alpha\cdot R_{\hat{y}}(\theta_\beta-\theta_\alpha)\tilde{\bm{n}}_\beta\\
+    &=\pi_\alpha^y\pi_\beta^y + \cos(\theta_\beta-\theta_\alpha)[\pi_\alpha^x\pi_\beta^x+\sigma_\alpha\sigma_\beta]+\sin(\theta_\beta-\theta_\alpha)[\pi_\alpha^x\sigma_\beta-\sigma_\alpha\pi_\beta^x]\\
+    &\approx \pi_\alpha^y\pi_\beta^y + \cos(\theta_\beta-\theta_\alpha)[\pi_\alpha^x\pi_\beta^x+1-\frac{1}{2}(\bm{\pi}_\alpha^2+\bm{\pi}_\beta^2)]+\sin(\theta_\beta-\theta_\alpha)[\pi_\alpha^x-\pi_\beta^x].
 \end{aligned}
 \end{equation}
 As $\sin(\frac{\pi}{3}) = \sin(\frac{2\pi}{3}) = \frac{\sqrt{3}}{2}$ the last term, which is linear in the fields, cancels when summed over all $(\alpha,\beta)$ pairs, as expected.
@@ -323,7 +323,7 @@ As $\sin(\frac{\pi}{3}) = \sin(\frac{2\pi}{3}) = \frac{\sqrt{3}}{2}$ the last te
 \begin{aligned}
     \hat{y}\cdot\bm{n}_\alpha\times\bm{n}_\beta &= 
     \hat{y}\cdot R_{\hat{y}}(\theta_\alpha)\left[\tilde{\bm{n}}_\alpha\times R_{\hat{y}}(\theta_\beta-\theta_\alpha)\tilde{\bm{n}}_\beta\right]\\
-    &=\left[\tilde{\bm{n}}_\alpha\times R_{\hat{y}}(\theta_\beta-\theta_\alpha)\tilde{\bm{n}}_\beta\right]_y\\
+    &=\left[\tilde{\bm{n}}_\alpha\times R_{\hat{y}}(\theta_\beta-\theta_\alpha)\tilde{\bm{n}}_\beta\right]^y\\
     &=\cos(\theta_\beta-\theta_\alpha)(\sigma_\alpha\pi_\beta^x-\pi_\alpha^x\sigma_\beta)+\sin(\theta_\beta-\theta_\alpha)(\sigma_\alpha\sigma_\beta+\pi_\alpha^x\pi_\beta^x)\\
     &\approx\cos(\theta_\beta-\theta_\alpha)[\pi_\beta^x-\pi_\alpha^x]+\sin(\theta_\beta-\theta_\alpha)[\pi_\alpha^x\pi_\beta^x+1-\frac{1}{2}(\bm{\pi}_\alpha^2+\bm{\pi}_\beta^2)].
 \end{aligned}
@@ -331,8 +331,8 @@ As $\sin(\frac{\pi}{3}) = \sin(\frac{2\pi}{3}) = \frac{\sqrt{3}}{2}$ the last te
 As $\cos(\frac{2\pi}{3}) = -\cos(\frac{\pi}{3}) = -\frac{1}{2}$, the first term, which is linear in the fields, cancels when summed over all $(\alpha,\beta)$ pairs. The generalizations to terms including derivatives are
 \begin{equation}
 \begin{aligned}
-        \bm{n}_\alpha\cdot\partial_x^n\bm{n}_\beta &\approx \pi_\alpha^y\partial_x^n\pi_\beta^y + \cos(\theta_\beta-\theta_\alpha)\pi_\alpha^x\partial_x^n\pi_\beta^x,\\
-        \hat{y}\cdot\bm{n}_\alpha\times\partial_x^n\bm{n}_\beta &\approx\sin(\theta_\beta-\theta_\alpha)\pi_\alpha^x\partial_x^n\pi_\beta^x.
+        \bm{n}_\alpha\cdot\partial_x^k\bm{n}_\beta &\approx \pi_\alpha^y\partial_x^k\pi_\beta^y + \cos(\theta_\beta-\theta_\alpha)\pi_\alpha^x\partial_x^k\pi_\beta^x,\\
+        \hat{y}\cdot\bm{n}_\alpha\times\partial_x^k\bm{n}_\beta &\approx\sin(\theta_\beta-\theta_\alpha)\pi_\alpha^x\partial_x^k\pi_\beta^x.
 \end{aligned}
 \end{equation}
 after removing total derivatives, which is permitted since the derivative terms come with prefactors that do not depend on the fields.
@@ -341,22 +341,22 @@ after removing total derivatives, which is permitted since the derivative terms 
 For the Néel--canting interactions, we have
 \begin{equation}
 \begin{aligned}
-    \bm{l}_\alpha\cdot\partial_x^n\bm{n}_\beta &= \tilde{\bm{l}}_\alpha\cdot R_{\hat{y}}(\theta_\beta-\theta_\alpha)\partial_x^n\tilde{\bm{n}}_\beta \\
-    &= \cos(\theta_\beta-\theta_\alpha)\tilde{l}_\alpha^x\partial_x^n\pi_\alpha^x+\tilde{l}_\alpha^y\partial_x^n\pi_\alpha^y+\sin(\theta_\beta-\theta_\alpha)\tilde{l}_\alpha^x\partial_x^n\sigma_\alpha\\
-    &\approx\cos(\theta_\beta-\theta_\alpha)\tilde{l}_\alpha^x\partial_x^n\pi_\alpha^x+\tilde{l}_\alpha^y\partial_x^n\pi_\alpha^y.
+    \bm{l}_\alpha\cdot\partial_x^k\bm{n}_\beta &= \tilde{\bm{l}}_\alpha\cdot R_{\hat{y}}(\theta_\beta-\theta_\alpha)\partial_x^k\tilde{\bm{n}}_\beta \\
+    &= \cos(\theta_\beta-\theta_\alpha)\tilde{l}_\alpha^x\partial_x^k\pi_\beta^x+\tilde{l}_\alpha^y\partial_x^k\pi_\beta^y+\sin(\theta_\beta-\theta_\alpha)\tilde{l}_\alpha^x\partial_x^k\sigma_\beta\\
+    &\approx\cos(\theta_\beta-\theta_\alpha)\tilde{l}_\alpha^x\partial_x^k\pi_\beta^x+\tilde{l}_\alpha^y\partial_x^k\pi_\beta^y.
 \end{aligned}
 \end{equation}
 Integrating by parts, we also obtain
 \begin{equation}
-    \bm{n}_\beta\cdot\partial_x^n\bm{l}_\alpha = (-1)^n\bm{l}_\alpha\cdot\partial_x^n\bm{n}_\beta \approx (-1)^n[\cos(\theta_\beta-\theta_\alpha)\tilde{l}_\alpha^x\partial_x^n\pi_\alpha^x+\tilde{l}_\alpha^y\partial_x^n\pi_\alpha^y].
+    \bm{n}_\beta\cdot\partial_x^k\bm{l}_\alpha = (-1)^k\bm{l}_\alpha\cdot\partial_x^k\bm{n}_\beta \approx (-1)^k[\cos(\theta_\beta-\theta_\alpha)\tilde{l}_\alpha^x\partial_x^k\pi_\beta^x+\tilde{l}_\alpha^y\partial_x^k\pi_\beta^y].
 \end{equation}
 For the DMI terms, we have
 \begin{equation}
-    \hat{y}\cdot\bm{l}_\alpha\times\partial_x^n\bm{n}_\beta = -\tilde{l}_\alpha^x[R_{\hat{y}}(\theta_\beta-\theta_\alpha)\partial_x^n\bm{n}_\beta]_z \approx\sin(\theta_\beta-\theta_\alpha)\tilde{l}_\alpha^x\partial_x^n\pi_\beta^x.
+    \hat{y}\cdot\bm{l}_\alpha\times\partial_x^k\bm{n}_\beta = -\tilde{l}_\alpha^x[R_{\hat{y}}(\theta_\beta-\theta_\alpha)\partial_x^k\tilde{\bm{n}}_\beta]^z \approx\sin(\theta_\beta-\theta_\alpha)\tilde{l}_\alpha^x\partial_x^k\pi_\beta^x.
 \end{equation}
 Reversing the order of the cross product and integrating by parts, we obtain
 \begin{equation}
-    \hat{y}\cdot\bm{n}_\beta\times\partial_x^n\bm{l}_\alpha = (-1)^{n+1}\hat{y}\cdot\bm{l}_\alpha\times\partial_x^n\bm{n}_\beta\approx(-1)^{n+1}\sin(\theta_\beta-\theta_\alpha)\tilde{l}_\alpha^x\partial_x^n\pi_\beta^x
+    \hat{y}\cdot\bm{n}_\beta\times\partial_x^k\bm{l}_\alpha = (-1)^{k+1}\hat{y}\cdot\bm{l}_\alpha\times\partial_x^k\bm{n}_\beta\approx(-1)^{k+1}\sin(\theta_\beta-\theta_\alpha)\tilde{l}_\alpha^x\partial_x^k\pi_\beta^x
 \end{equation}
 
 \section{Effective Action Before Integrating Out the Canting Fields}
@@ -382,7 +382,7 @@ where we have also introduced the constants
     K_1 = J_1\cos(\tfrac{\pi}{3})-D\sin(\tfrac{\pi}{3}),\qquad
     K_2 = J_2\cos(\tfrac{2\pi}{3}) = -\tfrac{1}{2}J_2,
 \end{equation}
-which are the coefficients in \autoref{eq:def_coeff_KL} evaluated at $\theta = \frac{\pi}{3}$. The effective action may then be written in the form
+which are the coefficients in \autoref{eq:def_coeff_KL} evaluated at $\theta_0 = \frac{\pi}{3}$. The effective action may then be written in the form
 \begin{equation}
 \label{eq:frustrated_action_matrix_form}
     S[\bm{\pi},\bm{l}] = \int d\tau dx\left\{\mathcal{L}_{nn} + \bm{l}^TM\bm{l}-\bm{l}\cdot\bm{\mathcal{J}}\right\},
@@ -404,7 +404,7 @@ We also define the constant
 \begin{equation}
     \tilde{A}_0 = -2(K_1+K_2) = J_2-J_1+\sqrt{3}D,
 \end{equation}
-Inserting the condition that $\theta = \frac{2\pi}{6}$ minimizes the classical energy in \autoref{eq:classical_energy_complex} gives $\tilde{A}_0 = 3J_2+4D/\sqrt{3}>0$. In terms of these constants, the prefactors of the zeroth-order terms in the effective action are
+Inserting the condition that $\theta_0 = \frac{2\pi}{6}$ minimizes the classical energy in \autoref{eq:classical_energy_complex} gives $\tilde{A}_0 = 3J_2+4D/\sqrt{3}>0$. In terms of these constants, the prefactors of the zeroth-order terms in the effective action are
 \begin{equation}
     D\sin(\tfrac{\pi}{3})-(J_1-J_2)\cos(\tfrac{\pi}{3}) = \tfrac{1}{2}\tilde{A}_0,\qquad
     (J_1+J_2)\cos(\tfrac{\pi}{3})-D\sin(\tfrac{\pi}{3}) = K_1-K_2.
@@ -622,7 +622,7 @@ $C_\text{A}\bm{\pi}^x\approx-3a\,\mathcal{S}_\text{A}\partial_x\bm{\pi}^x$ and $
 
 \subsection{Calculation of the B Block}
 The calculation for the B block is analogous to that for the A block, with $x\leftrightarrow y$ and A$\to$B, and with the opposite
-sign on the cross term, since $\bm{\mathcal{J}}^y$ contains $+\frac{iS}{3a}\partial_\tau\bm{\pi}^x$ instead of the term $+\frac{iS}{3a}\partial_\tau\bm{\pi}^y$ contained in $\bm{\mathcal{J}}^x$. Finally, inserting \autoref{eq:frustrated_real_space_ops}
+sign on the cross term, since $\bm{\mathcal{J}}^y$ contains $+\frac{iS}{3a}\partial_\tau\bm{\pi}^x$ instead of the term $-\frac{iS}{3a}\partial_\tau\bm{\pi}^y$ contained in $\bm{\mathcal{J}}^x$. Finally, inserting \autoref{eq:frustrated_real_space_ops}
 into $\mathcal{L}_{nn}$ and integrating the $\partial_x^2$ term by parts, we obtain
 \begin{equation}
     \frac{S^2}{6a}\bm{\pi}^{xT}\mathcal{N}_\text{A}\bm{\pi}^x
@@ -662,7 +662,7 @@ where we have defined
 \end{equation}
 
 \section{Wick Rotation}
-Performing the Wick rotation $\tau\to it$, a term with $n$ time derivatives acquires a factor $-(-i)^n$, which yields the real-time Lagrangian density
+Performing the Wick rotation $\tau\to it$, a term with $k$ time derivatives acquires a factor $-(-i)^k$, which yields the real-time Lagrangian density
 \begin{equation}
 \begin{aligned}
     \mathcal{L}_\text{eff} &= \frac{1}{6a}\Big[\partial_t\bm{\pi}^{yT}\Lambda_\text{A}\,\partial_t\bm{\pi}^y
