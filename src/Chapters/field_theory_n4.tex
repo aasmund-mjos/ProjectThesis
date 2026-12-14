@@ -39,6 +39,7 @@ with the Hamiltonian
     \caption[Coupled antiferromagnetic sublattices for $n = 4$]{The spin lattice in the classical ground state, divided into two coupled antiferromagnetic sublattices, shown in black and red.}
     \label{fig:coupled-antiferromagnets-n-4}
 \end{figure}
+\noindent
 The spin chain may be viewed as two coupled antiferromagnetic subchains, as illustrated in \autoref{fig:coupled-antiferromagnets-n-4}. For the four-spin unit cell
 \begin{equation}
     (\bm{S}_{1,r}, \bm{S}_{2,r}, \bm{S}_{3,r}, \bm{S}_{4,r}),
@@ -501,7 +502,7 @@ with $E_s\equiv2\kappa\omega^2(1+\lambda_sq^2)-2\rho_sq^2-2m$ for $s\in\{\parall
 
 \subsection{Small-$q$ Expansion}
 
-To obtain analytic expressions for the energy spectrum, we used SymPy, a Python package for symbolic mathematics, to solve $\text{det}(M) = 0$ to second order in $q$. We find the small-$q$ expansion
+To obtain analytic expressions for the energy spectrum, we used SymPy~\cite{sympy}, a Python package for symbolic mathematics, to solve $\text{det}(M) = 0$ to second order in $q$. We find the small-$q$ expansion
 \begin{equation}
     \label{eq:smallq-lswt}
     \begin{aligned}
@@ -535,7 +536,18 @@ In Haldane's original continuum theory of one-dimensional antiferromagnets~\cite
     \mathcal{L}^\text{AF}_\text{eff} = \frac{1}{2g}\left[\frac{\partial \bm{N}}{\partial x^\mu}\cdot\frac{\partial \bm{N}}{\partial x_\mu}\right],
 \end{equation}
 with the coupling constant $g$, the metric $\eta = \text{diag}(1,-1)$ and the spacetime vector $x^\mu = (ct,x)$, such that the one-dimensional antiferromagnet is naturally Lorentz invariant. As our model consists of multiple coupled antiferromagnets, the interactions between the antiferromagnetic subchains break Lorentz invariance, such that the effective Lagrangian in \autoref{eq:Leff} is not Lorentz invariant. 
-
+\\[5mm]
+% Ref.~\cite{KasperProsjekt} studies the exact same system as the one in this chapter. Using a different parametrization, the thesis finds the topological term
+% \begin{equation}
+%     i\frac{S}{2}\sum_{\alpha = 1}^{2}\int d\tau dx\bm{\psi}_\alpha\cdot(\partial_\tau\bm{\psi}_\alpha\times\partial_x\bm{\psi}_\alpha) = 2\pi i S(Q_1+Q_2),
+% \end{equation}
+% where $\bm{\psi}_\alpha$ are the fields used in Ref.~\cite{KasperProsjekt}, and $Q_\alpha$ the winding number of the field $\bm{\psi}_\alpha$. One may therefore wonder where and if this term arises using the parametrization presented in this chapter. The collection of terms in \autoref{eq:topological_term_in_component_fields} appear as a total derivative in the Lagrangian, and does therefore not contribute. However, this collection of terms is a quadratic expansion of the topological term in Ref.~\cite{KasperProsjekt}. Unlike in Ref.~\cite{KasperProsjekt}, where the topological term arises from the staggered Berry phases, the term enters here through the coupling $\bm{l}_\alpha\cdot\partial_x\bm{n}_\alpha$.
+Ref.~\cite{KasperProsjekt} studies the same system as the one in this chapter. Using a different parametrization, that work finds the topological term
+\begin{equation}
+\label{eq:top_term_Kasper}
+    i\frac{S}{2}\sum_{\alpha = 1}^{2}\int d\tau\, dx\,\bm{\psi}_\alpha\cdot(\partial_\tau\bm{\psi}_\alpha\times\partial_x\bm{\psi}_\alpha) = 2\pi i S(Q_1+Q_2),
+\end{equation}
+where $\bm{\psi}_\alpha$ are the Néel fields used in Ref.~\cite{KasperProsjekt} and $Q_\alpha\in\mathbb{Z}$ is the winding number of $\bm{\psi}_\alpha$. One may therefore ask whether this term also arises in the parametrization used in this chapter. The collection of terms in \autoref{eq:topological_term_in_component_fields} is, to quadratic order in the fields, the topological term of Ref.~\cite{KasperProsjekt}. In the limit $D\to0$ its coefficient reduces to $iS/2$ as in \autoref{eq:top_term_Kasper}. It appears as a total derivative, and therefore does not affect the magnon spectrum. Unlike in Ref.~\cite{KasperProsjekt}, where the topological term arises from the staggered Berry phases, it enters here through the coupling $\bm{l}_\alpha\cdot\partial_x\bm{n}_\alpha$ and appears only after the canting fields are integrated out.
 
 % We rewrite these expressions using the inverse transformation in \autoref{eq:inv_new_comb_spins} as
 % \begin{equation}

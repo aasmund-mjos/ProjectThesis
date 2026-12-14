@@ -76,7 +76,7 @@ We integrate out the constraints
 \begin{equation}
     \delta(\bm{M}_j^2-1),
 \end{equation}
-following the standard NL$\sigma$M procedure, such that $\sigma_j\to\sqrt{1-\bm{\pi}_j^2}$. This yields the effective action
+following the standard NL$\sigma$M procedure presented in \autoref{sec:nlsm}, such that $\sigma_j\to\sqrt{1-\bm{\pi}_j^2}$. This yields the effective action
 \begin{equation}
     S[\bm{\pi}] = S_B[\bm{\pi}]+\int d\tau H[\bm{\pi}],
 \end{equation}
@@ -113,11 +113,11 @@ We take the continuum limit, such that
 \begin{equation}
     \bm{\pi}_{j+p}\to\bm{\pi}_{j+p}(ja+pa),
 \end{equation}
-and $\pi^a_{nr+\mu}(x)=\pi^a_{\mu}(x)$, such that we have $n$ fields for each $a\in\{x,y\}$.
+and $\pi^a_{nr+\mu}(x)=\pi^a_{\mu}(x)$, leaving us with $n$ fields for each $a\in\{x,y\}$.
 \subsection{Hamiltonian}
-We then perform the Taylor expansion
+We define the translation operator $\mathcal{D}_p := \text{exp}\{pa\partial_x\}$ such that
 \begin{equation}
-    \bm{\pi}_{j+p}(x+pa) = \text{exp}\{pa\partial_x\}\bm{\pi}_{j+p}(x) :=\mathcal{D}_p\bm{\pi}_{j+p}(x),
+    \bm{\pi}_{j+p}(x+pa) = \text{exp}\{pa\partial_x\}\bm{\pi}_{j+p}(x) =\mathcal{D}_p\bm{\pi}_{j+p}(x),
 \end{equation}
 for the $\pi_{j+p}^a$ fields in the $K_p\pi_{j}^x\pi_{j+p}^x$ and $J_p \pi_{j}^y\pi_{j+p}^y$ interaction terms. We divide the sum over spin sites $j$ into a sum over unit cells $r$ and a sum over the spin sites within a unit cell $\mu$,
 \begin{equation}
@@ -135,7 +135,7 @@ Taking the continuum limit, we obtain the Berry phase term
     S_B[\bm{\pi}] = \frac{iS}{2na}\int dxd\tau\sum_{\mu=0}^{n-1}\{\pi_\mu^x\partial_\tau\pi_\mu^y-\pi_\mu^y\partial_\tau\pi_\mu^x\}.
 \end{equation}
 \section{Wick Rotation}
-Performing a Wick rotation $\tau\to it$, which turns the exponent $-S_\text{eff}\to iS_\text{eff}$, terms with $k$ time derivatives acquire a factor of $-(-i)^k$, and we obtain
+We perform a Wick rotation $\tau\to it$, which turns the exponent $-S_\text{eff}\to iS_\text{eff}$~\cite{Negele1998Quantum}, such that terms with $k$ time derivatives acquire a factor of $-(-i)^k$, and we obtain
 \begin{equation}
     S[\bm{\pi}] = \int dxdt\mathcal{L}[\bm{\pi}],
 \end{equation}
@@ -182,10 +182,11 @@ with the matrix
     M_m = \begin{pmatrix}
         -S\tilde{\varepsilon}J_2+S\sum_{p=1}^{2}K_p\mathcal{D}_p\text{exp}\{i\theta_0 pm\} & \frac{1}{2}\partial_t\\
         -\frac{1}{2}\partial_t & -S\tilde{\varepsilon}J_2+S\sum_{p=1}^{2}J_p\mathcal{D}_p\text{exp}\{i\theta_0 pm\}
-    \end{pmatrix}.
+    \end{pmatrix},
 \end{equation}
+which has the property $M_{m + n} = M_{m}$. 
 \section{Magnon spectrum}
-Instead of going through the Euler-Lagrange equations of motion, we employ Hamilton's principle directly to the action
+Instead of using the Euler-Lagrange equations of motion as described in \autoref{sec:eom}, we employ Hamilton's principle directly to the action
 \begin{equation}
     0\overset{!}{=}\delta S = -\frac{S}{na}\int dt dx\sum_{m = 0}^{n-1}\left\{\bm{\delta\tilde\pi}_m^\dagger M_m\bm{\tilde\pi}_m +\bm{\tilde\pi}_m^\dagger M_m\bm{\delta\tilde\pi}_m\right\}
 \end{equation}
@@ -197,11 +198,11 @@ where $\tilde{M}_m$ is $M_m$ with $\partial_t\to-\partial_t$ and $\partial_x\to 
 \begin{equation}
     0 = \int dt dx \sum_{m = 0}^{n-1}\left\{\bm{\delta\tilde\pi}_m^\dagger M_m\bm{\tilde\pi}_m +\bm{\delta\tilde\pi}_{-m}^\dagger \tilde M_m^T\bm{\tilde\pi}_{-m}\right\}.
 \end{equation}
-For the second term, we let $m\to-m$ leaving us with
+For the second term, we let $m\to-m$, and use the cyclic properties $\bm{\tilde\pi}_m = \bm{\tilde\pi}_{m+n}$ and $M_{m} = M_{m+n}$, leaving us with
 \begin{equation}
     0 = \int dt dx \sum_{m = 0}^{n-1}\left\{\bm{\delta\tilde\pi}_m^\dagger (M_m+\tilde M_{-m}^T)\bm{\tilde\pi}_m\right\}.
 \end{equation}
-In order for this to be true for any variation in the fields, we get the following equation
+In order for this to be true given any variation of the $n$ fields, we get the following equation
 \begin{equation}
     (M_m+\tilde M_{-m}^T)\bm{\tilde\pi}_m = 0,
 \end{equation}

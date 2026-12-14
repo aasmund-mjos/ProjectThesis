@@ -3,7 +3,7 @@ In this chapter, we briefly introduce the main techniques used in the subsequent
 
 \section{Linear Spin-Wave Theory}
 
-Spin waves are the collective low-energy excitations of ordered magnets. Linear spin-wave theory (LSWT) describes these small excitations by expanding the spin operators in the Hamiltonian about the classical ground state using the Holstein--Primakoff transformation. 
+Spin waves are the collective low-energy excitations of ordered magnets~\cite{Bloch1930, Auerbach1994}. Linear spin-wave theory (LSWT) describes these small excitations by expanding the spin operators in the Hamiltonian about the classical ground state using the Holstein--Primakoff transformation. 
 
 \subsection{Bilinear Spin Hamiltonian}
 A natural starting point for modeling interacting spins on a lattice is the most general bilinear spin Hamiltonian
@@ -18,7 +18,7 @@ dividing the general exchange into three parts as such
 \begin{equation}
     C_{ij}^{ab}S_i^aS_j^b = J_{ij}\bm{S}_i\cdot\bm{S}_j +\bm{D}_{ij}\cdot\bm{S}_i\times\bm{S}_j +\Gamma_{ij}^{ab}S_i^aS_j^b.
 \end{equation}
-The first term represents an isotropic Heisenberg interaction, the second term a Dzyaloshinsky--Moriya interaction (DMI) with $\bm{D}_{ij} = (D_{ij}^x,D_{ij}^y, D_{ij}^z)^T$ being antisymmetric. The last term represents an anisotropic exchange with the symmetric tensor $\Gamma_{ij}^{ab}$. 
+The first term represents an isotropic Heisenberg interaction, the second term a Dzyaloshinsky--Moriya interaction (DMI)~\cite{DZYALOSHINSKY1958241, Moriya1960} with $\bm{D}_{ij} = (D_{ij}^x,D_{ij}^y, D_{ij}^z)^T$ being antisymmetric. The last term represents an anisotropic exchange with the symmetric tensor $\Gamma_{ij}^{ab}$. 
 
 \subsection{Holstein--Primakoff Transformation}
 
@@ -216,7 +216,7 @@ The Schwinger boson representation is an alternative way of expressing the spin 
     \label{eq: Schwinger bosons}
     S^a = \frac{1}{2}b_\alpha^\dagger \sigma^a_{\alpha\beta} b_\beta,
 \end{equation}
-which can be shown to satisfy the spin commutation relations. Imposing the constraint
+which can be shown to satisfy the spin commutation relations~\cite{Auerbach1994}. Imposing the constraint
 \begin{equation}
     N = b^\dagger_\alpha b_\alpha = 2S,
 \end{equation}
@@ -237,7 +237,7 @@ Combining the path integral formulation with the Schwinger boson representation,
 \label{eq:partition_function_coherent_schwinger}
     Z = \int \prod_{i\alpha, k}\frac{dz_{i\alpha}^k dz^{k*}_{i\alpha}}{2\pi i}\prod_{i,k}\delta\Big(\sum_{\alpha}|z_{i\alpha}^k|^2-2S\Big)\text{exp}\left\{-\int d\tau\left(\sum_{i\alpha}z^{*}_{i\alpha}\partial_\tau z_{i\alpha}+H[z^*,z]\right)\right\}.
 \end{equation}
-Having replaced the bosonic operators $b_{i\alpha}$ by complex fields $z_{i\alpha}$, it is convenient to parametrize the fields using Euler angles $\{\theta,\psi,\phi\}$, as this gives the spins a transparent classical interpretation. The parametrization
+Having replaced the bosonic operators $b_{i\alpha}$ by complex fields $z_{i\alpha}$, it is convenient to parametrize the fields using Euler angles $\{\theta,\psi,\phi\}$, as this gives the spins a transparent classical interpretation. As presented in Ref.~\cite{Auerbach1994}, the parametrization
 \begin{align}
     z_\uparrow &= \sqrt{2S}\:\text{exp}\{i(\psi-\phi)/2\}\cos(\theta/2),\\
     z_\downarrow &= \sqrt{2S}\:\text{exp}\{i(\psi+\phi)/2\}\sin(\theta/2)
@@ -277,11 +277,11 @@ As neither the Hamiltonian term nor the Berry phase term depends on $\psi$, we m
 \begin{equation}
     \prod_{\alpha}\frac{dz_\alpha dz_\alpha^*}{2\pi i}\delta(|z_\uparrow|^2+|z_\downarrow|^2-2S)\rightarrow d\bm{M}\delta(\bm{M}^2-1),
 \end{equation}
-where one degree of freedom is lost, corresponding to integrating out the $\psi$ field.
+where one degree of freedom is lost, corresponding to integrating out the $\psi$ field~\cite{cheng2010equivalenceo3nonlinearsigma}.
 
 \subsection{Wess--Zumino Action}
 
-We introduce an auxiliary parameter $u$, which may be thought of as continuously switching on the physical $\bm{M}$-field. We define
+This section is based on Ref.~\cite{Abanov2017}. We introduce an auxiliary parameter $u$, which may be thought of as continuously switching on the physical $\bm{M}$-field. We define
 \begin{equation}
     \bm{M}_i(u = 1, \tau) = \bm{M}_i(\tau)\quad\text{and}\quad\bm{M}_i(u = 0, \tau) = (1,0,0)^T.
 \end{equation}
@@ -299,7 +299,7 @@ We recognize the expression $\sin\theta_i(\partial_\tau \theta_i \partial_u \phi
 \begin{equation}
     -i4\pi S\sum_{i}W_0[\bm{M}_i]
 \end{equation}
-with
+with the Wezz--Zumino action~\cite{WESS197195}
 \begin{equation}
     \label{eq: Wess-Zumino action}
     W_0[\bm{M}_i] = \frac{1}{8\pi} \int d\tau\, d u\, \epsilon^{\mu\nu} \bm{M}_i \cdot (\partial_\mu \bm{M}_i \times \partial_\nu \bm{M}_i).
@@ -347,7 +347,7 @@ We consider the phase difference between two different $\bm{M}$ maps, parametriz
         &=\int_{D\cup D'}d^2x\frac{1}{8\pi}\epsilon^{\mu\nu}\bm{\tilde{M}}\cdot(\partial_\mu\bm{\tilde{M}}\times\partial_\nu\bm{\tilde{M}}),
     \end{aligned}
 \end{equation}
-\begin{figure}[b!]
+\begin{figure}[t!]
     \centering
     \begin{subfigure}[b]{0.32\textwidth}
         \centering
@@ -369,7 +369,7 @@ We consider the phase difference between two different $\bm{M}$ maps, parametriz
         \caption{Gluing along $u=1$: $D\cup D'\cong S^2$.}
         \label{fig:wz-sphere}
     \end{subfigure}
-    \caption{The pre-images $D$ (blue) and $D'$ (orange) of the maps $\bm{M}$ and $\bm{M}'$. Each pre-image is a disk with radius $u$ and polar angle $\tau$.}
+    \caption[Illustration of Homeomorphism between two sets]{The pre-images $D$ (blue) and $D'$ (orange) of the maps $\bm{M}$ and $\bm{M}'$. Each pre-image is a disk with radius $u$ and polar angle $\tau$.}
     \label{fig:wz-morph}
 \end{figure}
 where $\bm{\tilde{M}}$ is the map that sends a point $\bm{p}$ to $\bm{M}(\bm{p})$ if $p\in D$ and to $\bm{M}'(\bm{p})$ if $p\in D'$. \autoref{fig:wz-morph} illustrates that the union $D\cup D'$ is homeomorphic to $S^2$. The minus sign in front of the $D'$ integral is required, as the two sets $D$ and $D'$ must have opposite orientations for their boundaries to coincide and for the homeomorphism to $S^2$ to hold. The integral is independent of the choice of coordinates, as
@@ -386,7 +386,7 @@ for $A$ homeomorphic to $B$ and an orientation-preserving change of coordinates,
 \label{eq:winding_number_s2}
     \int_{S^2}d^2x\frac{1}{4\pi}\bm{\tilde{M}}\cdot(\partial_\tau\bm{\tilde{M}}\times\partial_u\bm{\tilde{M}}) = \int_{S^2}d^2x\frac{1}{8\pi}\epsilon^{\mu\nu}\bm{\tilde{M}}\cdot(\partial_\mu\bm{\tilde{M}}\times\partial_\nu\bm{\tilde{M}}),
 \end{equation}
-may be recognized as the winding number of the map $\bm{\tilde{M}}$, which must be an integer $m$. Since $2S$ is an integer, the phase difference between the two parametrizations, $4\pi Sm$, is thus an integer multiple of $2\pi$, which does not contribute to the action or the partition function as expected.
+may be recognized as the winding number of the map $\bm{\tilde{M}}$~\cite{Fradkin2013, Nakahara2003}, which must be an integer $m$. Since $2S$ is an integer, the phase difference between the two parametrizations, $4\pi Sm$, is thus an integer multiple of $2\pi$, such that it does not contribute to the action or the partition function as expected.
 
 \subsection{Partition Function}
 
@@ -479,6 +479,7 @@ Transforming back from Fourier space to real space, we obtain
 in the action. Note that this derivation assumed $\bm{\mathcal{J}}$ to be real. By analytic continuation, the result also holds for complex sources $\bm{\mathcal{J}}$.
 
 \section{Nonlinear Sigma Model}
+\label{sec:nlsm}
 Consider a path integral representation of the partition function of the form
 \begin{equation}
 \label{eq:partition_function_general_nlsm}
@@ -516,7 +517,7 @@ in the partition function for each time step. Consequently, the effective action
 where $\epsilon$ is the width of each time step. In the classical limit $\hbar\to0$, this term does not contribute to lowest order, as it is proportional to $\hbar$.
 
 \section{Equations of Motion}
-
+\label{sec:eom}
 Consider the action
 \begin{equation}
     S[\bm{\psi}] = \int dt dx \mathcal{L}[\bm{\psi}],
