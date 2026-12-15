@@ -25,16 +25,16 @@ The first term represents an isotropic Heisenberg interaction, the second term a
 The Holstein--Primakoff transformation
 \begin{equation}
 \begin{aligned}
-    S^+ &= \sqrt{2S-a^\dagger a}\;a\\
-    S^- &= a^\dagger\sqrt{2S-a^\dagger a}\\
+    S^+ &= \sqrt{2S-a^\dagger a}\;a,\\
+    S^- &= a^\dagger\sqrt{2S-a^\dagger a},\\
     S^z &= S-a^\dagger a
 \end{aligned}
 \end{equation}
 introduced by Holstein and Primakoff in 1940~\cite{HolsteinPrimakoffTransformation} maps the spin operators onto creation and annihilation operators of bosonic quasiparticles. These quasiparticles are called magnons and are the quanta of spin waves. Here, the coordinate system is chosen such that $\hat{z}$ points along the classical ground state. In LSWT, we expand the Holstein--Primakoff transformation to lowest order in $\frac{a^\dagger a}{S}$. As both spin operators and bosonic creation/annihilation operators on different sites commute, the transformation generalizes trivially to lattice systems. We therefore get the linearized Holstein--Primakoff transformation for spins on a lattice
 \begin{equation}
 \begin{aligned}
-    S_i^+ &= \sqrt{2S}\;a_i\\
-    S_i^- &= \sqrt{2S}a_i^\dagger\\
+    S_i^+ &= \sqrt{2S}\;a_i,\\
+    S_i^- &= \sqrt{2S}a_i^\dagger,\\
     S_i^z &= S-a_i^\dagger a_i.
 \end{aligned}
 \end{equation}
@@ -60,13 +60,13 @@ A general quadratic bosonic Hamiltonian $H$ may be written in momentum space as
 where $H(q)$ is defined as
 \begin{equation}
     \label{eq:Hq}
-    H(q) = \bm{\alpha}^\dagger \Lambda \bm{\alpha}
+    H(q) = \bm{\alpha}^\dagger \Lambda \bm{\alpha},
 \end{equation}
 where
 \begin{equation}
     \label{eq:alpha}
     \bm{\alpha} = \begin{pmatrix} \mathbf{a}_q \\ (\mathbf{a}_{-q}^\dagger)^T \end{pmatrix}, \quad
-    \mathbf{a}_q = (a_{q,1}, \dots, a_{q,n})^T
+    \mathbf{a}_q = (a_{q,1}, \dots, a_{q,n})^T,
 \end{equation}
 and
 \begin{equation}
@@ -76,7 +76,7 @@ and
 The bosonic commutation relations may then be written as
 \begin{equation}
     \label{eq:bosonic-commutation}
-    \bm{\alpha}\bm{\alpha}^\dagger - \left( (\bm{\alpha}^\dagger)^T \bm{\alpha}^T \right)^T = I_-
+    \bm{\alpha}\bm{\alpha}^\dagger - \left( (\bm{\alpha}^\dagger)^T \bm{\alpha}^T \right)^T = I_-,
 \end{equation}
 where
 \begin{equation}
@@ -116,13 +116,13 @@ which, using the definition of $\bm{\beta}$ in \autoref{eq:beta}, may be written
     \left(T^*\bm{\alpha}^*\bm{\alpha}^T T^T\right)^T
     &= I_-\\
     T\bm{\alpha}\bm{\alpha}^\dagger T^\dagger - T((\bm{\alpha}^\dagger)^T\bm{\alpha}^T)^T T^\dagger &= I_-\\
-    T\left(\bm{\alpha}\bm{\alpha}^\dagger - \left( (\bm{\alpha}^\dagger)^T \bm{\alpha}^T \right)^T\right)T^\dagger &= I_-\\
+    T\left(\bm{\alpha}\bm{\alpha}^\dagger - \left( (\bm{\alpha}^\dagger)^T \bm{\alpha}^T \right)^T\right)T^\dagger &= I_-.\\
 \end{aligned}
 \end{equation}
 Since the original operators satisfy the commutation relations in \autoref{eq:bosonic-commutation}, we finally obtain
 \begin{equation}
 \label{eq:T-condition-final}
-    T I_-T^\dagger = I_-
+    T I_-T^\dagger = I_-.
 \end{equation}
 Hence, \autoref{eq:Omega} implies
 \begin{equation}
@@ -176,7 +176,7 @@ We now divide the operator exp$\{-\beta H\}$ into equal steps $\epsilon = \beta 
 and insert completeness relations between the factors $\text{exp}\{-H\epsilon\}$, which gives
 \begin{equation}
 \label{eq:path_integral_mid_calculation}
-     Z = \int \prod_{\mu, k}\frac{d\phi_{\mu}^k d\phi^{k*}_{\mu}}{2\pi i}\text{exp}\{-\sum_{\mu k}\phi_{\mu}^k\phi^{k*}_{\mu}\}\prod_{k=1}^Mf(\phi^k, \phi^{k-1})
+     Z = \int \prod_{\mu, k}\frac{d\phi_{\mu}^k d\phi^{k*}_{\mu}}{2\pi i}\text{exp}\{-\sum_{\mu k}\phi_{\mu}^k\phi^{k*}_{\mu}\}\prod_{k=1}^Mf(\phi^k, \phi^{k-1}),
 \end{equation}
 with
 \begin{equation}
@@ -189,11 +189,11 @@ As $M$ approaches $\infty$,
 \end{equation}
 which means that in the $M\to \infty$ limit, we may use $:\text{exp}\{-\epsilon H\}:$ instead of $\text{exp}\{-\epsilon H\}$. This yields
 \begin{equation}
-    f(\phi, \phi') = \text{exp}\{-H[\phi^*,\phi']\epsilon\}\langle\phi|\phi'\rangle
+    f(\phi, \phi') = \text{exp}\{-H[\phi^*,\phi']\epsilon\}\langle\phi|\phi'\rangle,
 \end{equation}
 where
 \begin{equation}
-    H[\phi^*,\phi'] = H(\{b^\dagger_\mu\to\phi_\mu^*, b_\mu\to\phi'_\mu\})
+    H[\phi^*,\phi'] = H(\{b^\dagger_\mu\to\phi_\mu^*, b_\mu\to\phi'_\mu\}),
 \end{equation}
 which simplifies to
 \begin{equation}
@@ -231,11 +231,15 @@ further ensures that $\bm{S}^2 = S(S+1)$.
 % \end{align}
 % With the constraint $N = b^\dagger_\alpha b_\alpha = 2S$ it can also be proven that $S_\alpha^2 = S(S+1)$, which concludes our requirements for spin operators.
 \subsection{Path Integral Formulation for Schwinger Bosons}
-Combining the path integral formulation with the Schwinger boson representation, we modify the partition function in \autoref{eq:partition_function_coherent} by including a $\delta$ function that enforces the constraint,
-
+Combining the path integral formulation with the Schwinger boson representation, we modify the partition function in \autoref{eq:partition_function_coherent} by including $\delta$ functions that enforce the constraints,
 \begin{equation}
 \label{eq:partition_function_coherent_schwinger}
-    Z = \int \prod_{i\alpha, k}\frac{dz_{i\alpha}^k dz^{k*}_{i\alpha}}{2\pi i}\prod_{i,k}\delta\Big(\sum_{\alpha}|z_{i\alpha}^k|^2-2S\Big)\text{exp}\left\{-\int d\tau\left(\sum_{i\alpha}z^{*}_{i\alpha}\partial_\tau z_{i\alpha}+H[z^*,z]\right)\right\}.
+    Z = \int \prod_{i\alpha, k}\frac{dz_{i\alpha}^k dz^{k*}_{i\alpha}}{2\pi i}\prod_{i,k}\delta\Big(\sum_{\alpha}|z_{i\alpha}^k|^2-2S\Big)\text{exp}\left\{-S[\bm{z}]\right\},
+\end{equation}
+with the action
+\begin{equation}
+\label{eq:partition_function_coherent_schwinger_action}
+    S[\bm{z}] = \int d\tau\left(\sum_{i\alpha}z^{*}_{i\alpha}\partial_\tau z_{i\alpha}+H[\bm{z}]\right).
 \end{equation}
 Having replaced the bosonic operators $b_{i\alpha}$ by complex fields $z_{i\alpha}$, it is convenient to parametrize the fields using Euler angles $\{\theta,\psi,\phi\}$, as this gives the spins a transparent classical interpretation. As presented in Ref.~\cite{Auerbach1994}, the parametrization
 \begin{align}
@@ -246,10 +250,10 @@ enforces the constraint explicitly, and the spin vector becomes
 \begin{equation}
     \label{eq:spin-vector}
     \bm{S}_i = \frac{1}{2} z_{i\alpha}^* \bm{\sigma}_{\alpha\beta} z_{i\beta}
-        = S(\sin\theta_i \cos\phi_i, \sin\theta_i \sin\phi_i, \cos\theta_i)^T = S\bm{M}_i
+        = S(\sin\theta_i \cos\phi_i, \sin\theta_i \sin\phi_i, \cos\theta_i)^T = S\bm{M}_i.
 \end{equation}
 % Notice how $S_i^2 = S^2$ now, not $S(S+1)$, which shows how the coherent state path integral has turned our theory semi-classical.
-From \autoref{eq:partition_function_coherent_schwinger}, we identify the Berry phase term
+From \autoref{eq:partition_function_coherent_schwinger_action}, we identify the Berry phase term
 \begin{equation}
     \label{eq: Berry Phase Coherent Boson}
     \sum_{i}\int d\tau z_{i\alpha}^*\partial_\tau z_{i\alpha},
@@ -297,9 +301,9 @@ We integrate the first term by parts in $\tau$, which yields
 \end{equation}
 We recognize the expression $\sin\theta_i(\partial_\tau \theta_i \partial_u \phi_i - \partial_u \theta_i \partial_\tau \phi_i)$ as $\bm{M}_i\cdot(\partial_\tau\bm{M}_i\times\partial_u\bm{M}_i)$, which allows us to write the Berry phase term as
 \begin{equation}
-    -i4\pi S\sum_{i}W_0[\bm{M}_i]
+    -i4\pi S\sum_{i}W_0[\bm{M}_i],
 \end{equation}
-with the Wezz--Zumino action~\cite{WESS197195}
+with the Wess--Zumino action~\cite{WESS197195}
 \begin{equation}
     \label{eq: Wess-Zumino action}
     W_0[\bm{M}_i] = \frac{1}{8\pi} \int d\tau\, d u\, \epsilon^{\mu\nu} \bm{M}_i \cdot (\partial_\mu \bm{M}_i \times \partial_\nu \bm{M}_i).
@@ -308,7 +312,6 @@ with the Wezz--Zumino action~\cite{WESS197195}
 \subsubsection{Variation of the Wess--Zumino Action}
 
 We calculate the variation $\delta W_0[\bm{M},\bm{\delta M}]$, which should depend only on the physical fields evaluated at $u=1$,
-
 \begin{equation}
 \begin{aligned}
     \delta W_0[\bm{M},\bm{\delta M}] &=
@@ -320,7 +323,7 @@ We calculate the variation $\delta W_0[\bm{M},\bm{\delta M}]$, which should depe
 \end{aligned}
 \end{equation}
 We consider only the component of $\bm{\delta M}$ that is orthogonal to $\bm{M}$, since any parallel component would only change the length of $\bm{M}$, which is fixed by the constraint $\bm{M}^2 = 1$. Consequently, both $\partial_\tau\bm{M}$ and $\partial_u\bm{M}$ are orthogonal to $\bm{M}$ as well.
- The triple product $\bm{\delta M} \cdot (\partial_\tau\bm{M} \times \partial_u\bm{M})$ therefore vanishes, as all three vectors are orthogonal to $\bm{M}$. Using the cyclic property of the triple product, we obtain
+The triple product $\bm{\delta M} \cdot (\partial_\tau\bm{M} \times \partial_u\bm{M})$ therefore vanishes, as all three vectors are orthogonal to $\bm{M}$. Using the cyclic property of the triple product, we obtain
 \begin{equation}
 \begin{aligned}
     \delta W_0[\bm{M},\bm{\delta M}] &=
@@ -372,19 +375,19 @@ We consider the phase difference between two different $\bm{M}$ maps, parametriz
     \caption[Illustration of Homeomorphism between two sets]{The pre-images $D$ (blue) and $D'$ (orange) of the maps $\bm{M}$ and $\bm{M}'$. Each pre-image is a disk with radius $u$ and polar angle $\tau$.}
     \label{fig:wz-morph}
 \end{figure}
-where $\bm{\tilde{M}}$ is the map that sends a point $\bm{p}$ to $\bm{M}(\bm{p})$ if $p\in D$ and to $\bm{M}'(\bm{p})$ if $p\in D'$. \autoref{fig:wz-morph} illustrates that the union $D\cup D'$ is homeomorphic to $S^2$. The minus sign in front of the $D'$ integral is required, as the two sets $D$ and $D'$ must have opposite orientations for their boundaries to coincide and for the homeomorphism to $S^2$ to hold. The integral is independent of the choice of coordinates, as
+where $\bm{\tilde{M}}$ is the map that sends a point $\bm{p}$ to $\bm{M}(\bm{p})$ if $p\in D$ and to $\bm{M}'(\bm{p})$ if $p\in D'$. \autoref{fig:wz-morph} illustrates that the union $D\cup D'$ is homeomorphic to $S^2$. The minus sign in front of the $D'$ integral is required, as the two sets $D$ and $D'$ must have opposite orientations for their boundaries to coincide and for the homeomorphism to $S^2$ to hold. The integral is independent of the choice of coordinates, as shown by the following calculation,
 \begin{equation}
 \begin{aligned}
-    &\frac{1}{4\pi}\int_{A}d^2x\bm{\tilde{M}}\cdot(\partial_\tau\bm{\tilde{M}}\times\partial_u\bm{\tilde{M}})=\\
-    &\frac{1}{4\pi}\int_{B}d^2x'\left|\frac{\partial(u,\tau)}{\partial (u',\tau')}\right|\bm{\tilde{M}}\cdot(\partial_\tau\bm{\tilde{M}}\times\partial_u\bm{\tilde{M}})=\\
-    &\frac{1}{4\pi}\int_{B}d^2x'\left|\frac{\partial(u,\tau)}{\partial (u',\tau')}\right|\left(\frac{\partial\tau'}{\partial \tau}\frac{\partial u'}{\partial u}-\frac{\partial u'}{\partial \tau}\frac{\partial\tau'}{\partial u }\right)\bm{\tilde{M}}\cdot\left(\partial_{\tau'}\bm{\tilde{M}}\times\partial_{u'}\bm{\tilde{M}}\right)=\\
-    &\frac{1}{4\pi}\int_{B}d^2x'\bm{\tilde{M}}\cdot(\partial_{\tau'}\bm{\tilde{M}}\times\partial_{u'}\bm{\tilde{M}}),
+    I &= \frac{1}{4\pi}\int_{A}d^2x\bm{\tilde{M}}\cdot(\partial_\tau\bm{\tilde{M}}\times\partial_u\bm{\tilde{M}})\\
+    &=\frac{1}{4\pi}\int_{B}d^2x'\left|\frac{\partial(u,\tau)}{\partial (u',\tau')}\right|\bm{\tilde{M}}\cdot(\partial_\tau\bm{\tilde{M}}\times\partial_u\bm{\tilde{M}})\\
+    &=\frac{1}{4\pi}\int_{B}d^2x'\left|\frac{\partial(u,\tau)}{\partial (u',\tau')}\right|\left(\frac{\partial\tau'}{\partial \tau}\frac{\partial u'}{\partial u}-\frac{\partial u'}{\partial \tau}\frac{\partial\tau'}{\partial u }\right)\bm{\tilde{M}}\cdot\left(\partial_{\tau'}\bm{\tilde{M}}\times\partial_{u'}\bm{\tilde{M}}\right)\\
+    &=\frac{1}{4\pi}\int_{B}d^2x'\bm{\tilde{M}}\cdot(\partial_{\tau'}\bm{\tilde{M}}\times\partial_{u'}\bm{\tilde{M}}),
 \end{aligned}
 \end{equation}
 for $A$ homeomorphic to $B$ and an orientation-preserving change of coordinates, for which the Jacobian determinant is positive, such that we may evaluate the integral over $S^2$ instead of over $D\cup D'$. The integral
 \begin{equation}
 \label{eq:winding_number_s2}
-    \int_{S^2}d^2x\frac{1}{4\pi}\bm{\tilde{M}}\cdot(\partial_\tau\bm{\tilde{M}}\times\partial_u\bm{\tilde{M}}) = \int_{S^2}d^2x\frac{1}{8\pi}\epsilon^{\mu\nu}\bm{\tilde{M}}\cdot(\partial_\mu\bm{\tilde{M}}\times\partial_\nu\bm{\tilde{M}}),
+    \int_{S^2}d^2x\frac{1}{4\pi}\bm{\tilde{M}}\cdot(\partial_\tau\bm{\tilde{M}}\times\partial_u\bm{\tilde{M}}) = \int_{S^2}d^2x\frac{1}{8\pi}\epsilon^{\mu\nu}\bm{\tilde{M}}\cdot(\partial_\mu\bm{\tilde{M}}\times\partial_\nu\bm{\tilde{M}})
 \end{equation}
 may be recognized as the winding number of the map $\bm{\tilde{M}}$~\cite{Fradkin2013, Nakahara2003}, which must be an integer $m$. Since $2S$ is an integer, the phase difference between the two parametrizations, $4\pi Sm$, is thus an integer multiple of $2\pi$, such that it does not contribute to the action or the partition function as expected.
 
@@ -454,7 +457,7 @@ This shows that only the Hermitian part of $A_k$ contributes, so we may take $A_
 \end{equation}
 Taking the transpose of the second term gives
 \begin{equation}
-    2a\sum_{k>0}\bm{\phi}_{-k}^TA_k\bm{\phi}_k
+    2a\sum_{k>0}\bm{\phi}_{-k}^TA_k\bm{\phi}_k.
 \end{equation}
 Inserting the Fourier transform into the second term of the action yields
 \begin{equation}
@@ -471,7 +474,7 @@ We may now shift $\bm{\phi}_k$, diagonalize, and perform the Gaussian integral. 
 which, after again writing the sum as half of two sums and relabeling one of them, becomes
 \begin{equation}
     -\frac{a}{4}
-\sum_k\bm{\mathcal{J}}_{-k}^TA^{-1}(-ik)\bm{\mathcal{J}}_k\end{equation}
+\sum_k\bm{\mathcal{J}}_{-k}^TA^{-1}(-ik)\bm{\mathcal{J}}_k.\end{equation}
 Transforming back from Fourier space to real space, we obtain
 \begin{equation}
     -\int\frac{dx}{4}\bm{\mathcal{J}}^T(\psi,\partial_x\psi,\partial_x^2\psi)A^{-1}[\partial_x]\bm{\mathcal{J}}(\psi,\partial_x\psi,\partial_x^2\psi)
@@ -497,7 +500,7 @@ We choose the coordinate system such that the classical ground state of the Hami
 \end{equation}
 The constraint
 \begin{equation}
-    \delta(\bm{N}^2-1),
+    \delta(\bm{N}^2-1)
 \end{equation}
 may be written as
 \begin{equation}

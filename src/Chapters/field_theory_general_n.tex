@@ -145,14 +145,14 @@ with the Lagrangian density
 \label{eq:lagrangian_density_general_n}
     \mathcal{L}[\bm{\pi}]&=-\frac{S}{2na}\sum_{\mu=0}^{n-1}\{\pi_\mu^x\partial_t\pi_\mu^y-\pi_\mu^y\partial_t\pi_\mu^x\}\\
     &-\frac{S^2}{na}\bigg\{nJ_2\tilde{\varepsilon}+\sum_{\mu=0}^{n-1}\left\{\sum_{p=1}^{2}\{K_p\pi_\mu^x\mathcal{D}_p\pi_{\mu+p}^x+J_p\pi_\mu^y\mathcal{D}_p\pi_{\mu+p}^y\}-\tilde{\varepsilon}J_2\bm{\pi}_{\mu}^2\right\}
-    \bigg\}
+    \bigg\}.
 \end{aligned}
 \end{equation}
 \section{Reciprocal Space of the Magnetic Unit Cell}
 We introduce the Fourier transform over the sites of the unit cell,
 \begin{equation}
 \label{eq:FT_unit_cell}
-    \tilde\pi^a_m = \frac{1}{\sqrt{n}}\sum_{\mu=0}^{n-1}\text{exp}\{-i\theta_0 m\mu\}\pi_{\mu}^a :=\sum_{\mu = 0}^{n-1}\tilde U_{m\mu}\pi^a_\mu,
+    \tilde\pi^a_m = \frac{1}{\sqrt{n}}\sum_{\mu=0}^{n-1}\text{exp}\{-i\theta_0 m\mu\}\pi_{\mu}^a :=\sum_{\mu = 0}^{n-1}\tilde U_{m\mu}\pi^a_\mu.
 \end{equation}
 The matrix $\tilde{U}$ is unitary, such that the inverse relation reads
 \begin{equation}
@@ -188,7 +188,7 @@ which has the property $M_{m + n} = M_{m}$.
 \section{Magnon spectrum}
 Instead of using the Euler-Lagrange equations of motion as described in \autoref{sec:eom}, we employ Hamilton's principle directly to the action
 \begin{equation}
-    0\overset{!}{=}\delta S = -\frac{S}{na}\int dt dx\sum_{m = 0}^{n-1}\left\{\bm{\delta\tilde\pi}_m^\dagger M_m\bm{\tilde\pi}_m +\bm{\tilde\pi}_m^\dagger M_m\bm{\delta\tilde\pi}_m\right\}
+    0\overset{!}{=}\delta S = -\frac{S}{na}\int dt dx\sum_{m = 0}^{n-1}\left\{\bm{\delta\tilde\pi}_m^\dagger M_m\bm{\tilde\pi}_m +\bm{\tilde\pi}_m^\dagger M_m\bm{\delta\tilde\pi}_m\right\}.
 \end{equation}
 For the second term, we do integration by parts to let the derivatives act on the fields, not the variation of the fields. We then take the transpose, leaving us with
 \begin{equation}
@@ -235,7 +235,7 @@ The corresponding modes are
 This is exactly the spectrum obtained using LSWT in the previous chapter, given in \autoref{eq:lswt_spectrum},
 
 \begin{equation}
-    \tilde\omega(k) = S\sqrt{A(k)^2-B(k)^2} = 2S\sqrt{\frac{A(k)+B(k)}{2}\frac{A(k)-B(k)}{2}}
+    \tilde\omega(k) = S\sqrt{A(k)^2-B(k)^2} = 2S\sqrt{\frac{A(k)+B(k)}{2}\frac{A(k)-B(k)}{2}},
 \end{equation}
 with
 \begin{equation}

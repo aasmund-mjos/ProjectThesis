@@ -6,7 +6,7 @@ In this chapter, we construct a NL$\sigma$M for the Hamiltonian with nearest- an
 
 The effective action contains the Berry phase term
 \begin{equation}
-    -i4\pi S\sum_{i,r}W_0[\bm{M}_{i,r}]
+    -i4\pi S\sum_{i,r}W_0[\bm{M}_{i,r}],
 \end{equation}
 with
 \begin{equation}
@@ -15,7 +15,7 @@ with
 \end{equation}
 and $\bm{M}_\mu = \bm{S}_\mu/S$. In addition, it contains the Hamiltonian term
 \begin{equation}
-    \int d\tau H(\{\bm{M}_i\})
+    \int d\tau H(\{\bm{M}_i\}),
 \end{equation}
 with the Hamiltonian
 \begin{equation}
@@ -67,7 +67,7 @@ Inverting the expressions in \autoref{eq:Frustrateddef_new_comb_spins}, we obtai
 \bm{S}_{2,r} &= S\left(\bm{l}_{2,r} + \bm{N}_{2,r}\right), \qquad
 \bm{S}_{5,r} = S\left(\bm{l}_{2,r} - \bm{N}_{2,r}\right), \\[4pt]
 \bm{S}_{3,r} &= S\left(\bm{l}_{3,r} + \bm{N}_{3,r}\right), \qquad
-\bm{S}_{6,r} = S\left(\bm{l}_{3,r} - \bm{N}_{3,r}\right), \\[4pt]
+\bm{S}_{6,r} = S\left(\bm{l}_{3,r} - \bm{N}_{3,r}\right). \\[4pt]
 \end{aligned}
 \end{equation}
 Imposing the constraints $|\bm{S}_{i,r}| = S$, together with the orthogonality of $\bm{l}_{\alpha,r}$ and $\bm{N}_{\alpha,r}$ that follows from the definitions in \autoref{eq:Frustrateddef_new_comb_spins}, yields
@@ -108,18 +108,18 @@ As for the four-spin unit cell, the two spins of each pair (1,4), (2,5), and (3,
 \end{equation}
 As in the previous chapter, this expression may be approximated to second order in $\bm{l}_\alpha$ by
 \begin{equation}
-    W_0[\bm{n}_\alpha]+\delta W_0[\bm{n}_\alpha,\bm{l}_\alpha]-W_0[\bm{n}_\alpha]+\delta W_0[-\bm{n}_\alpha,\bm{l}_\alpha] = 2\delta W_0[\bm{n}_\alpha,\bm{l}_\alpha],
+    W_0[\bm{n}_\alpha]+\delta W_0[\bm{n}_\alpha,\bm{l}_\alpha]-W_0[\bm{n}_\alpha]+\delta W_0[-\bm{n}_\alpha,\bm{l}_\alpha] = 2\delta W_0[\bm{n}_\alpha,\bm{l}_\alpha].
 \end{equation}
 Taking the continuum limit $\sum_{r} \to \frac{1}{6a}\int dx$, we obtain
 \begin{equation}
-    -i4\pi S\sum_{i,r}W_0[\bm{M}_{i,r}]\approx\frac{-iS}{6a}\sum_{\alpha}\int d\tau\,dx \{2\bm{l}_\alpha\cdot\bm{n}_\alpha\times\partial_\tau\bm{n}_\alpha\}
+    -i4\pi S\sum_{i,r}W_0[\bm{M}_{i,r}]\approx\frac{-iS}{6a}\sum_{\alpha}\int d\tau\,dx \{2\bm{l}_\alpha\cdot\bm{n}_\alpha\times\partial_\tau\bm{n}_\alpha\}.
 \end{equation}
 
 \section{Gradient Expansion of the Hamiltonian}
 
 As in the previous chapter, we divide the Hamiltonian into three parts, one for each interaction,
 \begin{equation}
-    H[\bm{M}_i] = \sum_r H_{\text{J}_1}(r) + \sum_r H_{\text{J}_2}(r)+\sum_r H_\text{DMI}(r),
+    H[\bm{M}_i] = \sum_r H_{\text{J}_1}(r) + \sum_r H_{\text{J}_2}(r)+\sum_r H_\text{DMI}(r).
 \end{equation}
 
 We expand the fields $\bm{S}_{\mu,r+1}$ to second order in gradients
@@ -146,7 +146,7 @@ At zeroth order in the gradients, there are six terms, which are naturally divid
 \end{equation}
 where the coupling between the antiferromagnetic subchains $\alpha = 3,1$ differs from the couplings $\alpha = 1,2$ and $\alpha = 2,3$. The $\bm{N}_\alpha\cdot\bm{N}_{\beta}$ terms contribute $(1 -\frac{\bm{l}_\alpha^2+\bm{l}_\beta^2}{2})\bm{n}_\alpha\cdot\bm{n}_\beta$ to second order in $\bm{l},\partial_x\bm{l},\partial_x\bm{n}$. At first order in the gradients, there is only one term,
 \begin{equation}
-    6a\bm{S}_6\cdot\partial_x\bm{S}_1 = 6aS^2\left[(\bm{l}_3-\bm{N}_3)\cdot\partial_x(\bm{l}_1+\bm{N}_1)\right]
+    6a\bm{S}_6\cdot\partial_x\bm{S}_1 = 6aS^2\left[(\bm{l}_3-\bm{N}_3)\cdot\partial_x(\bm{l}_1+\bm{N}_1)\right].
 \end{equation}
 We first examine $\partial_x\bm{N}_\alpha$, which to second order in $l_\alpha,\partial_x l_\alpha, \partial_xn_\alpha$ reads
 \begin{equation}
@@ -154,7 +154,7 @@ We first examine $\partial_x\bm{N}_\alpha$, which to second order in $l_\alpha,\
 \end{equation}
 The second term is of second order in $l_\alpha,\partial_x l_\alpha, \partial_xn_\alpha$. However, when it is multiplied by a zeroth-order term, it is, up to a total derivative, of third order,
 \begin{equation}
-    \partial_x(\bm{l}_\alpha^2)\bm{n}_\alpha\cdot \bm{f}(\bm{n}_\beta) = \partial_x (\bm{l}_\alpha^2\;\bm{n}_\alpha\cdot\bm{f}(\bm{n}_\beta))-\bm{l}_\alpha^2\partial_x(\bm{n}_\alpha\cdot\bm{f}(\bm{n}_\beta))
+    \partial_x(\bm{l}_\alpha^2)\bm{n}_\alpha\cdot \bm{f}(\bm{n}_\beta) = \partial_x (\bm{l}_\alpha^2\;\bm{n}_\alpha\cdot\bm{f}(\bm{n}_\beta))-\bm{l}_\alpha^2\partial_x(\bm{n}_\alpha\cdot\bm{f}(\bm{n}_\beta)).
 \end{equation}
 The first term on the right-hand side is a total derivative, which we may neglect, and the second term is of third order, as the derivative of $\bm{n}_\alpha\cdot\bm{f}(\bm{n}_\beta)$ contains a factor $\partial_x\bm{n}_\alpha$ or $\partial_x\bm{n}_\beta$. It is therefore sufficient to use
 \begin{equation}
@@ -200,7 +200,7 @@ which, analogously to the first-order gradient terms of the nearest-neighbor Hei
 \end{equation}
 Similarly to the nearest-neighbor Heisenberg terms, the two second-order terms
 \begin{equation}
-    18a^2\left[\bm{S}_5\cdot\partial_x^2\bm{S}_1+\bm{S}_6\cdot\partial_x^2\bm{S}_2\right],
+    18a^2\left[\bm{S}_5\cdot\partial_x^2\bm{S}_1+\bm{S}_6\cdot\partial_x^2\bm{S}_2\right]
 \end{equation}
 become
 \begin{equation}
@@ -332,7 +332,7 @@ As $\cos(\frac{2\pi}{3}) = -\cos(\frac{\pi}{3}) = -\frac{1}{2}$, the first term,
 \begin{equation}
 \begin{aligned}
         \bm{n}_\alpha\cdot\partial_x^k\bm{n}_\beta &\approx \pi_\alpha^y\partial_x^k\pi_\beta^y + \cos(\theta_\beta-\theta_\alpha)\pi_\alpha^x\partial_x^k\pi_\beta^x,\\
-        \hat{y}\cdot\bm{n}_\alpha\times\partial_x^k\bm{n}_\beta &\approx\sin(\theta_\beta-\theta_\alpha)\pi_\alpha^x\partial_x^k\pi_\beta^x.
+        \hat{y}\cdot\bm{n}_\alpha\times\partial_x^k\bm{n}_\beta &\approx\sin(\theta_\beta-\theta_\alpha)\pi_\alpha^x\partial_x^k\pi_\beta^x,
 \end{aligned}
 \end{equation}
 after removing total derivatives, which is permitted since the derivative terms come with prefactors that do not depend on the fields.
@@ -356,7 +356,7 @@ For the DMI terms, we have
 \end{equation}
 Reversing the order of the cross product and integrating by parts, we obtain
 \begin{equation}
-    \hat{y}\cdot\bm{n}_\beta\times\partial_x^k\bm{l}_\alpha = (-1)^{k+1}\hat{y}\cdot\bm{l}_\alpha\times\partial_x^k\bm{n}_\beta\approx(-1)^{k+1}\sin(\theta_\beta-\theta_\alpha)\tilde{l}_\alpha^x\partial_x^k\pi_\beta^x
+    \hat{y}\cdot\bm{n}_\beta\times\partial_x^k\bm{l}_\alpha = (-1)^{k+1}\hat{y}\cdot\bm{l}_\alpha\times\partial_x^k\bm{n}_\beta\approx(-1)^{k+1}\sin(\theta_\beta-\theta_\alpha)\tilde{l}_\alpha^x\partial_x^k\pi_\beta^x.
 \end{equation}
 
 \section{Effective Action Before Integrating Out the Canting Fields}
@@ -402,7 +402,7 @@ with $s\in\{x,y\}$, such that the three in-plane components come first and the t
 where $\mathcal{T}^\dagger$ is the adjoint of $\mathcal{T}$, in the sense that the adjoint of $\partial_x$ is $-\partial_x$, as is readily seen in Fourier space. This operator collects all terms arising from the interactions between neighboring unit cells, including the zeroth-, first-, and second-order terms of the Taylor expansion.
 We also define the constant
 \begin{equation}
-    \tilde{A}_0 = -2(K_1+K_2) = J_2-J_1+\sqrt{3}D,
+    \tilde{A}_0 = -2(K_1+K_2) = J_2-J_1+\sqrt{3}D.
 \end{equation}
 Inserting the condition that $\theta_0 = \frac{2\pi}{6}$ minimizes the classical energy in \autoref{eq:classical_energy_complex} gives $\tilde{A}_0 = 3J_2+4D/\sqrt{3}>0$. In terms of these constants, the prefactors of the zeroth-order terms in the effective action are
 \begin{equation}
@@ -412,6 +412,7 @@ Inserting the condition that $\theta_0 = \frac{2\pi}{6}$ minimizes the classical
 We now write the effective action in the form of \autoref{eq:frustrated_action_matrix_form}, with
 \begin{equation}
 \begin{aligned}
+\label{eq:n_6_lagrangian_helper_def_before_integrating_out_canting}
     \mathcal{L}_{nn} &= \frac{S^2}{6a}\left[(\bm{\pi}^x)^T\mathcal{N}_\text{A}\,\bm{\pi}^x+(\bm{\pi}^y)^T\mathcal{N}_\text{B}\,\bm{\pi}^y\right],\\
     M &= \frac{S^2}{6a}\begin{pmatrix} M_\text{A} & 0\\ 0 & M_\text{B}\end{pmatrix},\\
     \bm{\mathcal{J}} &= \begin{pmatrix}\bm{\mathcal{J}}^x\\ \bm{\mathcal{J}}^y\end{pmatrix}
@@ -531,14 +532,14 @@ which yields the two equations
 Solving these equations for $\alpha$ and $\beta$ gives
 \begin{equation}
     \Lambda_\text{A}\equiv \big(M_\text{A}^{(0)}\big)^{-1}
-    = \frac{(\tilde{A}_0-t_\text{A}) - t_\text{A}\,T}{(\tilde{A}_0+t_\text{A})(\tilde{A}_0-2t_\text{A})}
+    = \frac{(\tilde{A}_0-t_\text{A}) - t_\text{A}\,T}{(\tilde{A}_0+t_\text{A})(\tilde{A}_0-2t_\text{A})},
 \end{equation}
 with $t_\text{A} = K_1-K_2$. A similar calculation for the B block gives
 \begin{equation}
     \Lambda_\text{B}\equiv \big(M_\text{B}^{(0)}\big)^{-1}
     = \frac{(\tilde{A}_0+t_\text{B}) - t_\text{B}\,U}{(\tilde{A}_0+2t_\text{B})(\tilde{A}_0-t_\text{B})},
 \end{equation}
-with $t_\text{B}=J_1+J_2$. We now compute the inverse of $M_s(q)$ to second order in $q$,
+with $t_\text{B}=J_1+J_2$. We now compute the inverse of $M_s(q)$ to second order in $q$, collecting all $q$ dependent terms into a $E_s(q)$ matrix,
 \begin{equation}
 \begin{aligned}
     M_s(q)^{-1} &= (M_s^{(0)}+E_s(q))^{-1}\\
@@ -574,33 +575,37 @@ to invert $M$. In real space, \autoref{eq:frustrated_q_expansion} reads
 The inverse of $M_s$ is the differential operator
 \begin{equation}
 \label{eq:frustrated_Minv_real}
-    M_s^{-1} = \Lambda_s - 3a\,\Lambda_s^{(1)}\partial_x - 9a^2\,\Lambda_s^{(2)}\partial_x^2 ,
+    M_s^{-1} = \Lambda_s - 3a\,\Lambda_s^{(1)}\partial_x - 9a^2\,\Lambda_s^{(2)}\partial_x^2.
 \end{equation}
-Performing the Gaussian integration as in \autoref{sec:preliminaries}, we obtain
+Performing the Gaussian integration as in \autoref{sec:preliminaries}, we obtain the Lagrangian density
 \begin{equation}
     \mathcal{L}_{nn} - \frac{1}{4}\bm{\mathcal{J}}^TM^{-1}\bm{\mathcal{J}}
-    = \mathcal{L}_{nn} - \frac{3a}{2S^2}\Big[\bm{\mathcal{J}}^{xT}M_\text{A}^{-1}\bm{\mathcal{J}}^x + \bm{\mathcal{J}}^{yT}M_\text{B}^{-1}\bm{\mathcal{J}}^y\Big],
+    = \mathcal{L}_{nn} - \frac{3a}{2S^2}\Big[\bm{\mathcal{J}}^{xT}M_\text{A}^{-1}\bm{\mathcal{J}}^x + \bm{\mathcal{J}}^{yT}M_\text{B}^{-1}\bm{\mathcal{J}}^y\Big].
 \end{equation}
 We keep terms up to second order in spatial derivatives.
-\subsection{Calculation of the A Block}
+\subsection{Calculation of the A and B Block}
 For the A block, we insert
 $\bm{\mathcal{J}}^x = -\frac{iS}{3a}\partial_\tau\bm{\pi}^y+\frac{S^2}{3a}C_\text{A}\bm{\pi}^x$, which gives three types of terms,
 \begin{equation}
 \begin{aligned}
+\label{eq:A_block_equation_after_gaussian_integration}
     -\frac{3a}{2S^2}\bm{\mathcal{J}}^{xT}M_\text{A}^{-1}\bm{\mathcal{J}}^x
     &= \frac{1}{6a}\,\partial_\tau\bm{\pi}^{yT} M_\text{A}^{-1}\,\partial_\tau\bm{\pi}^y\\
     &\quad+\frac{iS}{6a}\Big[\partial_\tau\bm{\pi}^{yT} M_\text{A}^{-1}C_\text{A}\bm{\pi}^x + (C_\text{A}\bm{\pi}^x)^T M_\text{A}^{-1}\partial_\tau\bm{\pi}^y\Big]\\
     &\quad-\frac{S^2}{6a}\,(C_\text{A}\bm{\pi}^x)^T M_\text{A}^{-1}(C_\text{A}\bm{\pi}^x).
 \end{aligned}
 \end{equation}
-Inserting \autoref{eq:frustrated_Minv_real} into the first term and integrating the $\partial_x^2$ term by parts once, we obtain
+Inserting \autoref{eq:frustrated_Minv_real} into the first term of the RHS of \autoref{eq:A_block_equation_after_gaussian_integration}
 \begin{equation}
     \frac{1}{6a}\,\partial_\tau\bm{\pi}^{yT} M_\text{A}^{-1}\,\partial_\tau\bm{\pi}^y
-    = \frac{1}{6a}\Big[\partial_\tau\bm{\pi}^{yT}\Lambda_\text{A}\,\partial_\tau\bm{\pi}^y
+\end{equation}
+and integrating the $\partial_x^2$ term by parts once, we obtain
+\begin{equation}
+    \frac{1}{6a}\Big[\partial_\tau\bm{\pi}^{yT}\Lambda_\text{A}\,\partial_\tau\bm{\pi}^y
     -3a\,\partial_\tau\bm{\pi}^{yT}\Lambda_\text{A}^{(1)}\partial_x\partial_\tau\bm{\pi}^y
     +9a^2\,\partial_x\partial_\tau\bm{\pi}^{yT}\Lambda_\text{A}^{(2)}\partial_x\partial_\tau\bm{\pi}^y\Big].
 \end{equation}
-For the second term, both terms in the bracket are equal, as $M_A^{-1}$ is self-adjoint. We first calculate the matrix product
+For the second term of \autoref{eq:A_block_equation_after_gaussian_integration}, both terms in the bracket are equal, as $M_A^{-1}$ is self-adjoint. We first calculate the matrix product
 \begin{equation}
 \begin{aligned}
     M_\text{A}^{-1}C_\text{A}
@@ -613,29 +618,31 @@ where we have kept terms up to second order in $\partial_x$, such that
     \frac{iS}{3a}\partial_\tau\bm{\pi}^{yT}M_\text{A}^{-1}C_\text{A}\bm{\pi}^x
     = -iS\,\partial_\tau\bm{\pi}^{yT}\big[G_\text{A}\partial_x + H_\text{A}\partial_x^2\big]\bm{\pi}^x .
 \end{equation}
-For the last term, which contains $C_\text{A}\bm{\pi}^x$ twice and is already of second order in $\partial_x$, we only need
+For the last term of \autoref{eq:A_block_equation_after_gaussian_integration}, which contains $C_\text{A}\bm{\pi}^x$ twice and is already of second order in $\partial_x$, we only need
 $C_\text{A}\bm{\pi}^x\approx-3a\,\mathcal{S}_\text{A}\partial_x\bm{\pi}^x$ and $M_\text{A}^{-1}\approx\Lambda_\text{A}$,
 \begin{equation}
+\label{eq:C_A_double_trouble}
     -\frac{S^2}{6a}\,(C_\text{A}\bm{\pi}^x)^T M_\text{A}^{-1}(C_\text{A}\bm{\pi}^x)
     = -\frac{3aS^2}{2}\,\partial_x\bm{\pi}^{xT}\mathcal{S}_\text{A}\Lambda_\text{A}\mathcal{S}_\text{A}\,\partial_x\bm{\pi}^x .
 \end{equation}
-
-\subsection{Calculation of the B Block}
 The calculation for the B block is analogous to that for the A block, with $x\leftrightarrow y$ and A$\to$B, and with the opposite
-sign on the cross term, since $\bm{\mathcal{J}}^y$ contains $+\frac{iS}{3a}\partial_\tau\bm{\pi}^x$ instead of the term $-\frac{iS}{3a}\partial_\tau\bm{\pi}^y$ contained in $\bm{\mathcal{J}}^x$. Finally, inserting \autoref{eq:frustrated_real_space_ops}
-into $\mathcal{L}_{nn}$ and integrating the $\partial_x^2$ term by parts, we obtain
+sign on the cross term, since $\bm{\mathcal{J}}^y$ contains $+\frac{iS}{3a}\partial_\tau\bm{\pi}^x$ instead of the term $-\frac{iS}{3a}\partial_\tau\bm{\pi}^y$ contained in $\bm{\mathcal{J}}^x$. 
+\\[5mm]
+Finally, inserting \autoref{eq:frustrated_real_space_ops}
+into the A block of the Néel--Néel part $\mathcal{L}_{nn}$ as given in \autoref{eq:n_6_lagrangian_helper_def_before_integrating_out_canting} and integrating the $\partial_x^2$ term by parts, we obtain
 \begin{equation}
     \frac{S^2}{6a}\bm{\pi}^{xT}\mathcal{N}_\text{A}\bm{\pi}^x
     = \frac{S^2}{6a}\,\bm{\pi}^{xT}\mathcal{N}_\text{A}^{(0)}\bm{\pi}^x
     -\frac{S^2}{2}\,\bm{\pi}^{xT}\mathcal{A}_\text{A}\,\partial_x\bm{\pi}^x
-    +\frac{3aS^2}{2}\,\partial_x\bm{\pi}^{xT}\mathcal{S}_\text{A}\,\partial_x\bm{\pi}^x ,
+    +\frac{3aS^2}{2}\,\partial_x\bm{\pi}^{xT}\mathcal{S}_\text{A}\,\partial_x\bm{\pi}^x,
 \end{equation}
-and analogously for $\bm{\pi}^y$ with $\mathcal{N}_\text{B}$. The last term combines with the source--source term into the stiffness
+and analogously for $\bm{\pi}^y$ with $\mathcal{N}_\text{B}$ in the B block. 
+The last term combines with the source--source term in \autoref{eq:C_A_double_trouble} into the stiffness
 $\mathcal{R}_s=\mathcal{S}_s-\mathcal{S}_s\Lambda_s\mathcal{S}_s$.
 
 \subsection{Effective Lagrangian Density}
 
-Collecting all terms, we obtain
+Collecting all terms, we obtain the Lagrangian density
 \begin{equation}
 \begin{aligned}
     \mathcal{L}^E_\text{eff} &= \frac{1}{6a}\Big[\partial_\tau\bm{\pi}^{yT}\Lambda_\text{A}\,\partial_\tau\bm{\pi}^y
@@ -727,7 +734,7 @@ $\frac{\omega^2}{3a}\big[\Lambda_\text{B}-3iqa\Lambda_\text{B}^{(1)}+9(qa)^2\Lam
 The second line becomes $-\frac{S^2}{3a}\tilde{\mathcal{N}}_\text{A}(q)$, with
 \begin{equation}
     \tilde{\mathcal{N}}_s(q) = \mathcal{N}_s^{(0)} - 3iqa\,\mathcal{A}_s + 9(qa)^2\mathcal{R}_s
-    = \mathcal{N}_s(q) - 9(qa)^2\,\mathcal{S}_s\Lambda_s\mathcal{S}_s ,
+    = \mathcal{N}_s(q) - 9(qa)^2\,\mathcal{S}_s\Lambda_s\mathcal{S}_s.
 \end{equation}
 The six equations of motion may then be written as
 \begin{equation}
@@ -756,7 +763,7 @@ The explicit expressions for the constants $c,\Delta_1, \beta_1,\gamma_1,\Delta_
     \bm\psi_0 = \begin{pmatrix} 1 \\ 1 \\ 1 \\ 0 \\ 0 \\ 0 \end{pmatrix},\quad
     \bm\psi_{1,\pm} = \begin{pmatrix} 0 \\ 0 \\ 0 \\ 1 \\ \frac{1}{2} \pm \frac{\sqrt{3} i}{2} \\ - \frac{1}{2} \pm \frac{\sqrt{3} i}{2} \end{pmatrix},\quad
     \bm\psi_{2,\pm} = \begin{pmatrix} 1 \\ - \frac{1}{2} \pm \frac{\sqrt{3} i}{2} \\ - \frac{1}{2} \mp \frac{\sqrt{3} i}{2} \\ 0 \\ 0 \\ 0 \end{pmatrix},\quad
-    \bm\psi_3 = \begin{pmatrix} 0 \\ 0 \\ 0 \\ 1 \\ -1 \\ 1 \end{pmatrix}.
+    \bm\psi_3 = \begin{pmatrix} 0 \\ 0 \\ 0 \\ 1 \\ -1 \\ 1 \end{pmatrix},
 \end{equation}
 in terms of the basis $(\pi^x_1, \pi^x_2, \pi^x_3, \pi^y_1, \pi^y_2, \pi^y_3)$.
 

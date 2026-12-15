@@ -29,7 +29,7 @@ with $U_{m\mu}(q) := \frac{1}{\sqrt{n}}\text{exp}\{-i(q+Q_m)\mu a\}$ being a uni
 which means that we may write
 \begin{equation}
 \label{eq:relation_one_magnon_n_magnon_fourier_operators}
-    \bm{\psi}_q := (\tilde a_{q+Q_0},\tilde a_{q+Q_1},..., \tilde a_{-q-Q_0}^\dagger,\tilde a_{-q-Q_1}^\dagger,...)^T = W\bm{\alpha}_q
+    \bm{\psi}_q := (\tilde a_{q+Q_0},\tilde a_{q+Q_1},..., \tilde a_{-q-Q_0}^\dagger,\tilde a_{-q-Q_1}^\dagger,...)^T = W\bm{\alpha}_q,
 \end{equation} with the unitary transformation matrix
 \begin{equation}
     W = \begin{pmatrix}
@@ -184,7 +184,7 @@ with the matrix $V$ and its inverse given by
     V(q) = \begin{pmatrix}
         V_{11}(q) & V_{12}(q)\\
         V_{21}(q) & V_{22}(q)
-    \end{pmatrix}
+    \end{pmatrix},
 \end{equation}
 where
 \begin{equation}
@@ -237,13 +237,13 @@ such that the adjoint satisfies the relation
         &= \sum_{\mu=0}^{2n-1}\sum_{\nu=0}^{2n-1}\bigg[
         [V^{-1}(-q)]_{(2n-m)\mu}[W(-q)]_{\mu\nu}\bm{\alpha}_{\nu,-q}
         \bigg]\\
-        &=[\bm{\beta}_{-q}]_{2n-m}
+        &=[\bm{\beta}_{-q}]_{2n-m},
 \end{aligned}
 \end{equation}
 where we have used that $U(q)_{m\mu}^* = U(-q)_{-m\mu}$ by its definition, that the Bogoliubov coefficients are even in $k$ (since $\Lambda_1(k)$ is even in $k$), and that $\overline{u}(k) = v(k)$ and $\overline{v}(k) = u(k)$. The index $(n-m)$ refers to the zeroth entry if $m = 0$ and to the $(n-m)$th entry if $m\neq0$. Similarly, the index $(2n-m)$ refers to the $n$th entry if $m = 0$ and to the $(2n-m)$th entry if $m\neq0$. We have thus shown that the vector $\bm{\beta}(q)$ has the structure
 \begin{equation}
 \label{eq:ordering_of_the_beta_bosons}
-    \bm{\beta}(q) = \left(b_0(q),\;b_1(q)\dots b_{n-1}(q),\;b^\dagger_{0}(-q),\;b_{n-1}^\dagger(-q),\;b_{n-2}^\dagger(-q)\dots b_{1}^\dagger(-q)\right)^T
+    \bm{\beta}(q) = \left(b_0(q),\;b_1(q)\dots b_{n-1}(q),\;b^\dagger_{0}(-q),\;b_{n-1}^\dagger(-q),\;b_{n-2}^\dagger(-q)\dots b_{1}^\dagger(-q)\right)^T.
 \end{equation}
 
 \section{Chirality}
@@ -285,7 +285,7 @@ Inserting the relation between the matrices $T(q)$ and $V(q)$ in \autoref{eq:T_i
 \end{equation}
 The expectation value of the chirality in a single mode
 \begin{equation}
-    \langle\chi\rangle_m(q) = \langle 0|b_{m}(q)\chi b_m^\dagger (q)|0\rangle.
+    \langle\chi\rangle_m(q) = \langle 0|b_{m}(q)\chi b_m^\dagger (q)|0\rangle
 \end{equation}
 may therefore be obtained from
 \begin{equation}
@@ -309,7 +309,7 @@ which, written in terms of components, becomes
         \cos(\theta_0)\tilde{S}_{j+1}^y\tilde{S}_{j+2}^z-\sin(\theta_0)\tilde{S}_{j+1}^y\tilde{S}_{j+2}^x-\tilde{S}_{j+1}^z\tilde{S}_{j+2}^y\\
         \cos(\theta_0)[\tilde{S}_{j+1}^z\tilde{S}_{j+2}^x-\tilde{S}_{j+1}^x\tilde{S}_{j+2}^z]+\sin(\theta_0)[\tilde{S}_{j+1}^z\tilde{S}_{j+2}^z+\tilde{S}_{j+1}^x\tilde{S}_{j+2}^x]\\
         \tilde{S}_{j+1}^x\tilde{S}_{j+2}^y-\cos(\theta_0)\tilde{S}_{j+1}^y\tilde{S}_{j+2}^x-\sin(\theta_0)\tilde{S}_{j+1}^y\tilde{S}_{j+2}^z.
-    \end{pmatrix}
+    \end{pmatrix}.
 \end{equation}
 Inserting this into the full expression and evaluating the remaining scalar product yields
 \begin{equation}
