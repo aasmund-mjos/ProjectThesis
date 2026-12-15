@@ -516,26 +516,26 @@ To zeroth order in $q$, the modes are
     \bm\psi_4 \propto \begin{pmatrix} 1 \\ 1 \\ 0 \\ 0 \end{pmatrix},
 \end{equation}
 in terms of the basis $(\pi^x, \phi^z, \pi^y, \phi^y)^T$.
+
 \section{Discussion}
+\label{sec:dicussion_n4}
+
 To second order in $q$, the energy spectrum agrees with the LSWT spectrum calculated in \autoref{sec:HPLSWT}, which supports the validity of the effective field theory. We find two in-plane modes, the gapless Goldstone mode $\bm{\psi}_1$ and the gapped mode $\bm{\psi}_4$. We also correctly identify the $p$-wave pairs $\bm{\psi}_\pm$. 
 \\[5mm]
 In Haldane's original continuum theory of one-dimensional antiferromagnets~\cite{HALDANE1983a}, the effective Lagrangian is
 \begin{equation}
-    \mathcal{L}^\text{AF}_\text{eff} = \frac{1}{2g}\left[\frac{\partial \bm{N}}{\partial x^\mu}\cdot\frac{\partial \bm{N}}{\partial x_\mu}\right],
+    \mathcal{L}^\text{AF}_\text{eff} = \frac{1}{2g}\left[\frac{\partial \bm{\varphi}}{\partial x^\mu}\cdot\frac{\partial \bm{\varphi}}{\partial x_\mu}\right],
 \end{equation}
-with the coupling constant $g$, the metric $\eta = \text{diag}(1,-1)$ and the spacetime vector $x^\mu = (ct,x)$, such that the one-dimensional antiferromagnet is naturally Lorentz invariant. As our model consists of multiple coupled antiferromagnets, the interactions between the antiferromagnetic subchains break Lorentz invariance, such that the effective Lagrangian in \autoref{eq:Leff} is not Lorentz invariant. 
+with the constraint $|\bm{\varphi}|^2=1$, the coupling constant $g=2/S$, the metric $\eta = \text{diag}(1,-1)$ and the spacetime vector $x^\mu = (c_*t,x)$ with the speed $c_* = 2JSa$, where $a$ is the lattice spacing. Both $g$ and $c_*$ are expressed to leading order in $1/S$. Thus, the one-dimensional antiferromagnet is naturally Lorentz invariant. As our model consists of multiple coupled antiferromagnets, the interactions between the antiferromagnetic subchains break Lorentz invariance, such that the effective Lagrangian in \autoref{eq:Leff} is not Lorentz invariant. 
 \\[5mm]
-% Ref.~\cite{KasperProsjekt} studies the exact same system as the one in this chapter. Using a different parametrization, the thesis finds the topological term
-% \begin{equation}
-%     i\frac{S}{2}\sum_{\alpha = 1}^{2}\int d\tau dx\bm{\psi}_\alpha\cdot(\partial_\tau\bm{\psi}_\alpha\times\partial_x\bm{\psi}_\alpha) = 2\pi i S(Q_1+Q_2),
-% \end{equation}
-% where $\bm{\psi}_\alpha$ are the fields used in Ref.~\cite{KasperProsjekt}, and $Q_\alpha$ the winding number of the field $\bm{\psi}_\alpha$. One may therefore wonder where and if this term arises using the parametrization presented in this chapter. The collection of terms in \autoref{eq:topological_term_in_component_fields} appear as a total derivative in the Lagrangian, and does therefore not contribute. However, this collection of terms is a quadratic expansion of the topological term in Ref.~\cite{KasperProsjekt}. Unlike in Ref.~\cite{KasperProsjekt}, where the topological term arises from the staggered Berry phases, the term enters here through the coupling $\bm{l}_\alpha\cdot\partial_x\bm{n}_\alpha$.
-Ref.~\cite{KasperProsjekt} studies the same system as the one in this chapter. Using a different parametrization, that work finds the topological term
+However, at low-energies $\omega\ll\Delta$, the gapped modes become irrelevant, and we are left with the goldstone mode $\omega_1 = c|q|$, which shows an emergent Lorentz invariance in the low-energy long-wavelength limit. The broken Lorentz invariance emerges only in the gapped modes. 
+\\[5mm]
+In the formulation of Ref.~\cite{Affleck1990LesHouches}, the Lagrangian of the one-dimensional antiferromagnet contains an additional topological term,
 \begin{equation}
-\label{eq:top_term_Kasper}
-    i\frac{S}{2}\sum_{\alpha = 1}^{2}\int d\tau\, dx\,\bm{\psi}_\alpha\cdot(\partial_\tau\bm{\psi}_\alpha\times\partial_x\bm{\psi}_\alpha) = 2\pi i S(Q_1+Q_2),
+\label{eq:top_term_lecture_notes}
+    i\frac{S}{4}\epsilon^{\mu\nu}\bm{\varphi}\cdot\left(\frac{\partial\bm{\varphi}}{\partial x^\mu}\times\frac{\partial\bm{\varphi}}{\partial x^\nu}\right),
 \end{equation}
-where $\bm{\psi}_\alpha$ are the Néel fields used in Ref.~\cite{KasperProsjekt} and $Q_\alpha\in\mathbb{Z}$ is the winding number of $\bm{\psi}_\alpha$. One may therefore ask whether this term also arises in the parametrization used in this chapter. The collection of terms in \autoref{eq:topological_term_in_component_fields} is, to quadratic order in the fields, the topological term of Ref.~\cite{KasperProsjekt}. In the limit $D\to0$ its coefficient reduces to $iS/2$ as in \autoref{eq:top_term_Kasper}. It appears as a total derivative, and therefore does not affect the magnon spectrum. Unlike in Ref.~\cite{KasperProsjekt}, where the topological term arises from the staggered Berry phases, it enters here through the coupling $\bm{l}_\alpha\cdot\partial_x\bm{n}_\alpha$ and appears only after the canting fields are integrated out.
+which contributes $2\pi i SQ$ to the Euclidean action, where $Q\in\mathbb{Z}$ is the winding number of $\bm\varphi$. The term therefore has no effect for integer $S$, while for half-integer $S$ it gives a factor $(-1)^Q$ in the path integral. In this formulation, it is the origin of Haldane's distinction between gapped integer-spin chains and gapless half-integer-spin chains~\cite{HALDANE1983a,Haldane1983b}. One may therefore ask whether the term also arises in the parametrization used in this chapter. To quadratic order in the fields, the terms in \autoref{eq:topological_term_in_component_fields} are exactly this topological term for the two antiferromagnetic subchains. In the limit $D\to0$, where we decouple the antiferromagnetic subchains, their coefficient reduces to that of \autoref{eq:top_term_lecture_notes}. Because the term is a total derivative, it does not affect the magnon spectrum. In our parametrization, it enters through the coupling $\bm{l}_\alpha\cdot\partial_x\bm{n}_\alpha$ and appears only after the canting fields are integrated out.
 
 % We rewrite these expressions using the inverse transformation in \autoref{eq:inv_new_comb_spins} as
 % \begin{equation}
