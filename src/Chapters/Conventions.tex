@@ -1,16 +1,13 @@
 \begin{itemize}
-    \item We use units in which $\hbar = k_B = 1$
+    \item We use units in which $\hbar = k_B = 1$ unless explicitly stated otherwise.
 
-    \item We denote vectors in boldface, e.g.,
-    \begin{equation*}
-        \bm{x} \in \mathbb{R}^3,
-    \end{equation*}
-    and their Cartesian components by Latin superscripts $n^a$, with $a\in\{x,y,z\}$.
+    \item Vectors are denoted in boldface, e.g.$\bm{x} \in \mathbb{R}^3$, and their Cartesian components by Latin superscripts $n^a$, with $a\in\{x,y,z\}$. Unit vectors are denoted with $\hat{x}$, and are not written in boldface. 
     % Scalars, matrices, and higher-order tensors are not given any special notation. The mathematical nature of such objects should be clear from the context.
 
-    \item The superscript $^T$ denotes the transpose of a vector or matrix, and
-    the superscript $^\dagger$ denotes the adjoint of an operator, or complex
-    conjugation and transposition in the case of vectors and matrices.
+
+    \item The superscript $^*$ denotes complex conjugation, and the superscript $^T$ denotes the transpose of a vector or matrix. The superscript $^\dagger$ denotes the adjoint of an operator, or complex conjugation and transposition in the case of vectors and matrices.
+
+    \item The symbol $R_{\hat{n}}(\theta)$ denotes the rotation matrix around the axis $\hat{n}$ by the angle $\theta$.
 
     \item We denote the Pauli matrices by $\sigma^a$,
     \begin{equation*}
@@ -19,14 +16,11 @@
         \sigma^z = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}.
     \end{equation*}
 
-    \item The symbol $\epsilon$ represents the fully antisymmetric Levi-Civita
-    tensor. For rank two, it is equivalent to the matrix
-    \begin{equation*}
-        \epsilon = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}.
-    \end{equation*}
+    \item The symbol $\epsilon$ represents the antisymmetric Levi-Civita
+    tensor.
 
     \item We use the Einstein summation convention, in which repeated
-    indices are summed over,
+    indices are summed over
     \begin{equation*}
         (\bm{n} \times \bm{m})^a = \epsilon^{abc} n^b m^c.
     \end{equation*}
