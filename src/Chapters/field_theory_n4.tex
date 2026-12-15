@@ -192,20 +192,11 @@ where we have dropped total derivatives, such that we may write $A\partial_xB = 
 \begin{equation}
     4a\bm{D}\cdot(\bm{S}_4\times\partial_x\bm{S}_1),
 \end{equation}
-which becomes
+which becomes, to second order in gradients and fluctuations,
 \begin{equation}
-\begin{aligned}
-    &4aS^2\bm{D}\cdot(
-    \bm{l}_1\times\partial_x\bm{l}_2
-    -\bm{N}_1\times\partial_x\bm{N}_2
-    +\bm{N}_1\times\partial_x\bm{l}_2-\bm{N}_2\times\partial_x\bm{l}_1)\:\approx\\
-    &4aS^2\bm{D}\cdot(
-    \bm{l}_1\times\partial_x\bm{l}_2-\bm{n}_1\times\partial_x\bm{n}_2+\bm{n}_1\times\partial_x\bm{l}_2-\bm{n}_2\times\partial_x\bm{l}_1
-    )\:\approx\\
-    &4aS^2\bm{D}\cdot(
+4aS^2\bm{D}\cdot(
     \bm{l}_2\times\partial_x\bm{l}_1+\bm{l}_2\times\partial_x\bm{n}_1-\bm{l}_1\times\partial_x\bm{n}_2-\bm{n}_2\times\partial_x\bm{n}_1
     ).
-\end{aligned}
 \end{equation}
 The second-order Heisenberg terms are
 \begin{equation}
@@ -213,13 +204,10 @@ The second-order Heisenberg terms are
 \end{equation}
 which becomes
 \begin{equation}
-\begin{aligned}
-    8a^2JS^2\sum_\alpha\left[(\partial_x\bm{N}_\alpha)^2-(\partial_x\bm{l}_\alpha)^2\right]&=
-    8a^2JS^2\sum_\alpha\left[\left(\partial_x\bm{n}_\alpha\sqrt{1-\bm{l}_\alpha^2}+\bm{n}_\alpha\partial_x\sqrt{1-\bm{l}_\alpha^2}\right)^2-(\partial_x\bm{l}_\alpha)^2\right]\\
-    &\approx8a^2JS^2\sum_\alpha\left[(\partial_x\bm{n}_\alpha)^2-(\partial_x\bm{l}_\alpha)^2\right]
-\end{aligned}
+    8a^2JS^2\sum_\alpha\left[(\partial_x\bm{N}_\alpha)^2-(\partial_x\bm{l}_\alpha)^2\right]
+    \approx8a^2JS^2\sum_\alpha\left[(\partial_x\bm{n}_\alpha)^2-(\partial_x\bm{l}_\alpha)^2\right]
 \end{equation}
-to second order in gradients and fluctuations, as the cross terms in the first expression vanish due to $\bm{n}_\alpha\partial_x\bm{n}_\alpha = \frac{1}{2}\partial_x\bm{n}_\alpha^2 = 0$. The second-order DMI term
+to second order in gradients and fluctuations. The second-order DMI term
 \begin{equation}
     8a^2\bm{D}\cdot\bm{S}_4\times\partial_x^2\bm{S}_1,
 \end{equation}
