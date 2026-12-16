@@ -219,7 +219,7 @@ becomes, to quadratic order,
 Taking the continuum limit $\sum_r\to\frac{1}{4a}\int dx$, we obtain the effective action
 \begin{equation}
 \begin{aligned}
-S[\bm{n},\bm{l}]&=\int d\tau\,dx\,\bigg\{\sum_\alpha\Big[\frac{JS^2}{a}\bm{l}_\alpha^2+2JS^2\,\bm{l}_\alpha\cdot\partial_x\bm{n}_\alpha+2aJS^2(\partial_x\bm{n}_\alpha)^2-2aJS^2(\partial_x\bm{l}_\alpha)^2\Big]\\
+S[\bm{n},\bm{l}]&=\int d\tau dx\bigg\{\sum_\alpha\Big[\frac{JS^2}{a}\bm{l}_\alpha^2+2JS^2\,\bm{l}_\alpha\cdot\partial_x\bm{n}_\alpha+2aJS^2(\partial_x\bm{n}_\alpha)^2-2aJS^2(\partial_x\bm{l}_\alpha)^2\Big]\\
 &+\frac{S^2D}{2a}\Big(\sum_\alpha\bm{l}_\alpha^2\Big)\hat{y}\cdot(\bm{n}_1\times\bm{n}_2)-\frac{S^2D}{a}\,\hat{y}\cdot(\bm{n}_1\times\bm{n}_2)+S^2D\,\hat{y}\cdot(\bm{n}_2\times\partial_x\bm{n}_1)\\
 &-S^2D\,\hat{y}\cdot\big(\bm{l}_2\times\partial_x\bm{n}_1-\bm{l}_1\times\partial_x\bm{n}_2\big)-S^2D\,\hat{y}\cdot(\bm{l}_2\times\partial_x\bm{l}_1)\\
 &-2aS^2D\,\hat{y}\cdot\big(\partial_x\bm{n}_2\times\partial_x\bm{n}_1+\partial_x\bm{n}_2\times\partial_x\bm{l}_1-\partial_x\bm{l}_2\times\partial_x\bm{n}_1-\partial_x\bm{l}_2\times\partial_x\bm{l}_1\big)\\
@@ -424,9 +424,9 @@ In the expression $\bm{t}_A\cdot\bm{g}_A + \bm{t}_B\cdot\bm{g}_B$, the parts of 
 which is a total derivative and does not contribute. Collecting all terms, we obtain the integrand
 \begin{equation}\label{eq:LeffE}
 \begin{aligned}
-\mathcal L^E_\text{eff}=
-&\kappa\big[(\partial_\tau\bm{\pi})^2+(\partial_\tau\bm{\phi})^2\big]+\kappa\lambda_\perp\big[(\partial_\tau\partial_x\pi^y)^2+(\partial_\tau\partial_x\phi^y)^2\big]+\kappa\lambda_\parallel\big[(\partial_\tau\partial_x\pi^x)^2+(\partial_\tau\partial_x\phi^z)^2\big]\\
-&+2\kappa\mu\,\partial_\tau\pi^y\,\partial_\tau\partial_x\phi^y+2\kappa\nu\,\partial_\tau\partial_x\pi^y\,\partial_\tau\partial_x\phi^y\\
+\mathcal L^E_\text{eff}&=
+\kappa\big[(\partial_\tau\bm{\pi})^2+(\partial_\tau\bm{\phi})^2\big]+\kappa\lambda_\perp\big[(\partial_\tau\partial_x\pi^y)^2+(\partial_\tau\partial_x\phi^y)^2\big]\\
+&+\kappa\lambda_\parallel\big[(\partial_\tau\partial_x\pi^x)^2+(\partial_\tau\partial_x\phi^z)^2\big]+2\kappa\mu\,\partial_\tau\pi^y\,\partial_\tau\partial_x\phi^y+2\kappa\nu\,\partial_\tau\partial_x\pi^y\,\partial_\tau\partial_x\phi^y\\
 &+\rho_\perp\big[(\partial_x\pi^y)^2+(\partial_x\phi^y)^2\big]+\rho_\parallel\big[(\partial_x\pi^x)^2+(\partial_x\phi^z)^2\big]-\eta\,\partial_x\pi^x\partial_x\phi^z\\
 &+m(\bm{\pi}^2+\bm{\phi}^2)+2m\,\pi^x\phi^z+S^2D\,\phi^z\partial_x\pi^x-i\gamma\big(\partial_\tau\phi^y\partial_x\pi^x-\partial_\tau\pi^y\partial_x\phi^z\big)\\
 &-i\zeta\big(\partial_\tau\pi^y\,\partial_x^2\phi^z+\partial_\tau\phi^y\,\partial_x^2\pi^x\big)-i\xi\big(\partial_\tau\pi^y\,\partial_x^2\pi^x+\partial_\tau\phi^y\,\partial_x^2\phi^z\big),
@@ -448,8 +448,8 @@ Performing a Wick rotation $\tau\to it$, which turns the exponent $-S_\text{eff}
 
 \begin{equation}\label{eq:Leff}
 \begin{aligned}
-\mathcal L_\text{eff}={}&\kappa\big[(\partial_t\bm{\pi})^2+(\partial_t\bm{\phi})^2\big]+\kappa\lambda_\perp\big[(\partial_t\partial_x\pi^y)^2+(\partial_t\partial_x\phi^y)^2\big]+\kappa\lambda_\parallel\big[(\partial_t\partial_x\pi^x)^2+(\partial_t\partial_x\phi^z)^2\big]\\
-&+2\kappa\mu\,\partial_t\pi^y\,\partial_t\partial_x\phi^y+2\kappa\nu\,\partial_t\partial_x\pi^y\,\partial_t\partial_x\phi^y\\
+\mathcal L_\text{eff}&=\kappa\big[(\partial_t\bm{\pi})^2+(\partial_t\bm{\phi})^2\big]+\kappa\lambda_\perp\big[(\partial_t\partial_x\pi^y)^2+(\partial_t\partial_x\phi^y)^2\big]\\
+&+\kappa\lambda_\parallel\big[(\partial_t\partial_x\pi^x)^2+(\partial_t\partial_x\phi^z)^2\big]+2\kappa\mu\,\partial_t\pi^y\,\partial_t\partial_x\phi^y+2\kappa\nu\,\partial_t\partial_x\pi^y\,\partial_t\partial_x\phi^y\\
 &-\rho_\perp\big[(\partial_x\pi^y)^2+(\partial_x\phi^y)^2\big]-\rho_\parallel\big[(\partial_x\pi^x)^2+(\partial_x\phi^z)^2\big]+\eta\,\partial_x\pi^x\partial_x\phi^z\\
 &-m(\bm{\pi}^2+\bm{\phi}^2)-2m\,\pi^x\phi^z-S^2D\,\phi^z\partial_x\pi^x+\gamma\big(\partial_t\phi^y\partial_x\pi^x-\partial_t\pi^y\partial_x\phi^z\big)\\
 &+\zeta\big(\partial_t\pi^y\,\partial_x^2\phi^z+\partial_t\phi^y\,\partial_x^2\pi^x\big)+\xi\big(\partial_t\pi^y\,\partial_x^2\pi^x+\partial_t\phi^y\,\partial_x^2\phi^z\big).
