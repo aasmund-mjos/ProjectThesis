@@ -14,7 +14,7 @@ for a general unit cell consisting of $n$ spins. Written in terms of the local s
     H = \sum_{j}\left\{
     J_1\tilde{\bm{S}}_j\cdot R_{\hat{y}}(\theta_0)\tilde{\bm{S}}_{j+1}
     +J_2\tilde{\bm{S}}_j\cdot R_{\hat{y}}(2\theta_0)\tilde{\bm{S}}_{j+2}-
-    \bm{D}\cdot(\tilde{\bm{S}}_j\times R_{\hat{y}}(\theta_0)\tilde{\bm{S}}_{j+1})
+    \bm{D}\cdot\tilde{\bm{S}}_j\times R_{\hat{y}}(\theta_0)\tilde{\bm{S}}_{j+1}
     \right\}.
 \end{equation}
 \section{Coherent-State Path Integral Representation}
@@ -26,7 +26,7 @@ expressed in terms of polar and azimuthal angles. We parametrize the field vecto
 \begin{equation}
     \bm{M}_i = (\pi_i^x, \pi_i^y,\sigma_i),    
 \end{equation}
-such that
+in cartesian coordinates, such that
 \begin{equation}
 \label{eq:trig_def_pi_fields}
     \pi_i^x = \sin\theta_i \cos\phi_i,\qquad\pi_i^y = \sin\theta_i \sin\phi_i.
@@ -45,7 +45,7 @@ We start from the Berry phase term in \autoref{eq: Berry phase coherent Boson Eu
 \begin{equation}
     -iS\sum_{i}\int d\tau\partial_\tau\phi_i\cos(\theta_i),
 \end{equation}
-and add a total derivative in $\tau$, which does not contribute to the action, to obtain
+expressed in terms of polar and azimuthal angles, and add a total derivative in $\tau$, which does not contribute to the action, to obtain
 \begin{equation}
 \label{eq:berry_phase_added_total_derivative}
     iS\sum_{i}\int d\tau\partial_\tau\phi_i(1-\cos(\theta_i)).
@@ -125,8 +125,8 @@ for the $\pi_{j+p}^a$ fields in the $K_p\pi_{j}^x\pi_{j+p}^x$ and $J_p \pi_{j}^y
 \end{equation}
 In the continuum limit, $\sum_r\to\int\frac{dx}{na}$, and we obtain
 \begin{equation}
-    H[\bm{\pi}] =S^2\int\frac{dx}{na}\bigg\{nJ_2\tilde{\varepsilon}+\sum_{\mu=0}^{n-1}\left\{\sum_{p=1}^{2}\{K_p\pi_\mu^x\mathcal{D}_p\pi_{\mu+p}^x+J_p\pi_\mu^y\mathcal{D}_p\pi_{\mu+p}^y\}-\tilde{\varepsilon}J_2\bm{\pi}_{\mu}^2\right\}
-    \bigg\}.
+    H[\bm{\pi}] =S^2\int\frac{dx}{na}\left\{nJ_2\tilde{\varepsilon}+\sum_{\mu=0}^{n-1}\left(\sum_{p=1}^{2}\{K_p\pi_\mu^x\mathcal{D}_p\pi_{\mu+p}^x+J_p\pi_\mu^y\mathcal{D}_p\pi_{\mu+p}^y\}-\tilde{\varepsilon}J_2\bm{\pi}_{\mu}^2\right)
+    \right\}.
 \end{equation}
 Here, $\pi_{\nu}^a := \pi_{\nu-n}^a$ if $\nu\ge n$.
 \subsection{Berry Phase}
@@ -186,7 +186,7 @@ with the matrix
 \end{equation}
 which has the property $M_{m + n} = M_{m}$. 
 \section{Magnon spectrum}
-Instead of using the Euler-Lagrange equations of motion as described in \autoref{sec:eom}, we employ Hamilton's principle directly to the action
+Instead of using the Euler--Lagrange equations of motion as described in \autoref{sec:eom}, we apply Hamilton's principle directly to the action
 \begin{equation}
     0\overset{!}{=}\delta S = -\frac{S}{na}\int dt dx\sum_{m = 0}^{n-1}\left\{\bm{\delta\tilde\pi}_m^\dagger M_m\bm{\tilde\pi}_m +\bm{\tilde\pi}_m^\dagger M_m\bm{\delta\tilde\pi}_m\right\}.
 \end{equation}
@@ -226,14 +226,14 @@ with
 \end{equation}
 The corresponding modes are
 \begin{equation}
-\bm{\tilde\pi}_m \propto 
+\label{eq:modes_general_n}
+\bm{\tilde\pi}_m \propto
     \begin{pmatrix}
         \sqrt{Y(q+Q_m)}\\ -i\sqrt{X(q+Q_m)}
     \end{pmatrix}\text{exp}\{i(qx-\omega t)\}.
 \end{equation}
 \section{Discussion}
-This is exactly the spectrum obtained using LSWT in the previous chapter, given in \autoref{eq:lswt_spectrum},
-
+The dispersion relations $\omega_m(q)$ are exactly those obtained using LSWT in the previous chapter, where the one-magnon dispersion is given in \autoref{eq:lswt_spectrum},
 \begin{equation}
     \tilde\omega(k) = S\sqrt{A(k)^2-B(k)^2} = 2S\sqrt{\frac{A(k)+B(k)}{2}\frac{A(k)-B(k)}{2}},
 \end{equation}
@@ -247,10 +247,13 @@ with
 such that
 \begin{equation}
 \begin{aligned}
-    \frac{A(k)+B(k)}{2} &= \sum_{p=1}^{2}K_p\cos(pka)-(K_1+K_2) = X(k)\\
-    \frac{A(k)-B(k)}{2} &= \sum_{p=1}^{2}J_p\cos(pka)-(K_1+K_2) = Y(k).
+    \frac{A(k)+B(k)}{2} &= \sum_{p=1}^{2}K_p\cos(pka)-(K_1+K_2) = X(k),\\
+    \frac{A(k)-B(k)}{2} &= \sum_{p=1}^{2}J_p\cos(pka)-(K_1+K_2) = Y(k),
 \end{aligned}
 \end{equation}
+using that $\tilde\varepsilon J_2 = K_1+K_2$. Hence $\omega_m(q) = \tilde\omega(q+Q_m)$, which is the folded LSWT spectrum in \autoref{eq:magnon_defolding}. The agreement is exact because the gradient expansion is treated to all orders through the use of the translation operator $\mathcal{D}_p$, whereas, had we truncated the expansion at a finite order, the results would agree only in the long-wavelength limit.
+\\[5mm]
+The field-theory derivation carried out in this chapter provides a natural motivation for the labeling rule $\omega_m(q) = \tilde\omega(q+Q_m)$, as the index $m$ of the unit-cell Fourier transform in \autoref{eq:FT_unit_cell} enters directly as the shift $Q_m$. In addition, from \autoref{eq:modes_general_n}, we see that the labeling $\omega_m(q) = \tilde\omega(q+Q_m)$ gives modes that are continuous across $q = 0$, whereas the labeling $\omega_m(q) = \tilde\omega(q+\text{sign}(q)Q_m)$ does not. 
 
 
 

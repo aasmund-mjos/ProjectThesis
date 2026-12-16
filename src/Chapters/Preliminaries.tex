@@ -1,5 +1,5 @@
 \label{sec:preliminaries}
-In this chapter, we briefly introduce the main techniques used in the subsequent chapters. We assume that the reader is familiar with the formalism of second quantization.
+In this chapter, we briefly introduce the main techniques used in the subsequent chapters. We assume that the reader is familiar with the formalism of second quantization. Much of the treatment in \autoref{sec:bogoliubov-valatin} and \autoref{sec:schwinger_bosons} follows that of Ref.~\cite{KasperProsjekt}.
 
 \section{Linear Spin-Wave Theory}
 
@@ -51,7 +51,7 @@ such that the Fourier-transformed operators obey the bosonic commutation relatio
 
 \subsection{Diagonalization of a Quadratic Bosonic Hamiltonian}
 \label{sec:bogoliubov-valatin}
-This section presents the Bogoliubov–Valatin transformation, a transformation that diagonalizes the Hamiltonian. The following is loosely based on~\cite{xiao2009theorytransformationdiagonalizationquadratic, COLPA1978327}.
+This section presents the Bogoliubov--Valatin transformation, a transformation that diagonalizes the Hamiltonian. The following is loosely based on Refs.~\cite{xiao2009theorytransformationdiagonalizationquadratic, COLPA1978327}.
 \\[5mm]
 A general quadratic bosonic Hamiltonian $H$ may be written in momentum space as
 \begin{equation}
@@ -148,19 +148,19 @@ Introducing a unitary transformation $U$ that acts on the eigenvectors $(\bm{u}_
 such that if we define
 \begin{equation}
     V = \begin{pmatrix}
-        \bm{u}_1 & \bm{u}_2 & ... & \bm{u}_n & \overline{\bm{u}}_1 & \overline{\bm{u}}_2 & ... & \overline{\bm{u}}_n\\
-        \bm{v}_1 & \bm{v}_2 & ... & \bm{v}_n & \overline{\bm{v}}_1 & \overline{\bm{v}}_2 & ... & \overline{\bm{v}}_n
+        \bm{u}'_1 & \bm{u}'_2 & ... & \bm{u}'_n & \overline{\bm{u}}'_1 & \overline{\bm{u}}'_2 & ... & \overline{\bm{u}}'_n\\
+        \bm{v}'_1 & \bm{v}'_2 & ... & \bm{v}'_n & \overline{\bm{v}}'_1 & \overline{\bm{v}}'_2 & ... & \overline{\bm{v}}'_n
     \end{pmatrix},
 \end{equation}
 we must have
 \begin{equation}
-    |\bm{u}_m|^2-|\bm{v}_m|^2 = 1, \qquad
-    |\overline{\bm{u}}_m|^2-|\overline{\bm{v}}_m|^2 = -1.
+    |\bm{u}'_m|^2-|\bm{v}'_m|^2 = 1, \qquad
+    |\overline{\bm{u}}'_m|^2-|\overline{\bm{v}}'_m|^2 = -1.
 \end{equation}
 
 \section{Path Integral Formulation}
 
-In this section, we give an overview of the path integral formulation of the partition function using bosonic coherent states, loosely following~\cite{Negele1998Quantum}. We start from the partition function $Z$, defined as
+In this section, we give an overview of the path integral formulation of the partition function using bosonic coherent states, loosely following Ref.~\cite{Negele1998Quantum}. We start from the partition function $Z$, defined as
 \begin{equation}
     Z = \text{Tr}(\text{exp}\{-\beta H\}),
 \end{equation}
@@ -211,7 +211,7 @@ Writing the sum $\epsilon\sum_{k}$ as $\int d\tau$ and identifying $\partial_\ta
 % It's worth explicitly noting that since we in the starting expression in \autoref{eq:partition_function_coherent_start} for the partition function take the trace, we have the periodicity condition $\phi(\tau = \beta) = \phi(\tau = 0)$
 \section{Schwinger Bosons}\label{sec:schwinger_bosons}
 
-The Schwinger boson representation is an alternative way of expressing the spin operators in terms of bosonic creation and annihilation operators. It introduces two bosonic operators, $b_\uparrow$ and $b_\downarrow$, per site, as opposed to the Holstein-Primakoff representation which only uses one. However, the resulting expression is relatively simple. In the Schwinger boson representation~\cite{schwinger2015angular}, the spin operators read
+The Schwinger boson representation is an alternative way of expressing the spin operators in terms of bosonic creation and annihilation operators. It introduces two bosonic operators, $b_\uparrow$ and $b_\downarrow$, per site, as opposed to the Holstein--Primakoff representation which only uses one. However, the resulting expression is relatively simple. In the Schwinger boson representation~\cite{schwinger2015angular}, the spin operators read
 \begin{equation}
     \label{eq: Schwinger bosons}
     S^a = \frac{1}{2}b_\alpha^\dagger \sigma^a_{\alpha\beta} b_\beta,
@@ -220,7 +220,7 @@ which can be shown to satisfy the spin commutation relations~\cite{Auerbach1994}
 \begin{equation}
     N = b^\dagger_\alpha b_\alpha = 2S,
 \end{equation}
-further ensures that $\bm{S}^2 = S(S+1)$.
+further ensures that $\bm{S}^2 = S(S+1)$~\cite{Auerbach1994}.
 % satisfies the spin commutation relations, as such...
 % \begin{align}
 %     [S^a, S^b] &= \frac{1}{4}\sigma^a_{\alpha\beta}\sigma^b_{\alpha'\beta'}[b_\alpha^\dagger b_\beta, b_{\alpha'}^\dagger b_{\beta'}]\\
