@@ -264,7 +264,7 @@ where, using the definitions of $K_p$ in \autoref{eq:def_coeff_KL}, $A(k)$ and $
     &+J_2\bigg[\big(\cos(2\theta_0)-1\big)\cos(2ka)\bigg].
 \end{aligned}
 \end{equation}
-For each $q$, there are $n$ modes, and the choice of labeling does not affect the physics. Two natural labelings that ensure continuous energy bands are $\omega_m(q) = \tilde\omega(q+\text{sign}(q)Q_m)$ and $\omega_m(q) = \tilde\omega(q+Q_m)$. We use the labeling $\omega_m(q) = \tilde\omega(q+Q_m)$, unless explicitly stated otherwise.
+The labeling of the $n$ modes at each $q$ is arbitrary, and two natural choices that ensure continuous energy bands are $\omega_m(q) = \tilde\omega(q+\text{sign}(q)Q_m)$ and $\omega_m(q) = \tilde\omega(q+Q_m)$. We use the latter unless explicitly stated otherwise.
 
 \section{Chirality}
 
@@ -287,25 +287,33 @@ where
 \label{eq:def_c(k)}
     c(k) = 2S^2\bigg[\big(\cos(2\theta_0)+\cos(\theta_0)\big)\sin(ka)-\cos(\theta_0)\sin(2ka)\bigg].
 \end{equation}
+As $c(k)$ is odd in $k$, we have $\langle\chi\rangle_m(q) = -\langle\chi\rangle_{-m}(-q)$.
 
 \section{Discussion}
 \label{sec:LSWT_discussion}
-
-As both $A(k)$ and $B(k)$ are even in $k$, the magnon with $k = q+Q_m$ has the same energy as the magnon with $k \to -k = -q-Q_m$. Hence, the mode labeled $-m$ at momentum $-q$ has the same energy as the mode labeled $m$ at momentum $q$.\footnote{
-As all relevant quantities expressed in the reciprocal space of the Bravais lattice, like $A(k), B(k)$ and $c(k)$, are naturally periodic in $k$ with a period of $\frac{2\pi}{a}$ as one expects, we have that label $m$ is equivalent to $m + rn$ for any whole number $r$.}
-Consequently, there are $\big(\lceil\frac{n}{2}\rceil-1\big)$ pairs of modes with magnon energy expansions of the form
+As $\tilde{\omega}(k)$ is even in $k$, the branches labeled $\pm m$ satisfy $\omega_{\pm m}(q) = \tilde{\omega}(Q_m\pm q)$,\footnote{
+As all relevant quantities expressed in the reciprocal space of the Bravais lattice, like $A(k), B(k)$ and $c(k)$, are naturally periodic in $k$ with a period of $\frac{2\pi}{a}$ as one expects, we have that label $m$ is equivalent to $m + rn$ for any integer $r$.}
+and their dispersions are mirror images under $q\to-q$. Expanding around $q = 0$, the $\big(\lceil\frac{n}{2}\rceil-1\big)$ pairs of modes with $m\neq -m$ have magnon energy expansions of the form
 \begin{equation}
 \label{eq:pair_dispersion}
-    \omega_\pm(q) = c_0\pm c_1 q+c_2 q^2\pm c_3 q^3+c_4q^4\pm c_5 q^5+\dots.
+    \omega_{\pm m}(q) = c_0\pm c_1 q+c_2 q^2\pm c_3 q^3+\dots,
 \end{equation}
-For even $n$, there are, in addition, two modes with the expansion
+where $c_j = \tilde\omega^{(j)}(Q_m)/j!$ are the Taylor coefficients of $\tilde\omega(k)$ around $k = Q_m$.
+% As $\tilde{\omega}(k)$ is even in $k$, the magnon with $k = q+Q_m$ has the same energy as the magnon with $k \to -k = -q-Q_m$. Hence, the mode labeled $-m$ at momentum $-q$ has the same energy as the mode labeled $m$ at momentum $q$.\footnote{
+% As all relevant quantities expressed in the reciprocal space of the Bravais lattice, like $A(k), B(k)$ and $c(k)$, are naturally periodic in $k$ with a period of $\frac{2\pi}{a}$ as one expects, we have that label $m$ is equivalent to $m + rn$ for any whole number $r$.}
+% Consequently, there are $\big(\lceil\frac{n}{2}\rceil-1\big)$ pairs of modes with magnon energy expansions of the form
+% \begin{equation}
+% \label{eq:pair_dispersion}
+%     \omega_\pm(q) = c_0\pm c_1 q+c_2 q^2\pm c_3 q^3+c_4q^4\pm c_5 q^5+\dots.
+% \end{equation}
+For even $n$, there are, in addition, two modes with $m = -m$, which have the expansion
 \begin{equation}
 \label{eq:non_pair_dispersion}
     \omega(q) = c_0+c_1|q|+c_2|q|^2+c_3|q|^3+\dots,
 \end{equation}
-while for odd $n$, there is only one mode of this form. As $c(k)$ in \autoref{eq:def_c(k)} is odd in $k$, the chirality changes sign under $k\to -k$, or equivalently under $q\to-q$ and $m\to -m$. The magnon spectrum, in light of the chirality calculation, therefore shows features of odd-parity spin splitting. Since $\omega_m(q) = \omega_{-m}(-q)$, the energy is invariant under $q\to-q$ and $m\to-m$, where $\langle\chi\rangle\to-\langle\chi\rangle$. 
+while for odd $n$, there is only one mode of this form. The branches $\pm m$ have equal energies and opposite chiralities at opposite momenta. The magnon spectrum, in light of the chirality calculation, therefore shows features of odd-parity splitting. 
 % Furthermore, the modes with the energy expansion in \autoref{eq:non_pair_dispersion} have $\langle\chi\rangle = 0$ at $q=0$, showing that they do not have a definite handedness. 
-\begin{figure}[h!]
+\begin{figure}[b!]
     \centering
     \begin{subfigure}[b]{0.45\textwidth}
         \centering
@@ -332,8 +340,7 @@ while for odd $n$, there is only one mode of this form. As $c(k)$ in \autoref{eq
     \caption[Magnon spectrum from LSWT for $n = 6$]{Magnon spectrum for an $n=6$ spin unit cell with $\gamma = 0.3$. The top panels show $\tilde\omega(k)$ over the first $n=6$ magnetic Brillouin zones. The bottom panels show the magnon spectrum $\omega_m(q)$ in the first magnetic Brillouin zone. The branches are colored such that they coincide between the top and bottom panels.}
     \label{fig:magnon_spectrum_n6}
 \end{figure}
-\newpage
-\noindent
+\\[5mm]
 \autoref{fig:magnon_spectrum_n6} shows the magnon spectrum for the two labelings of the magnon bands, $\omega_m(q) = \tilde{\omega}(q+\text{sign}(q)Q_m)$ in the left panels and $\omega(q+Q_m)$ in the right panels. Both labelings have advantages. The labeling $\tilde{\omega}(q+\text{sign}(q)Q_m)$ unfolds such that each label corresponds to one Brillouin zone, and it also orders the bands by energy. Moreover, for $k = q+\text{sign(q)}Q_m$, the transformation $k\to-k$ corresponds to $q\to-q$, but now with $m\to m$. The labeling $\tilde{\omega}(q+Q_m)$, on the other hand, ensures that the paired bands have a definite handedness, as the chirality has a definite sign at small $q$, as shown for $n=4$ and $n = 6$ in \autoref{fig:chirality}.
 \begin{figure}[t!]
     \centering
@@ -355,6 +362,10 @@ while for odd $n$, there is only one mode of this form. As $c(k)$ in \autoref{eq
 \end{figure}
 \\[5mm]
 In \autoref{sec:dispersion_appendix}, further plots of the magnon spectrum showed with and without the chirality of the magnon modes are presented for $n\in\{3,4,5,6,7,8\}$.
+\\[5mm]
+The folding relation in \autoref{eq:magnon_defolding} follows from a screw symmetry of the model, as both the Hamiltonian and the classical spiral are invariant under a translation by one-site combined with a rotation by $\theta_0$ about the $y$ axis. In the local spin frames, this combined operation is simply a translation, such that the $n$ spin magnetic unit cell is only a property of the laboratory frame, and the $2n\times 2n$ eigenvalue problem reduces to $n$ independent $2\times 2$ problems.
+\\[5mm]
+Intuitively, we assume that if we had a model where the classical ground state configuration has neighbouring spins relatively rotated by alternating angles $\theta_0$ and $\theta_1$, and the Hamiltonian shared this property, the magnon eigenvalue problem would reduce to a $4\times 4$ eigenvalue problem, as the symmetry is now translation by 2 sites and rotation by $\theta_0+\theta_1$, so it behaves like a lattice with a two-site basis. 
 \\[5mm]
 The LSWT treatment in this chapter truncates the Hamiltonian at quadratic order, and thus describes noninteracting magnons. This is accurate for low magnon densities, or equivalently, for an ordered state. The famous Hohenberg--Mermin--Wagner theorem states that in systems with sufficiently short-range interactions, no continuous symmetry may be spontaneously broken at finite temperature in dimensions $d\leq2$~\cite{MerminWagner1966, Hohenberg1967, Nachtergaele2006MW}.\footnote{
 The original proof, Ref.~\cite{MerminWagner1966} authored by \citeauthor{MerminWagner1966}, proves the theorem for the isotropic Heisenberg model, ruling out ferromagnetic or antiferromagnetic order. Due to the presence of the DMI term, the model considered here is strictly speaking not covered by this original proof. Reference~\cite{TorresDMIorder} finds that long range order may exist for systems with $d\leq2$ in the presence of DMI. However, the lecture notes in Ref.~\cite{Nachtergaele2006MW} by \citeauthor{Nachtergaele2006MW} prove the Hohenberg--Mermin--Wagner theorem for a general spin lattice system with U(1) symmetry. The proof in the lecture notes holds for the model considered in this thesis.
