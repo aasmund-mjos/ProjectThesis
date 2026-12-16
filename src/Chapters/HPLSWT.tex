@@ -230,16 +230,16 @@ Inserting these results into the Hamiltonian, we obtain
 \end{equation}
 Neglecting constants, this may be written as
 \begin{equation}
-    H = \sum_{k>0}\bm{\tilde\alpha}_k^\dagger\tilde\Lambda(k)\bm{\tilde{\alpha}}_k,
+    H = \sum_{k>0}\bm{\tilde\alpha}_k^\dagger\Lambda_1(k)\bm{\tilde{\alpha}}_k,
 \end{equation}
 with
 \begin{equation}
-    \tilde\Lambda(k) = S\begin{pmatrix}
+    \Lambda_1(k) = S\begin{pmatrix}
         A(k) & B(k)\\
         B(k) & A(k)
     \end{pmatrix} = S\begin{pmatrix}
         A(k) & B(k)\\
-        B^*(-k) & A(-k)
+        B^*(k) & A(-k)
     \end{pmatrix},
 \end{equation}
 where
@@ -249,7 +249,7 @@ where
     B(k) &= \sum_{p=1}^2(K_p-J_p)\cos(pka).
 \end{aligned}
 \end{equation}
-The magnon dispersion relation is obtained from the positive eigenvalue of $I_-\tilde\Lambda(k)$
+The magnon dispersion relation is obtained from the positive eigenvalue of $I_-\Lambda_1(k)$
 \begin{equation}
 \label{eq:lswt_spectrum}
     \tilde\omega(k) = S\sqrt{A(k)^2-B(k)^2},
@@ -292,7 +292,7 @@ As $c(k)$ is odd in $k$, we have $\langle\chi\rangle_m(q) = -\langle\chi\rangle_
 \section{Discussion}
 \label{sec:LSWT_discussion}
 As $\tilde{\omega}(k)$ is even in $k$, the branches labeled $\pm m$ satisfy $\omega_{\pm m}(q) = \tilde{\omega}(Q_m\pm q)$,\footnote{
-As all relevant quantities expressed in the reciprocal space of the Bravais lattice, like $A(k), B(k)$ and $c(k)$, are naturally periodic in $k$ with a period of $\frac{2\pi}{a}$ as one expects, we have that label $m$ is equivalent to $m + rn$ for any integer $r$.}
+As all relevant quantities expressed in the reciprocal space of the Bravais lattice are periodic in $k$ with a period of $\frac{2\pi}{a}$, we have that the label $m$ is equivalent to $m + rn$ for any integer $r$.}
 and their dispersions are mirror images under $q\to-q$. Expanding around $q = 0$, the $\big(\lceil\frac{n}{2}\rceil-1\big)$ pairs of modes with $m\neq -m$ have magnon energy expansions of the form
 \begin{equation}
 \label{eq:pair_dispersion}
@@ -341,37 +341,38 @@ while for odd $n$, there is only one mode of this form. The branches $\pm m$ hav
     \label{fig:magnon_spectrum_n6}
 \end{figure}
 \\[5mm]
-\autoref{fig:magnon_spectrum_n6} shows the magnon spectrum for the two labelings of the magnon bands, $\omega_m(q) = \tilde{\omega}(q+\text{sign}(q)Q_m)$ in the left panels and $\omega(q+Q_m)$ in the right panels. Both labelings have advantages. The labeling $\tilde{\omega}(q+\text{sign}(q)Q_m)$ unfolds such that each label corresponds to one Brillouin zone, and it also orders the bands by energy. Moreover, for $k = q+\text{sign(q)}Q_m$, the transformation $k\to-k$ corresponds to $q\to-q$, but now with $m\to m$. The labeling $\tilde{\omega}(q+Q_m)$, on the other hand, ensures that the paired bands have a definite handedness, as the chirality has a definite sign at small $q$, as shown for $n=4$ and $n = 6$ in \autoref{fig:chirality}.
+\autoref{fig:magnon_spectrum_n6} shows the magnon spectrum for the two labelings of the magnon bands, $\omega_m(q) = \tilde{\omega}(q+\text{sign}(q)Q_m)$ in the left panels and $\tilde{\omega}(q+Q_m)$ in the right panels. Both labelings have advantages. The labeling $\tilde{\omega}(q+\text{sign}(q)Q_m)$ unfolds such that each label corresponds to one Brillouin zone, and it also orders the bands by energy.
+% Moreover, for $k = q+\text{sign(q)}Q_m$, the transformation $k\to-k$ corresponds to $q\to-q$, but now with $m\to m$.
+The labeling $\tilde{\omega}(q+Q_m)$, on the other hand, ensures that the paired bands have a definite handedness, as the chirality has a definite sign at small $q$, as shown for $n=4$ and $n = 6$ in \autoref{fig:chirality}.
+In \autoref{sec:dispersion_appendix}, further plots of the magnon spectrum shown with and without the chirality of the magnon modes are presented for $n\in\{3,4,5,6,7,8\}$.
 \begin{figure}[t!]
     \centering
-    \begin{subfigure}[b]{0.48\textwidth}
+    \begin{subfigure}[b]{0.45\textwidth}
         \centering
         \includesvg[width=\textwidth]{Figures/n6/magnon_modes_chirality_gamma0_3.svg}
         \caption{$n = 6$.}
         \label{fig:chirality_n6}
     \end{subfigure}
     \hfill
-    \begin{subfigure}[b]{0.48\textwidth}
+    \begin{subfigure}[b]{0.45\textwidth}
         \centering
         \includesvg[width=\textwidth]{Figures/n4/magnon_modes_chirality_gamma0_3.svg}
         \caption{$n = 4$.}
         \label{fig:chirality_n4}
     \end{subfigure}
-    \caption[Magnon spectrum with chirality from LSWT]{Magnon spectrum shown together with the chirality of the magnon modes.}
+    \caption[Magnon spectrum with chirality from LSWT]{Magnon spectrum shown together with the chirality of the modes.}
     \label{fig:chirality}
 \end{figure}
 \\[5mm]
-In \autoref{sec:dispersion_appendix}, further plots of the magnon spectrum showed with and without the chirality of the magnon modes are presented for $n\in\{3,4,5,6,7,8\}$.
+The folding relation in \autoref{eq:magnon_defolding} follows from a screw symmetry of the model, as both the Hamiltonian and the classical spiral are invariant under a translation by one site combined with a rotation by $\theta_0$ about the $y$ axis. In the local spin frames, this combined operation is simply a translation, such that the $n$-spin magnetic unit cell is only a property of the laboratory frame, and the $2n\times 2n$ eigenvalue problem reduces to $n$ independent $2\times 2$ problems.
 \\[5mm]
-The folding relation in \autoref{eq:magnon_defolding} follows from a screw symmetry of the model, as both the Hamiltonian and the classical spiral are invariant under a translation by one-site combined with a rotation by $\theta_0$ about the $y$ axis. In the local spin frames, this combined operation is simply a translation, such that the $n$ spin magnetic unit cell is only a property of the laboratory frame, and the $2n\times 2n$ eigenvalue problem reduces to $n$ independent $2\times 2$ problems.
-\\[5mm]
-Intuitively, we assume that if we had a model where the classical ground state configuration has neighbouring spins relatively rotated by alternating angles $\theta_0$ and $\theta_1$, and the Hamiltonian shared this property, the magnon eigenvalue problem would reduce to a $4\times 4$ eigenvalue problem, as the symmetry is now translation by 2 sites and rotation by $\theta_0+\theta_1$, so it behaves like a lattice with a two-site basis. 
+We expect that if the classical ground state had neighboring spins rotated relative to each other by alternating angles $\theta_0$ and $\theta_1$, and the Hamiltonian shared this property, the magnon eigenvalue problem would reduce to $n/2$ independent $4\times 4$ problems, as the symmetry would then be a translation by two sites combined with a rotation by $\theta_0+\theta_1$. The reduction is set by the period of the screw symmetry, not by the magnetic unit cell.
 \\[5mm]
 The LSWT treatment in this chapter truncates the Hamiltonian at quadratic order, and thus describes noninteracting magnons. This is accurate for low magnon densities, or equivalently, for an ordered state. The famous Hohenberg--Mermin--Wagner theorem states that in systems with sufficiently short-range interactions, no continuous symmetry may be spontaneously broken at finite temperature in dimensions $d\leq2$~\cite{MerminWagner1966, Hohenberg1967, Nachtergaele2006MW}.\footnote{
-The original proof, Ref.~\cite{MerminWagner1966} authored by \citeauthor{MerminWagner1966}, proves the theorem for the isotropic Heisenberg model, ruling out ferromagnetic or antiferromagnetic order. Due to the presence of the DMI term, the model considered here is strictly speaking not covered by this original proof. Reference~\cite{TorresDMIorder} finds that long range order may exist for systems with $d\leq2$ in the presence of DMI. However, the lecture notes in Ref.~\cite{Nachtergaele2006MW} by \citeauthor{Nachtergaele2006MW} prove the Hohenberg--Mermin--Wagner theorem for a general spin lattice system with U(1) symmetry. The proof in the lecture notes holds for the model considered in this thesis.
+The original proof, Ref.~\cite{MerminWagner1966} authored by \citeauthor{MerminWagner1966}, proves the theorem for the isotropic Heisenberg model, ruling out ferromagnetic or antiferromagnetic order. Due to the presence of the DMI term, the model considered here is, strictly speaking, not covered by this original proof. Reference~\cite{TorresDMIorder} finds that long-range order may exist for systems with $d\leq2$ in the presence of DMI. However, the lecture notes in Ref.~\cite{Nachtergaele2006MW} by \citeauthor{Nachtergaele2006MW} prove the Hohenberg--Mermin--Wagner theorem for a general spin-lattice system with U(1) symmetry. The proof in the lecture notes holds for the model considered in this thesis.
 %At $T = 0$, Ref.~\cite{Coleman1973} finds that 
 }
-Since the Hamiltonian retains a continuous $U(1)$ symmetry about the axis of $\bm{D}$, which the ordered ground state breaks, the assumption of long-range order does not hold in light of the Hohenberg--Mermin--Wagner theorem in a strictly one-dimensional chain. We therefore regard the spin-chain as part of a larger array of weakly coupled chains in 3 dimensions. 
+Since the Hamiltonian retains a continuous $U(1)$ symmetry about the axis of $\bm{D}$, which the ordered ground state breaks, the assumption of long-range order does not hold in light of the Hohenberg--Mermin--Wagner theorem in a strictly one-dimensional chain. We therefore regard the spin chain as part of a larger array of weakly coupled chains in three dimensions. 
 
 % We may therefore see that the theory is the same as for the simplified case if we let $J$ in the original theory be replaced by $K_2$, and $K_1$ replace $-D$. We also have the new $J_1$ coupling for the $\tilde{S}^y_i\tilde{S}^y_{j+1}$ term.
 % Still, we calculate it explicitly to get aquainted with the mathematics.

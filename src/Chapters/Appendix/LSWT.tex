@@ -382,6 +382,7 @@ such that
 \label{eq:chirality_in_terms_of_full_fourier_transform}
     \sum_{j}\chi_j = 2S^2\sum_{k}\tilde{a}_k^\dagger\tilde{a}_k\left[\mathcal{C}_1\sin(ka)+\mathcal{C}_2\sin(2ka)\right].
 \end{equation}
+Since $\Lambda_1(k)$ is even in $k$, so is $\langle 0|\tilde{a}_k^\dagger\tilde{a}_k|0\rangle$, while the bracket in \autoref{eq:chirality_in_terms_of_full_fourier_transform} is odd, such that the vacuum contribution vanishes, $\langle 0|\chi|0\rangle = 0$.
 Splitting the $k$ summation into two halves, we obtain
 \begin{equation}
     \chi = \frac{1}{2}\sum_kc(k)\tilde{a}_k^\dagger\tilde{a}_k -\frac{1}{2}\sum_kc(k)\tilde{a}_{-k}\tilde{a}_{-k}^\dagger+\frac{1}{2}\sum_kc(k),
@@ -404,8 +405,8 @@ where
 We first compute the particle part of the chirality expectation value
 \begin{equation}
 \begin{aligned}
-    [V^\dagger(q)\tilde{\chi}(q)V(q)]_{mm} &= \sum_{\mu,\nu=0}^{2n-1}V(q)_{m\mu}\tilde{\chi}(q)_{\mu\nu}V(q)_{\nu m}\\
-    &=\sum_{\mu=0}^{2n-1}V(q)_{m\mu}\tilde{\chi}(q)_{\mu\mu}V(q)_{\mu m}\\
+    [V^\dagger(q)\tilde{\chi}(q)V(q)]_{mm} &= \sum_{\mu,\nu=0}^{2n-1}[V^\dagger(q)]_{m\mu}\tilde{\chi}(q)_{\mu\nu}V(q)_{\nu m}\\
+    &=\sum_{\mu=0}^{2n-1}[V^\dagger(q)]_{m\mu}\tilde{\chi}(q)_{\mu\mu}V(q)_{\mu m}\\
     &=u^2(q+Q_m)c(q+Q_m)-v^2(q+Q_m)c(q+Q_m)\\[2mm]
     &=c(q+Q_m),
 \end{aligned}
@@ -413,7 +414,7 @@ We first compute the particle part of the chirality expectation value
 and then the hole part
 \begin{equation}
 \begin{aligned}
-    [V^\dagger(-q)\tilde{\chi}(-q)V(-q)]_{2n-m,2n-m} &=\sum_{\mu=0}^{2n-1}V(-q)_{2n-m,\mu}\tilde{\chi}(-q)_{\mu\mu}V(-q)_{\mu,2n-m}\\
+    [V^\dagger(-q)\tilde{\chi}(-q)V(-q)]_{2n-m,2n-m} &=\sum_{\mu=0}^{2n-1}[V^\dagger(-q)]_{2n-m,\mu}\tilde{\chi}(-q)_{\mu\mu}V(-q)_{\mu,2n-m}\\
     &=v^2(-q-Q_m)c(-q-Q_m)-u^2(-q-Q_m)c(-q-Q_m)\\[2mm]
     &=c(q+Q_m),
 \end{aligned}
