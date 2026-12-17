@@ -29,6 +29,7 @@
 \usepackage{color, xcolor} %edit e.g. text colors
 % \usepackage[Bjornstrup]{fncychap} %Sonny, Lenny, Glenn, Conny, Rejne, Bjarne, PetersLenny, and Bjornstrup, choose one or comment this out
 \usepackage[norsk,english]{babel}
+\usepackage[bottom]{footmisc}
 \usepackage{hyperref}
 \renewcommand{\chapterautorefname}{Chapter}
 \renewcommand{\sectionautorefname}{Section}
@@ -119,32 +120,39 @@ Department of Physics
 \chapter*{Abstract} %pre-chapters should not be numbered, hence the "*"
 \pagenumbering{roman} %introductory pages should be roman
 \setcounter{page}{1}
+\phantomsection
 \addcontentsline{toc}{chapter}{\protect\numberline{}Abstract}
 \input{Chapters/Abstract} %insert the chapter text from the files
 \newpage
 \myemptypagecounted
 
 \chapter*{Sammendrag} %pre-chapters should not be numbered, hence the "*"
+\phantomsection
 \addcontentsline{toc}{chapter}{\protect\numberline{}Sammendrag}
 \input{Chapters/Sammendrag} %insert the chapter text from the files
 \newpage
 \myemptypagecounted
 
 \chapter*{Preface}
+\phantomsection
 \addcontentsline{toc}{chapter}{\protect\numberline{}Preface} 
 \input{Chapters/Preface}
 \newpage
 \myemptypagecounted
 
 \chapter*{Conventions}
+\phantomsection
 \addcontentsline{toc}{chapter}{\protect\numberline{}Conventions}
 \input{Chapters/Conventions}
 \newpage
 \myemptypagecounted
 
-\tableofcontents
+\clearpage
+\phantomsection
 \addcontentsline{toc}{chapter}{\protect\numberline{}Contents}
+\tableofcontents
 \newpage
+\phantomsection
 \addcontentsline{toc}{chapter}{\protect\numberline{}\listfigurename}
 \listoffigures
 
@@ -200,10 +208,11 @@ Department of Physics
 \input{Chapters/field_theory_n6}
 \cleardoublepage
 
-\chapter{Discussion, Summary, and Outlook}
+\chapter{Discussion and Outlook}
 \input{Chapters/Discussion}
 \cleardoublepage
 
+\phantomsection
 \addcontentsline{toc}{chapter}{\protect\numberline{}References}
 \printbibliography[title={References}]
 \cleardoublepage
@@ -217,6 +226,7 @@ Department of Physics
 %it is possible to set a different page numbering style for the appendix, but I personally just continued with the same page numbering as the main content as I find that more tidy
 %\pagenumbering{roman}
 %\setcounter{page}{1}
+\phantomsection
 \addcontentsline{toc}{chapter}{\protect\numberline{}Appendices:}
 \appendix
 \input{Chapters/Appendix/LSWT}

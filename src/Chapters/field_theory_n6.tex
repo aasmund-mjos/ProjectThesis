@@ -15,7 +15,7 @@ with
 \end{equation}
 and $\bm{M}_\mu = \bm{S}_\mu/S$. In addition, it contains the Hamiltonian term
 \begin{equation}
-    \int d\tau H(\{\bm{M}_i\}),
+    \int d\tau H[\bm{M}],
 \end{equation}
 with the Hamiltonian
 \begin{equation}
@@ -44,7 +44,7 @@ Starting from the path integral formulation presented in \autoref{sec:preliminar
 \begin{equation}
     (\bm{S}_1, \bm{S}_2, \bm{S}_3, \bm{S}_4, \bm{S}_5, \bm{S}_6).
 \end{equation}
-As in the field theory without nearest-neighbor Heisenberg coupling, we use uniform and staggered combinations of spins that classically point in opposite directions. In other words, the system resembles three coupled antiferromagnets, whereas the system in \autoref{sec:effective_field_theory_n4} resembled two coupled antiferromagnets.
+As in the field theory without nearest-neighbor Heisenberg coupling, we use uniform and staggered combinations of spins that classically point in opposite directions,
 \begin{equation}
 \label{eq:Frustrateddef_new_comb_spins}
 \begin{aligned}
@@ -58,6 +58,7 @@ As in the field theory without nearest-neighbor Heisenberg coupling, we use unif
 \bm{N}_{3,r} = \frac{1}{2S}\left(\bm{S}_{3,r} - \bm{S}_{6,r}\right).
 \end{aligned}
 \end{equation}
+The system thus resembles three coupled antiferromagnets, whereas the system in \autoref{sec:effective_field_theory_n4} resembled two coupled antiferromagnets.
 Inverting the expressions in \autoref{eq:Frustrateddef_new_comb_spins}, we obtain
 \begin{equation}
 \label{eq:Frustratedinv_new_comb_spins}
@@ -249,38 +250,29 @@ Taking the continuum limit $\sum_r\to\frac{1}{6a}\int dx$ and collecting all ter
 \end{aligned}
 \end{equation}
 where $\sum_{(\alpha,\beta)}$ runs over the ${3\choose 2} = 3 $ pairs $(\alpha,\beta) = (1,2),(2,3),(1,3)$. The order of the subchains in each pair matters, as $\bm{n}_\alpha\times\bm{n}_\beta$ depends on the ordering. We have also defined the matrix $s_{\alpha\beta}$ with entries $s_{12} = s_{23} = -s_{13} = 1$, and the differential operator $\tilde\partial_x = 1-3a\partial_x$.
-
+\pagebreak
 \section{Componentwise Parametrization}
 
-To derive a nonlinear sigma model for the frustrated odd-parity magnet, we parametrize each field $\bm{n}_\alpha$ by two of its three components and integrate out the third via the constraints $\delta(\bm{n}_\alpha^2-1)$, replacing it by $\sqrt{1-(\pi_\alpha^x)^2-(\pi_\alpha^y)^2}$. In the non-frustrated case, we could use the Cartesian components directly. Here, however, the three antiferromagnetic subchains are classically rotated by $\frac{2\pi}{6}$ about the $y$-axis relative to each other, such that the Cartesian components are no longer suitable.
-We therefore use the rotation to write the fields as
+To derive a NL$\sigma$M for the frustrated odd-parity magnet, we resolve the constraints $\delta(\bm{n}_\alpha^2-1)$ as in \autoref{sec:nlsm}. As the three antiferromagnetic subchains are classically rotated by $\frac{2\pi}{6}$ about the $y$-axis relative to each other, we first express each field in its own rotated frame, in which the classical ground state points along the $z$-axis,
 \begin{equation}
-    \bm{n}_\alpha = R_{\hat{y}}(\theta_\alpha)\tilde{\bm{n}}_\alpha,
-\end{equation}
-where $\theta_\alpha = (\alpha-1)\frac{2\pi}{6}$ and $\tilde{\bm{n}}_\alpha = (\pi_\alpha^x,\pi_\alpha^y,\sigma_\alpha)$. Similarly, we define
-\begin{equation}
+    \bm{n}_\alpha = R_{\hat{y}}(\theta_\alpha)\tilde{\bm{n}}_\alpha,\qquad
     \bm{l}_\alpha = R_{\hat{y}}(\theta_\alpha)\tilde{\bm{l}}_\alpha,
 \end{equation}
-with $\tilde{\bm{l}}_\alpha = (\tilde{l}_\alpha^x, \tilde{l}_\alpha^y, \tilde{l}_\alpha^z)$, which constitutes a unitary transformation $\{\bm{n}_\alpha,\bm{l}_\alpha\}\to\{\tilde{\bm{n}}_\alpha,\tilde{\bm{l}}_\alpha\}$, such that the measure is unchanged and the constraints retain their form,
+where $\theta_\alpha = (\alpha-1)\frac{2\pi}{6}$, $\tilde{\bm{n}}_\alpha = (\pi_\alpha^x,\pi_\alpha^y,\sigma_\alpha)$, and $\tilde{\bm{l}}_\alpha = (\tilde{l}_\alpha^x, \tilde{l}_\alpha^y, \tilde{l}_\alpha^z)$. This transformation is orthogonal, such that the measure is unchanged and the constraints retain their form,
 \begin{equation}
     \delta(\bm{n}_\alpha^2-1) = \delta(\tilde{\bm{n}}_\alpha^2-1),\qquad\delta(\bm{n}_\alpha\cdot\bm{l}_\alpha) = \delta(\tilde{\bm{n}}_\alpha\cdot\tilde{\bm{l}}_\alpha).
 \end{equation}
-We rewrite the constraints as
-\begin{equation}
-    \delta(1 - \bm\pi_\alpha^2-\sigma_\alpha^2) =
-    \frac{\delta(\sigma_\alpha-\sqrt{1-\bm{\pi}_\alpha^2})}{2\sqrt{1-\bm{\pi}_\alpha^2}} +
-    \frac{\delta(\sigma_\alpha+\sqrt{1-\bm{\pi}_\alpha^2})}{2\sqrt{1-\bm{\pi}_\alpha^2}},
-\end{equation}
-where we have introduced the vector $\bm{\pi}_\alpha = (\pi_\alpha^x,\pi_\alpha^y)$. We now integrate out the components $\sigma_\alpha$, for which there are two solutions, $\sigma_\alpha = \pm\sqrt{1-\bm{\pi}_\alpha^2}$. The positive solution, chosen for all $\alpha\in\{1,2,3\}$, corresponds to $\bm{\pi}$ fluctuations around the classical ground state. The negative solution, chosen for all $\alpha$, represents an equivalent ground state in which every spin is rotated by $\pi$, or equivalently translated by half a unit cell, relative to the positive solution. Owing to spontaneous symmetry breaking, we need to consider only one of them. Terms that mix positive and negative solutions correspond to fluctuations far from the ground state and may therefore be neglected. After carrying out the $\sigma_\alpha$ integrals, we may therefore write
+Following \autoref{sec:nlsm}, integrating out $\sigma_\alpha$ then sets
 \begin{equation}
     \sigma_\alpha = \sqrt{1-\bm{\pi}_\alpha^2},
 \end{equation}
-where $\sigma_\alpha$ is no longer an independent field, but a function of the $\pi_\alpha$ fields. The constraint $\delta(\tilde{\bm{n}}_\alpha\cdot\tilde{\bm{l}}_\alpha)$ may now be written as
+with $\bm{\pi}_\alpha = (\pi_\alpha^x,\pi_\alpha^y)$. The discarded branch $\sigma_\alpha = -\sqrt{1-\bm{\pi}_\alpha^2}$ for all $\alpha$ describes the equivalent ground state in which every spin is rotated by $\pi$, or equivalently translated by half a unit cell, whereas mixing the branches for different $\alpha$ describes configurations far from the ground state. From here on, we keep the effective action to second order in the fields $\bm{\pi}_\alpha$ and $\tilde{\bm{l}}_\alpha$ and their derivatives.
+\\[5mm]The constraint $\delta(\tilde{\bm{n}}_\alpha\cdot\tilde{\bm{l}}_\alpha)$ may now be written as
 \begin{equation}
 \label{eq:rewrite_constraint_orthogonality_canting}
     \delta(\tilde{\bm{n}}_\alpha\cdot\tilde{\bm{l}}_\alpha) = \delta(\sigma_\alpha\tilde{l}_\alpha^z+(\tilde{l}_\alpha^x,\tilde{l}_\alpha^y)\cdot\bm{\pi}_\alpha) = \frac{1}{\sqrt{1-\bm{\pi}_\alpha^2}}\delta(\tilde{l}_\alpha^z+\frac{\tilde{l}_\alpha^x\pi_\alpha^x + \tilde{l}_\alpha^y\pi_\alpha^y}{\sqrt{1-\bm{\pi}_\alpha^2}}).
 \end{equation}
-Hence, $\tilde{l}_\alpha^z$ is, to lowest order, of second order in the fields $\pi_\alpha,\tilde{l}_\alpha$, and its contribution may be neglected provided that, wherever the effective action contains $\tilde{l}_\alpha^z$, it is multiplied by at least one other field. From \autoref{eq:effective_action_6spin_before_comp}, we see that in the zeroth-order terms of the Taylor expansion, $\tilde{l}_\alpha^z$ is always multiplied by $\tilde{l}_{\beta}^a$, such that these terms are of third or higher order in the fields and are neglected. Among the derivative terms, there are three types of terms that could potentially violate this condition,
+Hence, $\tilde{l}_\alpha^z$ is, to lowest order, of second order in the fields $\pi_\alpha,\tilde{l}_\alpha$, and its contribution may be neglected provided that, wherever the effective action contains $\tilde{l}_\alpha^z$, it is multiplied by at least one factor of first or higher order in the fields, such as $\pi_\beta^a$, $\tilde{l}_\beta^a$, or their derivatives. From \autoref{eq:effective_action_6spin_before_comp}, we see that in the zeroth-order terms of the Taylor expansion, $\tilde{l}_\alpha^z$ is always multiplied by $\tilde{l}_{\beta}^a$, such that these terms are of third or higher order in the fields and are neglected. Among the derivative terms, there are three types of terms that could potentially violate this condition,
 \begin{equation}
     \tilde{l}_\alpha^z\partial_x\sigma_\beta,\qquad
     \partial_x\tilde{l}_\alpha^z\sigma_\beta,\qquad
@@ -311,6 +303,7 @@ where we have used that rotations about the $y$ axis commute and leave the $y$ c
 \end{aligned}
 \end{equation}
 \subsection{Néel--Néel Interactions}
+For the scalar product of the Néel fields, we obtain
 \begin{equation}
 \begin{aligned}
     \bm{n}_\alpha\cdot\bm{n}_\beta &= \tilde{\bm{n}}_\alpha\cdot R_{\hat{y}}(\theta_\beta-\theta_\alpha)\tilde{\bm{n}}_\beta\\
@@ -318,7 +311,7 @@ where we have used that rotations about the $y$ axis commute and leave the $y$ c
     &\approx \pi_\alpha^y\pi_\beta^y + \cos(\theta_\beta-\theta_\alpha)[\pi_\alpha^x\pi_\beta^x+1-\frac{1}{2}(\bm{\pi}_\alpha^2+\bm{\pi}_\beta^2)]+\sin(\theta_\beta-\theta_\alpha)[\pi_\alpha^x-\pi_\beta^x].
 \end{aligned}
 \end{equation}
-As $\sin(\frac{\pi}{3}) = \sin(\frac{2\pi}{3}) = \frac{\sqrt{3}}{2}$ the last term, which is linear in the fields, cancels when summed over all $(\alpha,\beta)$ pairs, as expected.
+As $\sin(\frac{\pi}{3}) = \sin(\frac{2\pi}{3}) = \frac{\sqrt{3}}{2}$ the last term, which is linear in the fields, cancels when summed over all $(\alpha,\beta)$ pairs, as expected. For the cross product, we obtain
 \begin{equation}
 \begin{aligned}
     \hat{y}\cdot\bm{n}_\alpha\times\bm{n}_\beta &= 
@@ -328,7 +321,7 @@ As $\sin(\frac{\pi}{3}) = \sin(\frac{2\pi}{3}) = \frac{\sqrt{3}}{2}$ the last te
     &\approx\cos(\theta_\beta-\theta_\alpha)[\pi_\beta^x-\pi_\alpha^x]+\sin(\theta_\beta-\theta_\alpha)[\pi_\alpha^x\pi_\beta^x+1-\frac{1}{2}(\bm{\pi}_\alpha^2+\bm{\pi}_\beta^2)].
 \end{aligned}
 \end{equation}
-As $\cos(\frac{2\pi}{3}) = -\cos(\frac{\pi}{3}) = -\frac{1}{2}$, the first term, which is linear in the fields, cancels when summed over all $(\alpha,\beta)$ pairs. The generalizations to terms including derivatives are
+As $\cos(\frac{2\pi}{3}) = -\cos(\frac{\pi}{3}) = -\frac{1}{2}$, the first term, which is linear in the fields, cancels when summed over all $(\alpha,\beta)$ pairs. The generalizations to terms including derivatives, $k\geq1$, are
 \begin{equation}
 \begin{aligned}
         \bm{n}_\alpha\cdot\partial_x^k\bm{n}_\beta &\approx \pi_\alpha^y\partial_x^k\pi_\beta^y + \cos(\theta_\beta-\theta_\alpha)\pi_\alpha^x\partial_x^k\pi_\beta^x,\\
@@ -338,7 +331,7 @@ As $\cos(\frac{2\pi}{3}) = -\cos(\frac{\pi}{3}) = -\frac{1}{2}$, the first term,
 after removing total derivatives, which is permitted since the derivative terms come with prefactors that do not depend on the fields.
 
 \subsection{Néel--Canting Interactions}
-For the Néel--canting interactions, we have
+For the Néel--canting interactions, which only appear with $k\geq1$, we have
 \begin{equation}
 \begin{aligned}
     \bm{l}_\alpha\cdot\partial_x^k\bm{n}_\beta &= \tilde{\bm{l}}_\alpha\cdot R_{\hat{y}}(\theta_\beta-\theta_\alpha)\partial_x^k\tilde{\bm{n}}_\beta \\
@@ -364,8 +357,8 @@ Having integrated out the constraints and inserted the nonlinear sigma model par
 \begin{equation}
 \begin{aligned}
     S[\bm{n},\bm{l}] &= \int d\tau dx\bigg\{
-    \frac{S^2}{3a}(J_1+J_2)\sum_{(\alpha,\beta)}\left(s_{\alpha\beta}\cos(\frac{\pi}{3})\tilde{l}_\alpha^x\tilde{l}_\beta^x+\tilde{l}_\alpha^y\tilde{l}_\beta^y\right)
-    -\frac{S^2D}{3a}\sin(\frac{\pi}{3})\sum_{(\alpha,\beta)}s_{\alpha\beta}\;\tilde{l}_\alpha^x\tilde{l}_\beta^x\\
+    \frac{S^2}{3a}\sum_{(\alpha,\beta)}\left[(J_1+J_2)\left(s_{\alpha\beta}\cos(\frac{\pi}{3})\tilde{l}_\alpha^x\tilde{l}_\beta^x+\tilde{l}_\alpha^y\tilde{l}_\beta^y\right)
+    -D\sin(\frac{\pi}{3})\,s_{\alpha\beta}\tilde{l}_\alpha^x\tilde{l}_\beta^x\right]\\
     &+\frac{S^2}{3a}(J_1-J_2)\sum_{(\alpha,\beta)}\left(s_{\alpha\beta}\pi_\alpha^y\pi_\beta^y + \frac{1}{2}[\pi_\alpha^x\pi_\beta^x-\frac{1}{2}(\bm{\pi}_\alpha^2+\bm{\pi}_\beta^2)]\right)\\
     &+\frac{S^2}{3a}\sum_\alpha\left[D\sin(\frac{\pi}{3})-(J_1-J_2)\cos(\frac{\pi}{3})\right]\bm{l}_\alpha^2\\
     &-\frac{S^2}{3a}D\sum_{(\alpha,\beta)}\sin(\theta_\beta-\theta_\alpha)[\pi_\alpha^x\pi_\beta^x-\frac{1}{2}(\bm{\pi}_\alpha^2+\bm{\pi}_\beta^2)]\\
@@ -769,7 +762,7 @@ in terms of the basis $(\pi^x_1, \pi^x_2, \pi^x_3, \pi^y_1, \pi^y_2, \pi^y_3)$.
 
 \section{Discussion}
 
-To second order in $q$, the energy spectrum agrees with the LSWT spectrum calculated in \autoref{sec:HPLSWT}. We find the gapless in-plane Goldstone mode $\bm{\psi}_0$ and one gapped out-of-plane mode $\bm{\psi}_3$. We also correctly identify the $p$-wave pairs $\bm{\psi}_{1\pm}$, which are out-of-plane fluctuations, and $\bm{\psi}_{2\pm}$, which are in-plane fluctuations. 
+To second order in $q$, the energy spectrum agrees with the LSWT spectrum calculated in \autoref{sec:HPLSWT}. We find the gapless in-plane Goldstone mode $\bm{\psi}_0$ and one gapped out-of-plane mode $\bm{\psi}_3$. We also correctly identify the $p$-wave pairs $\bm{\psi}_{1\pm}$, which are out-of-plane fluctuations, and $\bm{\psi}_{2\pm}$, which are in-plane fluctuations. The splittings $\omega_{j+}-\omega_{j-} = 2\beta_j q$ are odd in $q$, as for the pairs found using LSWT, showing that the effective field theory captures the odd-in-$q$ splitting to leading order, independently of the folding relation.
 \\[5mm]
-As for the effective field theory in \autoref{sec:effective_field_theory_n4}, the effective Lagrangian is not Lorentz invariant due to the couplings between the antiferromagnetic subchains.
+As for the effective field theory in \autoref{sec:effective_field_theory_n4}, the effective Lagrangian is not Lorentz invariant due to the couplings between the antiferromagnetic subchains. However, as in \autoref{sec:effective_field_theory_n4}, in the low-energy limit, the theory exhibits an emergent Lorentz invariance, as only the Goldstone mode remains. 
  
