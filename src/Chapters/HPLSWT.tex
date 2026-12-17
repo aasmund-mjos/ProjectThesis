@@ -1,5 +1,5 @@
 \label{sec:HPLSWT}
-In this chapter, we investigate the magnon spectrum of a one-dimensional odd-parity magnet within linear spin-wave theory (LSWT). We consider a spin-lattice model with nearest- and next-nearest-neighbor Heisenberg interactions and a nearest-neighbor Dzyaloshinskii--Moriya interaction (DMI). 
+In this chapter, we investigate the magnon spectrum of a one-dimensional odd-parity magnet within linear spin-wave theory (LSWT). We consider a spin-lattice model with nearest- and next-nearest-neighbor Heisenberg interactions and a nearest-neighbor Dzyaloshinskii--Moriya interaction (DMI). The model extends that of Ref.~\cite{KasperProsjekt} by including the nearest-neighbor Heisenberg interaction.
 \section{The Magnetic Unit Cell and the Hamiltonian}
 The Hamiltonian we consider in this chapter is
 \begin{equation}
@@ -15,7 +15,7 @@ where $J_2 > 0,\;\bm{D} = D\hat{y}$ with $D>0$. The DMI reduces the global spin-
 \label{eq:classical_energy_complex}
     \varepsilon(\theta) = J_1S^2\cos(\theta)+J_2S^2\cos(2\theta) - DS^2\sin(\theta).
 \end{equation}
-For the Hamiltonian in \autoref{eq:Hamiltonian_frustrated} to describe a system with an $n$-spin unit cell, the classical energy in \autoref{eq:classical_energy_complex} must be minimized by the angle $\theta_0 := \frac{2\pi}{n}$. This ensures that neighboring spins are classically rotated by $\frac{2\pi}{n}$ relative to each other, such that after $n$ lattice sites the spin is classically oriented in the same direction. \autoref{fig:unit-cell} shows the classical ground state for unit cells consisting of four and six spin sites. For even $n$, the ground state has the $\mathcal{T}\bm{\tau}$-symmetry required for an odd-parity magnet.
+For the Hamiltonian in \autoref{eq:Hamiltonian_frustrated} to describe a system with an $n$-spin unit cell, the classical energy in \autoref{eq:classical_energy_complex} must be minimized by the angle $\theta_0 := \frac{2\pi}{n}$. This ensures that neighboring spins are classically rotated by $\frac{2\pi}{n}$ relative to each other, such that after $n$ lattice sites the spin is classically oriented in the same direction. \autoref{fig:unit-cell} shows the classical ground state for unit cells consisting of four and six spin sites. For even $n$, the ground state has the required $\mathcal{T}\bm{\tau}$-symmetry for an odd-parity magnet~\cite{Brekke2024}.
 \begin{figure}[b!]
     \centering
     \begin{subfigure}{0.48\textwidth}
@@ -191,7 +191,7 @@ where $Q_m = \frac{2\pi m}{na}$, and $\tilde\omega(q)$ is the one-magnon frequen
 \label{eq:full_fourier_transform}
     \tilde{a}_{k} = \frac{1}{\sqrt{N}}\sum_{j}a_{j}\text{exp}\{-ikr_j\},
 \end{equation}
-instead of the magnetic Fourier transform. The proof is given in \autoref{sec:app_folding_relation}. The underlying screw symmetry, which permits the folding relation, is briefly discussed in \autoref{sec:LSWT_discussion}
+instead of the magnetic Fourier transform. The relation is motivated by the treatment of spin spirals in Ref.~\cite{Toth_2015}. We give an explicit proof of \autoref{eq:magnon_defolding} in \autoref{sec:app_folding_relation}. The underlying screw symmetry, which permits the folding relation, is briefly discussed in \autoref{sec:LSWT_discussion}.
 \section{Magnon Spectrum}
 
 Inserting the relations between the spin and magnon operators in \autoref{eq:spin_to_magnon_HP_specific} into the Hamiltonian in \autoref{eq:H_ready_to_insert_HP}, we obtain

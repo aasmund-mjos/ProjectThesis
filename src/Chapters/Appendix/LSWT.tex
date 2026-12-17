@@ -289,9 +289,9 @@ The expectation value of the chirality in a single mode
 \end{equation}
 may therefore be obtained from
 \begin{equation}
-    \langle\chi\rangle_m(q) = \frac{\big[V^\dagger(q)\tilde\chi(q)V(q)\big]_{mm}+\big[V^\dagger(-q)\tilde\chi(-q)V(-q)]_{2n-m,2n-m}}{2} + \langle 0|\chi|0\rangle.
+    \langle\chi\rangle_m(q) = \frac{\big[V^\dagger(q)\tilde\chi(q)V(q)\big]_{mm}+\big[V^\dagger(-q)\tilde\chi(-q)V(-q)]_{\bar m\bar m}}{2} + \langle 0|\chi|0\rangle,
 \end{equation}
-To find the expectation value of the chirality, we first express $\chi_j$ in terms of the local spin frames,
+where we have defined $\bar m := 2n-m$. To find the expectation value of the chirality, we first express $\chi_j$ in terms of the local spin frames,
 \begin{equation}
 \begin{aligned}
     \chi_j &= \bm{S}_j\cdot(\bm{S}_{j+1}\times\bm{S}_{j+2})\\
@@ -308,7 +308,7 @@ which, written in terms of components, becomes
     \begin{pmatrix}
         \cos(\theta_0)\tilde{S}_{j+1}^y\tilde{S}_{j+2}^z-\sin(\theta_0)\tilde{S}_{j+1}^y\tilde{S}_{j+2}^x-\tilde{S}_{j+1}^z\tilde{S}_{j+2}^y\\
         \cos(\theta_0)[\tilde{S}_{j+1}^z\tilde{S}_{j+2}^x-\tilde{S}_{j+1}^x\tilde{S}_{j+2}^z]+\sin(\theta_0)[\tilde{S}_{j+1}^z\tilde{S}_{j+2}^z+\tilde{S}_{j+1}^x\tilde{S}_{j+2}^x]\\
-        \tilde{S}_{j+1}^x\tilde{S}_{j+2}^y-\cos(\theta_0)\tilde{S}_{j+1}^y\tilde{S}_{j+2}^x-\sin(\theta_0)\tilde{S}_{j+1}^y\tilde{S}_{j+2}^z.
+        \tilde{S}_{j+1}^x\tilde{S}_{j+2}^y-\cos(\theta_0)\tilde{S}_{j+1}^y\tilde{S}_{j+2}^x-\sin(\theta_0)\tilde{S}_{j+1}^y\tilde{S}_{j+2}^z
     \end{pmatrix}.
 \end{equation}
 Inserting this into the full expression and evaluating the remaining scalar product yields
@@ -322,14 +322,14 @@ Inserting this into the full expression and evaluating the remaining scalar prod
     -\sin^2(\theta_0)\tilde{S}_{j}^x\tilde{S}_{j+1}^y\tilde{S}_{j+2}^z\\
     &+\cos(\theta_0)\tilde{S}_{j}^y\tilde{S}_{j+1}^z\tilde{S}_{j+2}^x
     -\cos(\theta_0)\tilde{S}_{j}^y\tilde{S}_{j+1}^x\tilde{S}_{j+2}^z
-    +\sin(\theta_0)\tilde{S}_{j}^y\tilde{S}_{j+1}^z\tilde{S}_{j+2}^z
-    +\sin(\theta_0)\tilde{S}_{j}^y\tilde{S}_{j+1}^x\tilde{S}_{j+2}^x\\
-    &-\sin(\theta_0)\cos(\theta_0)\tilde{S}_{j}^z\tilde{S}_{j+1}^y\tilde{S}_{j+2}^z
-    +\sin^2(\theta_0)\tilde{S}_{j}^z\tilde{S}_{j+1}^y\tilde{S}_{j+2}^x
-    +\sin(\theta_0)\tilde{S}_{j}^z\tilde{S}_{j+1}^z\tilde{S}_{j+2}^y\\
-    &+\cos(\theta_0)\tilde{S}_{j}^z\tilde{S}_{j+1}^x\tilde{S}_{j+2}^y
-    -\cos^2(\theta_0)\tilde{S}_{j}^z\tilde{S}_{j+1}^y\tilde{S}_{j+2}^x
-    -\cos(\theta_0)\sin(\theta_0)\tilde{S}_{j}^z\tilde{S}_{j+1}^y\tilde{S}_{j+2}^z\bigg\}.
+    +\sin(\theta_0)\tilde{S}_{j}^y\tilde{S}_{j+1}^z\tilde{S}_{j+2}^z\\
+    &+\sin(\theta_0)\tilde{S}_{j}^y\tilde{S}_{j+1}^x\tilde{S}_{j+2}^x
+    -\sin(\theta_0)\cos(\theta_0)\tilde{S}_{j}^z\tilde{S}_{j+1}^y\tilde{S}_{j+2}^z
+    +\sin^2(\theta_0)\tilde{S}_{j}^z\tilde{S}_{j+1}^y\tilde{S}_{j+2}^x\\
+    &+\sin(\theta_0)\tilde{S}_{j}^z\tilde{S}_{j+1}^z\tilde{S}_{j+2}^y
+    +\cos(\theta_0)\tilde{S}_{j}^z\tilde{S}_{j+1}^x\tilde{S}_{j+2}^y
+    -\cos^2(\theta_0)\tilde{S}_{j}^z\tilde{S}_{j+1}^y\tilde{S}_{j+2}^x\\
+    &-\cos(\theta_0)\sin(\theta_0)\tilde{S}_{j}^z\tilde{S}_{j+1}^y\tilde{S}_{j+2}^z\bigg\}.
 \end{aligned}
 \end{equation}
 As every term contains exactly one $y$ spin component, which is linear in the creation and annihilation operators, we may set $\tilde{S}_{j}^z \to S$ to second order in these operators, as higher-order contributions give terms of third or higher order in the bosonic operators. Terms without a $z$ component are of third order in the bosonic operators, and their effect may be neglected. Terms with two $z$ spin operators may also be neglected, as they are linear in the creation and annihilation operators and therefore do not contribute to the expectation value in the vacuum or in a one-magnon state. In total, the expression simplifies to
@@ -414,7 +414,7 @@ We first compute the particle part of the chirality expectation value
 and then the hole part
 \begin{equation}
 \begin{aligned}
-    [V^\dagger(-q)\tilde{\chi}(-q)V(-q)]_{2n-m,2n-m} &=\sum_{\mu=0}^{2n-1}[V^\dagger(-q)]_{2n-m,\mu}\tilde{\chi}(-q)_{\mu\mu}V(-q)_{\mu,2n-m}\\
+    [V^\dagger(-q)\tilde{\chi}(-q)V(-q)]_{\bar m\bar m} &=\sum_{\mu=0}^{2n-1}[V^\dagger(-q)]_{\bar m\mu}\tilde{\chi}(-q)_{\mu\mu}V(-q)_{\mu\bar m}\\
     &=v^2(-q-Q_m)c(-q-Q_m)-u^2(-q-Q_m)c(-q-Q_m)\\[2mm]
     &=c(q+Q_m),
 \end{aligned}
@@ -448,5 +448,5 @@ which turn out to be identical, such that
 This procedure applies to any operator $A$ that is a combination of spin operators summed over the lattice, such that we have the relation
 
 \begin{equation}
-    \langle A\rangle_m(q) = \frac{\big[V^\dagger(q)\tilde A(q)V(q)\big]_{mm}+\big[V^\dagger(-q)\tilde A(-q)V(-q)]_{2n-m,2n-m}}{2} + \langle 0|A|0\rangle.
+    \langle A\rangle_m(q) = \frac{\big[V^\dagger(q)\tilde A(q)V(q)\big]_{mm}+\big[V^\dagger(-q)\tilde A(-q)V(-q)]_{\bar m\bar m}}{2} + \langle 0|A|0\rangle.
 \end{equation}
