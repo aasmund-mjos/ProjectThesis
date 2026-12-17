@@ -26,7 +26,7 @@ expressed in terms of polar and azimuthal angles. We parametrize the field vecto
 \begin{equation}
     \bm{M}_i = (\pi_i^x, \pi_i^y,\sigma_i),    
 \end{equation}
-in cartesian coordinates, such that
+in Cartesian coordinates, such that
 \begin{equation}
 \label{eq:trig_def_pi_fields}
     \pi_i^x = \sin\theta_i \cos\phi_i,\qquad\pi_i^y = \sin\theta_i \sin\phi_i.
@@ -67,7 +67,7 @@ The Heisenberg terms $\bm{M}_j\cdot R_{\hat{y}}(p\theta_0)\bm{M}_{j+p}$, written
 \begin{equation}
     \cos(p\theta_0)[\pi_j^x\pi_{j+p}^x+\sigma_j\sigma_{j+p}]+\sin(p\theta_0)[\pi_j^x\sigma_{j+p}-\sigma_j\pi_{j+p}^x] + \pi_{j}^y\pi_{j+p}^y.
 \end{equation}
-The DMI terms $\bm{D}\cdot \bm{M}_{j}\times (R_{\hat{y}}(\theta_0)\bm{M}_{j+1})$, written in terms of the $\pi$ and $\sigma$ fields, are
+The DMI terms $\hat{y}\cdot \bm{M}_{j}\times (R_{\hat{y}}(\theta_0)\bm{M}_{j+1})$, written in terms of the $\pi$ and $\sigma$ fields, are
 \begin{equation}
     \cos(\theta_0)[\sigma_j\pi_{j+1}^x-\pi_j^x\sigma_{j+1}]+\sin(\theta_0)[\sigma_j\sigma_{j+1}+\pi_j^x\pi_{j+1}^x].
 \end{equation}
@@ -186,7 +186,7 @@ with the matrix
     \end{pmatrix},
 \end{equation}
 which has the property $M_{m + n} = M_{m}$. 
-\section{Magnon spectrum}
+\section{Magnon Spectrum}
 Instead of using the Euler--Lagrange equations of motion as described in \autoref{sec:eom}, we apply Hamilton's principle directly to the action
 \begin{equation}
     0\overset{!}{=}\delta S = -\frac{S}{na}\int dt dx\sum_{m = 0}^{n-1}\left\{\bm{\delta\tilde\pi}_m^\dagger M_m\bm{\tilde\pi}_m +\bm{\tilde\pi}_m^\dagger M_m\bm{\delta\tilde\pi}_m\right\}.
@@ -207,14 +207,14 @@ In order for this to be true given any variation of the $n$ fields, we get the f
 \begin{equation}
     (M_m+\tilde M_{-m}^T)\bm{\tilde\pi}_m = 0,
 \end{equation}
-for all $m\in\{0,1,\dots,n-1\}$. Inserting a plane wave $\bm{\tilde\pi}_m\propto\text{exp}\{i(qx-\omega_m t)\}$ yields $\tilde M_{-m}^T = M_m^\dagger$ and the solution $\text{det}(M_m+M_m^\dagger) = 0$ with
+for all $m\in\{0,1,\dots,n-1\}$. Inserting a plane wave $\bm{\tilde\pi}_m\propto\text{exp}\{i(qx-\omega_m t)\}$ yields $\tilde M_{-m}^T = M_m^\dagger$ and the condition $\text{det}(M_m+M_m^\dagger) = 0$ with
 \begin{equation}
     M_m = \begin{pmatrix}
         -S\tilde{\varepsilon}J_2+S\sum_{p=1}^{2}K_p\text{exp}\{ipka\} & -\frac{i\omega_m}{2}\\
         \frac{i\omega_m}{2} & -S\tilde{\varepsilon}J_2+S\sum_{p=1}^{2}J_p\text{exp}\{ipka\}
     \end{pmatrix},
 \end{equation}
-where $k = q+\theta_0 m/a = q+Q_m$. We therefore find that it is only the hermitian part of $M$ that contributes, as expected. Solving for $\omega_m$ yields the dispersion relations
+where $k = q+\theta_0 m/a = q+Q_m$. We therefore find that it is only the Hermitian part of $M$ that contributes, as expected. Solving for $\omega_m$ yields the dispersion relations
 \begin{equation}
     \omega_m(q) = 2S\sqrt{X(q+Q_m)Y(q+Q_m)},
 \end{equation}
@@ -231,7 +231,7 @@ The corresponding modes are
 \bm{\tilde\pi}_m \propto
     \begin{pmatrix}
         \sqrt{Y(q+Q_m)}\\ -i\sqrt{X(q+Q_m)}
-    \end{pmatrix}\text{exp}\{i(qx-\omega t)\}.
+    \end{pmatrix}\text{exp}\{i(qx-\omega_m t)\}.
 \end{equation}
 \section{Discussion}
 The dispersion relations $\omega_m(q)$ are exactly those obtained using LSWT in the previous chapter, where the one-magnon dispersion is given in \autoref{eq:lswt_spectrum},
