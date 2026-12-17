@@ -30,23 +30,22 @@
 % \usepackage[Bjornstrup]{fncychap} %Sonny, Lenny, Glenn, Conny, Rejne, Bjarne, PetersLenny, and Bjornstrup, choose one or comment this out
 \usepackage[norsk,english]{babel}
 \usepackage[bottom]{footmisc}
-\usepackage{hyperref}
-\renewcommand{\chapterautorefname}{Chapter}
-\renewcommand{\sectionautorefname}{Section}
-\renewcommand{\subsectionautorefname}{Section}
-\renewcommand{\subsubsectionautorefname}{Section}
-\renewcommand{\appendixautorefname}{Appendix}
 \usepackage{titlesec}
 \usepackage{xcolor}
 \titleformat{\chapter}[hang]{\normalfont\huge\bfseries}{\thechapter}{1em}{}
 
-\usepackage[backend = biber,
-            style = numeric,
-            date = long,     % Long: 24th Mar. 1997 | Short: 24/03/1997
-            sorting = none,
-            maxcitenames = 3,   % max names to include before et. al.
-            maxbibnames = 99
-            ]{biblatex} %customize the look of your citations and bibliography
+\usepackage[backend=biber, style=numeric-comp, sorting=none,
+            giveninits=true,         % initials everywhere (was mixed full names/initials)
+            maxbibnames=999,         % always list every author (biblatex default is 3)
+            isbn=false, urldate=long]{biblatex}
+\usepackage[hidelinks]{hyperref}     % removes the coloured boxes around DOIs/links
+\addto\extrasenglish{%
+  \def\chapterautorefname{Chapter}%
+  \def\sectionautorefname{Section}%
+  \def\subsectionautorefname{Section}%
+  \def\subsubsectionautorefname{Section}%
+  \def\appendixautorefname{Appendix}%
+}
 \addbibresource{bibliography.bib} %declare the bibliography resource
 \usepackage{comment} %to be able to comment out sections in the .tex files
 \usepackage{afterpage} %to customize page commands such as below
@@ -182,11 +181,11 @@ Department of Physics
 \pagenumbering{arabic}
 \chapter{Introduction}
 \input{Chapters/Introduction}
-\cleardoublepage
+\clearpage
 
 \chapter{Preliminaries}
 \input{Chapters/Preliminaries}
-\cleardoublepage
+\clearpage
 
 % \chapter{Recreation of Kasper's Project}
 % \input{Chapters/RecreationKasperThesis}
@@ -194,22 +193,23 @@ Department of Physics
 
 \chapter{Linear Spin-Wave Theory}
 \input{Chapters/HPLSWT}
-\cleardoublepage
+\clearpage
 
 \chapter{General Magnon Field Theory}
 \input{Chapters/field_theory_general_n}
-\cleardoublepage
+\clearpage
 
 \chapter{Simplified Magnon Field Theory}
 \input{Chapters/field_theory_n4}
-\cleardoublepage
+\clearpage
 
 \chapter{Frustrated Magnon Field Theory}
 \input{Chapters/field_theory_n6}
-\cleardoublepage
+\clearpage
 
 \chapter{Discussion and Outlook}
 \input{Chapters/Discussion}
+
 \cleardoublepage
 
 \phantomsection
